@@ -245,13 +245,15 @@
           </div>
           <div>
             <div class="font-extrabold text-white text-xs sm:text-sm flex items-center gap-2 flex-wrap">
-              <span>భీమవరం పురపాలక సంఘం ఎన్నికలు – 52 వార్డుల అభ్యర్థుల పటం (Live Mouse Hover)</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-500/20 text-red-300 border border-red-500/40">⭐ జనసేన 19</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">🚲 టీడీపీ 24</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ప్రత్యక్ష ప్రివ్యూ</span>
+              <span>భీమవరం పురపాలక సంఘం – 52 వార్డుల కౌన్సిలర్లు (Elections Nov, 2026)</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-red-500/20 text-red-300 border border-red-500/40">🥃 జనసేన 20</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">🚲 తెదేపా 17</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/40">🏅 స్వతంత్ర 7</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-orange-500/20 text-orange-300 border border-orange-500/40">🪷 భాజపా 5</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] bg-blue-500/20 text-blue-300 border border-blue-500/40">🌀 వైకాపా 3</span>
             </div>
             <p class="text-[11px] text-slate-300">
-              మ్యాప్‌పై ఏదైనా వార్డుపై మౌస్ ఉంచినప్పుడు ఆ వార్డు పోటీ అభ్యర్థి పేరు, పార్టీ గుర్తు మరియు పూర్తి వివరాలు ప్రత్యక్షంగా కనిపిస్తాయి.
+              నవంబర్ 2026 ఎన్నికల్లో గెలిచిన 52 వార్డుల కౌన్సిలర్ల ఫోటోలు, పార్టీ గుర్తు మరియు ఓట్ల ఆధిక్యం (Majority) వివరాలు ప్రత్యక్షంగా కనిపిస్తాయి.
             </p>
           </div>
         </div>
@@ -652,7 +654,7 @@
             <span>🗳️</span> <span>3. 2026 మున్సిపల్ ఎన్నికల అభ్యర్థుల పటం (Live Mouse Hover)</span>
           </h4>
           <p>
-            52 వార్డులకు కూటమి అధికారిక అభ్యర్థుల జాబితా (జనసేన 19 + టీడీపీ 24). మ్యాప్‌పై మౌస్ ఉంచినప్పుడు పోటీ చేయు అభ్యర్థి పేరు, ఫోటో, గుర్తు ప్రత్యక్ష వీక్షణ.
+            52 వార్డుల్లో నవంబర్ 2026 ఎన్నికల్లో గెలిచిన కౌన్సిలర్ల పూర్తి వివరాలు (జనసేన 20, తెదేపా 17, స్వతంత్ర 7, భాజపా 5, వైకాపా 3) — ఫోటో, పార్టీ గుర్తు & ఓట్ల ఆధిక్యం.
           </p>
           <a href="elections.html" class="inline-flex items-center gap-1 text-amber-400 font-bold hover:underline">
             ఎన్నికల అభ్యర్థుల పటం తెరవండి ➔
@@ -1181,14 +1183,22 @@
 
       let candidateHtml = '';
       if (ward.candidate) {
+        const c = ward.candidate;
         candidateHtml = `
-          <div class="mt-2 p-1.5 rounded ${isLight ? 'bg-slate-50 border-slate-300' : 'bg-slate-950/80 border'}" style="border-color: ${ward.candidate.partyBorder}">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-bold flex items-center gap-1" style="color:${ward.candidate.partyColor}">
-                <span>${ward.candidate.symbol}</span>
-                <span>${ward.candidate.party} అభ్యర్థి:</span>
-              </span>
-              <span class="${isLight ? 'text-slate-900' : 'text-white'} font-semibold">${ward.candidate.candidateTe}</span>
+          <div class="mt-2 p-2 rounded-lg border-2 flex items-center gap-2 ${isLight ? 'bg-slate-50' : 'bg-slate-950/90'}" style="border-color: ${c.partyColor}">
+            <img src="${c.photo}" alt="${c.councillorEn}" class="w-10 h-11 rounded-lg object-cover object-top shrink-0 shadow border-2" style="border-color: ${c.partyColor}" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-extrabold" style="background-color: ${c.partyColor}; color: ${c.partyBadgeText || '#ffffff'}">
+                  ${c.logoSvg || c.symbol}
+                  <span>${c.partyShortTe || c.party}</span>
+                </span>
+                <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded ${isLight ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-950 text-emerald-300 border border-emerald-700/60'}">
+                  🏆 ${c.isUnanimous ? 'ఏకగ్రీవం' : '+' + c.majority.toLocaleString('en-IN')}
+                </span>
+              </div>
+              <div class="text-xs font-extrabold ${isLight ? 'text-slate-900' : 'text-white'} telugu-font truncate mt-0.5">${c.councillorTe}</div>
+              <div class="text-[9.5px] ${isLight ? 'text-slate-500' : 'text-slate-400'}">వార్డు కౌన్సిలర్ • Elections Nov, 2026</div>
             </div>
           </div>
         `;
@@ -1333,34 +1343,48 @@
         dNos.textContent = dNosStr;
       }
 
-      // Candidate Card
+      // Elected Ward Councillor Card (Elections Nov, 2026)
       const candContainer = document.getElementById('detailCandidateContainer');
       if (candContainer) {
         if (ward.candidate) {
           const c = ward.candidate;
           candContainer.innerHTML = `
-            <div class="p-2.5 rounded-xl border shadow-md flex items-center justify-between" style="background-color: ${isLight ? '#ffffff' : 'rgba(15, 23, 42, 0.95)'}; border-color: ${c.partyBorder}">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xl shadow" style="background-color: ${c.partyBg}">
-                  ${c.symbol}
+            <div class="p-2.5 rounded-xl border-2 shadow-md transition" style="background-color: ${isLight ? '#ffffff' : 'rgba(15, 23, 42, 0.96)'}; border-color: ${c.partyColor}">
+              <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b ${isLight ? 'border-slate-200' : 'border-slate-800'}">
+                <span class="text-[10px] font-extrabold uppercase tracking-wide ${isLight ? 'text-slate-600' : 'text-slate-300'} flex items-center gap-1">
+                  <span>🏛️</span> వార్డు కౌన్సిలర్ (Elections Nov, 2026)
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold shadow-sm" style="background-color: ${c.partyColor}; color: ${c.partyBadgeText || '#ffffff'}">
+                  ${c.logoSvg || c.symbol}
+                  <span>${c.partyShortTe || c.party}</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="relative shrink-0">
+                  <img src="${c.photo}" alt="${c.councillorEn}" class="w-14 h-16 rounded-xl object-cover object-top shadow-md border-2" style="border-color: ${c.partyColor}" />
+                  <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[11px] shadow border border-white/70" style="background-color: ${c.partyColor}; color: ${c.partyBadgeText || '#ffffff'}" title="${c.symbolName}">
+                    ${c.symbol}
+                  </span>
                 </div>
-                <div>
-                  <div class="text-[10px] font-bold" style="color: ${c.partyColor}">${c.partyNameTe}</div>
-                  <div class="text-sm font-black ${isLight ? 'text-slate-900' : 'text-white'} telugu-font leading-tight">${c.candidateTe}</div>
-                  <div class="text-[10px] ${isLight ? 'text-slate-500' : 'text-slate-400'} font-medium">${c.candidateEn}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-black ${isLight ? 'text-slate-900' : 'text-white'} telugu-font leading-snug">${c.councillorTe}</div>
+                  <div class="text-[11px] ${isLight ? 'text-slate-600' : 'text-slate-400'} font-medium truncate">${c.councillorEn}</div>
+                  <div class="text-[10px] font-bold mt-0.5" style="color: ${isLight ? c.partyLightText : c.partyColor}">${c.partyNameTe}</div>
+                  <div class="mt-1.5 flex items-center justify-between gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-extrabold ${isLight ? 'bg-emerald-50 text-emerald-800 border border-emerald-300' : 'bg-emerald-950/80 text-emerald-300 border border-emerald-700/60'}">
+                      <span>🏆 ఆధిక్యం:</span>
+                      <span>${c.majorityTextTe}</span>
+                    </span>
+                    <a href="elections.html?ward=${ward.id}" class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isLight ? 'bg-slate-100 hover:bg-slate-200 text-amber-800 border border-amber-400/50' : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30'} transition">
+                      ఎన్నికల పటం ➔
+                    </a>
+                  </div>
                 </div>
               </div>
-              <a href="elections.html?ward=${ward.id}" class="px-2 py-1 rounded-md text-[10px] font-bold ${isLight ? 'bg-slate-100 hover:bg-slate-200 text-amber-800 border border-amber-400/50' : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30'} transition">
-                వివరాలు ➔
-              </a>
             </div>
           `;
         } else {
-          candContainer.innerHTML = `
-            <div class="p-2 rounded-lg ${isLight ? 'bg-slate-100 border-slate-200 text-slate-600' : 'bg-slate-950/40 border-slate-800/80 text-slate-400'} border text-center text-[11px]">
-              కూటమి అభ్యర్థి ప్రకటన నిరీక్షణలో ఉంది (Alliance Announcement Pending)
-            </div>
-          `;
+          candContainer.innerHTML = '';
         }
       }
 

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
-  <title>భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS డిజిటల్ పటం & APSAC జలవనరులు (Bhimavaram 39 Wards GIS Map)</title>
+  <title>భీమవరం పురపాలక సంఘం – 52 వార్డుల అధికారిక AP CDMA GIS డిజిటల్ పటం & జలవనరులు (Bhimavaram 52 Wards CDMA GIS Map)</title>
   
   <!-- Comprehensive Site Meta Description depicting Total Functionality -->
-  <meta name="description" content="భీమవరం పురపాలక సంఘం 39 వార్డుల అధికారిక GIS మాస్టర్ ప్లాన్ & APSAC ఉపగ్రహ జలవనరుల పర్యవేక్షణ వ్యవస్థ. గూగుల్ శాటిలైట్ అలైన్‌మెంట్, ఒపాసిటీ బ్లెండింగ్, చెరువులు-కాలువల సర్వే (273.17 ఎకరాలు), కాలానుగుణ మార్పుల విశ్లేషణ మరియు GeoJSON ఎగుమతి.">
-  <meta name="keywords" content="భీమవరం మున్సిపాలిటీ, Bhimavaram GIS Map, 39 Wards, APSAC Waterbodies, Google Satellite Alignment, GeoJSON Export, Town Planning">
-  <meta property="og:title" content="భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS పటం & APSAC జలవనరులు">
-  <meta property="og:description" content="స్కాన్ చేసిన అధికారిక టౌన్ ప్లాన్ గూగుల్ శాటిలైట్ మ్యాప్‌పై ప్రత్యక్ష అలైన్‌మెంట్, APSAC జలవనరుల పర్యవేక్షణ మరియు జియో-రిఫరెన్స్డ్ వార్డు సరిహద్దులు.">
+  <meta name="description" content="భీమవరం పురపాలక సంఘం 52 వార్డుల అధికారిక AP CDMA GIS పటం (46 సచివాలయాల సరిహద్దుల అనుసంధానం), గెజిట్ నోటిఫికేషన్ సరిహద్దులు, APSAC ఉపగ్రహ జలవనరుల సర్వే (273.17 ఎకరాలు) మరియు GeoJSON ఎగుమతి.">
+  <meta name="keywords" content="భీమవరం మున్సిపాలిటీ, Bhimavaram GIS Map, AP CDMA GIS, 52 Wards, 46 Sachivalayams, APSAC Waterbodies, GeoJSON Export, Town Planning">
+  <meta property="og:title" content="భీమవరం పురపాలక సంఘం – 52 వార్డుల అధికారిక AP CDMA GIS పటం">
+  <meta property="og:description" content="భీమవరం అధికారిక AP CDMA GIS పాలిగాన్లతో అనుసంధానించబడిన 52 వార్డుల సరిహద్దులు, 46 సచివాలయాల మ్యాపింగ్ మరియు APSAC జలవనరుల పర్యవేక్షణ.">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,8 +28,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- 52 Wards Official Gazette Boundaries & Elections Data -->
+  <!-- 52 Wards Official Gazette & AP CDMA GIS Aligned Boundaries + Elections Data -->
   <script src="assets/bhimavaram_52_wards_boundaries.js"></script>
+  <script src="assets/bhimavaram_cdma_gis_data.js"></script>
   <script src="assets/bhimavaram_election_candidates.js"></script>
 
   <!-- 39 Wards GIS Data (Exact Scanned Map Alignment) -->
@@ -230,14 +231,14 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white flex items-center gap-1.5">
-              <span>భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS డిజిటల్ పటం</span>
+              <span id="headerTitleText">భీమవరం పురపాలక సంఘం – 52 వార్డుల అధికారిక AP CDMA GIS పటం</span>
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-              Scanned Map & Google Maps Aligned
+              AP CDMA GIS (46) ↔ 52 Wards Aligned
             </span>
           </div>
           <p class="text-[11px] text-slate-400 telugu-font hidden sm:block">
-            టౌన్ ప్లాన్ సరిహద్దులతో నూతన GIS పాలిగాన్లు మరియు వార్డు సంఖ్యలు 1 నుండి 39
+            అధికారిక AP CDMA GIS సరిహద్దులు (bhimavaram.cdma.ap.gov.in) • 52 ఎన్నికల వార్డులు • 46 వార్డు సచివాలయాల మ్యాపింగ్
           </p>
         </div>
       </div>
@@ -289,13 +290,16 @@
   <div class="bg-slate-900/90 border-b border-slate-800 px-3 sm:px-4 py-2 flex-shrink-0 z-20">
     <div class="max-w-[1700px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
       
-      <!-- Left: Ward Mode Switcher (39 Wards Town Plan vs 52 Wards Gazette) -->
+      <!-- Left: Ward Mode Switcher (52 Wards CDMA+Gazette vs 46 AP CDMA Sachivalayams vs 39 Town Plan) -->
       <div class="flex items-center bg-slate-950/90 p-1 rounded-lg border border-slate-800 gap-1 flex-shrink-0 shadow-inner">
-        <button onclick="switchWardMode(39)" id="btnMode39" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-600 text-white shadow-sm flex items-center gap-1" title="భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS డిజిటల్ మాస్టర్ ప్లాన్">
-          <span>📜 39 వార్డులు (మాస్టర్ ప్లాన్)</span>
+        <button onclick="switchWardMode(52)" id="btnMode52" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-emerald-600 text-white shadow-sm flex items-center gap-1" title="భీమవరం పురపాలక సంఘం – 52 వార్డుల అధికారిక AP CDMA GIS సరిహద్దులు & గెజిట్ నోటిఫికేషన్">
+          <span>🏛️ 52 వార్డులు (CDMA GIS)</span>
         </button>
-        <button onclick="switchWardMode(52)" id="btnMode52" class="px-2.5 py-1 rounded-md text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1" title="భీమవరం పురపాలక సంఘం – 52 వార్డుల గెజిట్ నోటిఫికేషన్ & ఎన్నికల పొర">
-          <span>🏛️ 52 వార్డులు (గెజిట్)</span>
+        <button onclick="switchWardMode('cdma')" id="btnModeCdma" class="px-2.5 py-1 rounded-md text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1" title="అధికారిక AP CDMA పోర్టల్ 46 సచివాలయాల GIS పాలిగాన్లు (bhimavaram.cdma.ap.gov.in)">
+          <span>🛰️ 46 సచివాలయాలు (CDMA)</span>
+        </button>
+        <button onclick="switchWardMode(39)" id="btnMode39" class="px-2.5 py-1 rounded-md text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1" title="భీమవరం పురపాలక సంఘం – 39 వార్డుల పాత మాస్టర్ ప్లాన్">
+          <span>📜 39 వార్డులు</span>
         </button>
       </div>
 
@@ -305,7 +309,7 @@
         <input 
           type="text" 
           id="wardSearchInput" 
-          placeholder="వార్డు నెంబర్ లేదా ప్రాంతం (DNR, స్టేషన్, రాయలం, జువ్వలపాలెం...)" 
+          placeholder="వార్డు 1-52, సచివాలయం కోడ్/పేరు (TADERU, BANKCOLONY, రాయలం, DNR...)" 
           class="w-full bg-slate-950/80 border border-slate-700 text-slate-200 pl-9 pr-8 py-1.5 rounded-lg text-xs placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
           oninput="handleWardSearch(this.value)"
         >
@@ -379,12 +383,16 @@
             <input type="checkbox" id="chkShowApsacOverlay" onchange="toggleApsacOverlay(this.checked)" class="accent-cyan-500 rounded">
             <span class="text-cyan-300 text-[11px] font-medium">🛰️ APSAC మ్యాప్ ఓవర్‌లే</span>
           </label>
-          <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-slate-800">
-            <input type="checkbox" id="chkShowNumbers" checked onchange="toggleWardNumbers(this.checked)" class="accent-cyan-500 rounded">
-            <span class="text-slate-300 text-[11px]">🔢 వార్డులు (1-39)</span>
+          <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-rose-500/40 text-rose-300 hover:border-rose-400" title="అధికారిక AP CDMA 46 సచివాలయాల ఎరుపు సరిహద్దు రేఖలను చూపించు/దాచు">
+            <input type="checkbox" id="chkShowCdmaOverlay" onchange="toggleCdmaOutlineOverlay(this.checked)" class="accent-rose-500 rounded">
+            <span class="text-rose-300 text-[11px] font-medium">🟥 CDMA సరిహద్దులు (46)</span>
           </label>
           <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-slate-800">
-            <input type="checkbox" id="chkShowScanned" checked onchange="toggleScannedOverlay(this.checked)" class="accent-amber-500 rounded">
+            <input type="checkbox" id="chkShowNumbers" checked onchange="toggleWardNumbers(this.checked)" class="accent-cyan-500 rounded">
+            <span id="chkShowNumbersLabel" class="text-slate-300 text-[11px]">🔢 వార్డులు (1-52)</span>
+          </label>
+          <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-slate-800">
+            <input type="checkbox" id="chkShowScanned" onchange="toggleScannedOverlay(this.checked)" class="accent-amber-500 rounded">
             <span class="text-slate-300 text-[11px]">📜 స్కాన్ పటం</span>
           </label>
           <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-slate-800">
@@ -494,14 +502,53 @@
         <div class="space-y-3 text-xs">
           
           <!-- Key Metrics Pills -->
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-3 gap-2">
             <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800">
-              <span class="text-slate-400 block text-[10px]">👥 అంచనా జనాభా:</span>
-              <span id="sideWardPop" class="text-sm font-bold text-cyan-300">3,410</span>
+              <span class="text-slate-400 block text-[10px]">👥 జనాభా:</span>
+              <span id="sideWardPop" class="text-sm font-bold text-cyan-300">3,624</span>
             </div>
             <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800">
-              <span class="text-slate-400 block text-[10px]">🏠 నివాస గృహాలు:</span>
-              <span id="sideWardHouseholds" class="text-sm font-bold text-emerald-300">890</span>
+              <span class="text-slate-400 block text-[10px]">🗳️ ఓటర్లు:</span>
+              <span id="sideWardVoters" class="text-sm font-bold text-amber-300">3,159</span>
+            </div>
+            <div class="bg-slate-950/70 p-2 rounded-lg border border-slate-800">
+              <span class="text-slate-400 block text-[10px]">🏠 గృహాలు:</span>
+              <span id="sideWardHouseholds" class="text-sm font-bold text-emerald-300">959</span>
+            </div>
+          </div>
+
+          <!-- Official AP CDMA GIS Sachivalayam Mapping Box -->
+          <div id="sideWardCdmaContainer" class="bg-slate-950/80 rounded-lg p-2.5 border border-rose-500/40 shadow-sm">
+            <div class="text-[11px] font-bold text-rose-400 mb-1.5 flex items-center justify-between">
+              <span class="flex items-center gap-1">
+                <span>🛰️</span>
+                <span>అధికారిక AP CDMA GIS మ్యాపింగ్</span>
+              </span>
+              <a href="https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map" target="_blank" rel="noopener" class="text-[10px] text-cyan-400 hover:underline">
+                CDMA పోర్టల్ ↗
+              </a>
+            </div>
+            <div class="space-y-1 text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">సచివాలయం పేరు:</span>
+                <span id="sideWardCdmaNameTe" class="font-bold text-white telugu-font text-right">-</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">CDMA రికార్డు:</span>
+                <span id="sideWardCdmaNameEn" class="font-mono text-[10px] text-rose-300 text-right">-</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">సెక్రటేరియట్ కోడ్:</span>
+                <span id="sideWardCdmaCode" class="font-mono text-amber-300 font-bold">-</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-400">GIS విస్తీర్ణం:</span>
+                <span id="sideWardAreaSqKm" class="font-mono text-emerald-300 font-semibold">-</span>
+              </div>
+              <div id="sideWardCdmaMappedWardsBox" class="hidden pt-1.5 mt-1.5 border-t border-slate-800">
+                <span class="text-slate-400 block text-[10px] mb-1">🔗 అనుసంధానించబడిన 52 ఎన్నికల వార్డులు (క్లిక్ చేసి చూడండి):</span>
+                <div id="sideWardCdmaMappedWardsList" class="flex flex-wrap gap-1.5"></div>
+              </div>
             </div>
           </div>
 
@@ -599,14 +646,14 @@
 
       </div>
 
-      <!-- Quick Ward Selector Grid (1 to 39) -->
+      <!-- Quick Ward Selector Grid (1 to 52 / 46 CDMA / 1 to 39) -->
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex-shrink-0">
         <div class="text-[11px] font-semibold text-slate-300 mb-2 flex items-center justify-between">
-          <span>🏷️ మొత్తం 39 వార్డుల శీఘ్ర సూచిక:</span>
+          <span id="wardPillsGridTitle">🏷️ మొత్తం 52 వార్డుల శీఘ్ర సూచిక (AP CDMA GIS మ్యాపింగ్):</span>
           <span class="text-[10px] text-slate-500">ఎంచుకోవడానికి క్లిక్ చేయండి</span>
         </div>
-        <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1" id="wardPillsGrid">
-          <!-- Injected via JavaScript (1 to 39) -->
+        <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1" id="wardPillsGrid">
+          <!-- Injected via JavaScript -->
         </div>
       </div>
 
@@ -883,12 +930,16 @@
   <!-- Application Logic JavaScript -->
   <script>
     // ====================================================
-    // Bhimavaram Municipality GIS Digital Portal
-    // Supports 39 Wards Master Plan & 52 Wards Official Gazette
+    // Bhimavaram Municipality Official AP CDMA GIS Portal
+    // Supports:
+    //   1. 52 Wards (AP CDMA GIS Aligned + Official Gazette) [Default]
+    //   2. 46 Sachivalayams (Exact AP CDMA GIS Polygons)
+    //   3. 39 Wards (Legacy Town Master Plan)
     // ====================================================
 
-    let activeWardMode = 39; // Default to 39 Wards Master Plan
+    let activeWardMode = 52; // Default to 52 Wards CDMA GIS Aligned
     let activeSelectedWard = 1;
+    let activeSelectedCdmaCode = 21074001;
 
     let map;
     let baseLayers = {};
@@ -898,6 +949,7 @@
     // Layer Groups
     let wardPolygonLayers = [];
     let wardNumberMarkers = [];
+    let cdmaOutlineLayers = [];
     let landmarkMarkers = [];
     let waterbodiesLayers = [];
     let changesLayers = [];
@@ -913,26 +965,38 @@
       [16.58120, 81.56091]
     ];
 
+    // Full Bhimavaram 52-Ward / 46-CDMA Municipal Extent
+    const FULL_BHIMAVARAM_BOUNDS = [
+      [16.483, 81.483],
+      [16.585, 81.573]
+    ];
+
     // Colors for 52 Wards Zones
     const ZONE_PALETTES = {
       "One Town": "#38bdf8",
       "Gunupudi": "#34d399",
       "Two Town": "#fbbf24",
       "Rayalam": "#c084fc",
+      "Chinamiram": "#f472b6",
+      "North": "#22d3ee",
+      "East": "#10b981",
+      "South": "#fb7185",
+      "West": "#a78bfa",
       "default": "#38bdf8"
     };
 
     function getWardColor(ward) {
       if (activeWardMode === 52) {
         const cand = (typeof BHIMAVARAM_ELECTION_CANDIDATES !== 'undefined') ? BHIMAVARAM_ELECTION_CANDIDATES[ward.ward || ward.number] : null;
-        if (cand) {
-          if (cand.party === 'JSP') return '#ef4444';
-          if (cand.party === 'TDP') return '#eab308';
+        if (cand && cand.partyColor) {
+          return cand.partyColor;
         }
         for (let k in ZONE_PALETTES) {
           if ((ward.zone || '').includes(k)) return ZONE_PALETTES[k];
         }
         return ZONE_PALETTES.default;
+      } else if (activeWardMode === 'cdma') {
+        return ward.isMergedVillage ? '#f97316' : '#ef4444';
       } else {
         return ward.color || '#38bdf8';
       }
@@ -943,8 +1007,8 @@
     // ----------------------------------------------------
     function initMap() {
       map = L.map('gisMap', {
-        center: [16.5442, 81.5284],
-        zoom: 14,
+        center: [16.5385, 81.5250],
+        zoom: 13,
         minZoom: 12,
         maxZoom: 20,
         zoomControl: false
@@ -961,6 +1025,9 @@
 
       map.createPane('wardPolygonPane');
       map.getPane('wardPolygonPane').style.zIndex = 400;
+
+      map.createPane('cdmaOutlinePane');
+      map.getPane('cdmaOutlinePane').style.zIndex = 430;
 
       map.createPane('waterbodyPolygonPane');
       map.getPane('waterbodyPolygonPane').style.zIndex = 450;
@@ -994,7 +1061,7 @@
       // Default Basemap: Google Streets
       baseLayers.google_streets.addTo(map);
 
-      // Scanned Official Map Plan Overlay
+      // Scanned Official Map Plan Overlay (optional in 52/CDMA modes, active in 39 mode)
       scannedOverlay = L.imageOverlay('assets/bhimavaram_39_wards_official_map.jpg', scannedBounds, {
         opacity: 0.70,
         interactive: false,
@@ -1002,7 +1069,6 @@
         className: 'blend-multiply'
       });
 
-      // In 39 mode add scanned overlay, in 52 mode it is optional toggle
       if (activeWardMode === 39) {
         scannedOverlay.addTo(map);
       }
@@ -1015,14 +1081,14 @@
         className: 'blend-multiply'
       });
 
-      // Render Wards based on active mode
+      // Render Wards based on active mode (default: 52 Wards CDMA GIS Aligned)
       renderCurrentMode();
       renderLandmarkMarkers();
       renderWaterbodiesLayers();
       initWaterbodiesModalTable();
 
-      // Fit map to Bhimavaram
-      map.fitBounds([[16.515, 81.490], [16.574, 81.565]], { padding: [25, 25] });
+      // Fit map to full Bhimavaram 52-ward / CDMA footprint
+      map.fitBounds(FULL_BHIMAVARAM_BOUNDS, { padding: [20, 20] });
 
       // Default highlight Ward 1
       selectWard(1, false);
@@ -1031,6 +1097,8 @@
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('mode') === '39') {
         switchWardMode(39);
+      } else if (urlParams.get('mode') === 'cdma') {
+        switchWardMode('cdma');
       }
       const qWard = parseInt(urlParams.get('ward'));
       if (qWard) {
@@ -1058,27 +1126,46 @@
     }
 
     // ----------------------------------------------------
-    // Mode Switcher: 52 Wards Gazette vs 39 Wards Master Plan
+    // Mode Switcher: 52 Wards (CDMA GIS) vs 46 CDMA Sachivalayams vs 39 Master Plan
     // ----------------------------------------------------
     function switchWardMode(mode) {
       activeWardMode = mode;
 
       const btn52 = document.getElementById('btnMode52');
+      const btnCdma = document.getElementById('btnModeCdma');
       const btn39 = document.getElementById('btnMode39');
+      const pillsTitle = document.getElementById('wardPillsGridTitle');
+      const numLbl = document.getElementById('chkShowNumbersLabel');
+      const hdrTitle = document.getElementById('headerTitleText');
+
+      const inactiveCls = "px-2.5 py-1 rounded-md text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1";
+      if (btn52) btn52.className = inactiveCls;
+      if (btnCdma) btnCdma.className = inactiveCls;
+      if (btn39) btn39.className = inactiveCls;
 
       if (mode === 52) {
-        btn52.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-sm flex items-center gap-1";
-        btn39.className = "px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1";
-        
-        // Hide scanned overlay by default in 52 mode unless checked
+        if (btn52) btn52.className = "px-2.5 py-1 rounded-md text-xs font-bold transition bg-emerald-600 text-white shadow-sm flex items-center gap-1";
+        if (pillsTitle) pillsTitle.innerText = "🏷️ మొత్తం 52 వార్డుల శీఘ్ర సూచిక (AP CDMA GIS మ్యాపింగ్):";
+        if (numLbl) numLbl.innerText = "🔢 వార్డులు (1-52)";
+        if (hdrTitle) hdrTitle.innerText = "భీమవరం పురపాలక సంఘం – 52 వార్డుల అధికారిక AP CDMA GIS పటం";
+        const chk = document.getElementById('chkShowScanned');
+        if (chk && !chk.checked && map.hasLayer(scannedOverlay)) {
+          map.removeLayer(scannedOverlay);
+        }
+      } else if (mode === 'cdma') {
+        if (btnCdma) btnCdma.className = "px-2.5 py-1 rounded-md text-xs font-bold transition bg-rose-600 text-white shadow-sm flex items-center gap-1";
+        if (pillsTitle) pillsTitle.innerText = "🛰️ అధికారిక AP CDMA 46 సచివాలయాల జాబితా (52 వార్డులకు అనుసంధానం):";
+        if (numLbl) numLbl.innerText = "🔢 సచివాలయాలు (46)";
+        if (hdrTitle) hdrTitle.innerText = "భీమవరం AP CDMA అధికారిక GIS – 46 సచివాలయాల సరిహద్దులు";
         const chk = document.getElementById('chkShowScanned');
         if (chk && !chk.checked && map.hasLayer(scannedOverlay)) {
           map.removeLayer(scannedOverlay);
         }
       } else {
-        btn39.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-amber-600 text-white shadow-sm flex items-center gap-1";
-        btn52.className = "px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1";
-        
+        if (btn39) btn39.className = "px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-600 text-white shadow-sm flex items-center gap-1";
+        if (pillsTitle) pillsTitle.innerText = "📜 పాత మాస్టర్ ప్లాన్ 39 వార్డుల శీఘ్ర సూచిక:";
+        if (numLbl) numLbl.innerText = "🔢 వార్డులు (1-39)";
+        if (hdrTitle) hdrTitle.innerText = "భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS మాస్టర్ ప్లాన్";
         if (!map.hasLayer(scannedOverlay)) {
           scannedOverlay.addTo(map);
           const chk = document.getElementById('chkShowScanned');
@@ -1087,7 +1174,34 @@
       }
 
       renderCurrentMode();
-      selectWard(1, true);
+      if (mode === 'cdma') {
+        selectCdmaSachivalayam(activeSelectedCdmaCode || 21074001, false);
+        map.fitBounds(FULL_BHIMAVARAM_BOUNDS, { padding: [20, 20] });
+      } else {
+        selectWard(1, false);
+        map.fitBounds(mode === 52 ? FULL_BHIMAVARAM_BOUNDS : [[16.515, 81.490], [16.574, 81.565]], { padding: [20, 20] });
+      }
+    }
+
+    function toggleCdmaOutlineOverlay(show) {
+      cdmaOutlineLayers.forEach(l => map.removeLayer(l));
+      cdmaOutlineLayers = [];
+      if (!show || typeof BHIMAVARAM_CDMA_GIS_DATA === 'undefined') return;
+
+      BHIMAVARAM_CDMA_GIS_DATA.forEach(s => {
+        if (!s.polygon) return;
+        const poly = L.polygon(s.polygon, {
+          color: '#f43f5e',
+          weight: 2,
+          dashArray: '5, 4',
+          opacity: 0.95,
+          fill: false,
+          interactive: false,
+          pane: 'cdmaOutlinePane'
+        });
+        poly.addTo(map);
+        cdmaOutlineLayers.push(poly);
+      });
     }
 
     function renderCurrentMode() {
@@ -1097,7 +1211,7 @@
     }
 
     // ----------------------------------------------------
-    // Render Ward Polygons
+    // Render Ward Polygons (52 CDMA-Aligned / 46 CDMA Official / 39 Legacy)
     // ----------------------------------------------------
     function renderWardPolygons() {
       wardPolygonLayers.forEach(l => map.removeLayer(l));
@@ -1106,7 +1220,7 @@
       const opacityVal = parseFloat(document.getElementById('wardOpacitySlider').value) / 100;
 
       if (activeWardMode === 52) {
-        // 52 Wards Gazette Polygons
+        // 52 Wards CDMA-Aligned Polygons
         (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined' ? BHIMAVARAM_52_WARDS_DATA : []).forEach(ward => {
           if (!ward.polygon) return;
           const color = getWardColor(ward);
@@ -1122,13 +1236,23 @@
           });
 
           const cand = (typeof BHIMAVARAM_ELECTION_CANDIDATES !== 'undefined') ? BHIMAVARAM_ELECTION_CANDIDATES[ward.ward] : null;
-          const candSnippet = cand ? `<div class="mt-1 text-[11px] font-bold" style="color:${cand.partyColor}">${cand.symbol} ${cand.party}: ${cand.candidateTe}</div>` : '';
+          const candSnippet = cand ? `
+            <div class="mt-1.5 pt-1.5 border-t border-slate-700/70 flex items-center gap-2">
+              <img src="${cand.photo}" alt="${cand.councillorEn}" class="w-8 h-9 rounded object-cover object-top border" style="border-color:${cand.partyColor}" />
+              <div>
+                <div class="text-[10px] font-extrabold inline-flex items-center gap-1 px-1.5 py-0.5 rounded" style="background-color:${cand.partyColor}; color:${cand.partyBadgeText || '#fff'}">${cand.logoSvg || cand.symbol} ${cand.partyShortTe}</div>
+                <div class="text-[11px] font-bold text-white leading-tight mt-0.5">${cand.councillorTe}</div>
+                <div class="text-[10px] text-emerald-300 font-bold">🏆 ఆధిక్యం: ${cand.majorityTextTe} (Nov 2026)</div>
+              </div>
+            </div>` : '';
+          const cdmaSnippet = ward.cdmaSachivalayamNameTe ? `<div class="mt-0.5 text-[10px] text-rose-300 font-medium">🛰️ CDMA: ${ward.cdmaSachivalayamNameTe} (${ward.cdmaSachivalayamCode})</div>` : '';
 
           polygon.bindTooltip(`
             <div class="text-xs font-sans">
               <div class="font-bold text-amber-300">వార్డు నెంబర్: ${ward.ward}</div>
               <div class="text-white font-semibold">${ward.nameTe}</div>
               <div class="text-[10px] text-slate-400">${ward.nameEn}</div>
+              ${cdmaSnippet}
               ${candSnippet}
             </div>
           `, { sticky: true, opacity: 0.95 });
@@ -1151,6 +1275,52 @@
           });
 
           polygon.wardNumber = ward.ward;
+          polygon.addTo(map);
+          wardPolygonLayers.push(polygon);
+        });
+      } else if (activeWardMode === 'cdma') {
+        // 46 Official AP CDMA Sachivalayam Polygons (bhimavaram.cdma.ap.gov.in)
+        (typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined' ? BHIMAVARAM_CDMA_GIS_DATA : []).forEach(sach => {
+          if (!sach.polygon) return;
+          const color = getWardColor(sach);
+
+          const polygon = L.polygon(sach.polygon, {
+            color: color,
+            weight: 2.4,
+            opacity: 0.95,
+            fillColor: color,
+            fillOpacity: Math.max(opacityVal, 0.14),
+            pane: 'wardPolygonPane',
+            className: 'ward-polygon-layer'
+          });
+
+          polygon.bindTooltip(`
+            <div class="text-xs font-sans">
+              <div class="font-bold text-rose-300">${sach.nameTe}</div>
+              <div class="text-[10px] text-slate-300 font-mono">${sach.nameEn} (${sach.code})</div>
+              <div class="mt-1 text-[11px] font-bold text-amber-300">🔗 మ్యాప్ అయినవి: ${sach.mappedWardsLabel}</div>
+              <div class="text-[10px] text-emerald-300">${sach.mappedWardNamesTe.join(' | ')}</div>
+            </div>
+          `, { sticky: true, opacity: 0.95 });
+
+          polygon.on('mouseover', function() {
+            if (activeSelectedCdmaCode !== sach.code) {
+              this.setStyle({ weight: 4, fillOpacity: 0.45 });
+            }
+          });
+
+          polygon.on('mouseout', function() {
+            if (activeSelectedCdmaCode !== sach.code) {
+              this.setStyle({ weight: 2.4, fillOpacity: Math.max(opacityVal, 0.14) });
+            }
+          });
+
+          polygon.on('click', function(e) {
+            L.DomEvent.stopPropagation(e);
+            selectCdmaSachivalayam(sach.code, true);
+          });
+
+          polygon.cdmaCode = sach.code;
           polygon.addTo(map);
           wardPolygonLayers.push(polygon);
         });
@@ -1203,11 +1373,31 @@
     }
 
     // ----------------------------------------------------
-    // Centered Ward Number Badges
+    // Centered Ward / Sachivalayam Badges
     // ----------------------------------------------------
     function renderWardNumberMarkers() {
       wardNumberMarkers.forEach(m => map.removeLayer(m));
       wardNumberMarkers = [];
+
+      if (activeWardMode === 'cdma') {
+        (typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined' ? BHIMAVARAM_CDMA_GIS_DATA : []).forEach(s => {
+          if (!s.center) return;
+          const labelTxt = s.mappedWards.length > 1 ? `W${s.mappedWards.join(',')}` : `W${s.mappedWards[0]}`;
+          const customIcon = L.divIcon({
+            className: 'ward-number-badge-container',
+            html: `<div id="badge-cdma-${s.code}" class="ward-number-badge ${s.code === activeSelectedCdmaCode ? 'active' : ''}" style="border-color:#f43f5e;font-size:9px;width:auto!important;padding:0 5px;border-radius:12px;">${labelTxt}</div>`
+          });
+          const marker = L.marker(s.center, { icon: customIcon, interactive: true, pane: 'wardMarkerPane' });
+          marker.on('click', function(e) {
+            L.DomEvent.stopPropagation(e);
+            selectCdmaSachivalayam(s.code, true);
+          });
+          marker.cdmaCode = s.code;
+          marker.addTo(map);
+          wardNumberMarkers.push(marker);
+        });
+        return;
+      }
 
       const list = (activeWardMode === 52) 
         ? (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined' ? BHIMAVARAM_52_WARDS_DATA : [])
@@ -1246,19 +1436,35 @@
     }
 
     // ----------------------------------------------------
-    // Render Ward Pills in Bottom Selector
+    // Render Ward / Sachivalayam Pills in Bottom Selector
     // ----------------------------------------------------
     function renderWardPills() {
       const container = document.getElementById('wardPillsGrid') || document.getElementById('wardPillsContainer');
       if (!container) return;
       container.innerHTML = '';
 
+      if (activeWardMode === 'cdma') {
+        (typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined' ? BHIMAVARAM_CDMA_GIS_DATA : []).forEach(s => {
+          const btn = document.createElement('button');
+          btn.dataset.cdma = s.code;
+          btn.onclick = () => selectCdmaSachivalayam(s.code, true);
+          btn.className = (s.code === activeSelectedCdmaCode)
+            ? "ward-pill-btn px-2 py-1 rounded-md text-[11px] font-bold bg-rose-600 text-white shadow-md scale-[1.02] transition flex items-center gap-1"
+            : "ward-pill-btn px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
+          btn.innerHTML = `<span class="text-amber-300 font-bold">[${s.mappedWardsLabel}]</span> <span class="telugu-font">${s.nameTe}</span>`;
+          btn.title = `${s.nameEn} (${s.code}) -> ${s.mappedWardNamesEn.join(', ')}`;
+          container.appendChild(btn);
+        });
+        return;
+      }
+
       const list = (activeWardMode === 52) 
-        ? (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined' ? BHIMAVARAM_52_WARDS_DATA : [])
-        : (typeof BHIMAVARAM_39_WARDS !== 'undefined' ? BHIMAVARAM_39_WARDS : []);
+        ? (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined' ? [...BHIMAVARAM_52_WARDS_DATA].sort((a,b) => a.ward - b.ward) : [])
+        : (typeof BHIMAVARAM_39_WARDS !== 'undefined' ? [...BHIMAVARAM_39_WARDS].sort((a,b) => a.number - b.number) : []);
 
       list.forEach(w => {
         const wardId = w.ward || w.number;
+        const shortName = (w.nameTe || '').split('&')[0].trim();
         const btn = document.createElement('button');
         btn.dataset.ward = wardId;
         btn.onclick = () => selectWard(wardId, true);
@@ -1270,10 +1476,11 @@
         }
 
         btn.className = (wardId === activeSelectedWard)
-          ? "ward-pill-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105 transition flex items-center gap-1"
-          : "ward-pill-btn px-2 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
+          ? "ward-pill-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-[1.02] transition flex items-center gap-1"
+          : "ward-pill-btn px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
         
-        btn.innerHTML = `<span>వార్డు ${wardId}</span>${candIcon}`;
+        btn.innerHTML = `<span class="font-bold ${wardId === activeSelectedWard ? 'text-slate-950' : 'text-amber-300'}">వార్డు ${wardId}:</span> <span class="telugu-font">${shortName}</span>${candIcon}`;
+        btn.title = `${w.nameTe} (${w.nameEn})${w.cdmaSachivalayamName ? ' | CDMA: ' + w.cdmaSachivalayamName : ''}`;
         container.appendChild(btn);
       });
     }
@@ -1315,6 +1522,107 @@
     }
 
     // ----------------------------------------------------
+    // Select Official AP CDMA Sachivalayam (46 Mode)
+    // ----------------------------------------------------
+    function selectCdmaSachivalayam(cdmaCode, fly = true) {
+      activeSelectedCdmaCode = cdmaCode;
+      const sach = (typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined') ? BHIMAVARAM_CDMA_GIS_DATA.find(s => s.code === cdmaCode) : null;
+      if (!sach) return;
+
+      const opacityVal = Math.max(parseFloat(document.getElementById('wardOpacitySlider').value) / 100, 0.14);
+      wardPolygonLayers.forEach(poly => {
+        if (poly.cdmaCode === cdmaCode) {
+          poly.setStyle({ weight: 4.5, color: '#fbbf24', fillColor: '#f43f5e', fillOpacity: 0.55 });
+          poly.bringToFront();
+        } else {
+          const item = BHIMAVARAM_CDMA_GIS_DATA.find(s => s.code === poly.cdmaCode);
+          const col = getWardColor(item || {});
+          poly.setStyle({ weight: 2.4, color: col, fillColor: col, fillOpacity: opacityVal });
+        }
+      });
+
+      document.querySelectorAll('.ward-number-badge').forEach(el => el.classList.remove('active'));
+      const activeBadge = document.getElementById(`badge-cdma-${cdmaCode}`);
+      if (activeBadge) activeBadge.classList.add('active');
+
+      document.querySelectorAll('.ward-pill-btn').forEach(btn => {
+        if (parseInt(btn.dataset.cdma) === cdmaCode) {
+          btn.className = "ward-pill-btn px-2 py-1 rounded-md text-[11px] font-bold bg-rose-600 text-white shadow-md scale-[1.02] transition flex items-center gap-1";
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          btn.className = "ward-pill-btn px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
+        }
+      });
+
+      // Compute aggregate stats of mapped 52 wards
+      const mappedWardObjs = (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined')
+        ? sach.mappedWards.map(wn => BHIMAVARAM_52_WARDS_DATA.find(w => w.ward === wn)).filter(Boolean)
+        : [];
+      const sumPop = mappedWardObjs.reduce((s, w) => s + (w.pop || 0), 0);
+      const sumVoters = mappedWardObjs.reduce((s, w) => s + (w.voters || 0), 0);
+      const sumHouses = mappedWardObjs.reduce((s, w) => s + (w.houses || 0), 0);
+
+      document.getElementById('sideWardBadge').innerText = `CDMA కోడ్: ${sach.code}`;
+      document.getElementById('sideWardZone').innerText = sach.categoryTe;
+      document.getElementById('sideWardNameTe').innerText = sach.nameTe;
+      document.getElementById('sideWardNameEn').innerText = `${sach.nameEn} (${sach.category})`;
+      document.getElementById('sideWardPop').innerText = sumPop ? sumPop.toLocaleString('en-IN') : '-';
+      const votersEl = document.getElementById('sideWardVoters');
+      if (votersEl) votersEl.innerText = sumVoters ? sumVoters.toLocaleString('en-IN') : '-';
+      document.getElementById('sideWardHouseholds').innerText = sumHouses ? sumHouses.toLocaleString('en-IN') : '-';
+
+      // CDMA Mapping Box
+      const cdmaBox = document.getElementById('sideWardCdmaContainer');
+      if (cdmaBox) cdmaBox.classList.remove('hidden');
+      document.getElementById('sideWardCdmaNameTe').innerText = sach.nameTe;
+      document.getElementById('sideWardCdmaNameEn').innerText = sach.nameEn;
+      document.getElementById('sideWardCdmaCode').innerText = String(sach.code);
+      document.getElementById('sideWardAreaSqKm').innerText = `${sach.areaSqKm.toFixed(3)} చ.కి.మీ (${(sach.areaSqKm * 247.105).toFixed(1)} ఎకరాలు)`;
+
+      const mappedBox = document.getElementById('sideWardCdmaMappedWardsBox');
+      const mappedListEl = document.getElementById('sideWardCdmaMappedWardsList');
+      if (mappedBox && mappedListEl) {
+        mappedBox.classList.remove('hidden');
+        mappedListEl.innerHTML = mappedWardObjs.map(w => `
+          <button onclick="switchWardMode(52); selectWard(${w.ward}, true);" class="px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-950/90 hover:bg-emerald-800 text-emerald-300 border border-emerald-500/50 transition flex items-center gap-1">
+            <span>వార్డు ${w.ward}:</span>
+            <span class="telugu-font font-normal text-white">${w.nameTe.split('&')[0].trim()}</span>
+            <span>➔</span>
+          </button>
+        `).join('');
+      }
+
+      // Show primary mapped ward Gazette info
+      const firstW = mappedWardObjs[0];
+      const gazetteBox = document.getElementById('sideWardGazetteBoundaries');
+      const rsBox = document.getElementById('sideWardRsContainer');
+      if (firstW) {
+        if (gazetteBox) gazetteBox.classList.remove('hidden');
+        if (rsBox) rsBox.classList.remove('hidden');
+        document.getElementById('sideWardNorth').innerText = firstW.north || '-';
+        document.getElementById('sideWardEast').innerText = firstW.east || '-';
+        document.getElementById('sideWardSouth').innerText = firstW.south || '-';
+        document.getElementById('sideWardWest').innerText = firstW.west || '-';
+        document.getElementById('sideWardRsNos').innerText = (firstW.rsNos && firstW.rsNos.length) ? firstW.rsNos.join(', ') : 'పరిశీలనలో ఉంది';
+        document.getElementById('sideWardDnos').innerText = (firstW.dNos && firstW.dNos.length) ? firstW.dNos.join(', ') : 'గెజిట్ రికార్డు';
+        document.getElementById('sideWardLandmarks').innerText = mappedWardObjs.flatMap(w => w.landmarks || []).slice(0, 8).join(', ') || sach.nameEn;
+        document.getElementById('sideWardRoads').innerText = `అధికారిక AP CDMA GIS సరిహద్దు (${sach.mappedWardsLabel})`;
+        document.getElementById('sideWardCanal').innerText = 'యనమదుర్రు / స్థానిక మున్సిపల్ డ్రెయిన్స్';
+        document.getElementById('sideWardDesc').innerText = `ఈ పాలిగాన్ ఆంధ్రప్రదేశ్ CDMA పోర్టల్ (bhimavaram.cdma.ap.gov.in) నుండి పొందిన అధికారిక ${sach.nameTe} (${sach.code}) సచివాలయ సరిహద్దు. ఇది ${sach.mappedWardsLabel} (${sach.mappedWardNamesTe.join(', ')}) ఎన్నికల వార్డులతో అనుసంధానించబడింది.`;
+        populateWaterbodiesForWard(firstW.ward);
+      }
+
+      const candContainer = document.getElementById('sideWardCandidateContainer');
+      if (candContainer) candContainer.innerHTML = '';
+
+      if (fly && sach.polygon) {
+        map.fitBounds(L.polygon(sach.polygon).getBounds(), { padding: [50, 50], maxZoom: 16 });
+      }
+      const infoPanel = document.getElementById('rightInfoPanel');
+      if (infoPanel && fly) infoPanel.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
     // Select Ward & Populate Sidebar
     // ----------------------------------------------------
     function selectWard(wardNum, fly = true) {
@@ -1331,7 +1639,7 @@
               weight: 4.5,
               color: '#38bdf8',
               fillColor: '#0284c7',
-              fillOpacity: 0.65
+              fillOpacity: 0.55
             });
             poly.bringToFront();
           } else {
@@ -1353,23 +1661,46 @@
 
         // Pills
         document.querySelectorAll('.ward-pill-btn').forEach(btn => {
-          if (parseInt(btn.dataset.ward) === wardNum) {
-            btn.className = "ward-pill-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105 transition flex items-center gap-1";
+          const isMatch = parseInt(btn.dataset.ward) === wardNum;
+          if (isMatch) {
+            btn.className = "ward-pill-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-[1.02] transition flex items-center gap-1";
+            const firstSpan = btn.querySelector('span');
+            if (firstSpan) firstSpan.className = 'font-bold text-slate-950';
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           } else {
-            btn.className = "ward-pill-btn px-2 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
+            btn.className = "ward-pill-btn px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
+            const firstSpan = btn.querySelector('span');
+            if (firstSpan) firstSpan.className = 'font-bold text-amber-300';
           }
         });
 
         // Populate Sidebar
-        document.getElementById('sideWardBadge').innerText = `వార్డు ${ward.ward} (Official Gazette)`;
+        document.getElementById('sideWardBadge').innerText = `వార్డు ${ward.ward} (AP CDMA GIS + గెజిట్)`;
         document.getElementById('sideWardZone').innerText = ward.zone;
         document.getElementById('sideWardNameTe').innerText = ward.nameTe;
         document.getElementById('sideWardNameEn').innerText = ward.nameEn;
         
-        const estPop = 2800 + ((ward.ward * 113) % 1200);
-        document.getElementById('sideWardPop').innerText = estPop.toLocaleString('en-IN');
-        document.getElementById('sideWardHouseholds').innerText = Math.round(estPop / 3.8).toLocaleString('en-IN');
+        const popVal = ward.pop || (2800 + ((ward.ward * 113) % 1200));
+        const votersVal = ward.voters || Math.round(popVal * 0.85);
+        const housesVal = ward.houses || Math.round(popVal / 3.8);
+        document.getElementById('sideWardPop').innerText = popVal.toLocaleString('en-IN');
+        const votersEl = document.getElementById('sideWardVoters');
+        if (votersEl) votersEl.innerText = votersVal.toLocaleString('en-IN');
+        document.getElementById('sideWardHouseholds').innerText = housesVal.toLocaleString('en-IN');
+
+        // Populate Official AP CDMA GIS Mapping Box
+        const cdmaBox = document.getElementById('sideWardCdmaContainer');
+        if (cdmaBox) cdmaBox.classList.remove('hidden');
+        const mappedBox = document.getElementById('sideWardCdmaMappedWardsBox');
+        if (mappedBox) mappedBox.classList.add('hidden');
+        document.getElementById('sideWardCdmaNameTe').innerText = ward.cdmaSachivalayamNameTe || '-';
+        document.getElementById('sideWardCdmaNameEn').innerText = ward.cdmaSachivalayamName || '-';
+        document.getElementById('sideWardCdmaCode').innerText = (ward.cdmaSachivalayamCodes && ward.cdmaSachivalayamCodes.length)
+          ? ward.cdmaSachivalayamCodes.join(', ')
+          : (ward.cdmaSachivalayamCode ? String(ward.cdmaSachivalayamCode) : '-');
+        document.getElementById('sideWardAreaSqKm').innerText = ward.areaSqKm
+          ? `${ward.areaSqKm.toFixed(3)} చ.కి.మీ (${(ward.areaSqKm * 247.105).toFixed(1)} ఎకరాలు)`
+          : '-';
         
         // Gazette Boundaries
         const gazetteBox = document.getElementById('sideWardGazetteBoundaries');
@@ -1390,36 +1721,46 @@
         document.getElementById('sideWardLandmarks').innerText = (ward.landmarks && ward.landmarks.length) ? ward.landmarks.join(', ') : 'స్థానిక నివాసాలు';
         document.getElementById('sideWardRoads').innerText = `గెజిట్ మార్గం & స్థానిక వీధులు (వార్డు ${ward.ward})`;
         document.getElementById('sideWardCanal').innerText = (ward.north.includes('Drain') || ward.south.includes('Drain') || ward.east.includes('Drain') || ward.west.includes('Drain')) ? 'యనమదుర్రు / లోకల్ డ్రెయిన్' : 'మున్సిపల్ డ్రెయిన్స్';
-        document.getElementById('sideWardDesc').innerText = `ఈ వార్డు భీమవరం పురపాలక సంఘం అధికారిక గెజిట్ నోటిఫికేషన్ ప్రకారం వార్డు నెంబర్ ${ward.ward} గా నిర్ణయించబడింది. ఉత్తరాన ${ward.north.substring(0, 50)}... తూర్పున ${ward.east.substring(0, 50)}... లతో సరిహద్దులు కలిగి ఉంది.`;
+        document.getElementById('sideWardDesc').innerText = `ఈ వార్డు భీమవరం పురపాలక సంఘం అధికారిక గెజిట్ నోటిఫికేషన్ & AP CDMA GIS సరిహద్దుల (${ward.cdmaSachivalayamNameTe || ''}) ప్రకారం వార్డు నెంబర్ ${ward.ward} గా నిర్ణయించబడింది. ఉత్తరాన ${ward.north.substring(0, 50)}... తూర్పున ${ward.east.substring(0, 50)}... లతో సరిహద్దులు కలిగి ఉంది.`;
 
-        // Candidate Card
+        // Elected Ward Councillor Card (Elections Nov, 2026)
         const candContainer = document.getElementById('sideWardCandidateContainer');
         const cand = (typeof BHIMAVARAM_ELECTION_CANDIDATES !== 'undefined') ? BHIMAVARAM_ELECTION_CANDIDATES[ward.ward] : null;
         if (candContainer) {
+          const isLight = document.documentElement.classList.contains('light');
           if (cand) {
             candContainer.innerHTML = `
-              <div class="p-2.5 rounded-xl border shadow-md flex items-center justify-between" style="background-color: rgba(15, 23, 42, 0.95); border-color: ${cand.partyBorder}">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xl shadow" style="background-color: ${cand.partyBg}">
-                    ${cand.symbol}
+              <div class="p-2.5 rounded-xl border-2 shadow-md" style="background-color: ${isLight ? '#ffffff' : 'rgba(15, 23, 42, 0.96)'}; border-color: ${cand.partyColor}">
+                <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b ${isLight ? 'border-slate-200' : 'border-slate-800'}">
+                  <span class="text-[10px] font-extrabold ${isLight ? 'text-slate-600' : 'text-slate-300'}">🏛️ వార్డు కౌన్సిలర్ • Nov, 2026</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold shadow-sm" style="background-color: ${cand.partyColor}; color: ${cand.partyBadgeText || '#ffffff'}">
+                    ${cand.logoSvg || cand.symbol}
+                    <span>${cand.partyShortTe}</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="relative shrink-0">
+                    <img src="${cand.photo}" alt="${cand.councillorEn}" class="w-14 h-16 rounded-xl object-cover object-top shadow-md border-2" style="border-color: ${cand.partyColor}" />
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[11px] shadow border border-white/70" style="background-color: ${cand.partyColor}; color: ${cand.partyBadgeText || '#ffffff'}">${cand.symbol}</span>
                   </div>
-                  <div>
-                    <div class="text-[10px] font-bold" style="color: ${cand.partyColor}">${cand.partyNameTe}</div>
-                    <div class="text-sm font-black text-white telugu-font leading-tight">${cand.candidateTe}</div>
-                    <div class="text-[10px] text-slate-400 font-medium">${cand.candidateEn}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-sm font-black ${isLight ? 'text-slate-900' : 'text-white'} telugu-font leading-snug">${cand.councillorTe}</div>
+                    <div class="text-[11px] ${isLight ? 'text-slate-600' : 'text-slate-400'} font-medium truncate">${cand.councillorEn}</div>
+                    <div class="text-[10px] font-bold mt-0.5" style="color: ${isLight ? cand.partyLightText : cand.partyColor}">${cand.partyNameTe}</div>
+                    <div class="mt-1.5 flex items-center justify-between gap-2 flex-wrap">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-extrabold ${isLight ? 'bg-emerald-50 text-emerald-800 border border-emerald-300' : 'bg-emerald-950/80 text-emerald-300 border border-emerald-700/60'}">
+                        🏆 ఆధిక్యం: ${cand.majorityTextTe}
+                      </span>
+                      <a href="elections.html?ward=${ward.ward}" class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isLight ? 'bg-slate-100 hover:bg-slate-200 text-amber-800 border border-amber-400/50' : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30'} transition">
+                        వివరాలు ➔
+                      </a>
+                    </div>
                   </div>
                 </div>
-                <a href="elections.html?ward=${ward.ward}" class="px-2 py-1 rounded-md text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition">
-                  వివరాలు ➔
-                </a>
               </div>
             `;
           } else {
-            candContainer.innerHTML = `
-              <div class="p-2 rounded-lg bg-slate-950/40 border border-slate-800/80 text-center text-[11px] text-slate-400">
-                కూటమి అభ్యర్థి ప్రకటన నిరీక్షణలో ఉంది (Alliance Announcement Pending)
-              </div>
-            `;
+            candContainer.innerHTML = '';
           }
         }
 
@@ -1432,13 +1773,18 @@
         // Waterbodies
         populateWaterbodiesForWard(ward.ward);
 
-        if (fly && ward.center) {
+        if (fly && ward.polygon) {
+          map.fitBounds(L.polygon(ward.polygon).getBounds(), { padding: [55, 55], maxZoom: 16 });
+        } else if (fly && ward.center) {
           map.flyTo(ward.center, 16, { animate: true, duration: 1.0 });
         }
       } else {
         // 39 Mode
         const ward = (typeof BHIMAVARAM_39_WARDS !== 'undefined') ? BHIMAVARAM_39_WARDS.find(w => w.number === wardNum) : null;
         if (!ward) return;
+
+        const cdmaBox = document.getElementById('sideWardCdmaContainer');
+        if (cdmaBox) cdmaBox.classList.add('hidden');
 
         // Highlight
         wardPolygonLayers.forEach(poly => {
@@ -1468,10 +1814,10 @@
 
         document.querySelectorAll('.ward-pill-btn').forEach(btn => {
           if (parseInt(btn.dataset.ward) === wardNum) {
-            btn.className = "ward-pill-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105 transition flex items-center gap-1";
+            btn.className = "ward-pill-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30 scale-[1.02] transition flex items-center gap-1";
             btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           } else {
-            btn.className = "ward-pill-btn px-2 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
+            btn.className = "ward-pill-btn px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-1";
           }
         });
 
@@ -1486,6 +1832,8 @@
         document.getElementById('sideWardNameTe').innerText = ward.nameTe;
         document.getElementById('sideWardNameEn').innerText = ward.nameEn;
         document.getElementById('sideWardPop').innerText = ward.population;
+        const votersEl = document.getElementById('sideWardVoters');
+        if (votersEl) votersEl.innerText = '-';
         document.getElementById('sideWardHouseholds').innerText = ward.households;
         document.getElementById('sideWardLandmarks').innerText = ward.landmarks;
         document.getElementById('sideWardRoads').innerText = ward.roads;
@@ -1735,8 +2083,14 @@
     }
 
     function resetMapView() {
-      map.fitBounds([[16.515, 81.490], [16.574, 81.565]], { padding: [25, 25] });
-      selectWard(1, false);
+      if (activeWardMode === 39) {
+        map.fitBounds([[16.515, 81.490], [16.574, 81.565]], { padding: [25, 25] });
+        selectWard(1, false);
+      } else {
+        map.fitBounds(FULL_BHIMAVARAM_BOUNDS, { padding: [20, 20] });
+        if (activeWardMode === 'cdma') selectCdmaSachivalayam(21074001, false);
+        else selectWard(1, false);
+      }
     }
 
     function zoomToScannedOverlay() {
@@ -1800,7 +2154,7 @@
       if (eEl) eEl.innerText = scannedBounds[1][1].toFixed(4);
     }
 
-    // Search Engine
+    // Search Engine (Supports Ward 1-52, AP CDMA Sachivalayam Name/Code, Landmarks, RS Nos)
     function handleWardSearch(val) {
       val = (val || '').trim().toLowerCase();
       if (!val) {
@@ -1810,15 +2164,36 @@
       const numMatch = val.match(/\d+/);
       if (numMatch) {
         const qNum = parseInt(numMatch[0]);
+        // 8-digit CDMA Sachivalayam code search
+        if (qNum >= 10000000 && typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined') {
+          const hit = BHIMAVARAM_CDMA_GIS_DATA.find(s => s.code === qNum);
+          if (hit) {
+            if (activeWardMode === 'cdma') selectCdmaSachivalayam(hit.code, true);
+            else selectWard(hit.mappedWards[0], true);
+            return;
+          }
+        }
         if (activeWardMode === 39 && qNum >= 1 && qNum <= 39) {
           selectWard(qNum, true);
           return;
         } else if (activeWardMode === 52 && qNum >= 1 && qNum <= 52) {
           selectWard(qNum, true);
           return;
+        } else if (activeWardMode === 'cdma' && qNum >= 1 && qNum <= 52 && typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined') {
+          const hit = BHIMAVARAM_CDMA_GIS_DATA.find(s => s.mappedWards.includes(qNum));
+          if (hit) { selectCdmaSachivalayam(hit.code, true); return; }
         }
       }
-      if (activeWardMode === 39) {
+      if (activeWardMode === 'cdma') {
+        const found = (typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined' ? BHIMAVARAM_CDMA_GIS_DATA : []).find(s =>
+          (s.nameTe && s.nameTe.toLowerCase().includes(val)) ||
+          (s.nameEn && s.nameEn.toLowerCase().includes(val)) ||
+          String(s.code).includes(val) ||
+          (s.mappedWardNamesTe && s.mappedWardNamesTe.some(n => n.toLowerCase().includes(val))) ||
+          (s.mappedWardNamesEn && s.mappedWardNamesEn.some(n => n.toLowerCase().includes(val)))
+        );
+        if (found) selectCdmaSachivalayam(found.code, true);
+      } else if (activeWardMode === 39) {
         const found = (typeof BHIMAVARAM_39_WARDS !== 'undefined' ? BHIMAVARAM_39_WARDS : []).find(w => 
           (w.nameTe && w.nameTe.toLowerCase().includes(val)) || 
           (w.nameEn && w.nameEn.toLowerCase().includes(val)) || 
@@ -1830,6 +2205,9 @@
         const found = (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined' ? BHIMAVARAM_52_WARDS_DATA : []).find(w => 
           (w.nameTe && w.nameTe.toLowerCase().includes(val)) || 
           (w.nameEn && w.nameEn.toLowerCase().includes(val)) || 
+          (w.cdmaSachivalayamName && w.cdmaSachivalayamName.toLowerCase().includes(val)) ||
+          (w.cdmaSachivalayamNameTe && w.cdmaSachivalayamNameTe.toLowerCase().includes(val)) ||
+          (w.cdmaSachivalayamCode && String(w.cdmaSachivalayamCode).includes(val)) ||
           (w.landmarks && w.landmarks.some(l => l.toLowerCase().includes(val))) ||
           (w.rsNos && w.rsNos.some(r => r.toString().includes(val)))
         );
@@ -1926,31 +2304,34 @@
 
     // GeoJSON Export
     function exportGeoJSON() {
+      const a = document.createElement('a');
       if (activeWardMode === 52) {
-        // Direct download of assets/bhimavaram_52_wards.geojson
-        const a = document.createElement('a');
         a.href = 'assets/bhimavaram_52_wards.geojson';
-        a.download = 'bhimavaram_52_wards_gazette.geojson';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.download = 'bhimavaram_52_wards_cdma_gis.geojson';
+      } else if (activeWardMode === 'cdma') {
+        a.href = 'assets/bhimavaram_cdma_gis.geojson';
+        a.download = 'bhimavaram_46_cdma_sachivalayams.geojson';
       } else {
-        const a = document.createElement('a');
         a.href = 'assets/bhimavaram_39_wards.geojson';
         a.download = 'bhimavaram_39_wards_masterplan.geojson';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
       }
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
     function shareWardInfo() {
-      if (activeWardMode === 52) {
+      if (activeWardMode === 'cdma') {
+        const s = BHIMAVARAM_CDMA_GIS_DATA.find(item => item.code === activeSelectedCdmaCode);
+        if (!s) return;
+        const text = `భీమవరం AP CDMA GIS సచివాలయం: ${s.nameTe} (${s.nameEn})\nకోడ్: ${s.code}\nవిస్తీర్ణం: ${s.areaSqKm} చ.కి.మీ\nమ్యాప్ అయిన వార్డులు: ${s.mappedWardsLabel} (${s.mappedWardNamesTe.join(', ')})`;
+        navigator.clipboard.writeText(text).then(() => alert(`సచివాలయం ${s.code} వివరాలు కాపీ చేయబడ్డాయి!`));
+      } else if (activeWardMode === 52) {
         const ward = BHIMAVARAM_52_WARDS_DATA.find(w => w.ward === activeSelectedWard);
         if (!ward) return;
         const cand = (typeof BHIMAVARAM_ELECTION_CANDIDATES !== 'undefined') ? BHIMAVARAM_ELECTION_CANDIDATES[ward.ward] : null;
-        const candStr = cand ? `\nకూటమి అభ్యర్థి: ${cand.candidateTe} (${cand.party})` : '';
-        const text = `భీమవరం పురపాలక సంఘం (52 వార్డులు) - వార్డు ${ward.ward}\nపేరు: ${ward.nameTe} (${ward.nameEn})\nజోన్: ${ward.zone}${candStr}\nఉత్తరం: ${ward.north}\nతూర్పు: ${ward.east}\nదక్షిణం: ${ward.south}\nపశ్చిమం: ${ward.west}\nRS నంబర్లు: ${ward.rsNos.join(', ') || 'N/A'}\nల్యాండ్‌మార్క్‌లు: ${ward.landmarks.join(', ')}`;
+        const candStr = cand ? `\nవార్డు కౌన్సిలర్ (Nov 2026): ${cand.councillorTe} (${cand.partyNameTe}) | ఆధిక్యం: ${cand.majorityTextTe}` : '';
+        const text = `భీమవరం పురపాలక సంఘం (52 వార్డులు - AP CDMA GIS) - వార్డు ${ward.ward}\nపేరు: ${ward.nameTe} (${ward.nameEn})\nAP CDMA సచివాలయం: ${ward.cdmaSachivalayamNameTe || ''} (${ward.cdmaSachivalayamCode || ''})\nవిస్తీర్ణం: ${ward.areaSqKm || '-'} చ.కి.మీ | జనాభా: ${ward.pop} | ఓటర్లు: ${ward.voters}\nజోన్: ${ward.zone}${candStr}\nఉత్తరం: ${ward.north}\nతూర్పు: ${ward.east}\nదక్షిణం: ${ward.south}\nపశ్చిమం: ${ward.west}\nRS నంబర్లు: ${ward.rsNos.join(', ') || 'N/A'}\nల్యాండ్‌మార్క్‌లు: ${ward.landmarks.join(', ')}`;
         navigator.clipboard.writeText(text).then(() => {
           alert(`వార్డు ${ward.ward} వివరాలు క్లిప్‌బోర్డ్‌కు కాపీ చేయబడ్డాయి!`);
         });
