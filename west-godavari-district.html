@@ -26,6 +26,8 @@
 
   <!-- West Godavari District Official Profile & 20-Mandal GIS Dataset -->
   <script src="assets/west_godavari_gis_data.js"></script>
+  <!-- DSR-2018 (APSAC / GSI / NRSC) Extracted 25 Thematic GIS Maps & Interactive Vector Layers -->
+  <script src="assets/west_godavari_dsr_gis_layers.js"></script>
 
   <style>
     body {
@@ -39,14 +41,33 @@
     }
     #wgGisMap {
       width: 100%;
-      height: 100%;
-      min-height: 580px;
+      height: 600px;
       background: #090d16;
+    }
+    .wg-legend-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #f1f5f9;
+      backdrop-filter: blur(8px);
+    }
+    html.light .wg-legend-box {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border: 1px solid rgba(2, 132, 199, 0.35) !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16) !important;
+    }
+    html.light .wg-legend-box .legend-sub {
+      color: #334155 !important;
+    }
+    .dsr-overlay-multiply {
+      mix-blend-mode: multiply;
+      filter: contrast(1.06);
     }
     .mandal-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       background: rgba(15, 23, 42, 0.94) !important;
       border: 1.8px solid #38bdf8 !important;
       color: #ffffff !important;
@@ -83,10 +104,6 @@
       border: 2px solid #0f172a !important;
       transform: translate(-50%, -50%) scale(1.12);
       z-index: 9999 !important;
-    }
-    html.light .bg-cyan-600.text-white,
-    html.light .bg-emerald-600.text-white {
-      color: #ffffff !important;
     }
     .blend-multiply {
       mix-blend-mode: multiply;
@@ -137,6 +154,7 @@
           <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
         </button>
         <a href="#gis-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition">🗺️ GIS పటం</a>
+        <a href="#dsr-atlas-section" class="px-2.5 py-1.5 rounded-lg bg-indigo-900/70 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 font-semibold transition">🛰️ 25 DSR GIS పటాలు</a>
         <a href="#history-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition">📜 చరిత్ర</a>
         <a href="#dashboard-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-semibold transition">📊 డ్యాష్‌బోర్డ్</a>
         <a href="https://westgodavari.ap.gov.in/map-of-district/" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-sky-900/70 hover:bg-sky-800 text-sky-200 border border-sky-500/40 font-semibold transition">🌐 అధికారిక వెబ్‌సైట్ ↗</a>
@@ -218,6 +236,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 text-xs">
+            <a href="west-godavari-gis-map.html" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold transition shadow-md">
+              🧭 పూర్తి సూక్ష్మ GIS పటం (711 గ్రామాలు & రైల్వేలు) ↗
+            </a>
             <button onclick="openOfficialMapModal()" class="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-slate-950 font-bold transition shadow-sm">
               🖼️ పూర్తి అధికారిక పటం చూడండి
             </button>
@@ -225,19 +246,6 @@
               📥 20 మండలాల GeoJSON
             </button>
           </div>
-        </div>
-
-        <!-- PDF-Derived 6 Thematic GIS Maps Switcher -->
-        <div class="bg-slate-950/85 border border-cyan-500/30 rounded-xl p-2 flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="text-[11px] font-bold text-cyan-300 px-1.5 flex items-center gap-1">
-            <span>🛰️ PDF ఆధారిత 6 GIS మ్యాప్ లేయర్లు:</span>
-          </span>
-          <button onclick="setThematicGisLayer('divisions')" id="themeBtn_divisions" class="px-2.5 py-1 rounded-lg font-bold bg-cyan-600 text-white shadow-sm transition">🏛️ 1. పరిపాలన & 3 డివిజన్లు</button>
-          <button onclick="setThematicGisLayer('demographics')" id="themeBtn_demographics" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">👥 2. జనాభా & పట్టణీకరణ</button>
-          <button onclick="setThematicGisLayer('land_aqua')" id="themeBtn_land_aqua" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🦐 3. భూ వినియోగం & ఆక్వా (51,501 ha)</button>
-          <button onclick="setThematicGisLayer('crops_irr')" id="themeBtn_crops_irr" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🌾 4. నీటిపారుదల & ప్రధాన పంటలు</button>
-          <button onclick="setThematicGisLayer('health_edu')" id="themeBtn_health_edu" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🏥 5. ఆరోగ్యం & విద్యా సంస్థలు</button>
-          <button onclick="setThematicGisLayer('industry_welfare')" id="themeBtn_industry_welfare" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🏭 6. పరిశ్రమలు, తీరం & పెన్షన్లు</button>
         </div>
 
         <!-- Filters & Layer Controls -->
@@ -279,27 +287,68 @@
             </label>
           </div>
         </div>
+
+        <!-- NEW: DSR-2018 Interactive Thematic GIS Modes & Geo-Referenced Map Overlay Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-800/80 text-xs">
+          <!-- Interactive Vector / Choropleth GIS Modes -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1 rounded-lg border border-indigo-500/30">
+            <span class="text-indigo-300 text-[11px] px-1.5 font-bold">🛰️ GIS థీమ్:</span>
+            <button onclick="setThematicMode('divisions')" id="themeBtn_divisions" class="px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition">🏛️ డివిజన్లు</button>
+            <button onclick="setThematicMode('rainfall')" id="themeBtn_rainfall" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🌧️ వర్షపాతం + AWS</button>
+            <button onclick="setThematicMode('aquaculture')" id="themeBtn_aquaculture" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🦐 ఆక్వాకల్చర్</button>
+            <button onclick="setThematicMode('shoreline')" id="themeBtn_shoreline" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🌊 తీర కోత/పెరుగుదల</button>
+            <button onclick="setThematicMode('basins')" id="themeBtn_basins" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">💧 నదీ బేసిన్లు</button>
+            <button onclick="setThematicMode('soils')" id="themeBtn_soils" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🪨 నేలలు</button>
+            <button onclick="setThematicMode('groundwater')" id="themeBtn_groundwater" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🧭 భూగర్భజలం + బావులు</button>
+          </div>
+
+          <!-- Geo-Referenced DSR-2018 Raster Map Overlay Picker -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-lg border border-cyan-500/30">
+            <span class="text-cyan-300 text-[11px] font-bold px-1">🗺️ DSR ఓవర్‌లే:</span>
+            <select id="dsrOverlaySelect" onchange="selectDsrOverlay(this.value, true)" class="bg-slate-900 text-slate-100 border border-slate-700 rounded-md px-2 py-1 text-[11px] font-medium max-w-[230px] sm:max-w-[280px] focus:outline-none focus:border-cyan-400">
+              <option value="">-- 24 DSR-2018 GIS మ్యాప్ ఎంచుకోండి --</option>
+            </select>
+            <div class="flex items-center gap-1 px-1">
+              <input type="range" id="dsrOverlayOpacity" min="0" max="100" value="82" class="w-16 accent-cyan-400 cursor-pointer" oninput="updateDsrOverlayOpacity(this.value)" title="DSR ఓవర్‌లే పారదర్శకత">
+              <span id="dsrOverlayOpacityLbl" class="mono-font text-[10px] text-cyan-300 w-7">82%</span>
+            </div>
+            <label class="flex items-center gap-1 px-1 cursor-pointer" title="తెలుపు నేపథ్యాన్ని పారదర్శకంగా చేయండి (Multiply Blend)">
+              <input type="checkbox" id="chkDsrMultiply" checked onchange="toggleDsrMultiply(this.checked)" class="accent-cyan-400">
+              <span class="text-[10px] text-slate-300">బ్లెండ్</span>
+            </label>
+            <button id="btnDsrViewFull" onclick="openActiveDsrLightbox()" class="hidden px-2 py-1 rounded bg-sky-700/80 hover:bg-sky-600 text-white text-[10px] font-bold transition" title="పూర్తి DSR పటం చూడండి">🔍 పూర్తి పటం</button>
+            <button id="btnDsrClear" onclick="clearDsrOverlay()" class="hidden px-2 py-1 rounded bg-rose-900/80 hover:bg-rose-700 text-rose-100 text-[10px] font-bold transition" title="DSR ఓవర్‌లే తొలగించండి">✕ క్లియర్</button>
+          </div>
+        </div>
       </div>
 
       <!-- GIS Map + Right Mandal Intelligence Panel -->
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <!-- Left: Leaflet GIS Map Canvas (8 cols) -->
-        <div class="lg:col-span-8 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-800">
-          <div class="relative flex-1 min-h-[580px]">
-            <div id="wgGisMap"></div>
-
-            <!-- Dynamic Thematic GIS Legend Box (Pinned Inside Bottom-Left of Map Canvas) -->
-            <div id="wgGisLegend" class="absolute bottom-3 left-3 z-[600] bg-slate-900/95 backdrop-blur border border-slate-700 rounded-xl p-2.5 shadow-2xl max-w-[265px] text-[11px] pointer-events-auto">
-              <!-- Populated dynamically via JS -->
+        <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div id="wgGisMap"></div>
+          <!-- Dynamic Floating GIS Legend -->
+          <div id="wgDynamicLegend" class="wg-legend-box absolute bottom-10 left-3 z-[600] rounded-xl p-2.5 max-w-[270px] text-[11px] shadow-2xl pointer-events-auto">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <!-- Active DSR Overlay Floating Banner (top-right inside map) -->
+          <div id="activeDsrBanner" class="hidden wg-legend-box absolute top-3 right-3 z-[600] rounded-xl px-3 py-2 max-w-[300px] text-[11px] shadow-2xl">
+            <div class="flex items-center justify-between gap-2">
+              <span id="activeDsrBannerFig" class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold text-[10px] mono-font">Fig. 4</span>
+              <button onclick="clearDsrOverlay()" class="text-rose-400 hover:text-rose-300 font-bold text-xs">✕</button>
+            </div>
+            <div id="activeDsrBannerTitle" class="font-bold mt-1 leading-snug telugu-font"></div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button onclick="fitActiveDsrBounds()" class="px-2 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[10px] font-bold">🎯 సరిపోల్చు</button>
+              <button onclick="openActiveDsrLightbox()" class="px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-bold">🔍 పూర్తి పటం</button>
             </div>
           </div>
-
           <!-- Map Status Strip -->
           <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-1.5 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
             <div class="flex flex-wrap items-center gap-3">
               <span id="wgCoordsDisplay" class="mono-font text-cyan-300">అక్షాంశం: 16.5449° N | రేఖాంశం: 81.5212° E</span>
               <span class="text-slate-600">|</span>
-              <span>NH-165 • NH-216 • NH-216A • వశిష్ఠ గోదావరి • యనమదుర్రు డ్రెయిన్</span>
+              <span>20 మండలాల GIS • 25 DSR-2018 థీమాటిక్ లేయర్లు • వశిష్ఠ గోదావరి</span>
             </div>
             <button onclick="resetDistrictView()" class="text-cyan-400 hover:text-cyan-300 underline font-semibold">🔄 పూర్తి జిల్లా వీక్షణ</button>
           </div>
@@ -333,13 +382,30 @@
               <div><span class="text-slate-400 text-[10px] block">🌊 నదులు / కాలువలు:</span><span id="mandalWater" class="text-sky-300 font-medium">-</span></div>
             </div>
 
-            <!-- Active PDF Thematic Layer Readout for Selected Mandal -->
-            <div id="mandalThemeCard" class="bg-slate-950/75 p-2.5 rounded-lg border border-cyan-500/40 text-xs space-y-1.5">
-              <div class="text-[10px] font-bold text-cyan-300 uppercase flex items-center justify-between">
-                <span id="mandalThemeTitle">📊 PDF GIS థీమ్ వివరాలు</span>
-                <span id="mandalThemeBadge" class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-mono text-[9px]">GIS</span>
+            <!-- DSR-2018 Thematic GIS Data Strip for Selected Mandal -->
+            <div class="bg-indigo-950/35 p-2.5 rounded-xl border border-indigo-500/30 text-xs space-y-2">
+              <div class="text-[10px] font-bold text-indigo-300 flex items-center justify-between">
+                <span>🛰️ DSR-2018 GIS గణాంకాలు (APSAC)</span>
+                <span class="text-slate-400 font-normal">మండల స్థాయి</span>
               </div>
-              <div id="mandalThemeBody" class="space-y-1 text-[11px] text-slate-200"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg border border-slate-800">
+                  <div class="text-[10px] text-slate-400">🌧️ సగటు వర్షపాతం</div>
+                  <div id="mandalDsrRain" class="font-extrabold text-sky-300 mono-font text-xs mt-0.5">-</div>
+                </div>
+                <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg border border-slate-800">
+                  <div class="text-[10px] text-slate-400">🦐 ఆక్వా విస్తీర్ణం</div>
+                  <div id="mandalDsrAqua" class="font-extrabold text-emerald-300 mono-font text-xs mt-0.5">-</div>
+                </div>
+                <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg border border-slate-800 col-span-2">
+                  <div class="text-[10px] text-slate-400">🪨 నేల రకం &amp; 💧 నదీ బేసిన్</div>
+                  <div id="mandalDsrSoilBasin" class="font-semibold text-amber-300 text-[11px] telugu-font mt-0.5">-</div>
+                </div>
+                <div class="bg-slate-950/70 px-2 py-1.5 rounded-lg border border-slate-800 col-span-2">
+                  <div class="text-[10px] text-slate-400">🧭 భూగర్భజల లభ్యత &amp; నాణ్యత (BIS)</div>
+                  <div id="mandalDsrGw" class="font-semibold text-cyan-300 text-[11px] telugu-font mt-0.5">-</div>
+                </div>
+              </div>
             </div>
 
             <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 text-xs">
@@ -371,17 +437,43 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- 6 PDF-Derived Thematic GIS Atlas Cards (Quick Switcher Gallery) -->
-      <div class="border-t border-slate-800 bg-slate-950/70 p-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
-            <span>🗂️ డిస్ట్రిక్ట్ ప్రొఫైల్ PDF నుండి రూపొందించిన 6 థీమాటిక్ GIS మ్యాప్‌లు (Interactive GIS Atlas)</span>
-          </h3>
-          <span class="text-[10px] text-slate-400">ఏదైనా కార్డుపై క్లిక్ చేస్తే ఆ GIS లేయర్ పటంపై తక్షణమే లోడ్ అవుతుంది</span>
+    <!-- ========================================================================= -->
+    <!-- SECTION 1B: DSR-2018 & APSAC EXTRACTED THEMATIC GIS MAPS ATLAS (25 MAPS)  -->
+    <!-- ========================================================================= -->
+    <section id="dsr-atlas-section" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="border-b border-slate-800 p-4 sm:p-5 bg-slate-900/95 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex flex-wrap items-center gap-2">
+              <span>🛰️ పశ్చిమ గోదావరి DSR-2018 &amp; APSAC థీమాటిక్ GIS మ్యాప్ అట్లాస్</span>
+              <span class="px-2.5 py-0.5 text-[11px] rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">
+                PDF నుండి వెలికితీసిన 25 GIS పటాలు + GSI లెజెండ్
+              </span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1 telugu-font">
+              జిల్లా సర్వే నివేదిక (District Survey Report 2018 — DMG GoAP / APSAC / GSI / NRSC, 108 పేజీలు) నుండి వెలికితీసిన అన్ని 25 భౌగోళిక, జలవనరుల, వర్షపాత, ఆక్వాకల్చర్, తీర కోత, నేలల, భూగర్భశాస్త్ర &amp; భూగర్భజల మ్యాప్‌లను నేరుగా ఇంటరాక్టివ్ GIS మ్యాప్‌పై జియో-రిఫరెన్స్ ఓవర్‌లే చేసి చూడవచ్చు.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="dsrAtlasSearch" oninput="renderDsrAtlasCards()" placeholder="🔍 మ్యాప్ వెతకండి (వర్షపాతం, ఆక్వా, Geology...)" class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-lg px-3 py-1.5 text-xs text-slate-100 w-56 sm:w-64 focus:outline-none">
+          </div>
         </div>
-        <div id="pdfThematicGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 text-xs">
+
+        <!-- Category Filter Pills -->
+        <div id="dsrCategoryPills" class="flex flex-wrap items-center gap-1.5 text-xs">
           <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="p-4 sm:p-5">
+        <div id="dsrAtlasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Populated via JS -->
+        </div>
+        <div id="dsrAtlasEmpty" class="hidden text-center py-8 text-slate-400 text-sm">
+          మీరు వెతికిన పదానికి సరిపోయే GIS మ్యాప్ కనుగొనబడలేదు.
         </div>
       </div>
     </section>
@@ -721,10 +813,41 @@
     </div>
   </div>
 
+  <!-- DSR-2018 Thematic GIS Map Lightbox Modal -->
+  <div id="dsrLightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3" onclick="if(event.target===this) closeDsrLightbox()">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-6xl w-full max-h-[95vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="dsrLbFigBadge" class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[11px] font-bold mono-font">Fig. 1</span>
+            <h3 id="dsrLbTitleTe" class="font-bold text-white text-sm sm:text-base telugu-font truncate">-</h3>
+          </div>
+          <p id="dsrLbSub" class="text-[11px] text-slate-400 mt-0.5">-</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="dsrLbOverlayBtn" onclick="overlayFromLightbox()" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition">🗺️ GIS మ్యాప్‌లో ఓవర్‌లే</button>
+          <a id="dsrLbDownloadBtn" href="#" download class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition">⬇️ డౌన్‌లోడ్</a>
+          <button onclick="closeDsrLightbox()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-800 font-bold text-lg">✕</button>
+        </div>
+      </div>
+      <div class="px-4 py-2 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <p id="dsrLbSummary" class="text-slate-300 telugu-font"></p>
+        <div id="dsrLbStats" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex-1 overflow-auto bg-slate-950 p-4 flex flex-col items-center gap-4">
+        <img id="dsrLbImage" src="" alt="DSR Thematic Map" class="max-w-full h-auto rounded-lg shadow-2xl border border-slate-800 bg-white">
+        <div id="dsrLbLegendWrap" class="hidden w-full max-w-4xl space-y-2 border-t border-slate-800 pt-4">
+          <div class="text-xs font-bold text-amber-300 text-center">📋 అధికారిక GSI భూగర్భశాస్త్ర లెజెండ్ (Official Geology &amp; Mineral Legend — Page 69)</div>
+          <img id="dsrLbLegendImg" src="" alt="Official Geology Legend" class="w-full h-auto rounded-lg shadow-xl border border-slate-800 bg-white">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="border-t border-slate-800 bg-slate-900/95 px-4 py-3 text-center text-xs text-slate-400 mt-6">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span>మూలం: పశ్చిమ గోదావరి జిల్లా అధికారిక ప్రొఫైల్ & <a href="https://westgodavari.ap.gov.in/map-of-district/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">westgodavari.ap.gov.in</a></span>
+      <span>మూలం: పశ్చిమ గోదావరి జిల్లా అధికారిక ప్రొఫైల్, DSR-2018 (APSAC/GSI/NRSC) &amp; <a href="https://westgodavari.ap.gov.in/map-of-district/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">westgodavari.ap.gov.in</a></span>
       <a href="index.html" class="text-amber-400 hover:underline font-semibold">⬅️ భీమవరం పురపాలక సంఘం 52 వార్డుల పోర్టల్‌కు తిరిగి వెళ్లండి</a>
     </div>
   </footer>
@@ -739,261 +862,41 @@
     let wgMap;
     let wgBaseLayers = {};
     let officialMapOverlay;
+    let dsrRasterOverlay = null;
+    let activeDsrMapId = '';
+    let dsrMultiplyEnabled = true;
+    let dsrLightboxMapId = '';
+    let activeDsrCategory = 'all';
+    let activeThematicMode = 'divisions';
+    let thematicVectorLayers = [];
     let mandalLayers = {};
     let mandalMarkers = [];
-    let thematicPinLayers = [];
     let infraGroups = { highways: [], waterways: [], landmarks: [] };
     let activeDivisionFilter = 'all';
-    let activeThematicLayer = 'divisions';
     let selectedMandalId = 1;
-
-    // 6 Thematic GIS Maps derived from Official West Godavari District Profile PDF
-    const THEMATIC_GIS_CONFIG = {
-      divisions: {
-        id: 'divisions', icon: '🏛️',
-        titleTe: 'పరిపాలన & 3 రెవెన్యూ డివిజన్ల GIS',
-        titleEn: 'Admin Divisions & 20 Mandals (318 Villages)',
-        statBadge: '3 Div • 20 Mandals • 5+1 ULBs',
-        descTe: 'భీమవరం (7), నరసాపురం (8), తాడేపల్లిగూడెం (5) డివిజన్లు, 409 GPలు, 535 సచివాలయాలు.',
-        legend: [
-          { color: '#38bdf8', label: 'భీమవరం డివిజన్ (7 మండలాలు • 117 గ్రామాలు)' },
-          { color: '#10b981', label: 'నరసాపురం డివిజన్ (8 మండలాలు • 111 గ్రామాలు)' },
-          { color: '#f59e0b', label: 'తాడేపల్లిగూడెం డివిజన్ (5 మండలాలు • 90 గ్రామాలు)' }
-        ],
-        getColor: (m) => DIVISION_COLORS[m.division] || '#38bdf8',
-        getTooltipExtra: (m) => `<div class="text-[10px] text-emerald-300">${m.ulbTe}</div>`
-      },
-      demographics: {
-        id: 'demographics', icon: '👥',
-        titleTe: 'జనాభా, సాంద్రత & పట్టణీకరణ GIS',
-        titleEn: 'Population (18.45L), Density (810/km²) & Literacy (70.11%)',
-        statBadge: '18,44,898 Pop • 70.11% Lit',
-        descTe: 'పట్టణ (25.42%) vs గ్రామీణ (74.58%) జనాభా, లింగ నిష్పత్తి 1,001 & అక్షరాస్యత విస్తరణ.',
-        legend: [
-          { color: '#ef4444', label: 'అధిక సాంద్రత / పట్టణ కేంద్రాలు (>1,100/చ.కి.మీ)' },
-          { color: '#f59e0b', label: 'మధ్యస్థ-అధిక సాంద్రత (800 – 1,100/చ.కి.మీ)' },
-          { color: '#38bdf8', label: 'గ్రామీణ డెల్టా సాంద్రత (700 – 800/చ.కి.మీ)' },
-          { color: '#22c55e', label: 'తక్కువ సాంద్రత / తీర & ఆక్వా (<700/చ.కి.మీ)' }
-        ],
-        getColor: (m) => {
-          const d = (m.theme && m.theme.density) || 750;
-          if (d >= 1100) return '#ef4444';
-          if (d >= 800) return '#f59e0b';
-          if (d >= 700) return '#38bdf8';
-          return '#22c55e';
-        },
-        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-cyan-300">👥 ~${m.theme.popEst.toLocaleString('en-IN')} | సాంద్రత: ${m.theme.density}/చ.కి.మీ | అక్షరాస్యత: ${m.theme.literacyPct}%</div>` : ''
-      },
-      land_aqua: {
-        id: 'land_aqua', icon: '🦐',
-        titleTe: 'భూ వినియోగం, నేలలు & ఆక్వాకల్చర్ GIS',
-        titleEn: 'Land Use (2.28L ha), Fish Ponds (51,501 ha) & Soils',
-        statBadge: '51,501 ha Aqua • 0 ha Forest',
-        descTe: 'నల్లరేగడి vs తీర ఇసుక నేలలు, 51,501 ha ఆక్వా చెరువుల జోన్ & 1,00,657 ha నికర సాగు.',
-        legend: [
-          { color: '#0284c7', label: 'అధిక ఆక్వాకల్చర్ బెల్ట్ (≥40% చేపల చెరువులు)' },
-          { color: '#38bdf8', label: 'మధ్యస్థ ఆక్వా & వరి మిశ్రమ జోన్ (20% – 39%)' },
-          { color: '#22c55e', label: 'సారవంతమైన నల్లరేగడి సాగు భూమి (<20% ఆక్వా)' },
-          { color: '#eab308', label: 'తీర ప్రాంత ఇసుక నేలలు (19 కి.మీ సముద్ర తీరం)' }
-        ],
-        getColor: (m) => {
-          const t = m.theme;
-          if (!t) return '#22c55e';
-          if (t.coastal && t.aquaSharePct < 35) return '#eab308';
-          if (t.aquaSharePct >= 40) return '#0284c7';
-          if (t.aquaSharePct >= 20) return '#38bdf8';
-          return '#22c55e';
-        },
-        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-sky-300">🦐 ఆక్వా: ~${m.theme.aquaSharePct}% | నికర సాగు: ~${m.theme.netSownPct}% | ${m.theme.soilTe}</div>` : ''
-      },
-      crops_irr: {
-        id: 'crops_irr', icon: '🌾',
-        titleTe: 'నీటిపారుదల, ప్రధాన పంటలు & వర్షపాతం GIS',
-        titleEn: 'Western Delta (98.3% Irrigated) & Principal Crops 2023-24',
-        statBadge: '85,708 ha Paddy • 98.3% Irr',
-        descTe: 'గోదావరి పశ్చిమ డెల్టా కాలువలు (86,658 ha), వరి, కొబ్బరి (6,730 ha), ఆయిల్ పామ్ (1,464 ha).',
-        legend: [
-          { color: '#22c55e', label: 'ప్రధాన వరి డెల్టా జోన్ (Paddy – 85,708 ha)' },
-          { color: '#0ea5e9', label: 'వరి + ఆక్వా డెల్టా బెల్ట్ (కాలువ + చెరువులు)' },
-          { color: '#10b981', label: 'కొబ్బరి & అరటి తోటల బెల్ట్ (Coconut – 6,730 ha)' },
-          { color: '#f59e0b', label: 'ఆయిల్ పామ్, మామిడి & చెరకు జోన్ (1,464 ha)' }
-        ],
-        getColor: (m) => {
-          const k = m.theme && m.theme.cropKey;
-          if (k === 'aqua_heavy' || k === 'paddy_aqua' || k === 'coastal_aqua') return '#0ea5e9';
-          if (k === 'coconut_paddy') return '#10b981';
-          if (k === 'oilpalm_paddy') return '#f59e0b';
-          return '#22c55e';
-        },
-        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-emerald-300">🌾 పంటలు: ${m.theme.cropFocusTe}</div>` : ''
-      },
-      health_edu: {
-        id: 'health_edu', icon: '🏥',
-        titleTe: 'ఆరోగ్యం & విద్యా సంస్థల GIS నెట్‌వర్క్',
-        titleEn: '1 DH, 4 Area Hospitals, 3 CHCs & 10 Engineering Colleges',
-        statBadge: '611 Health • 2,110 Edu',
-        descTe: 'జిల్లా ఆసుపత్రి, 4 ఏరియా ఆసుపత్రులు, 34 PHCs, 10 ఇంజనీరింగ్ & 26 డిగ్రీ కళాశాలలు.',
-        legend: [
-          { color: '#ef4444', label: 'జిల్లా ఆసుపత్రి (DH) & 4 ఇంజనీరింగ్ కళాశాలల హబ్' },
-          { color: '#f97316', label: 'ఏరియా ఆసుపత్రులు (4 AH) & ఉన్నత విద్యా కేంద్రాలు' },
-          { color: '#06b6d4', label: '24x7 సామాజిక ఆరోగ్య కేంద్రాలు (3 CHCs)' },
-          { color: '#6366f1', label: 'ప్రాథమిక ఆరోగ్య కేంద్రాలు (34 PHCs & 535 HWCs)' }
-        ],
-        getColor: (m) => {
-          const t = m.theme && m.theme.healthTier;
-          if (t === 'DH') return '#ef4444';
-          if (t === 'AH') return '#f97316';
-          if (t === 'CHC') return '#06b6d4';
-          return '#6366f1';
-        },
-        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-rose-300">🏥 ${m.theme.healthTe}</div><div class="text-[10px] text-cyan-300">🎓 ${m.theme.eduTe}</div>` : ''
-      },
-      industry_welfare: {
-        id: 'industry_welfare', icon: '🏭',
-        titleTe: 'పరిశ్రమలు, నదీ/సముద్ర తీరం & NTR పెన్షన్లు GIS',
-        titleEn: 'Primary Industries, 3 River Mandals, 19km Coast & 2.33L Pensions',
-        statBadge: '2,33,397 Pensions • 19 km Coast',
-        descTe: 'చక్కెర/రసాయనాలు (తణుకు), ఆక్వా (భీమవరం), లేస్/కాయిర్ (నరసాపురం), 3 గోదావరి తీర మండలాలు.',
-        legend: [
-          { color: '#f59e0b', label: 'చక్కెర, రసాయనాలు & ధాన్యం కారిడార్ (తణుకు–గూడెం)' },
-          { color: '#0ea5e9', label: 'ఆక్వా & ఫుడ్ ప్రాసెసింగ్ హబ్ (భీమవరం–ఆకివీడు–కాళ్ళ)' },
-          { color: '#a855f7', label: 'గోదావరి తీరం / లేస్ & కాయిర్ బెల్ట్ (నరసాపురం–ఆచంట–యలమంచిలి)' },
-          { color: '#22c55e', label: 'రైస్ మిల్స్ & అగ్రో ప్రాసెసింగ్ మండలాలు' }
-        ],
-        getColor: (m) => {
-          const k = m.theme && m.theme.industryKey;
-          if (k === 'sugar_chem') return '#f59e0b';
-          if (k === 'aqua' || k === 'rice_aqua') return '#0ea5e9';
-          if (k === 'coir_lace') return '#a855f7';
-          return '#22c55e';
-        },
-        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-amber-300">🏭 ${m.theme.industryTe}</div><div class="text-[10px] text-purple-300">🤝 NTR పెన్షన్లు: ~${m.theme.pensionsEst.toLocaleString('en-IN')}</div>` : ''
-      }
-    };
-
-    function getMandalLayerColor(m) {
-      const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
-      return cfg.getColor(m);
-    }
-
-    function setThematicGisLayer(layerId) {
-      if (!THEMATIC_GIS_CONFIG[layerId]) return;
-      activeThematicLayer = layerId;
-
-      Object.keys(THEMATIC_GIS_CONFIG).forEach(k => {
-        const b = document.getElementById('themeBtn_' + k);
-        if (b) {
-          b.className = (k === layerId)
-            ? 'px-2.5 py-1 rounded-lg font-bold bg-cyan-600 text-white shadow-sm transition'
-            : 'px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition';
-        }
-      });
-
-      renderMandalsLayer();
-      renderThematicOverlayPins();
-      renderGisLegend();
-      renderThematicAtlasGallery();
-      selectMandal(selectedMandalId, false);
-    }
-
-    function renderThematicOverlayPins() {
-      thematicPinLayers.forEach(l => wgMap.removeLayer(l));
-      thematicPinLayers = [];
-      if (typeof WEST_GODAVARI_PDF_THEMATIC_MARKERS === 'undefined') return;
-
-      let pins = [];
-      if (activeThematicLayer === 'health_edu') {
-        pins = [...WEST_GODAVARI_PDF_THEMATIC_MARKERS.health, ...WEST_GODAVARI_PDF_THEMATIC_MARKERS.education];
-      } else if (activeThematicLayer === 'industry_welfare' || activeThematicLayer === 'land_aqua') {
-        pins = WEST_GODAVARI_PDF_THEMATIC_MARKERS.industries;
-      }
-
-      pins.forEach(p => {
-        const icon = L.divIcon({
-          className: '',
-          iconSize: [28, 28],
-          iconAnchor: [-8, 28],
-          html: `<div class="w-7 h-7 rounded-full flex items-center justify-center text-sm shadow-xl border-2 border-white cursor-pointer hover:scale-125 transition" style="background:${p.color};" title="${p.nameTe}">${p.icon}</div>`
-        });
-        const mk = L.marker([p.lat, p.lng], { icon, pane: 'thematicPinPane' }).bindPopup(`
-          <div class="text-xs p-1">
-            <div class="font-bold text-amber-300">${p.icon} ${p.nameTe}</div>
-            <div class="text-[11px] text-slate-200 mt-1">${p.detail}</div>
-          </div>
-        `);
-        mk.addTo(wgMap);
-        thematicPinLayers.push(mk);
-      });
-    }
-
-    function renderGisLegend() {
-      const box = document.getElementById('wgGisLegend');
-      if (!box) return;
-      const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
-      box.innerHTML = `
-        <div class="font-bold text-white text-[11px] mb-1.5 flex items-center gap-1 border-b border-slate-700 pb-1">
-          <span>${cfg.icon}</span>
-          <span>${cfg.titleTe}</span>
-        </div>
-        <div class="space-y-1">
-          ${cfg.legend.map(it => `
-            <div class="flex items-center gap-1.5 text-[10px] text-slate-200 leading-tight">
-              <span class="w-3 h-3 rounded-sm flex-shrink-0 border border-white/40" style="background:${it.color};"></span>
-              <span>${it.label}</span>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function renderThematicAtlasGallery() {
-      const grid = document.getElementById('pdfThematicGallery');
-      if (!grid) return;
-      grid.innerHTML = Object.values(THEMATIC_GIS_CONFIG).map(cfg => {
-        const isActive = cfg.id === activeThematicLayer;
-        return `
-          <button onclick="setThematicGisLayer('${cfg.id}'); document.getElementById('gis-section').scrollIntoView({behavior:'smooth'});"
-            class="text-left p-2.5 rounded-xl border transition flex flex-col justify-between gap-1.5 ${
-              isActive
-                ? 'bg-cyan-950/80 border-cyan-400 ring-2 ring-cyan-400/40 shadow-lg'
-                : 'bg-slate-900/90 border-slate-800 hover:border-cyan-500/60 hover:bg-slate-800/80'
-            }">
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-base">${cfg.icon}</span>
-                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${isActive ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800 text-cyan-300'}">${cfg.statBadge}</span>
-              </div>
-              <div class="font-bold text-white text-[11px] mt-1 telugu-font leading-snug">${cfg.titleTe}</div>
-              <p class="text-[10px] text-slate-400 mt-0.5 telugu-font leading-snug">${cfg.descTe}</p>
-            </div>
-            <div class="flex items-center gap-1 pt-1">
-              ${cfg.legend.map(l => `<span class="h-1.5 flex-1 rounded-full" style="background:${l.color};"></span>`).join('')}
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
 
     function initDistrictMap() {
       wgMap = L.map('wgGisMap', {
         center: [16.595, 81.575],
         zoom: 10,
-        minZoom: 9,
+        minZoom: 8,
         maxZoom: 16
       });
 
       wgMap.createPane('officialImgPane');
       wgMap.getPane('officialImgPane').style.zIndex = 250;
+      wgMap.createPane('dsrImgPane');
+      wgMap.getPane('dsrImgPane').style.zIndex = 265;
       wgMap.createPane('mandalPolyPane');
       wgMap.getPane('mandalPolyPane').style.zIndex = 400;
       wgMap.createPane('infraPane');
       wgMap.getPane('infraPane').style.zIndex = 460;
+      wgMap.createPane('thematicVecPane');
+      wgMap.getPane('thematicVecPane').style.zIndex = 480;
       wgMap.createPane('poiPane');
       wgMap.getPane('poiPane').style.zIndex = 490;
       wgMap.createPane('mandalLabelPane');
       wgMap.getPane('mandalLabelPane').style.zIndex = 560;
-      wgMap.createPane('thematicPinPane');
-      wgMap.getPane('thematicPinPane').style.zIndex = 580;
 
       wgBaseLayers.streets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
         maxZoom: 19,
@@ -1030,21 +933,59 @@
 
       renderMandalsLayer();
       renderInfrastructure();
-      renderThematicOverlayPins();
-      renderGisLegend();
-      renderThematicAtlasGallery();
       selectMandal(1, false);
+      updateDynamicLegend();
 
       wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
-      setTimeout(() => {
-        wgMap.invalidateSize();
-        wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
-      }, 150);
 
       wgMap.on('mousemove', e => {
         const el = document.getElementById('wgCoordsDisplay');
         if (el) el.textContent = `అక్షాంశం: ${e.latlng.lat.toFixed(4)}° N | రేఖాంశం: ${e.latlng.lng.toFixed(4)}° E`;
       });
+    }
+
+    function getMandalThematicColor(m) {
+      const d = (window.WG_DSR_MANDAL_DATA || {})[m.id];
+      if (!d || activeThematicMode === 'divisions' || activeThematicMode === 'shoreline') {
+        return DIVISION_COLORS[m.division] || '#38bdf8';
+      }
+      if (activeThematicMode === 'rainfall') {
+        if (d.rainfallMm >= 1115) return '#1d4ed8';
+        if (d.rainfallMm >= 1075) return '#0284c7';
+        if (d.rainfallMm >= 1030) return '#38bdf8';
+        return '#93c5fd';
+      }
+      if (activeThematicMode === 'aquaculture') {
+        if (d.aquaHa >= 6500) return '#7c3aed';
+        if (d.aquaHa >= 3000) return '#0284c7';
+        if (d.aquaHa >= 1000) return '#0d9488';
+        if (d.aquaHa >= 100) return '#22c55e';
+        return '#eab308';
+      }
+      if (activeThematicMode === 'basins') return d.basinColor || '#10b981';
+      if (activeThematicMode === 'soils') return d.soilColor || '#84cc16';
+      if (activeThematicMode === 'groundwater') return d.gwColor || '#2563eb';
+      return DIVISION_COLORS[m.division] || '#38bdf8';
+    }
+
+    function getMandalThematicSnippet(m) {
+      const d = (window.WG_DSR_MANDAL_DATA || {})[m.id];
+      if (!d) return '';
+      if (activeThematicMode === 'rainfall') return `<div class="text-[10px] text-sky-300 font-bold">🌧️ వర్షపాతం: ${d.rainfallMm.toFixed(1)} మి.మీ/సం.</div>`;
+      if (activeThematicMode === 'aquaculture') return `<div class="text-[10px] text-emerald-300 font-bold">🦐 ఆక్వా: ${d.aquaHa.toLocaleString('en-IN')} హె. (యాక్టివ్: ${d.aquaActiveHa.toLocaleString('en-IN')} హె.)</div>`;
+      if (activeThematicMode === 'basins') return `<div class="text-[10px] text-cyan-300 font-bold">💧 బేసిన్: ${d.basinTe}</div>`;
+      if (activeThematicMode === 'soils') return `<div class="text-[10px] text-amber-300 font-bold">🪨 నేల: ${d.soilTe}</div>`;
+      if (activeThematicMode === 'groundwater') return `<div class="text-[10px] text-sky-300 font-bold">🧭 భూగర్భజలం: ${d.gwQualTe}</div>`;
+      return `<div class="text-[10px] text-emerald-300">${m.ulbTe}</div>`;
+    }
+
+    function getBaseFillOpacity(visible, isSelected) {
+      if (!visible) return 0.04;
+      if (activeDsrMapId) return isSelected ? 0.22 : 0.08;
+      if (activeThematicMode !== 'divisions' && activeThematicMode !== 'shoreline') {
+        return isSelected ? 0.68 : 0.48;
+      }
+      return isSelected ? 0.42 : 0.22;
     }
 
     function renderMandalsLayer() {
@@ -1055,15 +996,15 @@
 
       WEST_GODAVARI_20_MANDALS.forEach(m => {
         const visible = activeDivisionFilter === 'all' || m.division === activeDivisionFilter;
-        const color = getMandalLayerColor(m);
-        const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
+        const color = getMandalThematicColor(m);
+        const isSel = m.id === selectedMandalId;
 
         const poly = L.polygon(m.polygon, {
-          color: color,
-          weight: m.id === selectedMandalId ? 3.8 : 2,
+          color: isSel ? '#ffffff' : color,
+          weight: isSel ? 3.8 : 2,
           opacity: visible ? 0.95 : 0.2,
           fillColor: color,
-          fillOpacity: visible ? (m.id === selectedMandalId ? 0.48 : 0.28) : 0.04,
+          fillOpacity: getBaseFillOpacity(visible, isSel),
           pane: 'mandalPolyPane'
         });
 
@@ -1071,7 +1012,7 @@
           <div class="text-xs font-sans">
             <div class="font-bold text-amber-300">${m.nameTe} (${m.nameEn})</div>
             <div class="text-[10px] text-slate-300">${m.divisionTe} • ${m.villages} గ్రామాలు</div>
-            ${cfg.getTooltipExtra(m)}
+            ${getMandalThematicSnippet(m)}
           </div>
         `, { sticky: true });
 
@@ -1080,11 +1021,15 @@
         mandalLayers[m.id] = poly;
 
         if (visible) {
+          const d = (window.WG_DSR_MANDAL_DATA || {})[m.id];
+          let extraTag = '';
+          if (activeThematicMode === 'rainfall' && d) extraTag = ` <span style="opacity:.85;font-weight:600">${Math.round(d.rainfallMm)}mm</span>`;
+          else if (activeThematicMode === 'aquaculture' && d && d.aquaHa >= 500) extraTag = ` <span style="opacity:.85;font-weight:600">${(d.aquaHa/1000).toFixed(1)}k ha</span>`;
           const icon = L.divIcon({
             className: '',
             iconSize: [0, 0],
             iconAnchor: [0, 0],
-            html: `<div id="mbadge-${m.id}" class="mandal-badge ${m.id === 1 ? 'hq' : ''} ${m.id === selectedMandalId ? 'active' : ''}">${m.nameTe}</div>`
+            html: `<div id="mbadge-${m.id}" class="mandal-badge ${m.id === 1 ? 'hq' : ''} ${isSel ? 'active' : ''}">${m.nameTe}${extraTag}</div>`
           });
           const marker = L.marker(m.center, { icon, pane: 'mandalLabelPane' });
           marker.on('click', () => selectMandal(m.id, true));
@@ -1094,6 +1039,409 @@
       });
 
       renderMandalsQuickGrid();
+    }
+
+    function clearThematicVectors() {
+      thematicVectorLayers.forEach(l => wgMap.removeLayer(l));
+      thematicVectorLayers = [];
+    }
+
+    function renderThematicVectors() {
+      clearThematicVectors();
+      if (activeThematicMode === 'rainfall' && window.WG_DSR_AWS_STATIONS) {
+        window.WG_DSR_AWS_STATIONS.forEach(st => {
+          const m = L.circleMarker([st.lat, st.lng], {
+            radius: 6,
+            color: '#ffffff',
+            weight: 1.5,
+            fillColor: '#0ea5e9',
+            fillOpacity: 0.95,
+            pane: 'thematicVecPane'
+          }).bindPopup(`
+            <div class="text-xs p-1">
+              <div class="font-bold text-sky-300">📡 ${st.nameTe}</div>
+              <div class="text-[11px] text-slate-300">${st.nameEn} (APSDPS — Fig. 3)</div>
+              <div class="text-[11px] text-amber-300 font-bold mt-1">వార్షిక సగటు వర్షపాతం: ${st.rainMm} మి.మీ</div>
+            </div>
+          `);
+          m.addTo(wgMap);
+          thematicVectorLayers.push(m);
+        });
+      } else if (activeThematicMode === 'shoreline' && window.WG_DSR_SHORELINE_SEGMENTS) {
+        window.WG_DSR_SHORELINE_SEGMENTS.forEach(seg => {
+          const glow = L.polyline(seg.coords, {
+            color: '#0f172a',
+            weight: 10,
+            opacity: 0.65,
+            pane: 'thematicVecPane'
+          }).addTo(wgMap);
+          const line = L.polyline(seg.coords, {
+            color: seg.color,
+            weight: 6,
+            opacity: 1,
+            pane: 'thematicVecPane'
+          }).bindPopup(`
+            <div class="text-xs p-1">
+              <div class="font-bold text-amber-300">🌊 ${seg.nameTe}</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">${seg.nameEn}</div>
+              <div class="text-[11px] font-bold mt-1" style="color:${seg.color}">${seg.statusTe}</div>
+              <div class="text-[10px] text-cyan-300 mt-0.5">విభాగ పొడవు: ${seg.lengthKm} కి.మీ (మొత్తం తీరం: 22.81 కి.మీ)</div>
+            </div>
+          `).bindTooltip(`<div class="text-xs font-bold">${seg.nameTe} (${seg.lengthKm} km)</div>`, { sticky: true });
+          line.addTo(wgMap);
+          thematicVectorLayers.push(glow, line);
+        });
+      } else if (activeThematicMode === 'groundwater') {
+        if (window.WG_DSR_PIEZOMETERS) {
+          window.WG_DSR_PIEZOMETERS.forEach(w => {
+            const m = L.circleMarker([w.lat, w.lng], {
+              radius: 6,
+              color: '#0f172a',
+              weight: 1.5,
+              fillColor: '#f59e0b',
+              fillOpacity: 0.95,
+              pane: 'thematicVecPane'
+            }).bindPopup(`
+              <div class="text-xs p-1">
+                <div class="font-bold text-amber-300">🧭 ${w.nameTe}</div>
+                <div class="text-[11px] text-slate-300">${w.nameEn} (Fig. 25)</div>
+                <div class="text-[11px] text-cyan-300 font-semibold mt-1">స్థితి: ${w.status}</div>
+              </div>
+            `);
+            m.addTo(wgMap);
+            thematicVectorLayers.push(m);
+          });
+        }
+        if (window.WG_DSR_STRUCTURAL_FAULT) {
+          const f = window.WG_DSR_STRUCTURAL_FAULT;
+          const fline = L.polyline(f.coords, {
+            color: '#22c55e',
+            weight: 3.5,
+            dashArray: '8, 6',
+            opacity: 0.95,
+            pane: 'thematicVecPane'
+          }).bindTooltip(`<div class="text-xs font-bold text-emerald-300">⚡ ${f.nameTe}</div>`, { sticky: true });
+          fline.addTo(wgMap);
+          thematicVectorLayers.push(fline);
+        }
+      }
+    }
+
+    function setThematicMode(mode) {
+      activeThematicMode = mode;
+      ['divisions', 'rainfall', 'aquaculture', 'shoreline', 'basins', 'soils', 'groundwater'].forEach(k => {
+        const b = document.getElementById('themeBtn_' + k);
+        if (b) b.className = k === mode
+          ? 'px-2.5 py-1 rounded-md font-bold bg-indigo-600 text-white transition'
+          : 'px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition';
+      });
+      renderMandalsLayer();
+      renderThematicVectors();
+      updateDynamicLegend();
+      if (mode === 'shoreline') {
+        wgMap.fitBounds([[16.30, 81.52], [16.46, 81.76]], { padding: [25, 25] });
+      }
+    }
+
+    function updateDynamicLegend() {
+      const box = document.getElementById('wgDynamicLegend');
+      if (!box) return;
+      const legends = {
+        divisions: {
+          title: '🏛️ 3 రెవెన్యూ డివిజన్లు (20 మండలాలు)',
+          items: [
+            ['#38bdf8', 'భీమవరం డివిజన్ (7 మండలాలు)'],
+            ['#10b981', 'నరసాపురం డివిజన్ (8 మండలాలు)'],
+            ['#f59e0b', 'తాడేపల్లిగూడెం డివిజన్ (5 మండలాలు)']
+          ]
+        },
+        rainfall: {
+          title: '🌧️ వార్షిక సగటు వర్షపాతం (DSR Table 1)',
+          items: [
+            ['#1d4ed8', '1,115+ మి.మీ (నరసాపురం, పాలకొల్లు, పోడూరు)'],
+            ['#0284c7', '1,075–1,115 మి.మీ (పాలకోడేరు, మొగల్తూరు, ఆచంట)'],
+            ['#38bdf8', '1,030–1,075 మి.మీ (భీమవరం, తణుకు, తాడేపల్లిగూడెం)'],
+            ['#93c5fd', '< 1,030 మి.మీ (ఆకివీడు, పెనుగొండ, ఇరగవరం)'],
+            ['#0ea5e9', '📡 నీలి బిందువులు: APSDPS AWS స్టేషన్లు (Fig. 3)']
+          ]
+        },
+        aquaculture: {
+          title: '🦐 మండలాల వారీ ఆక్వాకల్చర్ (Table 4.1)',
+          items: [
+            ['#7c3aed', '6,500+ హె. (భీమవరం: 12,129 హె.)'],
+            ['#0284c7', '3,000–6,500 హె. (ఆకివీడు, మొగల్తూరు, నరసాపురం)'],
+            ['#0d9488', '1,000–3,000 హె. (కాళ్ళ, ఉండి, వీరవాసరం, యలమంచిలి)'],
+            ['#22c55e', '100–1,000 హె. (పాలకొల్లు, పోడూరు, అత్తిలి, గణపవరం)'],
+            ['#eab308', '< 100 హె. (తణుకు, తాడేపల్లిగూడెం, పెంటపాడు)']
+          ]
+        },
+        shoreline: {
+          title: '🌊 22.81 కి.మీ తీర కోత / పెరుగుదల (Fig. 17)',
+          items: [
+            ['#dc2626', 'అధిక కోత (< -5 మీ/సం.) — 7.09 కి.మీ (31.1%)'],
+            ['#f97316', 'మధ్యస్థ / తక్కువ కోత — 2.48 కి.మీ (10.9%)'],
+            ['#c084fc', 'స్థిర తీరం — 1.90 కి.మీ (8.3%)'],
+            ['#84cc16', 'మధ్యస్థ / తక్కువ పెరుగుదల — 4.23 కి.మీ (18.5%)'],
+            ['#16a34a', 'అధిక పెరుగుదల (> +5 మీ/సం.) — 7.10 కి.మీ (31.1%)']
+          ]
+        },
+        basins: {
+          title: '💧 నదీ పరివాహక బేసిన్లు (Fig. 18)',
+          items: [
+            ['#10b981', 'గోదావరి డెల్టా డ్రైనేజ్ బేసిన్'],
+            ['#8b5cf6', 'నేరుగా సముద్రంలో కలిసే డ్రైనేజ్'],
+            ['#0ea5e9', 'దిగువ గోదావరి (వశిష్ఠ తీరం) బేసిన్'],
+            ['#06b6d4', 'కొల్లేరు సరస్సు అనుసంధాన డ్రైనేజ్']
+          ]
+        },
+        soils: {
+          title: '🪨 నేల వనరుల వర్గీకరణ (Fig. 15)',
+          items: [
+            ['#84cc16', 'లోతైన నల్లరేగడి & డెల్టా ఒండ్రు నేలలు'],
+            ['#eab308', 'వశిష్ఠ గోదావరి లంక & నదీ తీర ఒండ్రు'],
+            ['#f59e0b', 'తీరప్రాంత ఇసుక & తడి సిల్ట్ నేలలు'],
+            ['#14b8a6', 'ముదురు గోధుమ & బంకమన్ను నేలలు']
+          ]
+        },
+        groundwater: {
+          title: '🧭 భూగర్భజలం, బావులు & ఫాల్ట్ (Fig. 23–26)',
+          items: [
+            ['#1d4ed8', 'అత్యుత్తమం & తాగునీటికి యోగ్యం (Desirable)'],
+            ['#2563eb', 'అత్యుత్తమం & అనుకూలం (Permissible — 75%)'],
+            ['#ef4444', 'తీర ఉప్పునీటి ప్రాంతం (Coastal Brackish)'],
+            ['#f59e0b', '🟠 పీజోమీటర్ పరిశీలన బావులు (Fig. 25)'],
+            ['#22c55e', '┄ నరసాపురం తీర స్ట్రక్చరల్ ఫాల్ట్ లైన్ (Fig. 23)']
+          ]
+        }
+      };
+      const cfg = legends[activeThematicMode] || legends.divisions;
+      box.innerHTML = `
+        <div class="font-bold text-[11px] mb-1.5 leading-snug telugu-font">${cfg.title}</div>
+        <div class="space-y-1">
+          ${cfg.items.map(it => `
+            <div class="flex items-center gap-1.5 text-[10px] leading-tight">
+              <span class="w-3 h-3 rounded-sm flex-shrink-0 border border-white/25" style="background:${it[0]}"></span>
+              <span class="legend-sub telugu-font">${it[1]}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ---- DSR-2018 Geo-Referenced Raster Overlay Engine ----
+    function selectDsrOverlay(mapId, shouldFit = true) {
+      const sel = document.getElementById('dsrOverlaySelect');
+      if (sel && sel.value !== mapId) sel.value = mapId || '';
+
+      if (dsrRasterOverlay) {
+        wgMap.removeLayer(dsrRasterOverlay);
+        dsrRasterOverlay = null;
+      }
+
+      if (!mapId) {
+        activeDsrMapId = '';
+        document.getElementById('activeDsrBanner').classList.add('hidden');
+        document.getElementById('btnDsrViewFull').classList.add('hidden');
+        document.getElementById('btnDsrClear').classList.add('hidden');
+        renderMandalsLayer();
+        return;
+      }
+
+      const m = (window.WG_DSR_THEMATIC_MAPS || []).find(x => x.id === mapId);
+      if (!m) return;
+      if (!m.overlayable) {
+        openDsrLightbox(mapId);
+        if (sel) sel.value = '';
+        return;
+      }
+
+      activeDsrMapId = mapId;
+      // Clear official map overlay so both don't clash
+      updateOfficialOverlayOpacity(0);
+
+      const opacitySlider = document.getElementById('dsrOverlayOpacity');
+      let op = opacitySlider ? parseInt(opacitySlider.value, 10) : 82;
+      if (op < 15) { op = 82; if (opacitySlider) opacitySlider.value = 82; }
+      const opLbl = document.getElementById('dsrOverlayOpacityLbl');
+      if (opLbl) opLbl.textContent = `${op}%`;
+
+      dsrRasterOverlay = L.imageOverlay(m.image, m.bounds, {
+        opacity: op / 100,
+        interactive: false,
+        pane: 'dsrImgPane',
+        className: dsrMultiplyEnabled ? 'dsr-overlay-multiply' : ''
+      }).addTo(wgMap);
+
+      document.getElementById('activeDsrBannerFig').textContent = `${m.figNo} • పేజీ ${m.pageNo}`;
+      document.getElementById('activeDsrBannerTitle').textContent = m.titleTe;
+      document.getElementById('activeDsrBanner').classList.remove('hidden');
+      document.getElementById('btnDsrViewFull').classList.remove('hidden');
+      document.getElementById('btnDsrClear').classList.remove('hidden');
+
+      renderMandalsLayer();
+
+      if (shouldFit && m.fitBounds) {
+        wgMap.fitBounds(m.fitBounds, { padding: [20, 20] });
+      }
+    }
+
+    function updateDsrOverlayOpacity(val) {
+      const lbl = document.getElementById('dsrOverlayOpacityLbl');
+      if (lbl) lbl.textContent = `${val}%`;
+      if (dsrRasterOverlay) dsrRasterOverlay.setOpacity(parseFloat(val) / 100);
+    }
+
+    function toggleDsrMultiply(checked) {
+      dsrMultiplyEnabled = checked;
+      if (dsrRasterOverlay && dsrRasterOverlay.getElement()) {
+        dsrRasterOverlay.getElement().classList.toggle('dsr-overlay-multiply', checked);
+      }
+    }
+
+    function clearDsrOverlay() {
+      selectDsrOverlay('', false);
+    }
+
+    function fitActiveDsrBounds() {
+      const m = (window.WG_DSR_THEMATIC_MAPS || []).find(x => x.id === activeDsrMapId);
+      if (m && m.fitBounds) wgMap.fitBounds(m.fitBounds, { padding: [20, 20] });
+    }
+
+    function openActiveDsrLightbox() {
+      if (activeDsrMapId) openDsrLightbox(activeDsrMapId);
+    }
+
+    function activateDsrMapFromAtlas(mapId) {
+      const m = (window.WG_DSR_THEMATIC_MAPS || []).find(x => x.id === mapId);
+      if (!m) return;
+      if (!m.overlayable) {
+        openDsrLightbox(mapId);
+        return;
+      }
+      document.getElementById('gis-section').scrollIntoView({ behavior: 'smooth' });
+      if (m.relatedMode && m.relatedMode !== activeThematicMode) {
+        setThematicMode(m.relatedMode);
+      }
+      selectDsrOverlay(mapId, true);
+    }
+
+    function openDsrLightbox(mapId) {
+      const m = (window.WG_DSR_THEMATIC_MAPS || []).find(x => x.id === mapId);
+      if (!m) return;
+      dsrLightboxMapId = mapId;
+      document.getElementById('dsrLbFigBadge').textContent = `${m.figNo} • పేజీ ${m.pageNo}`;
+      document.getElementById('dsrLbTitleTe').textContent = m.titleTe;
+      document.getElementById('dsrLbSub').textContent = `${m.titleEn} • ${m.source}`;
+      document.getElementById('dsrLbSummary').textContent = m.summaryTe;
+      document.getElementById('dsrLbStats').innerHTML = (m.stats || []).map(s =>
+        `<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[10px] font-semibold">${s}</span>`
+      ).join('');
+      document.getElementById('dsrLbImage').src = m.image;
+      document.getElementById('dsrLbDownloadBtn').href = m.image;
+      document.getElementById('dsrLbOverlayBtn').classList.toggle('hidden', !m.overlayable);
+
+      const legWrap = document.getElementById('dsrLbLegendWrap');
+      if (m.legendImage) {
+        document.getElementById('dsrLbLegendImg').src = m.legendImage;
+        legWrap.classList.remove('hidden');
+      } else {
+        legWrap.classList.add('hidden');
+      }
+      document.getElementById('dsrLightboxModal').classList.remove('hidden');
+    }
+
+    function closeDsrLightbox() {
+      document.getElementById('dsrLightboxModal').classList.add('hidden');
+    }
+
+    function overlayFromLightbox() {
+      const id = dsrLightboxMapId;
+      closeDsrLightbox();
+      if (id) activateDsrMapFromAtlas(id);
+    }
+
+    function initDsrAtlasUI() {
+      const maps = window.WG_DSR_THEMATIC_MAPS || [];
+      const cats = window.WG_DSR_CATEGORIES || [];
+
+      // Populate Geo-Referenced Overlay Select Dropdown
+      const sel = document.getElementById('dsrOverlaySelect');
+      if (sel) {
+        sel.innerHTML = `<option value="">-- 24 DSR-2018 GIS మ్యాప్ ఎంచుకోండి --</option>` +
+          maps.filter(m => m.overlayable).map(m =>
+            `<option value="${m.id}">${m.figNo} (p.${m.pageNo}) — ${m.titleTe}</option>`
+          ).join('');
+      }
+
+      // Populate Category Pills
+      renderDsrCategoryPills();
+      renderDsrAtlasCards();
+    }
+
+    function filterDsrCategory(catId) {
+      activeDsrCategory = catId;
+      renderDsrCategoryPills();
+      renderDsrAtlasCards();
+    }
+
+    function renderDsrCategoryPills() {
+      const wrap = document.getElementById('dsrCategoryPills');
+      if (!wrap) return;
+      wrap.innerHTML = (window.WG_DSR_CATEGORIES || []).map(c => {
+        const active = c.id === activeDsrCategory;
+        return `<button onclick="filterDsrCategory('${c.id}')" class="px-3 py-1.5 rounded-lg font-bold transition ${active ? 'bg-indigo-600 text-white shadow' : 'bg-slate-950/80 text-slate-300 hover:bg-slate-800 border border-slate-800'}">${c.labelTe}</button>`;
+      }).join('');
+    }
+
+    function renderDsrAtlasCards() {
+      const grid = document.getElementById('dsrAtlasGrid');
+      const empty = document.getElementById('dsrAtlasEmpty');
+      if (!grid) return;
+      const q = (document.getElementById('dsrAtlasSearch')?.value || '').trim().toLowerCase();
+      const filtered = (window.WG_DSR_THEMATIC_MAPS || []).filter(m => {
+        if (activeDsrCategory !== 'all' && m.category !== activeDsrCategory) return false;
+        if (q) {
+          const hay = `${m.figNo} ${m.titleTe} ${m.titleEn} ${m.summaryTe} ${(m.stats || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        if (empty) empty.classList.remove('hidden');
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(m => `
+        <article class="bg-slate-950/75 border border-slate-800 hover:border-cyan-500/50 rounded-xl overflow-hidden flex flex-col justify-between shadow-lg transition group">
+          <div>
+            <div class="relative h-44 bg-white overflow-hidden cursor-pointer border-b border-slate-800" onclick="openDsrLightbox('${m.id}')">
+              <img src="${m.image}" alt="${m.titleEn}" loading="lazy" class="w-full h-full object-contain p-1 group-hover:scale-105 transition duration-300">
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/90 text-cyan-300 border border-cyan-500/40 text-[10px] font-bold mono-font shadow">
+                ${m.figNo} • p.${m.pageNo}
+              </span>
+              ${m.legendImage ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold shadow">+ GSI లెజెండ్</span>` : ''}
+            </div>
+            <div class="p-3 space-y-1.5">
+              <h3 class="text-xs font-extrabold text-white telugu-font leading-snug">${m.titleTe}</h3>
+              <p class="text-[10px] text-slate-400 leading-snug">${m.titleEn}</p>
+              <p class="text-[11px] text-slate-300 telugu-font leading-relaxed line-clamp-2">${m.summaryTe}</p>
+              <div class="flex flex-wrap gap-1 pt-1">
+                ${(m.stats || []).slice(0, 2).map(s => `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-emerald-300">${s}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="px-3 pb-3 pt-1 flex items-center gap-1.5">
+            ${m.overlayable
+              ? `<button onclick="activateDsrMapFromAtlas('${m.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold transition shadow-sm">🗺️ GIS లో ఓవర్‌లే</button>`
+              : `<button onclick="openDsrLightbox('${m.id}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition shadow-sm">🛰️ 3-ప్యానెల్ చూడండి</button>`
+            }
+            <button onclick="openDsrLightbox('${m.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-bold transition" title="పూర్తి రెజల్యూషన్ పటం">🔍</button>
+          </div>
+        </article>
+      `).join('');
     }
 
     function renderInfrastructure() {
@@ -1156,12 +1504,12 @@
         const poly = mandalLayers[x.id];
         if (!poly) return;
         const vis = activeDivisionFilter === 'all' || x.division === activeDivisionFilter;
-        const col = getMandalLayerColor(x);
+        const col = getMandalThematicColor(x);
         if (x.id === id) {
-          poly.setStyle({ weight: 4, color: '#ffffff', fillColor: col, fillOpacity: 0.52 });
+          poly.setStyle({ weight: 4, color: '#ffffff', fillColor: col, fillOpacity: getBaseFillOpacity(vis, true) });
           poly.bringToFront();
         } else {
-          poly.setStyle({ weight: 2, color: col, fillColor: col, fillOpacity: vis ? 0.28 : 0.04, opacity: vis ? 0.95 : 0.2 });
+          poly.setStyle({ weight: 2, color: col, fillColor: col, fillOpacity: getBaseFillOpacity(vis, false), opacity: vis ? 0.95 : 0.2 });
         }
       });
 
@@ -1180,26 +1528,17 @@
       document.getElementById('mandalHighlightsTe').textContent = m.highlightsTe;
       document.getElementById('mandalHighlightsEn').textContent = m.highlightsEn;
 
-      // Populate Active PDF Thematic GIS Readout
-      const t = m.theme;
-      const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
-      const tTitle = document.getElementById('mandalThemeTitle');
-      const tBadge = document.getElementById('mandalThemeBadge');
-      const tBody = document.getElementById('mandalThemeBody');
-      if (t && tTitle && tBadge && tBody) {
-        tTitle.textContent = `${cfg.icon} ${cfg.titleTe}`;
-        tBadge.textContent = cfg.statBadge;
-        const riverTag = t.riverBoundary ? '🌊 గోదావరి తీర మండలం' : '';
-        const coastTag = t.coastal ? '🏖️ 19 కి.మీ తీర బెల్ట్' : '';
-        const geoTags = [riverTag, coastTag].filter(Boolean).join(' • ');
-        tBody.innerHTML = `
-          <div><span class="text-slate-400">👥 అంచనా జనాభా / సాంద్రత:</span> <strong class="text-cyan-300 mono-font">${t.popEst.toLocaleString('en-IN')}</strong> <span class="text-slate-400">(${t.density}/చ.కి.మీ • అక్షరాస్యత ${t.literacyPct}%)</span></div>
-          <div><span class="text-slate-400">🦐 నేల & ఆక్వా/సాగు:</span> <strong class="text-sky-300">${t.soilTe}</strong> • ఆక్వా ~${t.aquaSharePct}% | సాగు ~${t.netSownPct}%</div>
-          <div><span class="text-slate-400">🌾 ప్రధాన పంటలు:</span> <strong class="text-emerald-300">${t.cropFocusTe}</strong></div>
-          <div><span class="text-slate-400">🏥 ఆరోగ్యం / 🎓 విద్య:</span> <span class="text-rose-300">${t.healthTe}</span> | <span class="text-amber-300">${t.eduTe}</span></div>
-          <div><span class="text-slate-400">🏭 పరిశ్రమలు / 🤝 పెన్షన్లు:</span> <span class="text-slate-200">${t.industryTe}</span> • <strong class="text-purple-300 mono-font">~${t.pensionsEst.toLocaleString('en-IN')}</strong></div>
-          ${geoTags ? `<div class="text-[10px] font-bold text-cyan-300 pt-0.5">${geoTags}</div>` : ''}
-        `;
+      // Populate DSR-2018 quantitative GIS fields for selected mandal
+      const dsr = (window.WG_DSR_MANDAL_DATA || {})[m.id];
+      if (dsr) {
+        const elRain = document.getElementById('mandalDsrRain');
+        const elAqua = document.getElementById('mandalDsrAqua');
+        const elSoil = document.getElementById('mandalDsrSoilBasin');
+        const elGw = document.getElementById('mandalDsrGw');
+        if (elRain) elRain.textContent = `${dsr.rainfallMm.toFixed(1)} మి.మీ/సం.`;
+        if (elAqua) elAqua.textContent = `${dsr.aquaHa.toLocaleString('en-IN')} హె.`;
+        if (elSoil) elSoil.textContent = `${dsr.soilTe} • ${dsr.basinTe}`;
+        if (elGw) elGw.textContent = `${dsr.gwTe} — ${dsr.gwQualTe}`;
       }
 
       const cta = document.getElementById('bhimavaramPortalCta');
@@ -1255,14 +1594,19 @@
         if (wgMap.hasLayer(wgBaseLayers.streets)) wgMap.removeLayer(wgBaseLayers.streets);
         wgBaseLayers.satellite.addTo(wgMap);
         updateOfficialOverlayOpacity(0);
+        const chk = document.getElementById('chkDsrMultiply');
+        if (chk) { chk.checked = false; toggleDsrMultiply(false); }
       } else if (mode === 'official_overlay') {
         if (wgMap.hasLayer(wgBaseLayers.satellite)) wgMap.removeLayer(wgBaseLayers.satellite);
         wgBaseLayers.streets.addTo(wgMap);
+        clearDsrOverlay();
         updateOfficialOverlayOpacity(82);
       } else {
         if (wgMap.hasLayer(wgBaseLayers.satellite)) wgMap.removeLayer(wgBaseLayers.satellite);
         wgBaseLayers.streets.addTo(wgMap);
         updateOfficialOverlayOpacity(0);
+        const chk = document.getElementById('chkDsrMultiply');
+        if (chk) { chk.checked = true; toggleDsrMultiply(true); }
       }
     }
 
@@ -1275,12 +1619,10 @@
     }
 
     function resetDistrictView() {
+      clearDsrOverlay();
+      setThematicMode('divisions');
       filterDivision('all');
       wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
-      setTimeout(() => {
-        wgMap.invalidateSize();
-        wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
-      }, 150);
     }
 
     function flyToLandmark(lat, lng) {
@@ -1475,7 +1817,15 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initDistrictMap();
+      initDsrAtlasUI();
       populateDashboard();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDsrLightbox();
+        closeOfficialMapModal();
+      }
     });
   </script>
 </body>
