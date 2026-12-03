@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>పశ్చిమ గోదావరి జిల్లా – సమగ్ర సూక్ష్మ GIS పటం (West Godavari Complete Detailed GIS Map)</title>
+  <meta name="description" content="పశ్చిమ గోదావరి జిల్లా పూర్తి సూక్ష్మ GIS పటం: 3 రెవెన్యూ డివిజన్లు, 20 మండలాల ఖచ్చితమైన సరిహద్దులు, 711 గ్రామాలు & పట్టణాలు, రైల్వే లైన్లు & 28 స్టేషన్లు, NH-165/216/216A, రాష్ట్ర రహదారులు, నదులు, కాలువలు & కొల్లేరు సరస్సు.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Leaflet CSS & JS (Local Offline First with CDN Fallback) -->
+  <link rel="stylesheet" href="leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
+  <script src="leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- High-Precision District GIS Datasets -->
+  <script src="assets/west_godavari_gis_data.js"></script>
+  <script src="assets/west_godavari_detailed_layers.js"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    #detailedGisMap {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      background: #0b1120;
+    }
+    html.light #detailedGisMap {
+      background: #f1f5f9;
+    }
+    #detailedGisMap.carto-canvas-mode {
+      background: #0f172a;
+    }
+    html.light #detailedGisMap.carto-canvas-mode {
+      background: #f8fafc;
+    }
+
+    /* Mandal Labels */
+    .wg-mandal-lbl {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .wg-mandal-lbl .m-pill {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #38bdf8;
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.75);
+      letter-spacing: 0.01em;
+    }
+    html.light .wg-mandal-lbl .m-pill {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.8px solid #0369a1;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.22);
+    }
+    .wg-mandal-lbl.hq .m-pill {
+      background: #0284c7 !important;
+      border-color: #fbbf24 !important;
+      color: #ffffff !important;
+    }
+    .wg-mandal-lbl.active .m-pill,
+    .wg-mandal-lbl:hover .m-pill {
+      background: #f59e0b !important;
+      border-color: #0f172a !important;
+      color: #0f172a !important;
+      transform: scale(1.1);
+    }
+
+    /* Village Micro-Labels */
+    .wg-village-lbl {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-shadow: 0 1px 3px #000, 0 0 4px #000;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      transform: translate(6px, -50%);
+    }
+    html.light .wg-village-lbl {
+      color: #1e293b;
+      text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 1px 2px #fff;
+    }
+    .wg-village-lbl.town-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde047;
+    }
+    html.light .wg-village-lbl.town-lbl {
+      color: #991b1b;
+    }
+
+    /* Neighboring District Labels */
+    .wg-neighbor-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(148, 163, 184, 0.72);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+      white-space: nowrap;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+    html.light .wg-neighbor-lbl {
+      color: rgba(51, 65, 85, 0.75);
+      text-shadow: 0 1px 2px rgba(255,255,255,0.9);
+    }
+
+    /* Highway Shield Badge */
+    .nh-shield {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1.5px solid #fef08a;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.7);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Pulse locator */
+    @keyframes wgPulse {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+    }
+    .wg-pulse-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 3px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.25);
+      animation: wgPulse 1.4s ease-out infinite;
+      transform: translate(-50%, -50%);
+    }
+
+    .blend-multiply { mix-blend-mode: multiply; filter: contrast(1.06); }
+
+    .leaflet-popup-content-wrapper {
+      background: #0f172a !important;
+      color: #e2e8f0 !important;
+      border: 1px solid #334155 !important;
+      border-radius: 10px !important;
+    }
+    .leaflet-popup-tip { background: #0f172a !important; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+    @media print {
+      header, #leftControlDrawer, #rightInspectorDrawer { display: none !important; }
+      #detailedGisMap { height: 100vh !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen lg:h-screen lg:overflow-hidden antialiased flex flex-col overflow-x-hidden selection:bg-cyan-500 selection:text-white">
+
+  <!-- Top Studio Header -->
+  <header class="sticky top-0 z-[1100] border-b border-slate-800 bg-slate-900/95 backdrop-blur px-3 py-2 shadow-xl flex-shrink-0">
+    <div class="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-emerald-500 flex items-center justify-center shadow-lg text-white text-lg border border-white/20">
+          🗺️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h1 class="text-xs sm:text-base font-extrabold tracking-tight text-white">
+              పశ్చిమ గోదావరి జిల్లా – సమగ్ర సూక్ష్మ GIS పటం
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+              Complete District High-Precision GIS
+            </span>
+          </div>
+          <p class="text-[10px] text-slate-400 hidden md:block">
+            3 రెవెన్యూ డివిజన్లు • 20 ఖచ్చితమైన మండలాలు • 711 గ్రామాలు & పట్టణాలు • 28 రైల్వే స్టేషన్లు • NH-165/216/216A & రాష్ట్ర రహదారులు • నదులు & కాలువలు
+          </p>
+        </div>
+      </div>
+
+      <!-- Universal Search Bar -->
+      <div class="relative flex-1 max-w-md min-w-[210px]">
+        <div class="flex items-center bg-slate-950 border border-slate-700 focus-within:border-cyan-400 rounded-lg px-2.5 py-1.5">
+          <span class="text-slate-400 text-xs mr-2">🔍</span>
+          <input id="gisGlobalSearch" type="text" autocomplete="off"
+            placeholder="గ్రామం, మండలం, రైల్వే స్టేషన్ వెతకండి (ఉదా: Undi, Tanuku, Mogalthur)..."
+            class="w-full bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none">
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-slate-400 hover:text-white text-xs ml-1">✕</button>
+        </div>
+        <div id="gisSearchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl max-h-72 overflow-y-auto z-[1200] divide-y divide-slate-800"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <button onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold transition" title="లైట్ / డార్క్ మోడ్">
+          <span class="theme-toggle-icon">☀️</span>
+        </button>
+        <button onclick="toggleMeasureTool()" id="measureBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition" title="దూరం కొలత (Distance Measure)">
+          📏 దూరం కొలత
+        </button>
+        <button onclick="openSourceMapModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-slate-950 font-bold transition">
+          🖼️ అధికారిక సోర్స్ మ్యాప్
+        </button>
+        <button onclick="downloadCompleteGeoJSON()" class="px-2.5 py-1.5 rounded-lg bg-emerald-700/80 hover:bg-emerald-600 text-emerald-100 border border-emerald-500/40 font-semibold transition">
+          📥 పూర్తి GeoJSON
+        </button>
+        <a href="west-godavari-district.html" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold transition">
+          📊 జిల్లా డ్యాష్‌బోర్డ్
+        </a>
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black transition">
+          ⬅️ భీమవరం
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Pane GIS Studio Layout -->
+  <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 relative">
+
+    <!-- LEFT DRAWER: Layer Controls, Basemaps & Official Source Map Legend (3 cols) -->
+    <aside id="leftControlDrawer" class="lg:col-span-3 xl:col-span-2 bg-slate-900 border-r border-slate-800 flex flex-col h-full min-h-0 overflow-y-auto p-3 space-y-3.5 text-xs">
+
+      <!-- Basemap Switcher -->
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 flex items-center justify-between">
+          <span>🗺️ బేస్‌మ్యాప్ (Basemap)</span>
+          <button onclick="resetFullDistrict()" class="text-[10px] text-amber-300 hover:underline">🔄 రీసెట్</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="setBasemap('carto')" id="bm_carto" class="px-2 py-1.5 rounded-lg font-bold bg-cyan-600 text-white border border-cyan-400/50 text-[11px] transition">📐 GIS వెక్టర్</button>
+          <button onclick="setBasemap('streets')" id="bm_streets" class="px-2 py-1.5 rounded-lg font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:bg-slate-800 text-[11px] transition">🗺️ గూగుల్ రోడ్లు</button>
+          <button onclick="setBasemap('satellite')" id="bm_satellite" class="px-2 py-1.5 rounded-lg font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:bg-slate-800 text-[11px] transition">🛰️ శాటిలైట్</button>
+          <button onclick="setBasemap('osm')" id="bm_osm" class="px-2 py-1.5 rounded-lg font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:bg-slate-800 text-[11px] transition">🌍 OSM టోపో</button>
+        </div>
+
+        <!-- Official Source Map Overlay Slider -->
+        <div class="bg-slate-950/80 border border-amber-500/30 rounded-lg p-2 space-y-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="text-amber-300 font-bold">📜 అధికారిక సోర్స్ పటం ఓవర్‌లే</span>
+            <span id="overlayPctLbl" class="mono-font text-amber-300 font-bold">0%</span>
+          </div>
+          <input id="overlaySlider" type="range" min="0" max="100" value="0" oninput="setOfficialOverlay(this.value)" class="w-full accent-amber-500 cursor-pointer">
+        </div>
+      </div>
+
+      <!-- Revenue Division Filter -->
+      <div class="space-y-1.5 border-t border-slate-800 pt-2.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">🏛️ రెవెన్యూ డివిజన్ ఫిల్టర్ (3)</div>
+        <div class="grid grid-cols-2 gap-1">
+          <button onclick="setDivisionFilter('all')" id="df_all" class="px-2 py-1 rounded-md font-bold bg-cyan-600 text-white text-[10.5px]">అన్నీ (20 మం)</button>
+          <button onclick="setDivisionFilter('Bhimavaram')" id="df_Bhimavaram" class="px-2 py-1 rounded-md bg-slate-950 text-sky-300 border border-slate-800 hover:bg-slate-800 text-[10.5px]">🔵 భీమవరం (7)</button>
+          <button onclick="setDivisionFilter('Narsapuram')" id="df_Narsapuram" class="px-2 py-1 rounded-md bg-slate-950 text-emerald-300 border border-slate-800 hover:bg-slate-800 text-[10.5px]">🟢 నరసాపురం (8)</button>
+          <button onclick="setDivisionFilter('Tadepalligudem')" id="df_Tadepalligudem" class="px-2 py-1 rounded-md bg-slate-950 text-amber-300 border border-slate-800 hover:bg-slate-800 text-[10.5px]">🟠 తాడేపల్లిగూడెం (5)</button>
+        </div>
+      </div>
+
+      <!-- Minute GIS Layers & Official Legend -->
+      <div class="space-y-1.5 border-t border-slate-800 pt-2.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">🗂️ సూక్ష్మ GIS లేయర్లు (LEGEND)</div>
+
+        <!-- Admin Boundaries -->
+        <div class="space-y-1 bg-slate-950/70 p-2 rounded-lg border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 mb-1">పరిపాలన సరిహద్దులు</div>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('district', this.checked)" class="accent-white"> <span class="w-4 h-1 bg-white inline-block rounded"></span> జిల్లా సరిహద్దు</span>
+            <span class="mono-font text-[9px] text-slate-500">575pt</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('divisions', this.checked)" class="accent-amber-400"> <span class="w-4 h-0 border-t-2 border-dashed border-amber-400 inline-block"></span> డివిజన్ సరిహద్దులు</span>
+            <span class="mono-font text-[9px] text-slate-500">3</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('mandals', this.checked)" class="accent-cyan-400"> <span class="w-4 h-2.5 bg-cyan-500/35 border border-cyan-400 inline-block rounded-sm"></span> మండల సరిహద్దులు</span>
+            <span class="mono-font text-[9px] text-slate-500">20</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('mandalLabels', this.checked)" class="accent-sky-400"> 🏷️ మండల పేర్లు</span>
+            <span class="mono-font text-[9px] text-slate-500">20</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('hqs', this.checked)" class="accent-blue-400"> ☸️/▲/● HQ గుర్తులు</span>
+            <span class="mono-font text-[9px] text-slate-500">24</span>
+          </label>
+        </div>
+
+        <!-- Villages & Settlements -->
+        <div class="space-y-1 bg-slate-950/70 p-2 rounded-lg border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 mb-1">గ్రామాలు & పట్టణాలు (711)</div>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('towns', this.checked)" class="accent-yellow-400"> <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 border border-slate-900 inline-block"></span> పట్టణాలు (Towns)</span>
+            <span id="cntTowns" class="mono-font text-[9px] text-yellow-300">8</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('villages', this.checked)" class="accent-emerald-400"> <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> గ్రామాలు (Villages)</span>
+            <span id="cntVillages" class="mono-font text-[9px] text-emerald-300">577</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" onchange="toggleLayer('hamlets', this.checked)" class="accent-teal-300"> <span class="w-1.5 h-1.5 rounded-full bg-teal-300 inline-block"></span> పల్లెలు (Hamlets)</span>
+            <span id="cntHamlets" class="mono-font text-[9px] text-teal-300">126</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5 pt-1 border-t border-slate-800/80">
+            <span class="flex items-center gap-1.5"><input type="checkbox" id="chkForceVillageLabels" onchange="updateVillageLabelsVisibility()" class="accent-amber-400"> 🔤 అన్ని గ్రామాల పేర్లు</span>
+            <span class="text-[9px] text-slate-500">Auto@Z12</span>
+          </label>
+        </div>
+
+        <!-- Transport (Rail & Roads) -->
+        <div class="space-y-1 bg-slate-950/70 p-2 rounded-lg border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 mb-1">రవాణా నెట్‌వర్క్</div>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('railTracks', this.checked)" class="accent-slate-200"> <span class="w-4 h-0 border-t-2 border-dashed border-slate-200 inline-block"></span> రైల్వే ట్రాక్ (SCR)</span>
+            <span class="mono-font text-[9px] text-slate-400">70</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('railStations', this.checked)" class="accent-violet-400"> 🚉 రైల్వే స్టేషన్లు</span>
+            <span class="mono-font text-[9px] text-violet-300">28</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('roadsNH', this.checked)" class="accent-red-500"> <span class="w-4 h-1.5 bg-red-600 border-y border-yellow-300 inline-block"></span> జాతీయ రహదారులు (NH)</span>
+            <span class="mono-font text-[9px] text-red-400">198</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('roadsSH', this.checked)" class="accent-orange-400"> <span class="w-4 h-1 bg-orange-400 inline-block"></span> రాష్ట్ర రహదారులు (SH)</span>
+            <span class="mono-font text-[9px] text-orange-300">440</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" onchange="toggleLayer('roadsMDR', this.checked)" class="accent-amber-200"> <span class="w-4 h-0.5 bg-amber-200/80 inline-block"></span> జిల్లా రోడ్లు (MDR)</span>
+            <span class="mono-font text-[9px] text-slate-400">1,106</span>
+          </label>
+        </div>
+
+        <!-- Hydrography & Landmarks -->
+        <div class="space-y-1 bg-slate-950/70 p-2 rounded-lg border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 mb-1">నదులు, కాలువలు & గుర్తులు</div>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('rivers', this.checked)" class="accent-sky-400"> <span class="w-4 h-1.5 bg-sky-400 inline-block rounded"></span> నదులు & కొల్లేరు</span>
+            <span class="mono-font text-[9px] text-sky-300">26</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('drains', this.checked)" class="accent-cyan-400"> <span class="w-4 h-1 bg-cyan-400 inline-block"></span> డ్రెయిన్లు (యనమదుర్రు)</span>
+            <span class="mono-font text-[9px] text-cyan-300">33</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('canals', this.checked)" class="accent-blue-400"> <span class="w-4 h-0.5 bg-blue-400 inline-block"></span> సాగునీటి కాలువలు</span>
+            <span class="mono-font text-[9px] text-blue-300">95</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('landmarks', this.checked)" class="accent-pink-400"> 🛕 ఆలయాలు & పర్యాటకం</span>
+            <span class="mono-font text-[9px] text-pink-300">12</span>
+          </label>
+          <label class="flex items-center justify-between gap-1.5 cursor-pointer py-0.5">
+            <span class="flex items-center gap-1.5"><input type="checkbox" checked onchange="toggleLayer('neighbors', this.checked)" class="accent-slate-400"> 🧭 సరిహద్దు జిల్లాలు</span>
+            <span class="mono-font text-[9px] text-slate-400">6</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Official Source Map Reference Table -->
+      <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-2 text-[10px]">
+        <div class="font-bold text-amber-300 mb-1.5 text-center">అధికారిక పట్టిక (Source Map)</div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-1">డివిజన్</th>
+              <th class="py-1 text-right">మం</th>
+              <th class="py-1 text-right">గ్రామాలు</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80 text-slate-200">
+            <tr><td class="py-1 text-sky-300 font-semibold">1. భీమవరం</td><td class="py-1 text-right mono-font">7</td><td class="py-1 text-right mono-font">117</td></tr>
+            <tr><td class="py-1 text-emerald-300 font-semibold">2. నరసాపురం</td><td class="py-1 text-right mono-font">8</td><td class="py-1 text-right mono-font">111</td></tr>
+            <tr><td class="py-1 text-amber-300 font-semibold">3. తాడేపల్లిగూడెం</td><td class="py-1 text-right mono-font">5</td><td class="py-1 text-right mono-font">90</td></tr>
+            <tr class="font-extrabold text-white border-t border-slate-600"><td class="py-1">మొత్తం (HQ: భీమవరం)</td><td class="py-1 text-right mono-font">20</td><td class="py-1 text-right mono-font">318</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+
+    <!-- CENTER: FULL INTERACTIVE LEAFLET GIS CANVAS (6 / 7 cols) -->
+    <main class="lg:col-span-6 xl:col-span-7 relative flex flex-col h-full min-h-0">
+      <!-- Floating Compass Rose (matching Official Source Map) -->
+      <div class="pointer-events-none absolute top-3 right-3 z-[450] bg-slate-900/85 backdrop-blur border border-slate-700/80 rounded-full w-12 h-12 flex flex-col items-center justify-center shadow-lg">
+        <span class="text-[10px] font-black text-cyan-400 leading-none">N</span>
+        <svg viewBox="0 0 24 24" class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polygon points="12,2 15,12 12,10 9,12" fill="#38bdf8" stroke="none"/>
+          <polygon points="12,22 15,12 12,14 9,12" fill="#475569" stroke="none"/>
+          <circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Floating Measure Banner -->
+      <div id="measureBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[460] bg-slate-900/95 border border-cyan-400 text-cyan-200 px-3 py-1.5 rounded-full shadow-xl flex items-center gap-3 text-xs">
+        <span>📏 మ్యాప్‌పై క్లిక్ చేసి దూరం కొలవండి: <strong id="measureResult" class="mono-font text-amber-300">0.00 km</strong></span>
+        <button onclick="clearMeasure()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold">క్లియర్</button>
+        <button onclick="toggleMeasureTool()" class="text-rose-400 hover:text-rose-300 font-bold">✕</button>
+      </div>
+
+      <!-- Leaflet Map Container -->
+      <div id="detailedGisMap" class="carto-canvas-mode flex-1"></div>
+
+      <!-- Bottom Status & Telemetry Bar -->
+      <div class="bg-slate-900 border-t border-slate-800 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="liveCoords" class="mono-font text-cyan-300 font-semibold">16.5449° N, 81.5212° E</span>
+          <span class="text-slate-600">|</span>
+          <span id="liveZoom" class="mono-font text-amber-300">Zoom: 10</span>
+          <span class="text-slate-600">|</span>
+          <span id="liveHoverMandal" class="text-emerald-300 font-semibold">మండలం: పశ్చిమ గోదావరి</span>
+        </div>
+        <div class="text-[10px] text-slate-400">
+          NH-165 (కైకలూరు–దిగమర్రు) • NH-216 (కృత్తివెన్ను–రాజోలు) • NH-216A (విజయవాడ–రావులపాలెం)
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT DRAWER: Mandal Drill-Down Inspector & Complete Village Directory (3 cols) -->
+    <aside id="rightInspectorDrawer" class="lg:col-span-3 bg-slate-900 border-l border-slate-800 flex flex-col h-full min-h-0 overflow-y-auto p-3.5 space-y-3 text-xs">
+      <!-- Selected Mandal Header -->
+      <div class="border-b border-slate-800 pb-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="inspMandalNum" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">మండలం 1 / 20</span>
+          <span id="inspDivBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-amber-300 border border-slate-700">భీమవరం డివిజన్</span>
+        </div>
+        <h2 id="inspNameTe" class="text-base font-extrabold text-white mt-1.5 telugu-font">భీమవరం మండలం</h2>
+        <p id="inspNameEn" class="text-[11px] text-slate-400">Bhimavaram Mandal • Municipality (District HQ)</p>
+      </div>
+
+      <!-- 3 Key Metrics -->
+      <div class="grid grid-cols-3 gap-1.5 text-center">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2">
+          <div class="text-[9px] text-slate-400">విస్తీర్ణం (GIS)</div>
+          <div id="inspArea" class="text-xs font-extrabold text-cyan-300 mono-font mt-0.5">186.4 km²</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2">
+          <div class="text-[9px] text-slate-400">అధికారిక గ్రామాలు</div>
+          <div id="inspOfficialV" class="text-xs font-extrabold text-emerald-300 mono-font mt-0.5">14</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2">
+          <div class="text-[9px] text-slate-400">మ్యాప్ ఆవాసాలు</div>
+          <div id="inspMappedV" class="text-xs font-extrabold text-amber-300 mono-font mt-0.5">45</div>
+        </div>
+      </div>
+
+      <!-- Infrastructure Summary -->
+      <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 space-y-1.5 text-[11px]">
+        <div><span class="text-slate-400 text-[10px] block">🛣️ ప్రధాన రహదారులు:</span><span id="inspHighways" class="text-amber-300 font-medium">-</span></div>
+        <div><span class="text-slate-400 text-[10px] block">🌊 నదులు / కాలువలు / డ్రెయిన్లు:</span><span id="inspWater" class="text-sky-300 font-medium">-</span></div>
+        <div><span class="text-slate-400 text-[10px] block">🚉 రైల్వే స్టేషన్లు (ఈ మండలంలో):</span><span id="inspStations" class="text-violet-300 font-medium">-</span></div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 text-[11px]">
+        <span class="text-slate-400 text-[10px] font-bold block mb-1">⭐ మండల ప్రత్యేకతలు:</span>
+        <p id="inspHighlights" class="text-slate-200 telugu-font leading-relaxed">-</p>
+      </div>
+
+      <!-- Clickable Village / Settlement Directory for Selected Mandal -->
+      <div class="flex-1 flex flex-col min-h-[180px] bg-slate-950/70 border border-slate-800 rounded-lg overflow-hidden">
+        <div class="px-2.5 py-2 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+          <span class="text-[11px] font-bold text-emerald-300">📍 మండలంలోని గ్రామాలు & పట్టణాలు</span>
+          <span id="inspVillageListCount" class="mono-font text-[10px] text-slate-400">0</span>
+        </div>
+        <div class="p-1.5 border-b border-slate-800">
+          <input id="mandalVillageFilter" type="text" placeholder="ఈ మండలంలో గ్రామం ఫిల్టర్ చేయండి..." oninput="filterMandalVillages()"
+            class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+        </div>
+        <div id="inspVillageList" class="overflow-y-auto max-h-56 divide-y divide-slate-800/60 p-1"></div>
+      </div>
+
+      <!-- Quick 20-Mandal Switcher -->
+      <div class="border-t border-slate-800 pt-2.5">
+        <div class="text-[10px] font-bold text-slate-400 mb-1.5">⚡ 20 మండలాల త్వరిత ఎంపిక:</div>
+        <div id="quick20Mandals" class="flex flex-wrap gap-1"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Official Source Map Lightbox Modal -->
+  <div id="sourceMapModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-white text-sm sm:text-base">🗺️ పశ్చిమ గోదావరి జిల్లా అధికారిక సోర్స్ పటం (Official Source Map)</h3>
+          <p class="text-[11px] text-slate-400">మూలం: westgodavari.ap.gov.in • 3 రెవెన్యూ డివిజన్లు • 20 మండలాలు • 318 రెవెన్యూ గ్రామాలు</p>
+        </div>
+        <button onclick="closeSourceMapModal()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-800 font-bold text-lg">✕</button>
+      </div>
+      <div class="flex-1 overflow-auto bg-slate-950 p-3 flex items-start justify-center">
+        <img src="assets/west_godavari_official_map.jpg" alt="West Godavari Official District Map" class="max-w-full h-auto rounded-lg shadow-xl border border-slate-800">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Distinct cartographic palette per mandal (inspired by the official West Godavari District source map!)
+    const MANDAL_PALETTE = {
+      1: '#f59e0b',  // Bhimavaram - Amber/Gold
+      2: '#ec4899',  // Akiveedu - Rose/Pink
+      3: '#0ea5e9',  // Kalla - Sky Blue
+      4: '#22c55e',  // Undi - Emerald Green
+      5: '#fb923c',  // Palacoderu - Peach/Orange
+      6: '#e879f9',  // Veeravasaram - Fuchsia/Lavender
+      7: '#f97316',  // Ganapavaram - Orange
+      8: '#fb7185',  // Narsapuram - Coral
+      9: '#2dd4bf',  // Mogalthur - Teal
+      10: '#3b82f6', // Palakol - Royal Blue
+      11: '#f472b6', // Poduru - Pink
+      12: '#10b981', // Elamanchili - Green
+      13: '#14b8a6', // Achanta - Deep Teal
+      14: '#a3e635', // Penugonda - Lime
+      15: '#facc15', // Penumantra - Yellow
+      16: '#eab308', // Tadepalligudem - Warm Yellow
+      17: '#818cf8', // Pentapadu - Indigo/Violet
+      18: '#c084fc', // Tanuku - Purple
+      19: '#84cc16', // Attili - Olive/Lime
+      20: '#fbbf24'  // Iragavaram - Goldenrod
+    };
+
+    const DIVISION_COLORS = {
+      Bhimavaram: '#38bdf8',
+      Narsapuram: '#10b981',
+      Tadepalligudem: '#f59e0b'
+    };
+
+    let map;
+    let baseLayers = {};
+    let currentBasemap = 'carto';
+    let officialOverlay;
+    let activeDivFilter = 'all';
+    let selectedMandalId = 1;
+    let locatorMarker = null;
+
+    // Layer Groups
+    const LG = {
+      district: L.layerGroup(),
+      divisions: L.layerGroup(),
+      mandals: L.layerGroup(),
+      mandalLabels: L.layerGroup(),
+      hqs: L.layerGroup(),
+      towns: L.layerGroup(),
+      villages: L.layerGroup(),
+      villageLabels: L.layerGroup(),
+      hamlets: L.layerGroup(),
+      railTracks: L.layerGroup(),
+      railStations: L.layerGroup(),
+      roadsNH: L.layerGroup(),
+      roadsSH: L.layerGroup(),
+      roadsMDR: L.layerGroup(),
+      rivers: L.layerGroup(),
+      drains: L.layerGroup(),
+      canals: L.layerGroup(),
+      landmarks: L.layerGroup(),
+      neighbors: L.layerGroup()
+    };
+
+    const mandalPolyMap = {};
+    let villagesVisible = true;
+
+    // Measurement Tool State
+    let measureActive = false;
+    let measurePts = [];
+    let measureLine = null;
+    let measureMarkers = [];
+
+    function initGISMap() {
+      map = L.map('detailedGisMap', {
+        center: [16.595, 81.575],
+        zoom: 10,
+        minZoom: 9,
+        maxZoom: 17,
+        preferCanvas: true
+      });
+
+      // Custom z-index panes for crisp cartographic layering
+      const panes = [
+        ['officialPane', 210],
+        ['mandalPane', 310],
+        ['waterPolyPane', 330],
+        ['divisionPane', 350],
+        ['districtPane', 370],
+        ['waterLinePane', 400],
+        ['roadMdrPane', 420],
+        ['roadShPane', 430],
+        ['roadNhPane', 445],
+        ['railPane', 460],
+        ['settlementPane', 490],
+        ['stationPane', 520],
+        ['hqPane', 550],
+        ['labelPane', 580]
+      ];
+      panes.forEach(([name, z]) => {
+        map.createPane(name);
+        map.getPane(name).style.zIndex = z;
+      });
+
+      // Basemaps
+      baseLayers.streets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 19, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], attribution: '&copy; Google Maps'
+      });
+      baseLayers.satellite = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        maxZoom: 19, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], attribution: '&copy; Google Satellite'
+      });
+      baseLayers.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+      });
+
+      // Scale control
+      L.control.scale({ position: 'bottomleft', imperial: false, maxWidth: 160 }).addTo(map);
+
+      // Calibrated Official Source Map Overlay
+      const mapBounds = WEST_GODAVARI_DISTRICT_PROFILE.meta.officialMapImageBounds;
+      officialOverlay = L.imageOverlay('assets/west_godavari_official_map.jpg', mapBounds, {
+        opacity: 0,
+        interactive: false,
+        pane: 'officialPane',
+        className: 'blend-multiply'
+      }).addTo(map);
+
+      buildAllVectorLayers();
+
+      // Add default visible layers
+      ['district', 'divisions', 'mandals', 'mandalLabels', 'hqs', 'towns', 'villages', 'railTracks', 'railStations', 'roadsNH', 'roadsSH', 'rivers', 'drains', 'canals', 'landmarks', 'neighbors'].forEach(k => {
+        LG[k].addTo(map);
+      });
+
+      // Fit to exact district boundary
+      const distBounds = L.polygon(WG_DETAILED_GIS.districtBoundary).getBounds();
+      map.fitBounds(distBounds, { padding: [24, 24] });
+
+      // Update zoom-dependent village labels
+      map.on('zoomend', () => {
+        const z = map.getZoom();
+        document.getElementById('liveZoom').textContent = `Zoom: ${z}`;
+        updateVillageLabelsVisibility();
+      });
+
+      // Live mouse coordinates
+      map.on('mousemove', e => {
+        document.getElementById('liveCoords').textContent = `${e.latlng.lat.toFixed(5)}° N, ${e.latlng.lng.toFixed(5)}° E`;
+      });
+
+      // Measure click handler
+      map.on('click', e => {
+        if (!measureActive) return;
+        measurePts.push(e.latlng);
+        const m = L.circleMarker(e.latlng, { radius: 4, color: '#f59e0b', fillColor: '#fff', fillOpacity: 1, weight: 2, pane: 'labelPane' }).addTo(map);
+        measureMarkers.push(m);
+        if (measureLine) map.removeLayer(measureLine);
+        if (measurePts.length >= 2) {
+          measureLine = L.polyline(measurePts, { color: '#f59e0b', weight: 2.5, dashArray: '6, 4', pane: 'labelPane' }).addTo(map);
+          let totalM = 0;
+          for (let i = 1; i < measurePts.length; i++) totalM += measurePts[i - 1].distanceTo(measurePts[i]);
+          document.getElementById('measureResult').textContent = `${(totalM / 1000).toFixed(2)} km`;
+        }
+      });
+
+      selectMandal(1, false);
+      renderQuick20Mandals();
+      initGlobalSearch();
+    }
+
+    function buildAllVectorLayers() {
+      const G = WG_DETAILED_GIS;
+
+      // 1. Exact District Outer Boundary (Double-cased)
+      L.polygon(G.districtBoundary, {
+        color: '#0f172a', weight: 6, opacity: 0.9, fill: false, interactive: false, pane: 'districtPane'
+      }).addTo(LG.district);
+      L.polygon(G.districtBoundary, {
+        color: '#ffffff', weight: 2.6, opacity: 0.95, fill: false, interactive: false, pane: 'districtPane'
+      }).addTo(LG.district);
+
+      // 2. Exact 3 Revenue Division Boundaries
+      Object.entries(G.divisionBoundaries).forEach(([divName, coords]) => {
+        if (!coords || coords.length < 3) return;
+        L.polygon(coords, {
+          color: DIVISION_COLORS[divName] || '#38bdf8',
+          weight: 3.2,
+          dashArray: '10, 6',
+          opacity: 0.92,
+          fill: false,
+          interactive: false,
+          pane: 'divisionPane'
+        }).addTo(LG.divisions);
+      });
+
+      // 3. Exact 20 Mandal Polygons & Labels
+      WEST_GODAVARI_20_MANDALS.forEach(m => {
+        const fillCol = MANDAL_PALETTE[m.id] || '#38bdf8';
+        const poly = L.polygon(m.polygon, {
+          color: '#1e293b',
+          weight: 1.6,
+          opacity: 0.9,
+          fillColor: fillCol,
+          fillOpacity: 0.34,
+          pane: 'mandalPane'
+        });
+
+        poly.on('mouseover', () => {
+          document.getElementById('liveHoverMandal').textContent = `మండలం: ${m.nameTe} (${m.nameEn}) • ${m.divisionTe}`;
+          if (m.id !== selectedMandalId) poly.setStyle({ fillOpacity: 0.52, weight: 2.4 });
+        });
+        poly.on('mouseout', () => {
+          if (m.id !== selectedMandalId) poly.setStyle({ fillOpacity: getMandalOpacity(m), weight: 1.6 });
+        });
+        poly.on('click', (e) => {
+          if (measureActive) return;
+          L.DomEvent.stopPropagation(e);
+          selectMandal(m.id, true);
+        });
+
+        poly.bindTooltip(`
+          <div class="text-xs">
+            <div class="font-bold text-amber-300">${m.nameTe} (${m.nameEn})</div>
+            <div class="text-[10px] text-slate-300">${m.divisionTe} • ${m.villages} అధికారిక గ్రామాలు • ${m.areaSqKmExact || m.areaSqKmEst} km²</div>
+          </div>
+        `, { sticky: true });
+
+        poly.addTo(LG.mandals);
+        mandalPolyMap[m.id] = poly;
+
+        // Mandal Label Pill at geometric centroid
+        const lblPos = m.geomCentroid || m.center;
+        const lblIcon = L.divIcon({
+          className: '',
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+          html: `<div id="mlbl-${m.id}" class="wg-mandal-lbl ${m.id === 1 ? 'hq' : ''}"><span class="m-pill">${m.nameTe}</span></div>`
+        });
+        const lblMarker = L.marker(lblPos, { icon: lblIcon, pane: 'labelPane' });
+        lblMarker.on('click', () => selectMandal(m.id, true));
+        lblMarker.addTo(LG.mandalLabels);
+      });
+
+      // 4. Headquarters Markers (Official Map Legend Symbology: District HQ ☸️, Division HQ ▲, Mandal HQ ●)
+      // Mandal HQs (20 black/cyan circles)
+      WEST_GODAVARI_20_MANDALS.forEach(m => {
+        L.circleMarker(m.center, {
+          radius: 4.2, color: '#ffffff', weight: 1.5, fillColor: '#0f172a', fillOpacity: 0.95, pane: 'hqPane'
+        }).bindPopup(`<div class="text-xs"><div class="font-bold text-cyan-300">● ${m.nameTe} మండల కేంద్రం</div><div class="text-[10px] text-slate-300">${m.nameEn} Mandal HQ • ${m.ulb}</div></div>`).addTo(LG.hqs);
+      });
+      // 3 Division HQs (Blue Triangles)
+      G.headquarters.divisions.forEach(d => {
+        const tri = L.divIcon({
+          className: '', iconSize: [16, 16], iconAnchor: [8, 10],
+          html: `<div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid #2563eb;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.9));"></div>`
+        });
+        L.marker([d.lat, d.lng], { icon: tri, pane: 'hqPane' })
+          .bindPopup(`<div class="text-xs"><div class="font-bold text-blue-300">▲ ${d.nameTe}</div><div class="text-[10px] text-slate-300">${d.nameEn} • ${d.mandals} Mandals • ${d.villages} Villages</div></div>`)
+          .addTo(LG.hqs);
+      });
+      // District HQ (Bhimavaram Star/Wheel)
+      const dhq = G.headquarters.district;
+      const dhqIcon = L.divIcon({
+        className: '', iconSize: [22, 22], iconAnchor: [11, 11],
+        html: `<div class="w-5 h-5 rounded-full bg-blue-700 border-2 border-amber-300 flex items-center justify-center text-[10px] text-white shadow-lg">★</div>`
+      });
+      L.marker([dhq.lat, dhq.lng], { icon: dhqIcon, pane: 'hqPane' })
+        .bindPopup(`<div class="text-xs"><div class="font-bold text-amber-300">★ ${dhq.nameTe}</div><div class="text-[10px] text-slate-300">West Godavari District Headquarters • 3 Divisions • 20 Mandals • 318 Villages</div></div>`)
+        .addTo(LG.hqs);
+
+      // 5. Waterways (Kolleru Lake polygon, Rivers, Drains, Canals)
+      (G.waterways.waterPolys || []).forEach(wp => {
+        L.polygon(wp.coords, {
+          color: '#38bdf8', weight: 1.5, fillColor: '#0284c7', fillOpacity: 0.42, pane: 'waterPolyPane'
+        }).bindTooltip(`🌊 ${wp.name}`, { sticky: true }).addTo(LG.rivers);
+      });
+      (G.waterways.rivers || []).forEach(r => {
+        L.polyline(r.coords, {
+          color: '#38bdf8', weight: /godavari|vasishta/i.test(r.name) ? 5 : 3.2, opacity: 0.9, pane: 'waterLinePane'
+        }).bindTooltip(`🌊 ${r.name}`, { sticky: true }).addTo(LG.rivers);
+      });
+      // Also include Vasishta Godavari & Coastal Belt reference polylines for full continuity
+      WEST_GODAVARI_INFRASTRUCTURE.waterways.forEach(w => {
+        const target = w.id === 'yenamadurru_drain' ? LG.drains : LG.rivers;
+        L.polyline(w.coords, {
+          color: w.color, weight: w.weight || 3.5, dashArray: w.dashArray || null, opacity: 0.8, pane: 'waterLinePane'
+        }).bindTooltip(`🌊 ${w.nameTe}`, { sticky: true }).addTo(target);
+      });
+      (G.waterways.drains || []).forEach(d => {
+        L.polyline(d.coords, {
+          color: '#06b6d4', weight: 2.4, opacity: 0.85, pane: 'waterLinePane'
+        }).bindTooltip(`💧 ${d.name}`, { sticky: true }).addTo(LG.drains);
+      });
+      (G.waterways.canals || []).forEach(c => {
+        L.polyline(c.coords, {
+          color: '#60a5fa', weight: 1.7, opacity: 0.78, pane: 'waterLinePane'
+        }).bindTooltip(`〰️ ${c.name}`, { sticky: true }).addTo(LG.canals);
+      });
+
+      // 6. Roads (NH double-cased, SH, MDR)
+      (G.roads.mdr || []).forEach(r => {
+        L.polyline(r.coords, { color: '#fde68a', weight: 1.1, opacity: 0.65, pane: 'roadMdrPane' })
+          .bindTooltip(`🛣️ ${r.name}`, { sticky: true }).addTo(LG.roadsMDR);
+      });
+      (G.roads.sh || []).forEach(r => {
+        L.polyline(r.coords, { color: '#fb923c', weight: 2.0, opacity: 0.85, pane: 'roadShPane' })
+          .bindTooltip(`🛣️ ${r.name}`, { sticky: true }).addTo(LG.roadsSH);
+      });
+      (G.roads.nh || []).forEach(r => {
+        L.polyline(r.coords, { color: '#7f1d1d', weight: 4.8, opacity: 0.9, pane: 'roadNhPane' }).addTo(LG.roadsNH);
+        L.polyline(r.coords, { color: '#ef4444', weight: 2.6, opacity: 0.95, pane: 'roadNhPane' })
+          .bindTooltip(`🛣️ ${r.ref ? r.ref + ' – ' : ''}${r.name}`, { sticky: true }).addTo(LG.roadsNH);
+      });
+      // Highway Shields (matching source map)
+      [
+        { label: 'NH-165', lat: 16.565, lng: 81.435 },
+        { label: 'NH-165', lat: 16.528, lng: 81.665 },
+        { label: 'NH-216', lat: 16.418, lng: 81.555 },
+        { label: 'NH-216', lat: 16.458, lng: 81.745 },
+        { label: 'NH-216A', lat: 16.812, lng: 81.535 },
+        { label: 'NH-216A', lat: 16.748, lng: 81.715 }
+      ].forEach(sh => {
+        L.marker([sh.lat, sh.lng], {
+          icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="nh-shield">${sh.label}</div>` }),
+          interactive: false, pane: 'labelPane'
+        }).addTo(LG.roadsNH);
+      });
+
+      // 7. Railways (Classic Hatched Broad-Gauge Track + 28 Stations)
+      (G.railways.tracks || []).forEach(coords => {
+        L.polyline(coords, { color: '#0f172a', weight: 3.6, opacity: 0.9, pane: 'railPane' }).addTo(LG.railTracks);
+        L.polyline(coords, { color: '#f8fafc', weight: 1.8, dashArray: '6, 6', opacity: 0.95, pane: 'railPane' }).addTo(LG.railTracks);
+      });
+      (G.railways.stations || []).forEach(st => {
+        const icon = L.divIcon({
+          className: '', iconSize: [14, 14], iconAnchor: [7, 7],
+          html: `<div class="w-3.5 h-3.5 rounded bg-violet-600 border border-white flex items-center justify-center text-[8px] text-white shadow">🚆</div>`
+        });
+        L.marker([st.lat, st.lng], { icon, pane: 'stationPane' })
+          .bindPopup(`
+            <div class="text-xs">
+              <div class="font-bold text-violet-300">🚉 ${st.name}${st.ref ? ' (' + st.ref + ')' : ''}</div>
+              ${st.nameTe ? `<div class="text-slate-200 telugu-font">${st.nameTe}</div>` : ''}
+              <div class="text-[10px] text-slate-400 mt-0.5">మండలం: ${st.mandalTe} (${st.mandalEn}) • SCR ${st.type}</div>
+            </div>
+          `)
+          .bindTooltip(`🚉 ${st.name}`, { direction: 'top', offset: [0, -6] })
+          .addTo(LG.railStations);
+      });
+
+      // 8. All 711 Settlements (Towns, Villages, Hamlets)
+      let cTown = 0, cVil = 0, cHam = 0;
+      G.villages.forEach(v => {
+        const popupHtml = `
+          <div class="text-xs">
+            <div class="font-bold text-emerald-300">${v.nameTe ? v.nameTe + ' — ' : ''}${v.name}</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">మండలం: <strong>${v.mandalTe}</strong> (${v.mandalEn})</div>
+            <div class="text-[10px] text-slate-400">డివిజన్: ${v.division} • రకం: ${v.place.toUpperCase()}</div>
+            <div class="text-[10px] mono-font text-cyan-400 mt-0.5">${v.lat.toFixed(5)}°N, ${v.lng.toFixed(5)}°E</div>
+          </div>
+        `;
+
+        if (v.place === 'town' || v.place === 'city') {
+          cTown++;
+          L.circleMarker([v.lat, v.lng], {
+            radius: 4.5, color: '#0f172a', weight: 1.5, fillColor: '#fde047', fillOpacity: 0.95, pane: 'settlementPane'
+          }).bindPopup(popupHtml).addTo(LG.towns);
+          L.marker([v.lat, v.lng], {
+            icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="wg-village-lbl town-lbl">${v.nameTe || v.name}</div>` }),
+            pane: 'settlementPane'
+          }).bindPopup(popupHtml).addTo(LG.towns);
+        } else if (v.place === 'village') {
+          cVil++;
+          L.circleMarker([v.lat, v.lng], {
+            radius: 2.6, color: '#064e3b', weight: 1, fillColor: '#34d399', fillOpacity: 0.9, pane: 'settlementPane'
+          }).bindPopup(popupHtml).bindTooltip(`${v.nameTe ? v.nameTe + ' (' + v.name + ')' : v.name} • ${v.mandalTe}`).addTo(LG.villages);
+
+          // Micro-label shown when zoomed in (zoom >= 12) or forced
+          L.marker([v.lat, v.lng], {
+            icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="wg-village-lbl">${v.name}</div>` }),
+            interactive: false, pane: 'settlementPane'
+          }).addTo(LG.villageLabels);
+        } else {
+          cHam++;
+          L.circleMarker([v.lat, v.lng], {
+            radius: 2, color: '#115e59', weight: 0.8, fillColor: '#5eead4', fillOpacity: 0.8, pane: 'settlementPane'
+          }).bindPopup(popupHtml).bindTooltip(`${v.name} (${v.place}) • ${v.mandalTe}`).addTo(LG.hamlets);
+        }
+      });
+      document.getElementById('cntTowns').textContent = cTown;
+      document.getElementById('cntVillages').textContent = cVil;
+      document.getElementById('cntHamlets').textContent = cHam;
+
+      // 9. Heritage & Tourism Landmarks
+      WEST_GODAVARI_INFRASTRUCTURE.landmarks.forEach(lm => {
+        const icon = L.divIcon({
+          className: '', iconSize: [22, 22], iconAnchor: [11, 11],
+          html: `<div class="w-5 h-5 rounded-full bg-slate-900/95 border border-amber-400 flex items-center justify-center text-[11px] shadow-md">${lm.icon}</div>`
+        });
+        L.marker([lm.lat, lm.lng], { icon, pane: 'hqPane' })
+          .bindPopup(`<div class="text-xs"><div class="font-bold text-amber-300">${lm.icon} ${lm.nameTe}</div><div class="text-[11px] text-slate-300">${lm.nameEn}</div><div class="text-[10px] text-cyan-400 mt-0.5">${lm.mandal} • ${lm.cat}</div></div>`)
+          .addTo(LG.landmarks);
+      });
+
+      // 10. Neighboring Districts & Bay of Bengal Labels (matching Source Map)
+      G.neighborLabels.forEach(nb => {
+        const icon = L.divIcon({
+          className: '', iconSize: [0, 0],
+          html: `<div class="wg-neighbor-lbl" style="transform:translate(-50%,-50%) rotate(${nb.angle}deg);">${nb.nameEn}</div>`
+        });
+        L.marker([nb.lat, nb.lng], { icon, interactive: false, pane: 'labelPane' }).addTo(LG.neighbors);
+      });
+    }
+
+    function getMandalOpacity(m) {
+      if (activeDivFilter !== 'all' && m.division !== activeDivFilter) return 0.05;
+      if (currentBasemap === 'carto') return 0.36;
+      return 0.22;
+    }
+
+    function updateVillageLabelsVisibility() {
+      const force = document.getElementById('chkForceVillageLabels').checked;
+      const show = villagesVisible && (force || map.getZoom() >= 12);
+      if (show && !map.hasLayer(LG.villageLabels)) LG.villageLabels.addTo(map);
+      if (!show && map.hasLayer(LG.villageLabels)) map.removeLayer(LG.villageLabels);
+    }
+
+    function toggleLayer(key, show) {
+      if (key === 'villages') {
+        villagesVisible = show;
+        updateVillageLabelsVisibility();
+      }
+      if (!LG[key]) return;
+      if (show) LG[key].addTo(map);
+      else map.removeLayer(LG[key]);
+    }
+
+    function setBasemap(mode) {
+      currentBasemap = mode;
+      ['carto', 'streets', 'satellite', 'osm'].forEach(k => {
+        const btn = document.getElementById('bm_' + k);
+        if (btn) btn.className = k === mode
+          ? 'px-2 py-1.5 rounded-lg font-bold bg-cyan-600 text-white border border-cyan-400/50 text-[11px] transition'
+          : 'px-2 py-1.5 rounded-lg font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:bg-slate-800 text-[11px] transition';
+      });
+      Object.values(baseLayers).forEach(l => { if (map.hasLayer(l)) map.removeLayer(l); });
+      const mapEl = document.getElementById('detailedGisMap');
+      if (mode === 'carto') {
+        mapEl.classList.add('carto-canvas-mode');
+      } else {
+        mapEl.classList.remove('carto-canvas-mode');
+        baseLayers[mode].addTo(map);
+      }
+      refreshMandalStyles();
+    }
+
+    function setOfficialOverlay(val) {
+      document.getElementById('overlayPctLbl').textContent = `${val}%`;
+      if (officialOverlay) officialOverlay.setOpacity(parseFloat(val) / 100);
+    }
+
+    function setDivisionFilter(div) {
+      activeDivFilter = div;
+      ['all', 'Bhimavaram', 'Narsapuram', 'Tadepalligudem'].forEach(d => {
+        const b = document.getElementById('df_' + d);
+        if (b) b.className = d === div
+          ? 'px-2 py-1 rounded-md font-bold bg-cyan-600 text-white text-[10.5px]'
+          : 'px-2 py-1 rounded-md bg-slate-950 text-slate-300 border border-slate-800 hover:bg-slate-800 text-[10.5px]';
+      });
+      refreshMandalStyles();
+      const filtered = WEST_GODAVARI_20_MANDALS.filter(m => div === 'all' || m.division === div);
+      if (filtered.length) {
+        const grp = L.featureGroup(filtered.map(m => mandalPolyMap[m.id]).filter(Boolean));
+        map.fitBounds(grp.getBounds(), { padding: [28, 28] });
+      }
+      renderQuick20Mandals();
+    }
+
+    function refreshMandalStyles() {
+      WEST_GODAVARI_20_MANDALS.forEach(m => {
+        const poly = mandalPolyMap[m.id];
+        if (!poly) return;
+        const vis = activeDivFilter === 'all' || m.division === activeDivFilter;
+        const fillCol = MANDAL_PALETTE[m.id] || '#38bdf8';
+        if (m.id === selectedMandalId) {
+          poly.setStyle({ color: '#ffffff', weight: 3.2, opacity: 1, fillColor: fillCol, fillOpacity: 0.52 });
+          poly.bringToFront();
+        } else {
+          poly.setStyle({ color: '#1e293b', weight: 1.5, opacity: vis ? 0.9 : 0.2, fillColor: fillCol, fillOpacity: getMandalOpacity(m) });
+        }
+      });
+    }
+
+    function selectMandal(id, fly = true) {
+      selectedMandalId = id;
+      const m = WEST_GODAVARI_20_MANDALS.find(x => x.id === id);
+      if (!m) return;
+
+      refreshMandalStyles();
+      document.querySelectorAll('.wg-mandal-lbl').forEach(el => el.classList.remove('active'));
+      const activeLbl = document.getElementById('mlbl-' + id);
+      if (activeLbl) activeLbl.classList.add('active');
+
+      const mandalVillages = WG_DETAILED_GIS.villages.filter(v => v.mandalId === id);
+      const mandalStations = WG_DETAILED_GIS.railways.stations.filter(s => s.mandalId === id);
+
+      document.getElementById('inspMandalNum').textContent = `మండలం ${m.id} / 20`;
+      document.getElementById('inspDivBadge').textContent = m.divisionTe;
+      document.getElementById('inspNameTe').textContent = `${m.nameTe} మండలం`;
+      document.getElementById('inspNameEn').textContent = `${m.nameEn} Mandal • ${m.ulb}`;
+      document.getElementById('inspArea').textContent = `${m.areaSqKmExact || m.areaSqKmEst} km²`;
+      document.getElementById('inspOfficialV').textContent = m.villages;
+      document.getElementById('inspMappedV').textContent = mandalVillages.length;
+      document.getElementById('inspHighways').textContent = m.highways;
+      document.getElementById('inspWater').textContent = m.water;
+      document.getElementById('inspStations').textContent = mandalStations.length ? mandalStations.map(s => s.name).join(', ') : 'రైల్వే స్టేషన్ లేదు (సమీప స్టేషన్ అందుబాటులో)';
+      document.getElementById('inspHighlights').textContent = m.highlightsTe;
+      document.getElementById('mandalVillageFilter').value = '';
+
+      renderMandalVillagesList(mandalVillages);
+      renderQuick20Mandals();
+
+      if (fly && mandalPolyMap[id]) {
+        map.fitBounds(mandalPolyMap[id].getBounds(), { padding: [45, 45], maxZoom: 13 });
+      }
+    }
+
+    let currentMandalVillages = [];
+    function renderMandalVillagesList(list) {
+      currentMandalVillages = list;
+      const box = document.getElementById('inspVillageList');
+      document.getElementById('inspVillageListCount').textContent = `${list.length} స్థలాలు`;
+      const sorted = [...list].sort((a, b) => {
+        const rank = { city: 0, town: 1, village: 2, suburb: 3, hamlet: 4 };
+        return (rank[a.place] ?? 5) - (rank[b.place] ?? 5) || a.name.localeCompare(b.name);
+      });
+      box.innerHTML = sorted.map(v => `
+        <button onclick="flyToPoint(${v.lat}, ${v.lng}, '${(v.nameTe || v.name).replace(/'/g, "\\'")}', '${v.mandalTe}')"
+          class="w-full text-left px-2 py-1.5 hover:bg-slate-800/80 flex items-center justify-between gap-2 transition rounded">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-100 truncate text-[11px]">${v.nameTe ? v.nameTe + ' · ' : ''}${v.name}</div>
+            <div class="text-[9.5px] text-slate-400 mono-font">${v.lat.toFixed(4)}°N, ${v.lng.toFixed(4)}°E</div>
+          </div>
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${v.place === 'town' ? 'bg-yellow-500/20 text-yellow-300' : v.place === 'village' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${v.place}</span>
+        </button>
+      `).join('');
+    }
+
+    function filterMandalVillages() {
+      const q = document.getElementById('mandalVillageFilter').value.trim().toLowerCase();
+      const filtered = currentMandalVillages.filter(v =>
+        v.name.toLowerCase().includes(q) || (v.nameTe && v.nameTe.includes(q))
+      );
+      const box = document.getElementById('inspVillageList');
+      document.getElementById('inspVillageListCount').textContent = `${filtered.length} / ${currentMandalVillages.length}`;
+      box.innerHTML = filtered.map(v => `
+        <button onclick="flyToPoint(${v.lat}, ${v.lng}, '${(v.nameTe || v.name).replace(/'/g, "\\'")}', '${v.mandalTe}')"
+          class="w-full text-left px-2 py-1.5 hover:bg-slate-800/80 flex items-center justify-between gap-2 transition rounded">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-100 truncate text-[11px]">${v.nameTe ? v.nameTe + ' · ' : ''}${v.name}</div>
+            <div class="text-[9.5px] text-slate-400 mono-font">${v.lat.toFixed(4)}°N, ${v.lng.toFixed(4)}°E</div>
+          </div>
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-emerald-500/20 text-emerald-300">${v.place}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderQuick20Mandals() {
+      const box = document.getElementById('quick20Mandals');
+      box.innerHTML = '';
+      WEST_GODAVARI_20_MANDALS.forEach(m => {
+        if (activeDivFilter !== 'all' && m.division !== activeDivFilter) return;
+        const btn = document.createElement('button');
+        const active = m.id === selectedMandalId;
+        btn.className = active
+          ? 'px-2 py-0.5 rounded text-[10.5px] font-bold bg-amber-500 text-slate-950 shadow'
+          : 'px-2 py-0.5 rounded text-[10.5px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700';
+        btn.textContent = m.nameTe;
+        btn.onclick = () => selectMandal(m.id, true);
+        box.appendChild(btn);
+      });
+    }
+
+    function flyToPoint(lat, lng, title, subtitle) {
+      map.flyTo([lat, lng], 14, { duration: 0.9 });
+      if (locatorMarker) map.removeLayer(locatorMarker);
+      locatorMarker = L.marker([lat, lng], {
+        icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="wg-pulse-ring"></div>' }),
+        pane: 'labelPane'
+      }).addTo(map);
+      L.popup({ offset: [0, -8] })
+        .setLatLng([lat, lng])
+        .setContent(`<div class="text-xs"><div class="font-bold text-amber-300">📍 ${title}</div><div class="text-[10px] text-slate-300">${subtitle}</div><div class="text-[10px] mono-font text-cyan-400 mt-0.5">${lat.toFixed(5)}°N, ${lng.toFixed(5)}°E</div></div>`)
+        .openOn(map);
+    }
+
+    // Global Search (Mandals + 711 Villages + 28 Stations + Landmarks)
+    function initGlobalSearch() {
+      const inp = document.getElementById('gisGlobalSearch');
+      const resBox = document.getElementById('gisSearchResults');
+      const clrBtn = document.getElementById('clearSearchBtn');
+
+      const searchIndex = [];
+      WEST_GODAVARI_20_MANDALS.forEach(m => searchIndex.push({
+        type: 'మండలం', badge: 'bg-cyan-500/20 text-cyan-300',
+        label: `${m.nameTe} (${m.nameEn})`, sub: `${m.divisionTe} • ${m.villages} గ్రామాలు`,
+        hay: `${m.nameEn} ${m.nameTe}`.toLowerCase(),
+        action: () => selectMandal(m.id, true)
+      }));
+      WG_DETAILED_GIS.villages.forEach(v => searchIndex.push({
+        type: v.place === 'town' ? 'పట్టణం' : 'గ్రామం', badge: 'bg-emerald-500/20 text-emerald-300',
+        label: v.nameTe ? `${v.nameTe} (${v.name})` : v.name, sub: `${v.mandalTe} మండలం (${v.mandalEn})`,
+        hay: `${v.name} ${v.nameTe} ${v.mandalEn}`.toLowerCase(),
+        action: () => { selectMandal(v.mandalId, false); flyToPoint(v.lat, v.lng, v.nameTe || v.name, `${v.mandalTe} మండలం`); }
+      }));
+      WG_DETAILED_GIS.railways.stations.forEach(s => searchIndex.push({
+        type: 'రైల్వే స్టేషన్', badge: 'bg-violet-500/20 text-violet-300',
+        label: `🚉 ${s.name}${s.ref ? ' (' + s.ref + ')' : ''}`, sub: `${s.mandalTe} మండలం`,
+        hay: `${s.name} ${s.nameTe} ${s.ref}`.toLowerCase(),
+        action: () => { selectMandal(s.mandalId, false); flyToPoint(s.lat, s.lng, s.name + ' Railway Station', `${s.mandalTe} మండలం`); }
+      }));
+
+      inp.addEventListener('input', () => {
+        const q = inp.value.trim().toLowerCase();
+        clrBtn.classList.toggle('hidden', !q);
+        if (q.length < 2) { resBox.classList.add('hidden'); return; }
+        const matches = searchIndex.filter(it => it.hay.includes(q)).slice(0, 18);
+        if (!matches.length) {
+          resBox.innerHTML = `<div class="p-3 text-xs text-slate-400 text-center">ఫలితాలు కనుగొనబడలేదు</div>`;
+        } else {
+          resBox.innerHTML = matches.map((it, idx) => `
+            <button data-idx="${idx}" class="w-full text-left px-3 py-2 hover:bg-slate-800 flex items-center justify-between gap-2 text-xs transition">
+              <div class="min-w-0">
+                <div class="font-bold text-white truncate">${it.label}</div>
+                <div class="text-[10px] text-slate-400 truncate">${it.sub}</div>
+              </div>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-bold whitespace-nowrap ${it.badge}">${it.type}</span>
+            </button>
+          `).join('');
+          resBox.querySelectorAll('button').forEach(b => {
+            b.onclick = () => {
+              matches[Number(b.dataset.idx)].action();
+              resBox.classList.add('hidden');
+            };
+          });
+        }
+        resBox.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        if (!inp.contains(e.target) && !resBox.contains(e.target)) resBox.classList.add('hidden');
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById('gisGlobalSearch').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('gisSearchResults').classList.add('hidden');
+    }
+
+    function toggleMeasureTool() {
+      measureActive = !measureActive;
+      document.getElementById('measureBanner').classList.toggle('hidden', !measureActive);
+      document.getElementById('measureBtn').className = measureActive
+        ? 'px-2.5 py-1.5 rounded-lg bg-cyan-600 text-white border border-cyan-400 font-bold transition'
+        : 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition';
+      document.getElementById('detailedGisMap').style.cursor = measureActive ? 'crosshair' : '';
+      if (!measureActive) clearMeasure();
+    }
+
+    function clearMeasure() {
+      measurePts = [];
+      if (measureLine) { map.removeLayer(measureLine); measureLine = null; }
+      measureMarkers.forEach(m => map.removeLayer(m));
+      measureMarkers = [];
+      document.getElementById('measureResult').textContent = '0.00 km';
+    }
+
+    function resetFullDistrict() {
+      setDivisionFilter('all');
+      if (locatorMarker) { map.removeLayer(locatorMarker); locatorMarker = null; }
+      map.fitBounds(L.polygon(WG_DETAILED_GIS.districtBoundary).getBounds(), { padding: [24, 24] });
+    }
+
+    function downloadCompleteGeoJSON() {
+      const a = document.createElement('a');
+      a.href = 'assets/west_godavari_complete_gis.geojson';
+      a.download = 'west_godavari_complete_detailed_gis.geojson';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function openSourceMapModal() { document.getElementById('sourceMapModal').classList.remove('hidden'); }
+    function closeSourceMapModal() { document.getElementById('sourceMapModal').classList.add('hidden'); }
+
+    document.addEventListener('DOMContentLoaded', initGISMap);
+  </script>
+</body>
+</html>
