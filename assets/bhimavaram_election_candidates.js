@@ -29,9 +29,9 @@ var BHIMAVARAM_PARTY_META = {
     lightBg: "#fee2e2",
     lightText: "#991b1b",
     badgeText: "#ffffff",
-    symbol: "🥃",
+    symbol: '<svg viewBox="0 0 24 24" class="inline-block shrink-0" style="width:1.1em;height:1.1em;vertical-align:-0.16em;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Glass"><ellipse cx="12" cy="5" rx="7" ry="2.2" fill="currentColor" fill-opacity="0.22"/><path d="M5 5l2.2 15.2c.2 1 2.2 1.8 4.8 1.8s4.6-.8 4.8-1.8L19 5"/><path d="M6.4 12.5c1.5.7 3.5 1 5.6 1s4.1-.3 5.6-1" stroke-width="1.4" opacity="0.9"/><path d="M9.5 8.5l.7 9.5" stroke-width="1.3" opacity="0.75"/></svg>',
     symbolName: "గాజు గ్లాస్ (Glass Tumbler)",
-    logoSvg: '<svg viewBox="0 0 24 24" class="w-4 h-4 inline-block shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14l-2 18H7L5 3z"/><path d="M6.2 10h11.6"/><path d="M12 6.5l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3L12 6.5z" fill="currentColor" stroke="none"/></svg>'
+    logoSvg: '<svg viewBox="0 0 24 24" class="inline-block shrink-0" style="width:1.1em;height:1.1em;vertical-align:-0.16em;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Glass"><ellipse cx="12" cy="5" rx="7" ry="2.2" fill="currentColor" fill-opacity="0.22"/><path d="M5 5l2.2 15.2c.2 1 2.2 1.8 4.8 1.8s4.6-.8 4.8-1.8L19 5"/><path d="M6.4 12.5c1.5.7 3.5 1 5.6 1s4.1-.3 5.6-1" stroke-width="1.4" opacity="0.9"/><path d="M9.5 8.5l.7 9.5" stroke-width="1.3" opacity="0.75"/></svg>'
   },
   BJP: {
     code: "BJP",
@@ -59,9 +59,9 @@ var BHIMAVARAM_PARTY_META = {
     lightBg: "#dbeafe",
     lightText: "#1e40af",
     badgeText: "#ffffff",
-    symbol: "🌀",
+    symbol: '<svg viewBox="0 0 24 24" class="inline-block shrink-0" style="width:1.15em;height:1.15em;vertical-align:-0.18em;" fill="currentColor" aria-label="Fan"><circle cx="12" cy="12" r="2.7"/><path d="M10.4 9.5L9.5 3.3C9.4 2.4 10.5 1.8 12 1.8s2.6.6 2.5 1.5l-.9 6.2h-3.2z"/><path d="M14.3 11.4l6 2.4c.9.4 1 1.6.2 2.8-.8 1.2-1.9 1.7-2.6 1.2l-4.9-3.9 1.3-2.5z"/><path d="M9.7 11.4l-6 2.4c-.9.4-1 1.6-.2 2.8.8 1.2 1.9 1.7 2.6 1.2l4.9-3.9-1.3-2.5z"/></svg>',
     symbolName: "ఫ్యాన్ (Ceiling Fan)",
-    logoSvg: '<svg viewBox="0 0 24 24" class="w-4 h-4 inline-block shrink-0" fill="currentColor"><circle cx="12" cy="12" r="2.3"/><path d="M12 2.5c1.4 0 2.5 1.1 2.2 2.6l-.8 4.4h-2.8l-.8-4.4C9.5 3.6 10.6 2.5 12 2.5z"/><path d="M20.2 16.8c-.7 1.2-2.2 1.6-3.4.6l-3.4-2.9 1.4-2.4 4.2 1.5c1.4.5 1.9 2 1.2 3.2z"/><path d="M3.8 16.8c-.7-1.2-.2-2.7 1.2-3.2l4.2-1.5 1.4 2.4-3.4 2.9c-1.2 1-2.7.6-3.4-.6z"/></svg>'
+    logoSvg: '<svg viewBox="0 0 24 24" class="inline-block shrink-0" style="width:1.15em;height:1.15em;vertical-align:-0.18em;" fill="currentColor" aria-label="Fan"><circle cx="12" cy="12" r="2.7"/><path d="M10.4 9.5L9.5 3.3C9.4 2.4 10.5 1.8 12 1.8s2.6.6 2.5 1.5l-.9 6.2h-3.2z"/><path d="M14.3 11.4l6 2.4c.9.4 1 1.6.2 2.8-.8 1.2-1.9 1.7-2.6 1.2l-4.9-3.9 1.3-2.5z"/><path d="M9.7 11.4l-6 2.4c-.9.4-1 1.6-.2 2.8.8 1.2 1.9 1.7 2.6 1.2l4.9-3.9-1.3-2.5z"/></svg>'
   },
   IND: {
     code: "IND",
