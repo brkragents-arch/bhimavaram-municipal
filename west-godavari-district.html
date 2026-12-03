@@ -46,29 +46,42 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1.5px solid #38bdf8;
-      color: #f8fafc;
-      font-weight: 700;
-      font-size: 10px;
-      padding: 2px 6px;
+      background: rgba(15, 23, 42, 0.94) !important;
+      border: 1.8px solid #38bdf8 !important;
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 11px;
+      line-height: 1.2;
+      padding: 3px 8px;
       border-radius: 9999px;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.75);
       cursor: pointer;
+      transform: translate(-50%, -50%);
       transition: transform 0.15s ease, background 0.15s ease;
     }
-    .mandal-badge:hover, .mandal-badge.active {
-      background: #f59e0b;
-      color: #0f172a;
-      border-color: #ffffff;
-      transform: scale(1.15);
-      z-index: 9999 !important;
+    html.light .mandal-badge {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 2px solid #0284c7 !important;
+      color: #0f172a !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28) !important;
     }
-    .mandal-badge.hq {
-      background: #0284c7;
-      border-color: #fbbf24;
-      color: #ffffff;
+    .mandal-badge.hq,
+    html.light .mandal-badge.hq {
+      background: #0284c7 !important;
+      border: 2px solid #fbbf24 !important;
+      color: #ffffff !important;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.5) !important;
+    }
+    .mandal-badge:hover,
+    .mandal-badge.active,
+    html.light .mandal-badge:hover,
+    html.light .mandal-badge.active {
+      background: #f59e0b !important;
+      color: #0f172a !important;
+      border: 2px solid #0f172a !important;
+      transform: translate(-50%, -50%) scale(1.12);
+      z-index: 9999 !important;
     }
     .blend-multiply {
       mix-blend-mode: multiply;
@@ -699,7 +712,9 @@
       wgMap.createPane('infraPane');
       wgMap.getPane('infraPane').style.zIndex = 460;
       wgMap.createPane('poiPane');
-      wgMap.getPane('poiPane').style.zIndex = 520;
+      wgMap.getPane('poiPane').style.zIndex = 490;
+      wgMap.createPane('mandalLabelPane');
+      wgMap.getPane('mandalLabelPane').style.zIndex = 560;
 
       wgBaseLayers.streets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
         maxZoom: 19,
@@ -780,9 +795,11 @@
         if (visible) {
           const icon = L.divIcon({
             className: '',
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
             html: `<div id="mbadge-${m.id}" class="mandal-badge ${m.id === 1 ? 'hq' : ''} ${m.id === selectedMandalId ? 'active' : ''}">${m.nameTe}</div>`
           });
-          const marker = L.marker(m.center, { icon, pane: 'poiPane' });
+          const marker = L.marker(m.center, { icon, pane: 'mandalLabelPane' });
           marker.on('click', () => selectMandal(m.id, true));
           marker.addTo(wgMap);
           mandalMarkers.push(marker);
