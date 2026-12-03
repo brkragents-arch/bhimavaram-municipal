@@ -321,7 +321,7 @@ html.light button[class*="bg-orange-950"] span {
   font-weight: 700 !important;
 }
 
-/* 4. Blue & Indigo (e.g. GIS మ్యాప్ / RS రిజిస్ట్రీ) */
+/* 4. Blue & Indigo (e.g. GIS మ్యాప్ / RS రిజిస్ట్రీ / సచివాలయం కార్డులు) */
 html.light a[class*="bg-blue-950"],
 html.light button[class*="bg-blue-950"],
 html.light span[class*="bg-blue-950"],
@@ -330,8 +330,10 @@ html.light button[class*="bg-blue-900"],
 html.light a[class*="bg-indigo-950"],
 html.light button[class*="bg-indigo-950"],
 html.light span[class*="bg-indigo-950"],
+html.light div[class*="bg-indigo-950"],
 html.light a[class*="bg-indigo-900"],
-html.light button[class*="bg-indigo-900"] {
+html.light button[class*="bg-indigo-900"],
+html.light span[class*="bg-indigo-900"] {
   background-color: #eff6ff !important;
   border: 1.5px solid #bfdbfe !important;
   color: #1d4ed8 !important;

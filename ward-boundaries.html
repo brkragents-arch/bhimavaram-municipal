@@ -14960,7 +14960,10 @@ if (typeof module !== 'undefined' && module.exports) {
             (w.south && w.south.toLowerCase().includes(term)) ||
             (w.west && w.west.toLowerCase().includes(term))
           );
-          return inName || inZone || inVillages || inLandmarks || inDnos || inCandidate || inText;
+          const inSec = (w.cdmaSachivalayamName && w.cdmaSachivalayamName.toLowerCase().includes(term)) ||
+            (w.cdmaSachivalayamNameTe && w.cdmaSachivalayamNameTe.toLowerCase().includes(term)) ||
+            (w.cdmaSachivalayamCode && String(w.cdmaSachivalayamCode).includes(term));
+          return inName || inZone || inVillages || inLandmarks || inDnos || inCandidate || inSec || inText;
         });
       }
 
@@ -15097,6 +15100,19 @@ if (typeof module !== 'undefined' && module.exports) {
 
           <!-- Candidate Badge Row -->
           ${candidateBadgeHtml}
+
+          <!-- AP CDMA Sachivalayam Name & Secretariat Code -->
+          ${ward.cdmaSachivalayamCode ? `
+            <div class="mt-2 p-1.5 px-2 rounded-lg bg-indigo-950/50 border border-indigo-700/50 flex items-center justify-between gap-2 text-[11px]" onclick="selectWard(${ward.ward}, true)">
+              <div class="min-w-0 flex-1">
+                <span class="text-[9.5px] text-indigo-400 font-semibold block">🏛️ వార్డు సచివాలయం (AP CDMA GIS):</span>
+                <span class="font-bold text-indigo-200 telugu-font truncate block">${ward.cdmaSachivalayamNameTe || ward.cdmaSachivalayamName} <span class="text-[10px] text-slate-400 font-normal">(${ward.cdmaSachivalayamName || ''})</span></span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-indigo-900/90 border border-indigo-500/60 text-indigo-200 font-mono font-bold text-[10px] whitespace-nowrap shrink-0">
+                కోడ్: ${(ward.cdmaSachivalayamCodes && ward.cdmaSachivalayamCodes.length) ? ward.cdmaSachivalayamCodes.join(', ') : ward.cdmaSachivalayamCode}
+              </span>
+            </div>
+          ` : ''}
 
           <!-- Quick Metadata Row: Villages & RS Numbers -->
           <div class="mt-2.5 pt-2 border-t border-slate-800 flex flex-wrap items-center gap-1.5 text-xs" onclick="selectWard(${ward.ward}, true)">

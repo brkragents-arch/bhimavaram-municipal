@@ -15291,6 +15291,19 @@ if (typeof module !== 'undefined' && module.exports) {
           `;
         })()}
 
+                ${ward.cdmaSachivalayamCode ? `
+          <div class="p-2 rounded-xl bg-indigo-950/40 border border-indigo-700/60 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] text-indigo-400 font-semibold">🏛️ సచివాలయం (AP CDMA GIS):</div>
+              <div class="text-xs text-white font-bold telugu-font truncate">${ward.cdmaSachivalayamNameTe || ward.cdmaSachivalayamName}</div>
+              <div class="text-[10px] text-slate-400 truncate">${ward.cdmaSachivalayamName || ''}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-[10.5px] font-mono font-extrabold shadow-sm whitespace-nowrap">
+              ${(ward.cdmaSachivalayamCodes && ward.cdmaSachivalayamCodes.length) ? ward.cdmaSachivalayamCodes.join(', ') : ward.cdmaSachivalayamCode}
+            </span>
+          </div>
+        ` : ''}
+
         <div class="py-1 px-1.5 rounded-lg bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-[11px] text-slate-300">
           <span>👥 నమోదిత ఓటర్లు: <strong class="text-amber-300 font-mono font-bold">${(ward.voters || 2803).toLocaleString('en-IN')}</strong> మంది <span class="text-[10px] text-slate-400 font-normal">(👨 ${(ward.maleVoters || Math.round((ward.voters || 2803) * 0.4796)).toLocaleString('en-IN')} | 👩 ${(ward.femaleVoters || ((ward.voters || 2803) - Math.round((ward.voters || 2803) * 0.4796))).toLocaleString('en-IN')})</span></span>
           <span class="text-slate-400 text-[10px]">జనాభా: ${(ward.pop || 3249).toLocaleString('en-IN')}</span>
@@ -15394,7 +15407,10 @@ if (typeof module !== 'undefined' && module.exports) {
             s.roomDesc.toLowerCase().includes(q) ||
             s.area.toLowerCase().includes(q)
           );
-          return matchWard || matchName || matchCandTe || matchCandEn || matchBooth || matchStation;
+          const matchSec = (w.cdmaSachivalayamName && w.cdmaSachivalayamName.toLowerCase().includes(q)) ||
+            (w.cdmaSachivalayamNameTe && w.cdmaSachivalayamNameTe.toLowerCase().includes(q)) ||
+            (w.cdmaSachivalayamCode && String(w.cdmaSachivalayamCode).includes(q));
+          return matchWard || matchName || matchCandTe || matchCandEn || matchBooth || matchStation || matchSec;
         });
       }
 
@@ -15521,6 +15537,19 @@ if (typeof module !== 'undefined' && module.exports) {
               </div>
             `;
           })()}
+
+          ${w.cdmaSachivalayamCode ? `
+            <div class="mt-1.5 pt-1.5 border-t border-slate-800/60 flex items-center justify-between gap-2 text-[10.5px]">
+              <div class="text-slate-300 truncate flex items-center gap-1 min-w-0">
+                <span class="text-xs text-indigo-400">🏛️</span>
+                <span class="truncate telugu-font font-semibold text-indigo-300" title="${w.cdmaSachivalayamName || ''}">${w.cdmaSachivalayamNameTe || w.cdmaSachivalayamName}</span>
+                <span class="text-[9.5px] text-slate-400 truncate hidden sm:inline">(${w.cdmaSachivalayamName || ''})</span>
+              </div>
+              <span class="px-1.5 py-0.5 rounded bg-indigo-950/80 border border-indigo-700/60 text-indigo-300 font-mono font-bold text-[10px] whitespace-nowrap shadow-sm" title="AP CDMA Ward Secretariat Code">
+                కోడ్: ${(w.cdmaSachivalayamCodes && w.cdmaSachivalayamCodes.length) ? w.cdmaSachivalayamCodes.join(', ') : w.cdmaSachivalayamCode}
+              </span>
+            </div>
+          ` : ''}
 
           <div class="mt-1.5 pt-1 border-t border-slate-800/60 flex items-center justify-between text-[10px] text-slate-400">
             <span>👥 ఓటర్లు: <strong class="text-amber-300 font-mono font-bold">${(w.voters || 2803).toLocaleString('en-IN')}</strong> <span class="text-[9px] text-slate-400 font-normal">(👨${(w.maleVoters || Math.round((w.voters || 2803) * 0.4796)).toLocaleString('en-IN')} 👩${(w.femaleVoters || ((w.voters || 2803) - Math.round((w.voters || 2803) * 0.4796))).toLocaleString('en-IN')})</span></span>
