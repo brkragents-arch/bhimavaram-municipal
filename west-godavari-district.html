@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>పశ్చిమ గోదావరి జిల్లా – GIS పటం, చరిత్ర & సమగ్ర ప్రొఫైల్ డ్యాష్‌బోర్డ్ (West Godavari District Portal)</title>
+
+  <meta name="description" content="పశ్చిమ గోదావరి జిల్లా (భీమవరం ప్రధాన కేంద్రం) అధికారిక GIS పటం (20 మండలాలు, 3 రెవెన్యూ డివిజన్లు, 318 గ్రామాలు), జిల్లా చరిత్ర, 2011 జనాభా & అక్షరాస్యత, 2023-24 భూ వినియోగం, నీటిపారుదల, వ్యవసాయం, ఆరోగ్యం, విద్య, NTR భరోసా పెన్షన్ల సమగ్ర డ్యాష్‌బోర్డ్.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine (Light & Dark) -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Leaflet CSS & JS (Local Offline First with CDN Fallback) -->
+  <link rel="stylesheet" href="leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
+  <script src="leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- West Godavari District Official Profile & 20-Mandal GIS Dataset -->
+  <script src="assets/west_godavari_gis_data.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Tiro Telugu', sans-serif;
+    }
+    .telugu-font {
+      font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif;
+    }
+    .mono-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    #wgGisMap {
+      width: 100%;
+      height: 560px;
+      background: #090d16;
+    }
+    .mandal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #38bdf8;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .mandal-badge:hover, .mandal-badge.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #ffffff;
+      transform: scale(1.15);
+      z-index: 9999 !important;
+    }
+    .mandal-badge.hq {
+      background: #0284c7;
+      border-color: #fbbf24;
+      color: #ffffff;
+    }
+    .blend-multiply {
+      mix-blend-mode: multiply;
+      filter: contrast(1.08);
+    }
+    .leaflet-popup-content-wrapper {
+      background: #0f172a !important;
+      color: #e2e8f0 !important;
+      border: 1px solid #334155 !important;
+      border-radius: 10px !important;
+    }
+    .leaflet-popup-tip {
+      background: #0f172a !important;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/95 backdrop-blur px-3 sm:px-5 py-2.5 shadow-xl">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-500 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 text-white font-bold text-xl border border-white/20">
+          🏛️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white">
+              పశ్చిమ గోదావరి జిల్లా – GIS పటం, చరిత్ర & సమగ్ర ప్రొఫైల్
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              జిల్లా కేంద్రం: భీమవరం • 20 మండలాలు
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 telugu-font hidden sm:block">
+            West Godavari District Official Profile, 20-Mandal Interactive GIS Map & Analytics Dashboard (Formation: 04.04.2022)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-1.5 rounded-lg font-bold transition shadow-sm" title="లైట్ / డార్క్ మోడ్">
+          <span id="themeToggleIcon" class="theme-toggle-icon">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+        <a href="#gis-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition">🗺️ GIS పటం</a>
+        <a href="#history-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition">📜 చరిత్ర</a>
+        <a href="#dashboard-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-semibold transition">📊 డ్యాష్‌బోర్డ్</a>
+        <a href="https://westgodavari.ap.gov.in/map-of-district/" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-sky-900/70 hover:bg-sky-800 text-sky-200 border border-sky-500/40 font-semibold transition">🌐 అధికారిక వెబ్‌సైట్ ↗</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black shadow-md transition">⬅️ భీమవరం పోర్టల్</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 space-y-6 flex-1">
+
+    <!-- Executive KPI Snapshot Strip (6 Cards from Official District Profile) -->
+    <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>భౌగోళిక విస్తీర్ణం</span><span>🗺️</span>
+        </div>
+        <div class="text-lg font-extrabold text-cyan-300 mono-font mt-1">2,278.35 <span class="text-xs font-normal text-slate-400">చ.కి.మీ</span></div>
+        <div class="text-[10px] text-emerald-400 mt-0.5">19 కి.మీ తీరం • 0% అటవీ</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>మొత్తం జనాభా (2011)</span><span>👥</span>
+        </div>
+        <div class="text-lg font-extrabold text-white mono-font mt-1">18,44,898</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">లింగ నిష్పత్తి: <strong class="text-pink-400">1,001</strong> • 810/చ.కి.మీ</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>పరిపాలన విభాగాలు</span><span>🏛️</span>
+        </div>
+        <div class="text-lg font-extrabold text-amber-300 mono-font mt-1">3 డివి • 20 మం</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">318 గ్రామాలు • 409 GP • 5+1 ULBs</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>మొత్తం ఓటర్లు</span><span>🗳️</span>
+        </div>
+        <div class="text-lg font-extrabold text-emerald-300 mono-font mt-1">15,13,232</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">1,517 పోలింగ్ కేంద్రాలు • 1 MP • 7+1 MLA</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>అక్షరాస్యత రేటు</span><span>📚</span>
+        </div>
+        <div class="text-lg font-extrabold text-sky-300 mono-font mt-1">70.11%</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">పురు: 73.09% • స్త్రీ: 67.12%</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>NTR భరోసా పెన్షన్లు</span><span>🤝</span>
+        </div>
+        <div class="text-lg font-extrabold text-purple-300 mono-font mt-1">2,33,397</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">జూన్ 2024 • 15 సంక్షేమ విభాగాలు</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: INTERACTIVE WEST GODAVARI DISTRICT GIS MAP     -->
+    <!-- ========================================================= -->
+    <section id="gis-section" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- GIS Toolbar Header -->
+      <div class="border-b border-slate-800 p-3.5 bg-slate-900/95 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <span>🗺️ పశ్చిమ గోదావరి జిల్లా ఇంటరాక్టివ్ GIS పటం (20 మండలాలు & 3 రెవెన్యూ డివిజన్లు)</span>
+              <span class="px-2 py-0.5 text-[10px] rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold">
+                Source: westgodavari.ap.gov.in
+              </span>
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              అధికారిక జిల్లా పటం (`westgodavari.ap.gov.in/map-of-district/`) ఆధారంగా రూపొందించిన 20 మండలాల GIS లేయర్, NH-165/216/216A, వశిష్ఠ గోదావరి & యనమదుర్రు డ్రెయిన్ నెట్‌వర్క్.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button onclick="openOfficialMapModal()" class="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-slate-950 font-bold transition shadow-sm">
+              🖼️ పూర్తి అధికారిక పటం చూడండి
+            </button>
+            <button onclick="exportDistrictGeoJSON()" class="px-3 py-1.5 rounded-lg bg-cyan-700/80 hover:bg-cyan-600 text-cyan-100 border border-cyan-500/40 font-semibold transition">
+              📥 20 మండలాల GeoJSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters & Layer Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1 text-xs">
+          <!-- Revenue Division Filter -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1 rounded-lg border border-slate-800">
+            <span class="text-slate-400 text-[11px] px-1.5 font-medium">డివిజన్:</span>
+            <button onclick="filterDivision('all')" id="divBtn_all" class="px-2.5 py-1 rounded-md font-bold bg-cyan-600 text-white transition">అన్నీ (20)</button>
+            <button onclick="filterDivision('Bhimavaram')" id="divBtn_Bhimavaram" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🔵 భీమవరం (7)</button>
+            <button onclick="filterDivision('Narsapuram')" id="divBtn_Narsapuram" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🟢 నరసాపురం (8)</button>
+            <button onclick="filterDivision('Tadepalligudem')" id="divBtn_Tadepalligudem" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🟠 తాడేపల్లిగూడెం (5)</button>
+          </div>
+
+          <!-- Map Basemap & Official Overlay Presets -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1 rounded-lg border border-slate-800">
+            <button onclick="setWgViewMode('streets')" id="modeBtn_streets" class="px-2.5 py-1 rounded-md font-bold bg-emerald-600 text-white transition">🗺️ గూగుల్ రోడ్లు GIS</button>
+            <button onclick="setWgViewMode('satellite')" id="modeBtn_satellite" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🛰️ శాటిలైట్ GIS</button>
+            <button onclick="setWgViewMode('official_overlay')" id="modeBtn_official_overlay" class="px-2.5 py-1 rounded-md text-amber-300 hover:bg-slate-800 transition">📜 అధికారిక పటం ఓవర్‌లే</button>
+          </div>
+
+          <!-- Sliders & Layer Toggles -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1.5 bg-slate-950/80 px-2 py-1 rounded-lg border border-slate-800">
+              <span class="text-amber-400 text-[11px]">📜 పటం:</span>
+              <input type="range" id="officialMapOpacity" min="0" max="100" value="0" class="w-16 accent-amber-500 cursor-pointer" oninput="updateOfficialOverlayOpacity(this.value)">
+              <span id="officialMapOpacityLbl" class="mono-font text-[10px] text-amber-300 w-7">0%</span>
+            </div>
+            <label class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded border border-slate-800 cursor-pointer">
+              <input type="checkbox" id="chkHighways" checked onchange="toggleInfraLayer('highways', this.checked)" class="accent-amber-500">
+              <span class="text-[11px] text-amber-300">🛣️ NH రహదారులు</span>
+            </label>
+            <label class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded border border-slate-800 cursor-pointer">
+              <input type="checkbox" id="chkWaterways" checked onchange="toggleInfraLayer('waterways', this.checked)" class="accent-sky-500">
+              <span class="text-[11px] text-sky-300">🌊 నదులు/కాలువలు</span>
+            </label>
+            <label class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded border border-slate-800 cursor-pointer">
+              <input type="checkbox" id="chkPois" checked onchange="toggleInfraLayer('landmarks', this.checked)" class="accent-emerald-500">
+              <span class="text-[11px] text-emerald-300">🛕 ఆలయాలు/గుర్తులు</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- GIS Map + Right Mandal Intelligence Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Leaflet GIS Map Canvas (8 cols) -->
+        <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div id="wgGisMap"></div>
+          <!-- Map Status Strip -->
+          <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-1.5 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="wgCoordsDisplay" class="mono-font text-cyan-300">అక్షాంశం: 16.5449° N | రేఖాంశం: 81.5212° E</span>
+              <span class="text-slate-600">|</span>
+              <span>NH-165 • NH-216 • NH-216A • వశిష్ఠ గోదావరి • యనమదుర్రు డ్రెయిన్</span>
+            </div>
+            <button onclick="resetDistrictView()" class="text-cyan-400 hover:text-cyan-300 underline font-semibold">🔄 పూర్తి జిల్లా వీక్షణ</button>
+          </div>
+        </div>
+
+        <!-- Right: Selected Mandal Details & Quick 20-Mandal Grid (4 cols) -->
+        <div class="lg:col-span-4 p-4 flex flex-col justify-between bg-slate-900/80 space-y-4">
+          <div class="space-y-3">
+            <div class="border-b border-slate-800 pb-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="mandalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">మండలం 1</span>
+                <span id="mandalDivBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">భీమవరం డివిజన్</span>
+              </div>
+              <h3 id="mandalNameTe" class="text-lg font-extrabold text-white mt-1.5 telugu-font">భీమవరం మండలం</h3>
+              <p id="mandalNameEn" class="text-xs text-slate-400">Bhimavaram Mandal • Municipality (District HQ • 52 Wards)</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800">
+                <div class="text-[10px] text-slate-400">రెవెన్యూ గ్రామాలు</div>
+                <div id="mandalVillages" class="text-base font-extrabold text-cyan-300 mono-font">14</div>
+              </div>
+              <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800">
+                <div class="text-[10px] text-slate-400">పట్టణ / గ్రామీణ స్థాయి</div>
+                <div id="mandalUlb" class="text-xs font-bold text-emerald-400 mt-0.5">మున్సిపాలిటీ (జిల్లా కేంద్రం)</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 text-xs space-y-1.5">
+              <div><span class="text-slate-400 text-[10px] block">🛣️ ప్రధాన రహదారులు:</span><span id="mandalHighways" class="text-amber-300 font-medium">-</span></div>
+              <div><span class="text-slate-400 text-[10px] block">🌊 నదులు / కాలువలు:</span><span id="mandalWater" class="text-sky-300 font-medium">-</span></div>
+            </div>
+
+            <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 text-xs">
+              <span class="text-slate-400 text-[10px] font-semibold block mb-1">⭐ మండల ప్రత్యేకతలు & ముఖ్యాంశాలు:</span>
+              <p id="mandalHighlightsTe" class="text-slate-200 telugu-font leading-relaxed">-</p>
+              <p id="mandalHighlightsEn" class="text-[11px] text-slate-400 mt-1 leading-relaxed">-</p>
+            </div>
+
+            <div id="bhimavaramPortalCta" class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="text-[11px] text-emerald-200">
+                <strong class="block text-emerald-300">భీమవరం 52 వార్డుల GIS పటం</strong>
+                <span>AP CDMA 46 సచివాలయాల పూర్తి వివరాల కోసం</span>
+              </div>
+              <a href="gis-ward-map.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold whitespace-nowrap transition">
+                వార్డు పటం ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- 20 Mandals Quick Selector -->
+          <div class="border-t border-slate-800 pt-3">
+            <div class="text-[11px] font-semibold text-slate-300 mb-2 flex items-center justify-between">
+              <span>🏷️ మొత్తం 20 మండలాల శీఘ్ర సూచిక:</span>
+              <span class="text-[10px] text-slate-500">క్లిక్ చేసి జూమ్ చేయండి</span>
+            </div>
+            <div id="mandalsQuickGrid" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: HISTORY, GEOGRAPHY, OFFICIALS & HERITAGE       -->
+    <!-- ========================================================= -->
+    <section id="history-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left: Brief History & Geographic Profile (7 cols) -->
+      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <span>📜 పశ్చిమ గోదావరి జిల్లా చరిత్ర & భౌగోళిక విశేషాలు</span>
+            </h2>
+            <p class="text-xs text-slate-400">Brief History, Formation (04.04.2022) & Geographic Overview (Official Source PDF & westgodavari.ap.gov.in)</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            ఆవిర్భావం: 04 ఏప్రిల్ 2022
+          </span>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm text-slate-300 telugu-font leading-relaxed">
+          <p>
+            <strong class="text-cyan-300">జిల్లా ఆవిర్భావం & ప్రధాన కేంద్రం:</strong> ఉమ్మడి పశ్చిమ గోదావరి జిల్లా పునర్విభజనలో భాగంగా <strong class="text-white">04.04.2022</strong> న <strong class="text-amber-300">భీమవరం</strong> ప్రధాన కేంద్రంగా నూతన పశ్చిమ గోదావరి జిల్లా ఏర్పడింది. ఆంధ్రప్రదేశ్ ఈశాన్య కోస్తా ప్రాంతంలో <span class="mono-font text-cyan-300 text-xs">16° 15' – 17° 30' N</span> అక్షాంశాలు మరియు <span class="mono-font text-cyan-300 text-xs">80° 55' – 81° 55' E</span> రేఖాంశాల మధ్య విస్తరించి ఉన్న ఈ జిల్లా పూర్తిగా <strong class="text-emerald-300">గోదావరి పశ్చిమ డెల్టా (Godavari Western Delta)</strong> పరిధిలోకి వస్తుంది.
+          </p>
+          <p>
+            <strong class="text-cyan-300">విస్తీర్ణం & పరిపాలన స్వరూపం:</strong> మొత్తం <strong class="text-white">2,278.35 చ.కి.మీ.</strong> భౌగోళిక విస్తీర్ణం గల ఈ జిల్లాలో <strong class="text-white">3 రెవెన్యూ డివిజన్లు</strong> (భీమవరం – 7 మండలాలు, నరసాపురం – 8 మండలాలు, తాడేపల్లిగూడెం – 5 మండలాలు), <strong class="text-white">20 రెవెన్యూ మండలాలు</strong>, <strong class="text-white">318 రెవెన్యూ గ్రామాలు</strong>, <strong class="text-white">409 గ్రామ పంచాయతీలు</strong>, <strong class="text-white">398 గ్రామ సచివాలయాలు</strong> & <strong class="text-white">137 వార్డు సచివాలయాలు</strong> ఉన్నాయి. జిల్లాలో 5 మున్సిపాలిటీలు (<strong class="text-amber-300">భీమవరం, తాడేపల్లిగూడెం, నరసాపురం, పాలకొల్లు, తణుకు</strong>) మరియు 1 నగర పంచాయతీ (<strong class="text-amber-300">ఆకివీడు</strong>) ఉన్నాయి.
+          </p>
+          <p>
+            <strong class="text-cyan-300">వ్యవసాయం, ఆక్వాకల్చర్ & పరిశ్రమలు:</strong> జిల్లా జనాభాలో దాదాపు నాలుగింట మూడు వంతుల మంది వ్యవసాయం & అనుబంధ రంగాలపై ఆధారపడి ఉన్నారు. ఖరీఫ్ మరియు రబీ ప్రధాన పంట కాలాలు; నల్లరేగడి నేలలు మరియు తీర ప్రాంత ఇసుక నేలలు అత్యంత సారవంతమైనవి. జిల్లాలో <strong class="text-white">అటవీ ప్రాంతం లేదు (0 హెక్టార్లు)</strong>. పచ్చని వరి పొలాలతో పాటు <strong class="text-sky-300">ఆక్వాకల్చర్ (51,501 హెక్టార్ల చేపల/రొయ్యల చెరువులు)</strong> కు పశ్చిమ గోదావరి దేశవ్యాప్తంగా ప్రసిద్ధి చెందింది. బియ్యం, చక్కెర, నూనె, రసాయనాలు & ఎరువులు, ఆక్వా & ఫుడ్ ప్రాసెసింగ్, ఇటుక, కొబ్బరి పీచు (Coir) మరియు నరసాపురం క్రోచెట్ లేస్ ప్రధాన పరిశ్రమలు.
+          </p>
+          <p>
+            <strong class="text-cyan-300">నదీ తీరం & సముద్ర తీర ప్రాంతం:</strong> <strong class="text-sky-300">యలమంచిలి, ఆచంట మరియు నరసాపురం</strong> అనే 3 మండలాలు వశిష్ఠ గోదావరి నది సరిహద్దుపై ఉన్నాయి. జిల్లాకు <strong class="text-cyan-300">19 కిలోమీటర్ల</strong> బంగాళాఖాతం సముద్ర తీర ప్రాంతం (పేరుపాలెం, మొల్లపర్రు బీచ్‌లు) ఉంది.
+          </p>
+        </div>
+
+        <!-- 4 Cardinal Boundaries -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs">
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-cyan-400 font-bold block text-[11px]">⬆️ ఉత్తరం (North)</span>
+            <span class="text-slate-200">రాజమండ్రి / తూర్పు గోదావరి జిల్లా</span>
+          </div>
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-cyan-400 font-bold block text-[11px]">➡️ తూర్పు (East)</span>
+            <span class="text-slate-200">వశిష్ఠ గోదావరి నది & కోనసీమ జిల్లా</span>
+          </div>
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-cyan-400 font-bold block text-[11px]">⬇️ దక్షిణం (South)</span>
+            <span class="text-slate-200">కృష్ణా జిల్లా & బంగాళాఖాతం (19 కి.మీ తీరం)</span>
+          </div>
+          <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-cyan-400 font-bold block text-[11px]">⬅️ పశ్చిమం (West)</span>
+            <span class="text-slate-200">ఏలూరు జిల్లా & కొల్లేరు సరస్సు</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Key District Officials & Cultural Heritage / Tourism (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <!-- Current District Leadership -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+            <span>👔 జిల్లా ప్రధాన అధికారులు (District Administration)</span>
+            <span class="text-[10px] text-slate-400">westgodavari.ap.gov.in</span>
+          </h3>
+          <div id="officialsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Pancharamas, Temples & Tourism Highlights -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex-1">
+          <h3 class="text-sm font-bold text-white mb-2.5 flex items-center justify-between">
+            <span>🛕 ప్రముఖ ఆలయాలు, పంచారామాలు & పర్యాటక ప్రదేశాలు</span>
+            <span class="text-[10px] text-amber-300">మ్యాప్‌లో చూసేందుకు క్లిక్</span>
+          </h3>
+          <div id="heritageCardsList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1 text-xs">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: COMPREHENSIVE DISTRICT ANALYTICS DASHBOARD     -->
+    <!-- ========================================================= -->
+    <section id="dashboard-section" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="border-b border-slate-800 p-4 bg-slate-900/95 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span>📊 పశ్చిమ గోదావరి జిల్లా సమగ్ర గణాంకాల డ్యాష్‌బోర్డ్ (Complete District Profile Dashboard)</span>
+          </h2>
+          <p class="text-xs text-slate-400">
+            అధికారిక జిల్లా ప్రొఫైల్ స్నాప్‌షాట్ (2011 జనాభా లెక్కలు • 2020 పశుగణన • 2023–24 వ్యవసాయం/వర్షపాతం • జూన్ 2024 సంక్షేమ గణాంకాలు)
+          </p>
+        </div>
+
+        <!-- Dashboard Category Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+          <button onclick="switchDashTab('demographics')" id="dashTab_demographics" class="px-3 py-1.5 rounded-lg font-bold bg-cyan-600 text-white transition">👥 జనాభా & పరిపాలన</button>
+          <button onclick="switchDashTab('agriculture')" id="dashTab_agriculture" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🌾 భూమి, నీటిపారుదల & పంటలు</button>
+          <button onclick="switchDashTab('social')" id="dashTab_social" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🏥 ఆరోగ్యం, విద్య & హాస్టళ్లు</button>
+          <button onclick="switchDashTab('welfare')" id="dashTab_welfare" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🤝 పెన్షన్లు, ICDS & పశుసంవర్ధక</button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <!-- TAB 1: DEMOGRAPHICS, LITERACY & ADMINISTRATION -->
+        <div id="dashPanel_demographics" class="space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Population Breakdown Card -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+              <h3 class="text-xs font-bold text-cyan-300 uppercase tracking-wider">👥 జనాభా విభజన (2011 Census)</h3>
+              <div id="popBarsContainer" class="space-y-2.5 text-xs"></div>
+              <div class="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-slate-900 p-2 rounded border border-slate-800">
+                  <span class="text-slate-400 block">0–6 ఏళ్ల పిల్లలు</span>
+                  <strong class="text-white mono-font">1,72,582</strong>
+                  <span class="text-[10px] text-slate-400 block">M: 87,949 • F: 84,633</span>
+                </div>
+                <div class="bg-slate-900 p-2 rounded border border-slate-800">
+                  <span class="text-slate-400 block">మొత్తం గృహాలు</span>
+                  <strong class="text-emerald-300 mono-font">5,17,300</strong>
+                  <span class="text-[10px] text-slate-400 block">R: 3,96,350 • U: 1,20,950</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Literacy & Gender Card -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+              <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider">📚 అక్షరాస్యత & సామాజిక వర్గాలు</h3>
+              <div id="literacyBarsContainer" class="space-y-2.5 text-xs"></div>
+              <div class="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-slate-900 p-2 rounded border border-slate-800">
+                  <span class="text-slate-400 block">మొత్తం అక్షరాస్యులు</span>
+                  <strong class="text-sky-300 mono-font">12,93,384</strong>
+                  <span class="text-[10px] text-slate-400 block">M: 6,73,736 • F: 6,19,648</span>
+                </div>
+                <div class="bg-slate-900 p-2 rounded border border-slate-800">
+                  <span class="text-slate-400 block">జనసాంద్రత</span>
+                  <strong class="text-amber-300 mono-font">810 / చ.కి.మీ</strong>
+                  <span class="text-[10px] text-slate-400 block">లింగ నిష్పత్తి: 1,001 / 1,000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rural, Urban & Electoral Snapshot -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+              <h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider">🏛️ గ్రామీణ, పట్టణ & ఎన్నికల వ్యవస్థ</h3>
+              <table class="w-full text-xs">
+                <tbody id="adminSnapshotTable" class="divide-y divide-slate-800/80"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3 Revenue Divisions & 20 Mandals Master Table -->
+          <div class="bg-slate-950/60 border border-slate-800 rounded-xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+              <h3 class="text-xs font-bold text-white">📋 3 రెవెన్యూ డివిజన్లు & 20 మండలాల సమగ్ర జాబితా (318 రెవెన్యూ గ్రామాలు)</h3>
+              <span class="text-[10px] text-slate-400">మ్యాప్‌లో చూడటానికి మండలంపై క్లిక్ చేయండి</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-900/80 text-slate-400 text-[11px] border-b border-slate-800">
+                  <tr>
+                    <th class="py-2 px-3">#</th>
+                    <th class="py-2 px-3">మండలం (Mandal)</th>
+                    <th class="py-2 px-3">రెవెన్యూ డివిజన్</th>
+                    <th class="py-2 px-3">స్థాయి (ULB/Rural)</th>
+                    <th class="py-2 px-3 text-right">గ్రామాలు</th>
+                    <th class="py-2 px-3">రహదారులు / జలవనరులు</th>
+                    <th class="py-2 px-3 text-center">GIS</th>
+                  </tr>
+                </thead>
+                <tbody id="mandalsMasterTableBody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LAND USE, IRRIGATION, CROPS & RAINFALL (2023-24) -->
+        <div id="dashPanel_agriculture" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Land Utilisation 2023-24 (7 cols) -->
+            <div class="lg:col-span-7 bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-emerald-300 uppercase">🌍 భూ వినియోగ వివరాలు 2023–24 (మొత్తం: 2,27,835 హెక్టార్లు)</h3>
+                <span class="text-[10px] text-slate-400 mono-font">Hectares</span>
+              </div>
+              <div id="landUseBarsContainer" class="space-y-2 text-xs"></div>
+            </div>
+
+            <!-- Irrigation & Rainfall 2023-24 (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+                <h3 class="text-xs font-bold text-sky-300 uppercase">💧 నీటిపారుదల వివరాలు 2023–24</h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">స్థూల సాగు విస్తీర్ణం</span>
+                    <strong class="text-sm text-white mono-font">1,91,206 ha</strong>
+                  </div>
+                  <div class="bg-slate-900 p-2.5 rounded-lg border border-emerald-500/30">
+                    <span class="text-[10px] text-emerald-400 block">స్థూల నీటిపారుదల (98.3%)</span>
+                    <strong class="text-sm text-emerald-300 mono-font">1,87,900 ha</strong>
+                  </div>
+                  <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">నీటిపారుదల లేనిది</span>
+                    <strong class="text-sm text-amber-300 mono-font">3,306 ha</strong>
+                  </div>
+                  <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">చిన్న నీటిపారుదల వనరులు</span>
+                    <strong class="text-sm text-cyan-300 mono-font">6,839</strong>
+                  </div>
+                </div>
+                <div id="irrigationSourceBars" class="space-y-2 pt-1 text-xs"></div>
+              </div>
+
+              <div class="bg-slate-950/70 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-amber-300 uppercase">🌧️ వర్షపాతం గణాంకాలు (2023–24)</h3>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">సాధారణం</span>
+                    <strong class="text-sky-300 mono-font">1,223.5 mm</strong>
+                  </div>
+                  <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">నమోదైనది</span>
+                    <strong class="text-amber-300 mono-font">925.8 mm</strong>
+                  </div>
+                  <div class="bg-rose-950/40 p-2 rounded-lg border border-rose-500/40">
+                    <span class="text-[10px] text-rose-300 block">లోటు (Deficient)</span>
+                    <strong class="text-rose-400 mono-font">-24.3%</strong>
+                  </div>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                  <div class="bg-gradient-to-r from-sky-500 to-amber-400 h-full rounded-full" style="width: 75.7%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal Crops (2023-24) -->
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold text-emerald-300 uppercase">🌾 ప్రధాన పంటలు 2023–24 (Principal Crops – Hectares)</h3>
+            <div id="principalCropsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: HEALTH, EDUCATION & HOSTELS -->
+        <div id="dashPanel_social" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Health (5 cols) -->
+            <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+              <h3 class="text-xs font-bold text-rose-300 uppercase">🏥 వైద్య & ఆరోగ్య వ్యవస్థ (Health Infrastructure)</h3>
+              <table class="w-full text-xs">
+                <tbody id="healthTableBody" class="divide-y divide-slate-800/70"></tbody>
+              </table>
+              <div class="pt-3 border-t border-slate-800">
+                <h4 class="text-xs font-bold text-purple-300 uppercase mb-2">🏠 సంక్షేమ హాస్టళ్లు (Total: 65 Hostels)</h4>
+                <table class="w-full text-xs">
+                  <tbody id="hostelsTableBody" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Education (7 cols) -->
+            <div class="lg:col-span-7 bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+              <h3 class="text-xs font-bold text-cyan-300 uppercase">🎓 విద్యా సంస్థలు (Education Infrastructure – 2,110 Institutions)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="text-slate-400 text-[11px] border-b border-slate-800">
+                    <tr>
+                      <th class="py-2 px-2">విద్యా సంస్థ విభాగం</th>
+                      <th class="py-2 px-2">విభజన (Govt / Aided / Pvt)</th>
+                      <th class="py-2 px-2 text-right">సంఖ్య</th>
+                    </tr>
+                  </thead>
+                  <tbody id="educationTableBody" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: NTR BHAROSA PENSIONS, WOMEN & CHILD WELFARE & ANIMAL HUSBANDRY -->
+        <div id="dashPanel_welfare" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- NTR Bharosa Pensions (7 cols) -->
+            <div class="lg:col-span-7 bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-amber-300 uppercase">🤝 NTR భరోసా పెన్షన్లు (జూన్ 2024 – మొత్తం: 2,33,397)</h3>
+                <span class="text-[10px] text-emerald-400 font-semibold">15 సంక్షేమ కేటగిరీలు</span>
+              </div>
+              <div id="pensionsBarsContainer" class="space-y-2 text-xs"></div>
+            </div>
+
+            <!-- Women & Child Welfare + Animal Husbandry (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <div class="bg-slate-950/70 border border-pink-500/30 rounded-xl p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-pink-300 uppercase">👶 మహిళా & శిశు సంక్షేమం (ICDS – జూన్ 2024)</h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-[10px] text-slate-400 block">ICDS ప్రాజెక్టులు</span><strong class="text-pink-300 mono-font text-sm">7</strong></div>
+                  <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-[10px] text-slate-400 block">అంగన్‌వాడీ కేంద్రాలు</span><strong class="text-pink-300 mono-font text-sm">1,626</strong></div>
+                  <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-[10px] text-slate-400 block">లబ్ధి పొందిన పిల్లలు</span><strong class="text-cyan-300 mono-font text-sm">80,983</strong></div>
+                  <div class="bg-slate-900 p-2 rounded border border-slate-800"><span class="text-[10px] text-slate-400 block">గర్భిణీలు / బాలింతలు</span><strong class="text-emerald-300 mono-font text-xs">8,490 / 6,352</strong></div>
+                </div>
+              </div>
+
+              <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <h3 class="text-xs font-bold text-emerald-300 uppercase">🐄 పశుసంవర్ధక & 2020 పశుగణన (Livestock)</h3>
+                <div id="animalInstGrid" class="grid grid-cols-3 gap-1.5 text-[11px]"></div>
+                <table class="w-full text-xs mt-2">
+                  <tbody id="livestockTableBody" class="divide-y divide-slate-800/70"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official District Map Fullscreen Lightbox Modal -->
+  <div id="officialMapModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-white text-sm sm:text-base">🗺️ పశ్చిమ గోదావరి జిల్లా అధికారిక పటం (Official District Map)</h3>
+          <p class="text-[11px] text-slate-400">మూలం: https://westgodavari.ap.gov.in/map-of-district/ (3 రెవెన్యూ డివిజన్లు • 20 మండలాలు • 318 గ్రామాలు)</p>
+        </div>
+        <button onclick="closeOfficialMapModal()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-800 font-bold text-lg">✕</button>
+      </div>
+      <div class="flex-1 overflow-auto bg-slate-950 p-3 flex items-start justify-center">
+        <img src="assets/west_godavari_official_map.jpg" alt="West Godavari Official District Map" class="max-w-full h-auto rounded-lg shadow-xl border border-slate-800">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-900/95 px-4 py-3 text-center text-xs text-slate-400 mt-6">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>మూలం: పశ్చిమ గోదావరి జిల్లా అధికారిక ప్రొఫైల్ & <a href="https://westgodavari.ap.gov.in/map-of-district/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">westgodavari.ap.gov.in</a></span>
+      <a href="index.html" class="text-amber-400 hover:underline font-semibold">⬅️ భీమవరం పురపాలక సంఘం 52 వార్డుల పోర్టల్‌కు తిరిగి వెళ్లండి</a>
+    </div>
+  </footer>
+
+  <script>
+    const DIVISION_COLORS = {
+      Bhimavaram: '#38bdf8',
+      Narsapuram: '#10b981',
+      Tadepalligudem: '#f59e0b'
+    };
+
+    let wgMap;
+    let wgBaseLayers = {};
+    let officialMapOverlay;
+    let mandalLayers = {};
+    let mandalMarkers = [];
+    let infraGroups = { highways: [], waterways: [], landmarks: [] };
+    let activeDivisionFilter = 'all';
+    let selectedMandalId = 1;
+
+    function initDistrictMap() {
+      wgMap = L.map('wgGisMap', {
+        center: [16.595, 81.575],
+        zoom: 10,
+        minZoom: 9,
+        maxZoom: 16
+      });
+
+      wgMap.createPane('officialImgPane');
+      wgMap.getPane('officialImgPane').style.zIndex = 250;
+      wgMap.createPane('mandalPolyPane');
+      wgMap.getPane('mandalPolyPane').style.zIndex = 400;
+      wgMap.createPane('infraPane');
+      wgMap.getPane('infraPane').style.zIndex = 460;
+      wgMap.createPane('poiPane');
+      wgMap.getPane('poiPane').style.zIndex = 520;
+
+      wgBaseLayers.streets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 19,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        attribution: '&copy; Google Maps'
+      });
+
+      wgBaseLayers.satellite = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        maxZoom: 19,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        attribution: '&copy; Google Maps'
+      });
+
+      wgBaseLayers.streets.addTo(wgMap);
+
+      // Calibrated Official West Godavari District Map Overlay
+      const mapBounds = WEST_GODAVARI_DISTRICT_PROFILE.meta.officialMapImageBounds;
+      officialMapOverlay = L.imageOverlay('assets/west_godavari_official_map.jpg', mapBounds, {
+        opacity: 0,
+        interactive: false,
+        pane: 'officialImgPane',
+        className: 'blend-multiply'
+      }).addTo(wgMap);
+
+      // Outer District Boundary Glow
+      L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY, {
+        color: '#ffffff',
+        weight: 3,
+        dashArray: '8, 4',
+        fill: false,
+        interactive: false,
+        pane: 'infraPane'
+      }).addTo(wgMap);
+
+      renderMandalsLayer();
+      renderInfrastructure();
+      selectMandal(1, false);
+
+      wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
+
+      wgMap.on('mousemove', e => {
+        const el = document.getElementById('wgCoordsDisplay');
+        if (el) el.textContent = `అక్షాంశం: ${e.latlng.lat.toFixed(4)}° N | రేఖాంశం: ${e.latlng.lng.toFixed(4)}° E`;
+      });
+    }
+
+    function renderMandalsLayer() {
+      Object.values(mandalLayers).forEach(l => wgMap.removeLayer(l));
+      mandalLayers = {};
+      mandalMarkers.forEach(m => wgMap.removeLayer(m));
+      mandalMarkers = [];
+
+      WEST_GODAVARI_20_MANDALS.forEach(m => {
+        const visible = activeDivisionFilter === 'all' || m.division === activeDivisionFilter;
+        const color = DIVISION_COLORS[m.division] || '#38bdf8';
+
+        const poly = L.polygon(m.polygon, {
+          color: color,
+          weight: m.id === selectedMandalId ? 3.8 : 2,
+          opacity: visible ? 0.95 : 0.2,
+          fillColor: color,
+          fillOpacity: visible ? (m.id === selectedMandalId ? 0.42 : 0.22) : 0.04,
+          pane: 'mandalPolyPane'
+        });
+
+        poly.bindTooltip(`
+          <div class="text-xs font-sans">
+            <div class="font-bold text-amber-300">${m.nameTe} (${m.nameEn})</div>
+            <div class="text-[10px] text-slate-300">${m.divisionTe} • ${m.villages} గ్రామాలు</div>
+            <div class="text-[10px] text-emerald-300">${m.ulbTe}</div>
+          </div>
+        `, { sticky: true });
+
+        poly.on('click', () => selectMandal(m.id, true));
+        poly.addTo(wgMap);
+        mandalLayers[m.id] = poly;
+
+        if (visible) {
+          const icon = L.divIcon({
+            className: '',
+            html: `<div id="mbadge-${m.id}" class="mandal-badge ${m.id === 1 ? 'hq' : ''} ${m.id === selectedMandalId ? 'active' : ''}">${m.nameTe}</div>`
+          });
+          const marker = L.marker(m.center, { icon, pane: 'poiPane' });
+          marker.on('click', () => selectMandal(m.id, true));
+          marker.addTo(wgMap);
+          mandalMarkers.push(marker);
+        }
+      });
+
+      renderMandalsQuickGrid();
+    }
+
+    function renderInfrastructure() {
+      // Highways
+      WEST_GODAVARI_INFRASTRUCTURE.highways.forEach(h => {
+        const line = L.polyline(h.coords, {
+          color: h.color,
+          weight: 3.5,
+          opacity: 0.9,
+          pane: 'infraPane'
+        }).bindTooltip(`<div class="text-xs font-bold text-amber-300">🛣️ ${h.nameTe}</div>`, { sticky: true });
+        line.addTo(wgMap);
+        infraGroups.highways.push(line);
+      });
+
+      // Waterways
+      WEST_GODAVARI_INFRASTRUCTURE.waterways.forEach(w => {
+        const line = L.polyline(w.coords, {
+          color: w.color,
+          weight: w.weight || 4,
+          dashArray: w.dashArray || null,
+          opacity: 0.88,
+          pane: 'infraPane'
+        }).bindTooltip(`<div class="text-xs font-bold text-sky-300">🌊 ${w.nameTe}</div>`, { sticky: true });
+        line.addTo(wgMap);
+        infraGroups.waterways.push(line);
+      });
+
+      // Heritage & Tourism Landmarks
+      WEST_GODAVARI_INFRASTRUCTURE.landmarks.forEach(lm => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="w-6 h-6 rounded-full bg-slate-900/95 border border-amber-400 flex items-center justify-center text-xs shadow-lg cursor-pointer hover:scale-125 transition" title="${lm.nameTe}">${lm.icon}</div>`
+        });
+        const marker = L.marker([lm.lat, lm.lng], { icon, pane: 'poiPane' }).bindPopup(`
+          <div class="text-xs p-1">
+            <div class="font-bold text-amber-300">${lm.icon} ${lm.nameTe}</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">${lm.nameEn}</div>
+            <div class="text-[10px] text-cyan-400 mt-1">మండలం: ${lm.mandal} • ${lm.cat}</div>
+          </div>
+        `);
+        marker.addTo(wgMap);
+        infraGroups.landmarks.push(marker);
+      });
+    }
+
+    function toggleInfraLayer(key, show) {
+      (infraGroups[key] || []).forEach(l => {
+        if (show) l.addTo(wgMap);
+        else wgMap.removeLayer(l);
+      });
+    }
+
+    function selectMandal(id, fly = true) {
+      selectedMandalId = id;
+      const m = WEST_GODAVARI_20_MANDALS.find(x => x.id === id);
+      if (!m) return;
+
+      WEST_GODAVARI_20_MANDALS.forEach(x => {
+        const poly = mandalLayers[x.id];
+        if (!poly) return;
+        const vis = activeDivisionFilter === 'all' || x.division === activeDivisionFilter;
+        const col = DIVISION_COLORS[x.division] || '#38bdf8';
+        if (x.id === id) {
+          poly.setStyle({ weight: 4, color: '#ffffff', fillColor: col, fillOpacity: 0.48 });
+          poly.bringToFront();
+        } else {
+          poly.setStyle({ weight: 2, color: col, fillColor: col, fillOpacity: vis ? 0.22 : 0.04, opacity: vis ? 0.95 : 0.2 });
+        }
+      });
+
+      document.querySelectorAll('.mandal-badge').forEach(b => b.classList.remove('active'));
+      const activeB = document.getElementById(`mbadge-${id}`);
+      if (activeB) activeB.classList.add('active');
+
+      document.getElementById('mandalBadge').textContent = `మండలం ${m.id} / 20`;
+      document.getElementById('mandalDivBadge').textContent = m.divisionTe;
+      document.getElementById('mandalNameTe').textContent = `${m.nameTe} మండలం`;
+      document.getElementById('mandalNameEn').textContent = `${m.nameEn} Mandal • ${m.ulb}`;
+      document.getElementById('mandalVillages').textContent = `${m.villages} గ్రామాలు`;
+      document.getElementById('mandalUlb').textContent = m.ulbTe;
+      document.getElementById('mandalHighways').textContent = m.highways;
+      document.getElementById('mandalWater').textContent = m.water;
+      document.getElementById('mandalHighlightsTe').textContent = m.highlightsTe;
+      document.getElementById('mandalHighlightsEn').textContent = m.highlightsEn;
+
+      const cta = document.getElementById('bhimavaramPortalCta');
+      if (cta) cta.classList.toggle('hidden', m.id !== 1);
+
+      renderMandalsQuickGrid();
+      if (fly && mandalLayers[id]) {
+        wgMap.fitBounds(mandalLayers[id].getBounds(), { padding: [55, 55], maxZoom: 12 });
+      }
+    }
+
+    function renderMandalsQuickGrid() {
+      const container = document.getElementById('mandalsQuickGrid');
+      if (!container) return;
+      container.innerHTML = '';
+      WEST_GODAVARI_20_MANDALS.forEach(m => {
+        if (activeDivisionFilter !== 'all' && m.division !== activeDivisionFilter) return;
+        const btn = document.createElement('button');
+        const active = m.id === selectedMandalId;
+        btn.className = active
+          ? 'px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md text-[11px] bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700/70 transition';
+        btn.innerHTML = `<span class="telugu-font">${m.nameTe}</span> <span class="opacity-70 text-[10px]">(${m.villages})</span>`;
+        btn.onclick = () => selectMandal(m.id, true);
+        container.appendChild(btn);
+      });
+    }
+
+    function filterDivision(div) {
+      activeDivisionFilter = div;
+      ['all', 'Bhimavaram', 'Narsapuram', 'Tadepalligudem'].forEach(d => {
+        const b = document.getElementById('divBtn_' + d);
+        if (b) b.className = d === div
+          ? 'px-2.5 py-1 rounded-md font-bold bg-cyan-600 text-white transition'
+          : 'px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition';
+      });
+      renderMandalsLayer();
+      const filtered = WEST_GODAVARI_20_MANDALS.filter(m => div === 'all' || m.division === div);
+      if (filtered.length) {
+        const grp = L.featureGroup(filtered.map(m => mandalLayers[m.id]).filter(Boolean));
+        wgMap.fitBounds(grp.getBounds(), { padding: [25, 25] });
+      }
+    }
+
+    function setWgViewMode(mode) {
+      ['streets', 'satellite', 'official_overlay'].forEach(m => {
+        const b = document.getElementById('modeBtn_' + m);
+        if (b) b.className = m === mode
+          ? 'px-2.5 py-1 rounded-md font-bold bg-emerald-600 text-white transition'
+          : 'px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition';
+      });
+      if (mode === 'satellite') {
+        if (wgMap.hasLayer(wgBaseLayers.streets)) wgMap.removeLayer(wgBaseLayers.streets);
+        wgBaseLayers.satellite.addTo(wgMap);
+        updateOfficialOverlayOpacity(0);
+      } else if (mode === 'official_overlay') {
+        if (wgMap.hasLayer(wgBaseLayers.satellite)) wgMap.removeLayer(wgBaseLayers.satellite);
+        wgBaseLayers.streets.addTo(wgMap);
+        updateOfficialOverlayOpacity(82);
+      } else {
+        if (wgMap.hasLayer(wgBaseLayers.satellite)) wgMap.removeLayer(wgBaseLayers.satellite);
+        wgBaseLayers.streets.addTo(wgMap);
+        updateOfficialOverlayOpacity(0);
+      }
+    }
+
+    function updateOfficialOverlayOpacity(val) {
+      const slider = document.getElementById('officialMapOpacity');
+      const lbl = document.getElementById('officialMapOpacityLbl');
+      if (slider) slider.value = val;
+      if (lbl) lbl.textContent = `${val}%`;
+      if (officialMapOverlay) officialMapOverlay.setOpacity(parseFloat(val) / 100);
+    }
+
+    function resetDistrictView() {
+      filterDivision('all');
+      wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
+    }
+
+    function flyToLandmark(lat, lng) {
+      document.getElementById('gis-section').scrollIntoView({ behavior: 'smooth' });
+      wgMap.flyTo([lat, lng], 13, { duration: 1.0 });
+    }
+
+    function exportDistrictGeoJSON() {
+      const a = document.createElement('a');
+      a.href = 'assets/west_godavari_20_mandals.geojson';
+      a.download = 'west_godavari_20_mandals_gis.geojson';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function openOfficialMapModal() {
+      document.getElementById('officialMapModal').classList.remove('hidden');
+    }
+    function closeOfficialMapModal() {
+      document.getElementById('officialMapModal').classList.add('hidden');
+    }
+
+    // Dashboard Tabs
+    function switchDashTab(tab) {
+      ['demographics', 'agriculture', 'social', 'welfare'].forEach(t => {
+        document.getElementById('dashPanel_' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('dashTab_' + t);
+        btn.className = t === tab
+          ? 'px-3 py-1.5 rounded-lg font-bold bg-cyan-600 text-white transition'
+          : 'px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition';
+      });
+    }
+
+    function makeBarRow(label, valueStr, pct, color) {
+      return `
+        <div>
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="text-slate-300 telugu-font">${label}</span>
+            <span class="mono-font font-bold text-white">${valueStr} <span class="text-slate-400 font-normal">(${pct.toFixed(1)}%)</span></span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+            <div class="h-full rounded-full" style="width:${Math.max(pct, 1)}%; background:${color};"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function populateDashboard() {
+      const P = WEST_GODAVARI_DISTRICT_PROFILE;
+
+      // Officials
+      document.getElementById('officialsList').innerHTML = P.officials.map(o => `
+        <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800">
+          <div class="text-[10px] text-amber-300 font-bold">${o.roleTe}</div>
+          <div class="text-xs font-bold text-white mt-0.5 telugu-font">${o.name}</div>
+          <div class="text-[10px] text-slate-400">${o.roleEn}</div>
+        </div>
+      `).join('');
+
+      // Heritage & Tourism
+      document.getElementById('heritageCardsList').innerHTML = WEST_GODAVARI_INFRASTRUCTURE.landmarks.map(lm => `
+        <div class="bg-slate-950/70 hover:bg-slate-800/70 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-lg flex-shrink-0">${lm.icon}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-white telugu-font truncate">${lm.nameTe}</div>
+              <div class="text-[10px] text-slate-400 truncate">${lm.nameEn} • ${lm.mandal}</div>
+            </div>
+          </div>
+          <button onclick="flyToLandmark(${lm.lat}, ${lm.lng})" class="px-2 py-1 rounded bg-cyan-950 hover:bg-cyan-800 text-cyan-300 border border-cyan-500/40 text-[10px] font-bold whitespace-nowrap transition">
+            మ్యాప్ ➔
+          </button>
+        </div>
+      `).join('');
+
+      // Tab 1: Population & Literacy Bars
+      const pop = P.population2011;
+      document.getElementById('popBarsContainer').innerHTML = [
+        makeBarRow('పురుషులు (Male)', pop.male.toLocaleString('en-IN'), (pop.male / pop.total) * 100, '#38bdf8'),
+        makeBarRow('స్త్రీలు (Female)', pop.female.toLocaleString('en-IN'), (pop.female / pop.total) * 100, '#f472b6'),
+        makeBarRow('గ్రామీణ జనాభా (Rural)', pop.rural.toLocaleString('en-IN'), pop.ruralPct, '#22c55e'),
+        makeBarRow('పట్టణ జనాభా (Urban)', pop.urban.toLocaleString('en-IN'), pop.urbanPct, '#f59e0b')
+      ].join('');
+
+      const lit = P.literacy;
+      document.getElementById('literacyBarsContainer').innerHTML = [
+        makeBarRow('మొత్తం అక్షరాస్యత (Overall)', `${lit.rate}%`, lit.rate, '#38bdf8'),
+        makeBarRow('పురుషుల అక్షరాస్యత (Male)', `${lit.maleRate}%`, lit.maleRate, '#0ea5e9'),
+        makeBarRow('స్త్రీల అక్షరాస్యత (Female)', `${lit.femaleRate}%`, lit.femaleRate, '#ec4899'),
+        makeBarRow('S.C. జనాభా', pop.sc.toLocaleString('en-IN'), pop.scPct, '#a855f7'),
+        makeBarRow('S.T. జనాభా', pop.st.toLocaleString('en-IN'), pop.stPct, '#14b8a6')
+      ].join('');
+
+      // Admin Snapshot Table
+      const g = P.general;
+      const adminRows = [
+        ['గ్రామ పంచాయతీలు / ఆవాసాలు', `${g.gramPanchayats} GP / ${g.habitations.toLocaleString('en-IN')}`],
+        ['గ్రామ సచివాలయాలు (ఉద్యోగులు)', `${g.gramSachivalayams} (${g.gramSachivalayamEmployees.toLocaleString('en-IN')})`],
+        ['వార్డు సచివాలయాలు (ఉద్యోగులు)', `${g.wardSachivalayams} (${g.wardSachivalayamEmployees.toLocaleString('en-IN')})`],
+        ['గ్రామ / వార్డు వాలంటీర్లు', `${g.gramVolunteers.toLocaleString('en-IN')} / ${g.wardVolunteers.toLocaleString('en-IN')}`],
+        ['మున్సిపాలిటీలు (198 వార్డులు)', '5 + 1 నగర పంచాయతీ'],
+        ['పార్లమెంటరీ నియోజకవర్గం', '1 (నరసాపురం)'],
+        ['అసెంబ్లీ నియోజకవర్గాలు', '7 పూర్తి + 1 భాగం (గణపవరం)'],
+        ['మొత్తం ఓటర్లు (1,517 బూత్‌లు)', g.totalVoters.toLocaleString('en-IN')]
+      ];
+      document.getElementById('adminSnapshotTable').innerHTML = adminRows.map(r => `
+        <tr>
+          <td class="py-1.5 text-slate-400 telugu-font">${r[0]}</td>
+          <td class="py-1.5 text-right font-bold text-white mono-font">${r[1]}</td>
+        </tr>
+      `).join('');
+
+      // 20 Mandals Table
+      document.getElementById('mandalsMasterTableBody').innerHTML = WEST_GODAVARI_20_MANDALS.map(m => `
+        <tr class="hover:bg-slate-800/50 transition">
+          <td class="py-2 px-3 mono-font text-slate-400">${m.id}</td>
+          <td class="py-2 px-3"><strong class="text-white telugu-font">${m.nameTe}</strong> <span class="text-slate-400 text-[11px]">(${m.nameEn})</span></td>
+          <td class="py-2 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold" style="background:${DIVISION_COLORS[m.division]}22;color:${DIVISION_COLORS[m.division]};border:1px solid ${DIVISION_COLORS[m.division]}55">${m.divisionTe}</span></td>
+          <td class="py-2 px-3 text-emerald-300 text-[11px]">${m.ulbTe}</td>
+          <td class="py-2 px-3 text-right mono-font font-bold text-cyan-300">${m.villages}</td>
+          <td class="py-2 px-3 text-slate-300 text-[11px]">${m.highways}</td>
+          <td class="py-2 px-3 text-center">
+            <button onclick="document.getElementById('gis-section').scrollIntoView({behavior:'smooth'}); selectMandal(${m.id}, true);" class="px-2 py-0.5 rounded bg-cyan-950 hover:bg-cyan-800 text-cyan-300 border border-cyan-500/40 text-[10px] font-bold">చూడండి</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Tab 2: Land Use, Irrigation & Principal Crops
+      const lu = P.landUse2023_24;
+      document.getElementById('landUseBarsContainer').innerHTML = lu.items.map(it =>
+        makeBarRow(it.labelTe, `${it.ha.toLocaleString('en-IN')} ha`, (it.ha / lu.geographicalAreaHa) * 100, it.color)
+      ).join('');
+
+      const irr = P.irrigationAgriculture2023_24;
+      const totalNetIrr = irr.sourceWiseNetIrrigated.reduce((s, x) => s + x.ha, 0);
+      document.getElementById('irrigationSourceBars').innerHTML = irr.sourceWiseNetIrrigated.map(src =>
+        makeBarRow(src.labelTe, `${src.ha.toLocaleString('en-IN')} ha`, (src.ha / totalNetIrr) * 100, src.color)
+      ).join('');
+
+      document.getElementById('principalCropsGrid').innerHTML = irr.principalCrops.map(c => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-center">
+          <div class="text-[11px] text-slate-300 telugu-font font-semibold">${c.labelTe}</div>
+          <div class="text-base font-extrabold mono-font mt-1" style="color:${c.color}">${c.ha.toLocaleString('en-IN')}</div>
+          <div class="text-[10px] text-slate-500">హెక్టార్లు (ha)</div>
+        </div>
+      `).join('');
+
+      // Tab 3: Health, Education, Hostels
+      document.getElementById('healthTableBody').innerHTML = P.health.map(h => `
+        <tr>
+          <td class="py-1.5 text-slate-300 telugu-font">${h.itemTe}</td>
+          <td class="py-1.5 text-right mono-font font-bold text-rose-300">${h.count.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('hostelsTableBody').innerHTML = P.hostels.map(h => `
+        <tr>
+          <td class="py-1.5 text-slate-300 telugu-font">${h.itemTe} <span class="text-[10px] text-slate-500">(${h.detail})</span></td>
+          <td class="py-1.5 text-right mono-font font-bold text-purple-300">${h.count}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('educationTableBody').innerHTML = P.education.map(e => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-2 px-2 text-slate-200 font-medium telugu-font">${e.itemTe}</td>
+          <td class="py-2 px-2 text-slate-400 text-[11px]">${e.detail}</td>
+          <td class="py-2 px-2 text-right mono-font font-bold text-cyan-300">${e.count.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join('');
+
+      // Tab 4: Pensions & Animal Husbandry
+      const pen = P.pensionsJune2024;
+      document.getElementById('pensionsBarsContainer').innerHTML = pen.breakdown.map(b =>
+        makeBarRow(b.labelTe, b.count.toLocaleString('en-IN'), (b.count / pen.total) * 100, b.color)
+      ).join('');
+
+      document.getElementById('animalInstGrid').innerHTML = P.animalHusbandry.institutions.map(a => `
+        <div class="bg-slate-900 p-2 rounded border border-slate-800 text-center">
+          <div class="text-sm font-extrabold text-emerald-300 mono-font">${a.count}</div>
+          <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${a.itemTe.split('(')[0].trim()}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('livestockTableBody').innerHTML = P.animalHusbandry.livestock2020.map(l => `
+        <tr>
+          <td class="py-1.5 text-slate-300 telugu-font">${l.itemTe}</td>
+          <td class="py-1.5 text-right mono-font font-bold text-amber-300">${l.count.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDistrictMap();
+      populateDashboard();
+    });
+  </script>
+</body>
+</html>

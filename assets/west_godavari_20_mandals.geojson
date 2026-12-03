@@ -1,0 +1,1023 @@
+{
+  "type": "FeatureCollection",
+  "name": "West_Godavari_District_20_Mandals_GIS",
+  "source": "https://westgodavari.ap.gov.in/map-of-district/",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nameEn": "Bhimavaram",
+        "nameTe": "భీమవరం",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Municipality (District HQ • 52 Wards)",
+        "villages": 14,
+        "highways": "NH-165, NH-216 (Link)",
+        "water": "Yenamadurru Drain, Gosthani & Velpuru Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.49052,
+              16.41265
+            ],
+            [
+              81.46262,
+              16.53821
+            ],
+            [
+              81.49121,
+              16.55966
+            ],
+            [
+              81.56212,
+              16.53939
+            ],
+            [
+              81.57563,
+              16.47185
+            ],
+            [
+              81.49052,
+              16.41265
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nameEn": "Akiveedu",
+        "nameTe": "ఆకివీడు",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Nagar Panchayat",
+        "villages": 16,
+        "highways": "NH-165 (Kaikaluru–Bhimavaram)",
+        "water": "Kolleru Lake, Upputeru"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.40375,
+              16.64625
+            ],
+            [
+              81.41414,
+              16.55276
+            ],
+            [
+              81.34739,
+              16.50826
+            ],
+            [
+              81.318,
+              16.545
+            ],
+            [
+              81.305,
+              16.615
+            ],
+            [
+              81.345,
+              16.655
+            ],
+            [
+              81.38263,
+              16.66737
+            ],
+            [
+              81.40375,
+              16.64625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nameEn": "Kalla",
+        "nameTe": "కాళ్ళ",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 13,
+        "highways": "Bhimavaram–Kaikaluru Corridor",
+        "water": "Western Delta Canals & Fish Ponds"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.41414,
+              16.55276
+            ],
+            [
+              81.46262,
+              16.53821
+            ],
+            [
+              81.49052,
+              16.41265
+            ],
+            [
+              81.47768,
+              16.38967
+            ],
+            [
+              81.472,
+              16.392
+            ],
+            [
+              81.425,
+              16.428
+            ],
+            [
+              81.362,
+              16.49
+            ],
+            [
+              81.34739,
+              16.50826
+            ],
+            [
+              81.41414,
+              16.55276
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nameEn": "Undi",
+        "nameTe": "ఉండి",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 20,
+        "highways": "NH-165, Undi–Bhimavaram Rail",
+        "water": "Undi Canal, Western Delta Network"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.50068,
+              16.63548
+            ],
+            [
+              81.49121,
+              16.55966
+            ],
+            [
+              81.46262,
+              16.53821
+            ],
+            [
+              81.41414,
+              16.55276
+            ],
+            [
+              81.40375,
+              16.64625
+            ],
+            [
+              81.50068,
+              16.63548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "nameEn": "Palacoderu",
+        "nameTe": "పాలకోడేరు",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 14,
+        "highways": "Bhimavaram–Tanuku / Attili Road",
+        "water": "Yenamadurru Drain, Gosthani Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.50068,
+              16.63548
+            ],
+            [
+              81.525,
+              16.6525
+            ],
+            [
+              81.59105,
+              16.61947
+            ],
+            [
+              81.5995,
+              16.5992
+            ],
+            [
+              81.56212,
+              16.53939
+            ],
+            [
+              81.49121,
+              16.55966
+            ],
+            [
+              81.50068,
+              16.63548
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "nameEn": "Veeravasaram",
+        "nameTe": "వీరవాసరం",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 14,
+        "highways": "NH-165 (Bhimavaram–Palakol)",
+        "water": "Narasapuram Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.66,
+              16.575
+            ],
+            [
+              81.67011,
+              16.55141
+            ],
+            [
+              81.65323,
+              16.48726
+            ],
+            [
+              81.62151,
+              16.46505
+            ],
+            [
+              81.57563,
+              16.47185
+            ],
+            [
+              81.56212,
+              16.53939
+            ],
+            [
+              81.5995,
+              16.5992
+            ],
+            [
+              81.66,
+              16.575
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "nameEn": "Ganapavaram",
+        "nameTe": "గణపవరం",
+        "division": "Bhimavaram",
+        "divisionTe": "భీమవరం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 26,
+        "highways": "Narayanapuram–Bhimavaram Road",
+        "water": "Yerrakaluva & Pippara Drain Junction"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.525,
+              16.69917
+            ],
+            [
+              81.525,
+              16.6525
+            ],
+            [
+              81.50068,
+              16.63548
+            ],
+            [
+              81.40375,
+              16.64625
+            ],
+            [
+              81.38263,
+              16.66737
+            ],
+            [
+              81.415,
+              16.678
+            ],
+            [
+              81.425,
+              16.735
+            ],
+            [
+              81.43881,
+              16.75663
+            ],
+            [
+              81.525,
+              16.69917
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "nameEn": "Narsapuram",
+        "nameTe": "నరసాపురం",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Municipality (Division & Lok Sabha HQ)",
+        "villages": 17,
+        "highways": "NH-216 (Kruthivennu–Razole)",
+        "water": "Vasishta Godavari River & Bay of Bengal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.62151,
+              16.46505
+            ],
+            [
+              81.65323,
+              16.48726
+            ],
+            [
+              81.73583,
+              16.45972
+            ],
+            [
+              81.74371,
+              16.44725
+            ],
+            [
+              81.72,
+              16.43
+            ],
+            [
+              81.725,
+              16.365
+            ],
+            [
+              81.692,
+              16.332
+            ],
+            [
+              81.67225,
+              16.33456
+            ],
+            [
+              81.62151,
+              16.46505
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 9,
+        "nameEn": "Mogalthur",
+        "nameTe": "మొగల్తూరు",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 6,
+        "highways": "NH-216 Coastal Highway",
+        "water": "Bay of Bengal (19 km Coastal Belt)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.49052,
+              16.41265
+            ],
+            [
+              81.57563,
+              16.47185
+            ],
+            [
+              81.62151,
+              16.46505
+            ],
+            [
+              81.67225,
+              16.33456
+            ],
+            [
+              81.615,
+              16.342
+            ],
+            [
+              81.545,
+              16.362
+            ],
+            [
+              81.47768,
+              16.38967
+            ],
+            [
+              81.49052,
+              16.41265
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10,
+        "nameEn": "Palakol",
+        "nameTe": "పాలకొల్లు",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Municipality",
+        "villages": 19,
+        "highways": "NH-165 & NH-216 (Digamarru Junction)",
+        "water": "Narasapuram Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.73583,
+              16.45972
+            ],
+            [
+              81.65323,
+              16.48726
+            ],
+            [
+              81.67011,
+              16.55141
+            ],
+            [
+              81.75295,
+              16.53958
+            ],
+            [
+              81.73583,
+              16.45972
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11,
+        "nameEn": "Poduru",
+        "nameTe": "పోడూరు",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 14,
+        "highways": "Palakol–Penugonda Road",
+        "water": "Godavari Western Delta Canals"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.70663,
+              16.63011
+            ],
+            [
+              81.75466,
+              16.61598
+            ],
+            [
+              81.76711,
+              16.54958
+            ],
+            [
+              81.75295,
+              16.53958
+            ],
+            [
+              81.67011,
+              16.55141
+            ],
+            [
+              81.66,
+              16.575
+            ],
+            [
+              81.70663,
+              16.63011
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12,
+        "nameEn": "Elamanchili",
+        "nameTe": "యలమంచిలి",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 15,
+        "highways": "NH-216 (Palakol–Razole Bridge)",
+        "water": "Vasishta Godavari River Boundary"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.73583,
+              16.45972
+            ],
+            [
+              81.75295,
+              16.53958
+            ],
+            [
+              81.76711,
+              16.54958
+            ],
+            [
+              81.83051,
+              16.5369
+            ],
+            [
+              81.826,
+              16.52
+            ],
+            [
+              81.775,
+              16.47
+            ],
+            [
+              81.74371,
+              16.44725
+            ],
+            [
+              81.73583,
+              16.45972
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 13,
+        "nameEn": "Achanta",
+        "nameTe": "ఆచంట",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 10,
+        "highways": "Penugonda–Palakol River Road",
+        "water": "Vasishta Godavari River Boundary"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.76711,
+              16.54958
+            ],
+            [
+              81.75466,
+              16.61598
+            ],
+            [
+              81.81471,
+              16.66316
+            ],
+            [
+              81.825,
+              16.65
+            ],
+            [
+              81.842,
+              16.58
+            ],
+            [
+              81.83051,
+              16.5369
+            ],
+            [
+              81.76711,
+              16.54958
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 14,
+        "nameEn": "Penugonda",
+        "nameTe": "పెనుగొండ",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 14,
+        "highways": "NH-216A (Tanuku–Ravulapalem)",
+        "water": "Vasishta Godavari River"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.75466,
+              16.61598
+            ],
+            [
+              81.70663,
+              16.63011
+            ],
+            [
+              81.69973,
+              16.6508
+            ],
+            [
+              81.75618,
+              16.73632
+            ],
+            [
+              81.782,
+              16.705
+            ],
+            [
+              81.81471,
+              16.66316
+            ],
+            [
+              81.75466,
+              16.61598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 15,
+        "nameEn": "Penumantra",
+        "nameTe": "పెనుమంట్ర",
+        "division": "Narsapuram",
+        "divisionTe": "నరసాపురం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 16,
+        "highways": "Attili–Penugonda–Palakol Link",
+        "water": "Gosthani River & Delta Canals"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.64035,
+              16.6885
+            ],
+            [
+              81.69973,
+              16.6508
+            ],
+            [
+              81.70663,
+              16.63011
+            ],
+            [
+              81.66,
+              16.575
+            ],
+            [
+              81.5995,
+              16.5992
+            ],
+            [
+              81.59105,
+              16.61947
+            ],
+            [
+              81.64035,
+              16.6885
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 16,
+        "nameEn": "Tadepalligudem",
+        "nameTe": "తాడేపల్లిగూడెం",
+        "division": "Tadepalligudem",
+        "divisionTe": "తాడేపల్లిగూడెం రెవెన్యూ డివిజన్",
+        "ulb": "Municipality (Division HQ)",
+        "villages": 20,
+        "highways": "NH-216A & Howrah–Chennai Main Rail",
+        "water": "Yerrakaluva & Eluru Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.468,
+              16.925
+            ],
+            [
+              81.52,
+              16.922
+            ],
+            [
+              81.578,
+              16.89
+            ],
+            [
+              81.608,
+              16.842
+            ],
+            [
+              81.6125,
+              16.81374
+            ],
+            [
+              81.59882,
+              16.79323
+            ],
+            [
+              81.45108,
+              16.81061
+            ],
+            [
+              81.445,
+              16.855
+            ],
+            [
+              81.468,
+              16.925
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 17,
+        "nameEn": "Pentapadu",
+        "nameTe": "పెంటపాడు",
+        "division": "Tadepalligudem",
+        "divisionTe": "తాడేపల్లిగూడెం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 21,
+        "highways": "Tadepalligudem–Bhimavaram Highway",
+        "water": "Yerrakaluva & Eluru Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.59882,
+              16.79323
+            ],
+            [
+              81.59623,
+              16.76565
+            ],
+            [
+              81.525,
+              16.69917
+            ],
+            [
+              81.43881,
+              16.75663
+            ],
+            [
+              81.455,
+              16.782
+            ],
+            [
+              81.45108,
+              16.81061
+            ],
+            [
+              81.59882,
+              16.79323
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 18,
+        "nameEn": "Tanuku",
+        "nameTe": "తణుకు",
+        "division": "Tadepalligudem",
+        "divisionTe": "తాడేపల్లిగూడెం రెవెన్యూ డివిజన్",
+        "ulb": "Municipality",
+        "villages": 11,
+        "highways": "NH-216A (Vijayawada–Ravulapalem)",
+        "water": "Gosthani & Velpuru Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.63878,
+              16.70183
+            ],
+            [
+              81.59623,
+              16.76565
+            ],
+            [
+              81.59882,
+              16.79323
+            ],
+            [
+              81.6125,
+              16.81374
+            ],
+            [
+              81.615,
+              16.798
+            ],
+            [
+              81.68,
+              16.785
+            ],
+            [
+              81.735,
+              16.762
+            ],
+            [
+              81.74673,
+              16.74777
+            ],
+            [
+              81.63878,
+              16.70183
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 19,
+        "nameEn": "Attili",
+        "nameTe": "అత్తిలి",
+        "division": "Tadepalligudem",
+        "divisionTe": "తాడేపల్లిగూడెం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 16,
+        "highways": "Tanuku–Bhimavaram Railway & Road",
+        "water": "Gosthani Canal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.525,
+              16.69917
+            ],
+            [
+              81.59623,
+              16.76565
+            ],
+            [
+              81.63878,
+              16.70183
+            ],
+            [
+              81.64035,
+              16.6885
+            ],
+            [
+              81.59105,
+              16.61947
+            ],
+            [
+              81.525,
+              16.6525
+            ],
+            [
+              81.525,
+              16.69917
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 20,
+        "nameEn": "Iragavaram",
+        "nameTe": "ఇరగవరం",
+        "division": "Tadepalligudem",
+        "divisionTe": "తాడేపల్లిగూడెం రెవెన్యూ డివిజన్",
+        "ulb": "Rural Mandal",
+        "villages": 22,
+        "highways": "Tanuku–Penugonda–Relangi Road",
+        "water": "Gosthani Canal Network"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.69973,
+              16.6508
+            ],
+            [
+              81.64035,
+              16.6885
+            ],
+            [
+              81.63878,
+              16.70183
+            ],
+            [
+              81.74673,
+              16.74777
+            ],
+            [
+              81.75618,
+              16.73632
+            ],
+            [
+              81.69973,
+              16.6508
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
