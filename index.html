@@ -16,6 +16,9 @@
   <meta property="og:description" content="52 వార్డుల అధికారిక గెజిట్ సరిహద్దులు, 2026 ఎన్నికల కూటమి అభ్యర్థులు, GIS శాటిలైట్ అలైన్‌మెంట్, APSAC జలవనరులు, వరద ప్రవాహ హైడ్రాలిక్ AI మరియు స్మార్ట్ ట్రాఫిక్ ప్లానింగ్ సమగ్ర వేదిక.">
   <meta property="og:site_name" content="Bhimavaram Municipal Urban Intelligence Suite">
   
+  <!-- Leaflet GIS Engine for Embedded Google Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   
   <!-- Universal Theme Engine (Light & Dark) -->
@@ -40,6 +43,54 @@
       stroke: #38bdf8 !important;
       stroke-width: 3px !important;
       transform-origin: center;
+    }
+    #mainGoogleMap {
+      width: 100%;
+      height: 520px;
+      z-index: 1;
+      background: #0f172a;
+    }
+    .main-ward-badge-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+    .main-ward-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .main-ward-badge:hover, .main-ward-badge.active {
+      transform: scale(1.35);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.85), 0 4px 12px rgba(0,0,0,0.6);
+      z-index: 999 !important;
+    }
+    .leaflet-tooltip.main-ward-tooltip {
+      background: rgba(15, 23, 42, 0.96) !important;
+      border: 1.5px solid rgba(56, 189, 248, 0.75) !important;
+      border-radius: 12px !important;
+      color: #f8fafc !important;
+      padding: 10px 12px !important;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45) !important;
+      min-width: 265px;
+      max-width: 310px;
+      white-space: normal !important;
+    }
+    html.light .leaflet-tooltip.main-ward-tooltip {
+      background: #ffffff !important;
+      border-color: #0284c7 !important;
+      color: #0f172a !important;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.18) !important;
     }
     .canal-flow {
       stroke-dasharray: 8, 4;
@@ -334,103 +385,41 @@
         </a>
       </div>
 
-      <!-- Map Canvas Card -->
+      <!-- Map Canvas Card (Embedded Interactive Google Maps + 52 AP CDMA GIS Ward Boundaries) -->
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 shadow-xl relative overflow-hidden flex flex-col">
         
-        <!-- Map Header bar -->
-        <div class="flex items-center justify-between mb-2 text-xs text-slate-400 px-1">
+        <!-- Map Header bar with Google Maps Base Layer Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-400 px-1">
           <div class="flex items-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="font-semibold text-slate-300">వార్డు పై కర్సర్‌ను ఉంచండి (Hover on any ward to inspect)</span>
+            <span class="font-semibold text-slate-200">Google Maps • 52 వార్డుల ఇంటరాక్టివ్ పటం (Hover / Click any ward)</span>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-slate-400">దిశ: ⬆️ ఉత్తరం (North)</span>
-            <button onclick="resetMapView()" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded border border-slate-700 text-slate-300 transition">
-              రీసెట్ (Reset)
+          <div class="flex items-center flex-wrap gap-1.5">
+            <button onclick="setMainBaseMap('google_streets')" id="btn-main-bm-streets" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[11px] shadow-sm transition">
+              🗺️ Google Streets
+            </button>
+            <button onclick="setMainBaseMap('google_hybrid')" id="btn-main-bm-hybrid" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-[11px] transition">
+              🛰️ Satellite
+            </button>
+            <button onclick="setMainBaseMap('osm')" id="btn-main-bm-osm" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-[11px] transition">
+              🌐 OSM
+            </button>
+            <button onclick="resetMapView()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-bold text-[11px] transition">
+              ⟲ రీసెట్
             </button>
           </div>
         </div>
 
-        <!-- SVG Map Container without Google Satellite tiles -->
-        <div class="relative w-full aspect-[16/11] bg-slate-950/90 rounded-lg border border-slate-800/80 overflow-hidden flex items-center justify-center select-none" id="mapSvgWrapper">
-          
-          <svg id="bhimavaramWardMap" viewBox="0 0 1000 750" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <!-- Canal Gradient -->
-              <linearGradient id="canalGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
-                <stop offset="50%" stop-color="#0284c7" stop-opacity="0.95"/>
-                <stop offset="100%" stop-color="#0369a1" stop-opacity="0.9"/>
-              </linearGradient>
-
-              <!-- Radial glow for hovered ward -->
-              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-
-            <!-- Geographic Canvas Base -->
-            <rect id="svgMapBg" width="1000" height="750" fill="#090d16" />
-            
-            <!-- Grid Reference Lines -->
-            <g id="svgGridLines" stroke="#1e293b" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.6">
-              <line x1="0" y1="200" x2="1000" y2="200" />
-              <line x1="0" y1="580" x2="1000" y2="580" />
-              <line x1="500" y1="0" x2="500" y2="750" />
-            </g>
-
-            <!-- Boundary Zone Labels in Background -->
-            <g id="svgZoneLabels">
-              <text x="500" y="25" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="3">▲ ఉత్తరం (NORTH) – అమరం క్లస్టర్</text>
-              <text x="240" y="215" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="2">📍 పశ్చిమ మండలం - టూ టౌన్</text>
-              <text x="750" y="215" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle" letter-spacing="2">📍 తూర్పు మండలం - వన్ టౌన్/ గుణుపూడి (ONE TOWN)</text>
-              <text x="500" y="598" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle" letter-spacing="3">▼ దక్షిణం & పశ్చిమం (SOUTH) – రాయలం & సరిహద్దు జోన్</text>
-            </g>
-
-            <!-- Eluru Canal & Yenamadurru Drain Central River Flow -->
-            <path id="eluruCanal" d="M 500,20 C 490,120 515,220 495,340 C 480,430 520,530 495,640 C 480,690 490,740 485,750" 
-                  fill="none" stroke="url(#canalGradient)" stroke-width="18" stroke-linecap="round" opacity="0.85" />
-            
-            <path d="M 500,20 C 490,120 515,220 495,340 C 480,430 520,530 495,640 C 480,690 490,740 485,750" 
-                  fill="none" stroke="#e0f2fe" stroke-width="2.5" class="canal-flow" opacity="0.9" />
-
-            <!-- River Flow Label -->
-            <text fill="#7dd3fc" font-size="10" font-weight="bold" opacity="0.9">
-              <textPath href="#eluruCanal" startOffset="38%" text-anchor="middle">
-                🌊 ఏలూరు కాలువ & యనమదుర్రు డ్రెయిన్ (Eluru Canal & Drain) ➔
-              </textPath>
-            </text>
-
-            <!-- Railway Line Schematic representation -->
-            <path d="M 120,440 Q 500,430 920,435" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6,6" opacity="0.5" />
-            <text x="890" y="425" fill="#94a3b8" font-size="9" text-anchor="end">🚆 రైల్వే లైన్ (గుడివాడ - భీమవరం - నరసాపురం)</text>
-
-            <!-- Wards SVG Elements Container -->
-            <g id="wardsGroup">
-              <!-- Dynamically populated by JS for precision -->
-            </g>
-
-          </svg>
-
-          <!-- Floating Hover Card (Tooltip positioned dynamically) -->
-          <div id="wardTooltip" class="absolute pointer-events-none hidden z-50 bg-slate-900/95 border border-cyan-500/80 rounded-xl shadow-2xl p-3 w-80 backdrop-blur transition-all duration-100 text-xs">
-            <!-- Tooltip dynamic content populated via JS -->
-          </div>
-
+        <!-- Embedded Google Maps (Leaflet) Container -->
+        <div class="relative w-full rounded-lg border border-slate-800/80 overflow-hidden" id="mapSvgWrapper">
+          <div id="mainGoogleMap"></div>
         </div>
 
-        <!-- Helper Instructions -->
-        <div class="mt-2.5 flex flex-wrap items-center justify-between text-[11px] text-slate-400 px-1">
-          <div class="flex items-center gap-1.5">
-            <span class="text-cyan-400">💡 చిట్కా:</span> 
-            <span>ఏదైనా వార్డుపై క్లిక్ చేస్తే పక్కన గల పట్టికలో ఆ వార్డు వివరాలు స్థిరంగా ఉంటాయి.</span>
-          </div>
-          <div class="text-slate-500">
-            మొత్తం వార్డులు: <span class="text-slate-300 font-bold">52</span>
-          </div>
+        <!-- Map Footer tip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-[11px] text-slate-400 px-1">
+          <span>💡 చిట్కా: Google Maps పై ఏదైనా వార్డుపై మౌస్ ఉంచితే కౌన్సిలర్, సచివాలయం & ఓటర్ల వివరాలు కనిపిస్తాయి; క్లిక్ చేస్తే పక్కన పూర్తి వివరాలు వస్తాయి.</span>
+          <span class="font-semibold text-cyan-400">మొత్తం వార్డులు: 52 (AP CDMA GIS)</span>
         </div>
-
       </div>
 
       <!-- Quick Ward Grid Pills (Quick selection bar) -->
@@ -1025,6 +1014,8 @@
         zoneName: zoneStylesDark[zKey].name,
         centerSvg: centerSvg,
         pathD: pathD,
+        center: w.center,
+        polygon: w.polygon || [],
         north: w.north,
         east: w.east,
         south: w.south,
@@ -1053,91 +1044,179 @@
 
     let selectedWardId = 1;
     let activeFilterZone = 'all';
+    let mainLeafletMap = null;
+    let mainBaseLayers = {};
+    let mainCurrentBase = null;
+    let mainWardPolygons = {};
+    let mainWardMarkers = {};
+
+    function getWardPartyColor(ward) {
+      if (ward.candidate && ward.candidate.partyColor) return ward.candidate.partyColor;
+      return getZoneStyle(ward.zone).stroke;
+    }
+
+    function buildWardTooltipHtml(ward) {
+      const isLight = document.documentElement.classList.contains('light');
+      const style = getZoneStyle(ward.zone);
+      let candidateHtml = '';
+      if (ward.candidate) {
+        const c = ward.candidate;
+        candidateHtml = `
+          <div class="mt-2 p-1.5 rounded-lg border-2 flex items-center gap-2 ${isLight ? 'bg-slate-50' : 'bg-slate-950/90'}" style="border-color: ${c.partyColor}">
+            <img src="${c.photo}" alt="${c.councillorEn}" class="w-10 h-11 rounded-lg object-cover object-top shrink-0 shadow border-2" style="border-color: ${c.partyColor}" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9.5px] font-extrabold" style="background-color: ${c.partyColor}; color: ${c.partyBadgeText || '#ffffff'}">
+                  ${c.logoSvg || c.symbol}
+                  <span>${c.partyShortTe || c.party}</span>
+                </span>
+                <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded ${isLight ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-950 text-emerald-300 border border-emerald-700/60'}">
+                  🏆 ${c.isUnanimous ? 'ఏకగ్రీవం' : '+' + c.majority.toLocaleString('en-IN')}
+                </span>
+              </div>
+              <div class="text-xs font-extrabold ${isLight ? 'text-slate-900' : 'text-white'} telugu-font truncate mt-0.5">${c.councillorTe}</div>
+              <div class="text-[9.5px] ${isLight ? 'text-slate-500' : 'text-slate-400'}">వార్డు కౌన్సిలర్ • Elections Nov, 2026</div>
+            </div>
+          </div>
+        `;
+      }
+      const secCode = (ward.cdmaSachivalayamCodes && ward.cdmaSachivalayamCodes.length)
+        ? ward.cdmaSachivalayamCodes.join(', ')
+        : (ward.cdmaSachivalayamCode || '-');
+      return `
+        <div class="text-xs">
+          <div class="border-b ${isLight ? 'border-slate-200' : 'border-slate-700'} pb-1 mb-1 flex items-center justify-between gap-2">
+            <span class="font-bold ${isLight ? 'text-slate-900' : 'text-white'} text-sm">వార్డు నెంబర్: ${ward.id}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${style.badge}">${ward.zoneName}</span>
+          </div>
+          <div class="font-bold ${isLight ? 'text-cyan-700' : 'text-cyan-300'} text-xs telugu-font">${ward.name}</div>
+          <div class="text-[10px] ${isLight ? 'text-slate-500' : 'text-slate-400'} mb-1">${ward.nameEng}</div>
+          <div class="text-[11px] ${isLight ? 'text-slate-700' : 'text-slate-300'} space-y-0.5">
+            <div>👥 జనాభా: <span class="font-semibold ${isLight ? 'text-slate-900' : 'text-white'}">~${ward.pop.toLocaleString('en-IN')}</span> | ఓటర్లు: <span class="font-semibold ${isLight ? 'text-amber-700' : 'text-amber-300'}">${ward.voters.toLocaleString('en-IN')}</span></div>
+            <div>🏛️ సచివాలయం: <span class="font-semibold ${isLight ? 'text-indigo-700' : 'text-indigo-300'}">${ward.cdmaSachivalayamNameTe || ward.sec}</span> <span class="font-mono text-[10px] px-1 rounded ${isLight ? 'bg-indigo-100 text-indigo-800' : 'bg-indigo-950 text-indigo-300'}">${secCode}</span></div>
+          </div>
+          ${candidateHtml}
+        </div>
+      `;
+    }
+
+    function setMainBaseMap(key) {
+      if (!mainLeafletMap || !mainBaseLayers[key]) return;
+      if (mainCurrentBase) mainLeafletMap.removeLayer(mainCurrentBase);
+      mainCurrentBase = mainBaseLayers[key];
+      mainCurrentBase.addTo(mainLeafletMap);
+
+      const mapBtns = {
+        google_streets: 'btn-main-bm-streets',
+        google_hybrid: 'btn-main-bm-hybrid',
+        osm: 'btn-main-bm-osm'
+      };
+      Object.keys(mapBtns).forEach(k => {
+        const b = document.getElementById(mapBtns[k]);
+        if (!b) return;
+        if (k === key) {
+          b.className = 'px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[11px] shadow-sm transition';
+        } else {
+          b.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-[11px] transition';
+        }
+      });
+    }
 
     function renderMap() {
-      const container = document.getElementById('wardsGroup');
-      if (!container) return;
-      container.innerHTML = '';
+      const mapEl = document.getElementById('mainGoogleMap');
+      if (!mapEl || typeof L === 'undefined') return;
 
-      const isLight = document.documentElement.classList.contains('light');
+      if (!mainLeafletMap) {
+        mainLeafletMap = L.map('mainGoogleMap', {
+          center: [16.5405, 81.5235],
+          zoom: 13,
+          minZoom: 12,
+          maxZoom: 19,
+          zoomControl: true
+        });
 
-      // Update background and grid for SVG Canvas
-      const svgBg = document.getElementById('svgMapBg');
-      if (svgBg) svgBg.setAttribute('fill', isLight ? '#f8fafc' : '#090d16');
+        mainBaseLayers = {
+          google_streets: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            attribution: '&copy; Google Maps Streets'
+          }),
+          google_hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            attribution: '&copy; Google Maps Hybrid'
+          }),
+          osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+          })
+        };
 
-      const gridLines = document.getElementById('svgGridLines');
-      if (gridLines) gridLines.setAttribute('stroke', isLight ? '#cbd5e1' : '#1e293b');
+        mainCurrentBase = mainBaseLayers.google_streets;
+        mainCurrentBase.addTo(mainLeafletMap);
+      }
 
-      const zoneTexts = document.querySelectorAll('#svgZoneLabels text');
-      zoneTexts.forEach(t => {
-        t.setAttribute('fill', isLight ? '#64748b' : '#475569');
-      });
+      // Clear previous layers if re-rendering (e.g., theme switch)
+      Object.values(mainWardPolygons).forEach(p => mainLeafletMap.removeLayer(p));
+      Object.values(mainWardMarkers).forEach(m => mainLeafletMap.removeLayer(m));
+      mainWardPolygons = {};
+      mainWardMarkers = {};
+
+      const allBounds = [];
 
       wardsData.forEach(ward => {
-        if (!ward.pathD) return;
+        if (!ward.polygon || ward.polygon.length < 3) return;
+        const pColor = getWardPartyColor(ward);
+        const isSel = (ward.id === selectedWardId);
 
-        const style = getZoneStyle(ward.zone);
+        const poly = L.polygon(ward.polygon, {
+          color: isSel ? '#0284c7' : pColor,
+          weight: isSel ? 3.8 : 2,
+          fillColor: pColor,
+          fillOpacity: isSel ? 0.45 : 0.25,
+          opacity: 0.95
+        }).addTo(mainLeafletMap);
 
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("id", `ward-elem-${ward.id}`);
-        g.setAttribute("class", "ward-element cursor-pointer");
-        g.setAttribute("data-ward-id", ward.id);
+        poly.bindTooltip(() => buildWardTooltipHtml(ward), {
+          sticky: true,
+          className: 'main-ward-tooltip',
+          opacity: 0.98,
+          direction: 'auto'
+        });
 
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", ward.pathD);
-        path.setAttribute("class", "ward-polygon");
-        
-        let fill = style.fill;
-        let stroke = style.stroke;
-        if (ward.candidate) {
-          if (ward.candidate.party === 'JSP') stroke = isLight ? '#dc2626' : '#ef4444';
-          else if (ward.candidate.party === 'TDP') stroke = isLight ? '#d97706' : '#eab308';
+        poly.on('mouseover', function() {
+          if (ward.id !== selectedWardId) {
+            this.setStyle({ weight: 3.5, fillOpacity: 0.48 });
+          }
+        });
+        poly.on('mouseout', function() {
+          if (ward.id !== selectedWardId) {
+            this.setStyle({ weight: 2, fillOpacity: 0.25 });
+          }
+        });
+        poly.on('click', () => selectWard(ward.id, true));
+
+        mainWardPolygons[ward.id] = poly;
+        allBounds.push(poly.getBounds());
+
+        if (ward.center && ward.center.length === 2) {
+          const textColor = (ward.candidate && ward.candidate.party === 'TDP') ? '#422006' : '#ffffff';
+          const icon = L.divIcon({
+            className: 'main-ward-badge-wrap',
+            html: `<div id="main-badge-${ward.id}" class="main-ward-badge ${isSel ? 'active' : ''}" style="background-color:${pColor}; color:${textColor}">${ward.id}</div>`,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          });
+          const marker = L.marker(ward.center, { icon: icon }).addTo(mainLeafletMap);
+          marker.on('click', () => selectWard(ward.id, true));
+          mainWardMarkers[ward.id] = marker;
         }
-
-        path.setAttribute("fill", fill);
-        path.setAttribute("stroke", stroke);
-        path.setAttribute("stroke-width", "1.6");
-        path.setAttribute("id", `ward-path-${ward.id}`);
-
-        const centerX = ward.centerSvg[0];
-        const centerY = ward.centerSvg[1];
-
-        const numText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        numText.setAttribute("x", centerX);
-        numText.setAttribute("y", centerY - 3);
-        numText.setAttribute("text-anchor", "middle");
-        numText.setAttribute("class", "ward-num-text");
-        numText.setAttribute("fill", isLight ? "#0f172a" : "#ffffff");
-        numText.setAttribute("font-size", "12");
-        numText.setAttribute("font-weight", "bold");
-        numText.setAttribute("pointer-events", "none");
-        numText.textContent = `వార్డు ${ward.id}`;
-
-        const nameText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        nameText.setAttribute("x", centerX);
-        nameText.setAttribute("y", centerY + 11);
-        nameText.setAttribute("text-anchor", "middle");
-        nameText.setAttribute("class", "ward-name-text");
-        nameText.setAttribute("fill", isLight ? style.text : style.text);
-        nameText.setAttribute("font-size", "8.5");
-        nameText.setAttribute("font-family", "'Tiro Telugu', sans-serif");
-        nameText.setAttribute("pointer-events", "none");
-        
-        let shortName = ward.name.split(' ')[0] || ward.name;
-        if (shortName.length > 8) shortName = shortName.substring(0, 8) + '…';
-        nameText.textContent = shortName;
-
-        g.appendChild(path);
-        g.appendChild(numText);
-        g.appendChild(nameText);
-
-        g.addEventListener('mouseenter', (e) => onWardHover(ward, e));
-        g.addEventListener('mousemove', (e) => updateTooltipPosition(e));
-        g.addEventListener('mouseleave', () => onWardLeave());
-        g.addEventListener('click', () => selectWard(ward.id));
-
-        container.appendChild(g);
       });
+
+      if (allBounds.length > 0 && !mainLeafletMap._initialFitDone) {
+        let combined = allBounds[0];
+        allBounds.forEach(b => combined.extend(b));
+        mainLeafletMap.fitBounds(combined, { padding: [18, 18] });
+        mainLeafletMap._initialFitDone = true;
+      }
     }
 
     function renderQuickPills() {
@@ -1151,7 +1230,7 @@
         const btn = document.createElement('button');
         btn.id = `pill-ward-${ward.id}`;
         btn.dataset.wardId = ward.id;
-        btn.onclick = () => selectWard(ward.id);
+        btn.onclick = () => selectWard(ward.id, true);
         
         let candIcon = "";
         if (ward.candidate) {
@@ -1466,28 +1545,27 @@
         }
       });
 
-      // Update polygon styling
+      // Update Leaflet Google Map polygon & badge highlighting
       wardsData.forEach(w => {
-        const path = document.getElementById(`ward-path-${w.id}`);
-        if (path) {
+        const poly = mainWardPolygons[w.id];
+        const badgeEl = document.getElementById(`main-badge-${w.id}`);
+        const pColor = getWardPartyColor(w);
+        if (poly) {
           if (w.id === wardId) {
-            path.setAttribute('stroke', isLight ? '#0284c7' : '#38bdf8');
-            path.setAttribute('stroke-width', '3.5');
-            path.setAttribute('filter', 'url(#glow)');
-            path.parentNode.appendChild(path);
+            poly.setStyle({ color: '#0284c7', weight: 4, fillOpacity: 0.48, opacity: 1 });
+            poly.bringToFront();
           } else {
-            const zStyle = getZoneStyle(w.zone);
-            let stroke = zStyle.stroke;
-            if (w.candidate) {
-              if (w.candidate.party === 'JSP') stroke = isLight ? '#dc2626' : '#ef4444';
-              else if (w.candidate.party === 'TDP') stroke = isLight ? '#d97706' : '#eab308';
-            }
-            path.setAttribute('stroke', stroke);
-            path.setAttribute('stroke-width', '1.6');
-            path.removeAttribute('filter');
+            poly.setStyle({ color: pColor, weight: 2, fillOpacity: 0.25, opacity: 0.9 });
           }
         }
+        if (badgeEl) {
+          if (w.id === wardId) badgeEl.classList.add('active');
+          else badgeEl.classList.remove('active');
+        }
       });
+      if (mainLeafletMap && mainWardPolygons[wardId] && arguments[1] === true) {
+        mainLeafletMap.fitBounds(mainWardPolygons[wardId].getBounds(), { padding: [50, 50], maxZoom: 16, animate: true });
+      }
     }
 
     function shareWardInfo() {
@@ -1520,7 +1598,16 @@
     }
 
     function resetMapView() {
-      selectWard(1);
+      filterZone('all');
+      if (mainLeafletMap) {
+        const bounds = Object.values(mainWardPolygons).map(p => p.getBounds());
+        if (bounds.length) {
+          let combined = bounds[0];
+          bounds.forEach(b => combined.extend(b));
+          mainLeafletMap.fitBounds(combined, { padding: [18, 18], animate: true });
+        }
+      }
+      selectWard(1, false);
     }
 
     // Filter by Zone
@@ -1561,7 +1648,10 @@
         else if (zoneKey === 'zone3_north' || zoneKey === 'zone3') visible = (w.ward >= 41 && w.ward <= 45);
         else if (zoneKey === 'zone3_south' || zoneKey === 'zone4') visible = (w.ward >= 46 && w.ward <= 52);
 
-        if (elem) elem.style.opacity = visible ? '1' : '0.12';
+        const poly = mainWardPolygons[w.id];
+        const marker = mainWardMarkers[w.id];
+        if (poly) poly.setStyle({ fillOpacity: visible ? 0.28 : 0.04, opacity: visible ? 0.95 : 0.15 });
+        if (marker && marker.getElement()) marker.getElement().style.opacity = visible ? '1' : '0.18';
         if (pill) pill.style.display = visible ? '' : 'none';
       });
 
@@ -1603,7 +1693,10 @@
                       rsMatch ||
                       dNoMatch;
 
-        if (elem) elem.style.opacity = match ? '1' : '0.12';
+        const poly = mainWardPolygons[w.id];
+        const marker = mainWardMarkers[w.id];
+        if (poly) poly.setStyle({ fillOpacity: match ? 0.42 : 0.04, opacity: match ? 1 : 0.15 });
+        if (marker && marker.getElement()) marker.getElement().style.opacity = match ? '1' : '0.15';
         if (pill) pill.style.display = match ? '' : 'none';
       });
 
