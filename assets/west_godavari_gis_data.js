@@ -1,7 +1,7 @@
-// West Godavari District - Complete Official Profile, History & 20-Mandal GIS Dataset
+// West Godavari District - Complete Official Profile, History, 20-Mandal & 6 PDF-Derived Thematic GIS Dataset
 // Sources:
 //   1. Official West Godavari District Website: https://westgodavari.ap.gov.in/ & /map-of-district/
-//   2. Official District Profile Snapshot PDF (2023-24 & June 2024)
+//   2. Official District Profile Snapshot PDF (5 Pages: 2011 Census, 2020 Livestock, 2023-24 Land/Agri/Rain, June 2024 Welfare)
 
 var WEST_GODAVARI_DISTRICT_BOUNDARY = [
   [
@@ -157,7 +157,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.47185,
         81.57563
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 231462,
+      "urbanPct": 68.5,
+      "literacyPct": 77.4,
+      "density": 1420,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 34,
+      "netSownPct": 42,
+      "cropFocusTe": "వరి & ఆక్వాకల్చర్ (Paddy + Fish/Prawn)",
+      "cropKey": "paddy_aqua",
+      "healthTe": "జిల్లా ఆసుపత్రి (1 DH), 6 UPHCs, 2 PHCs",
+      "healthTier": "DH",
+      "eduTe": "SRKR, SVECW, DNR, విష్ణు విద్యాసంస్థలు (4 Engg, 6 Degree)",
+      "enggCount": 4,
+      "industryTe": "ఆక్వా & ఫుడ్ ప్రాసెసింగ్, రైస్ మిల్స్, హ్యాచరీస్",
+      "industryKey": "aqua",
+      "pensionsEst": 23723,
+      "icdsHub": "భీమవరం ICDS ప్రాజెక్ట్",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 2,
@@ -210,7 +231,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.66737,
         81.38263
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 81715,
+      "urbanPct": 36.2,
+      "literacyPct": 69.8,
+      "density": 790,
+      "soilTe": "నల్లరేగడి & కొల్లేరు ఒండ్రు",
+      "aquaSharePct": 48,
+      "netSownPct": 36,
+      "cropFocusTe": "చేపల చెరువులు (కొల్లేరు ఆక్వా) & వరి",
+      "cropKey": "aqua_heavy",
+      "healthTe": "1 CHC (24x7), 2 PHCs, 24 HWCs",
+      "healthTier": "CHC",
+      "eduTe": "1 డిగ్రీ కళాశాల, 5 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "ఆక్వా ఫీడ్, ఐస్ ప్లాంట్స్, ఫిష్ ప్రాసెసింగ్",
+      "industryKey": "aqua",
+      "pensionsEst": 10713,
+      "icdsHub": "ఆకివీడు ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 3,
@@ -267,7 +309,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.50826,
         81.34739
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 74242,
+      "urbanPct": 0,
+      "literacyPct": 67.5,
+      "density": 640,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 52,
+      "netSownPct": 35,
+      "cropFocusTe": "ఆక్వాకల్చర్ (చేపలు/రొయ్యలు) & వరి",
+      "cropKey": "aqua_heavy",
+      "healthTe": "2 PHCs, 22 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "ప్రాథమిక & ఉన్నత పాఠశాలలు, 3 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "ఆక్వాకల్చర్ & ఫుడ్ ప్రాసెసింగ్",
+      "industryKey": "aqua",
+      "pensionsEst": 10426,
+      "icdsHub": "భీమవరం ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 4,
@@ -312,7 +375,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.64625,
         81.40375
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 76572,
+      "urbanPct": 0,
+      "literacyPct": 68.4,
+      "density": 695,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 44,
+      "netSownPct": 44,
+      "cropFocusTe": "వరి & ఆక్వా చెరువులు (NH-165 బెల్ట్)",
+      "cropKey": "paddy_aqua",
+      "healthTe": "2 PHCs, 26 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "1 డిగ్రీ, 4 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్ & ఆక్వా ఫీడ్ పరిశ్రమలు",
+      "industryKey": "rice_aqua",
+      "pensionsEst": 10905,
+      "icdsHub": "భీమవరం ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 5,
@@ -361,7 +445,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.55966,
         81.49121
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 65411,
+      "urbanPct": 0,
+      "literacyPct": 70.2,
+      "density": 760,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 26,
+      "netSownPct": 58,
+      "cropFocusTe": "వరి (డబుల్ క్రాప్) & కూరగాయలు",
+      "cropKey": "paddy",
+      "healthTe": "2 PHCs, 24 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "ప్రభుత్వ & ప్రైవేట్ ఉన్నత పాఠశాలలు, 2 జూనియర్",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్ & అగ్రో ప్రాసెసింగ్",
+      "industryKey": "rice",
+      "pensionsEst": 8992,
+      "icdsHub": "భీమవరం ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 6,
@@ -414,7 +519,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.5992,
         81.5995
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 66770,
+      "urbanPct": 0,
+      "literacyPct": 71.1,
+      "density": 785,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 22,
+      "netSownPct": 60,
+      "cropFocusTe": "వరి (Paddy) & ఆక్వా చెరువులు",
+      "cropKey": "paddy",
+      "healthTe": "2 PHCs, 25 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "4 జూనియర్ కళాశాలలు, 1 ITI",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్, ఆయిల్ & అగ్రో వ్యాపారం",
+      "industryKey": "rice",
+      "pensionsEst": 9374,
+      "icdsHub": "పాలకొల్లు ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 7,
@@ -471,7 +597,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.75663,
         81.43881
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 69099,
+      "urbanPct": 0,
+      "literacyPct": 69,
+      "density": 680,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 38,
+      "netSownPct": 48,
+      "cropFocusTe": "వరి & ఆక్వాకల్చర్ (పిప్పర డ్రెయిన్ బెల్ట్)",
+      "cropKey": "paddy_aqua",
+      "healthTe": "1 CHC (24x7), 2 PHCs, 28 HWCs",
+      "healthTier": "CHC",
+      "eduTe": "1 ప్రభుత్వ డిగ్రీ కళాశాల, 5 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్, ఆక్వా & అగ్రో ప్రోసెసింగ్",
+      "industryKey": "rice_aqua",
+      "pensionsEst": 10140,
+      "icdsHub": "తాడేపల్లిగూడెం ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 8,
@@ -528,7 +675,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.33456,
         81.67225
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 138295,
+      "urbanPct": 44.5,
+      "literacyPct": 74.2,
+      "density": 940,
+      "soilTe": "తీర ఇసుక & ఒండ్రు నేలలు (Coastal Sandy)",
+      "aquaSharePct": 28,
+      "netSownPct": 44,
+      "cropFocusTe": "వరి, కొబ్బరి (Coconut) & ఆక్వా",
+      "cropKey": "coconut_paddy",
+      "healthTe": "ఏరియా ఆసుపత్రి (1 AH), 3 UPHCs, 2 PHCs",
+      "healthTier": "AH",
+      "eduTe": "స్వర్ణాంధ్ర & శ్రీ వాసవి (2 Engg, 4 Degree)",
+      "enggCount": 2,
+      "industryTe": "క్రోచెట్ లేస్ (GI), కాయిర్ (Coir), ఆక్వా ప్రాసెసింగ్",
+      "industryKey": "coir_lace",
+      "pensionsEst": 18079,
+      "icdsHub": "నరసాపురం ICDS ప్రాజెక్ట్",
+      "riverBoundary": true,
+      "coastal": true
+    }
   },
   {
     "id": 9,
@@ -581,7 +749,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.38967,
         81.47768
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 74145,
+      "urbanPct": 0,
+      "literacyPct": 65.8,
+      "density": 590,
+      "soilTe": "తీర ప్రాంత ఇసుక నేలలు (19 km Sea Coast)",
+      "aquaSharePct": 45,
+      "netSownPct": 32,
+      "cropFocusTe": "ఆక్వా (రొయ్యలు), కొబ్బరి & వరి",
+      "cropKey": "coastal_aqua",
+      "healthTe": "2 PHCs, 24 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "3 జూనియర్ కళాశాలలు, 1 ITI",
+      "enggCount": 0,
+      "industryTe": "మత్స్య, ఆక్వా ప్రాసెసింగ్ & కొబ్బరి పీచు (Coir)",
+      "industryKey": "coir_lace",
+      "pensionsEst": 11287,
+      "icdsHub": "నరసాపురం ICDS",
+      "riverBoundary": false,
+      "coastal": true
+    }
   },
   {
     "id": 10,
@@ -622,7 +811,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.53958,
         81.75295
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 127910,
+      "urbanPct": 51,
+      "literacyPct": 75.6,
+      "density": 1180,
+      "soilTe": "నల్లరేగడి & గోదావరి ఒండ్రు",
+      "aquaSharePct": 14,
+      "netSownPct": 56,
+      "cropFocusTe": "వరి, కొబ్బరి & అరటి (Plantains)",
+      "cropKey": "coconut_paddy",
+      "healthTe": "ఏరియా ఆసుపత్రి (1 AH), 3 UPHCs, 2 PHCs",
+      "healthTier": "AH",
+      "eduTe": "1 ఇంజనీరింగ్, 4 డిగ్రీ, 11 జూనియర్ కళాశాలలు",
+      "enggCount": 1,
+      "industryTe": "లేస్ క్రాఫ్ట్, రైస్ మిల్స్, కాయిర్ & టెక్స్‌టైల్స్",
+      "industryKey": "coir_lace",
+      "pensionsEst": 15688,
+      "icdsHub": "పాలకొల్లు ICDS ప్రాజెక్ట్",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 11,
@@ -671,7 +881,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.575,
         81.66
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 63276,
+      "urbanPct": 0,
+      "literacyPct": 70.8,
+      "density": 730,
+      "soilTe": "గోదావరి డెల్టా ఒండ్రు నేలలు",
+      "aquaSharePct": 8,
+      "netSownPct": 66,
+      "cropFocusTe": "కొబ్బరి (Coconut), వరి & అరటి",
+      "cropKey": "coconut_paddy",
+      "healthTe": "2 PHCs, 24 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "3 జూనియర్ కళాశాలలు, 1 పాలిటెక్నిక్",
+      "enggCount": 0,
+      "industryTe": "కొబ్బరి పీచు (Coir), నూనె & రైస్ మిల్స్",
+      "industryKey": "coir_lace",
+      "pensionsEst": 8800,
+      "icdsHub": "పాలకొల్లు ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 12,
@@ -724,7 +955,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.44725,
         81.74371
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 64829,
+      "urbanPct": 0,
+      "literacyPct": 69.2,
+      "density": 710,
+      "soilTe": "గోదావరి లంక & ఒండ్రు నేలలు",
+      "aquaSharePct": 10,
+      "netSownPct": 64,
+      "cropFocusTe": "కొబ్బరి, అరటి, కూరగాయలు & వరి",
+      "cropKey": "coconut_paddy",
+      "healthTe": "2 PHCs, 25 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "2 జూనియర్ కళాశాలలు, ఉన్నత పాఠశాలలు",
+      "enggCount": 0,
+      "industryTe": "కొబ్బరి, అగ్రో & ఇటుక పరిశ్రమలు",
+      "industryKey": "coir_lace",
+      "pensionsEst": 9183,
+      "icdsHub": "ఆచంట / పాలకొల్లు ICDS",
+      "riverBoundary": true,
+      "coastal": false
+    }
   },
   {
     "id": 13,
@@ -773,7 +1025,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.5369,
         81.83051
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 62985,
+      "urbanPct": 0,
+      "literacyPct": 70.5,
+      "density": 720,
+      "soilTe": "గోదావరి నదీ తీర ఒండ్రు నేలలు",
+      "aquaSharePct": 6,
+      "netSownPct": 68,
+      "cropFocusTe": "వరి, కొబ్బరి, అరటి & కూరగాయలు",
+      "cropKey": "coconut_paddy",
+      "healthTe": "1 CHC (24x7), 1 PHC, 22 HWCs",
+      "healthTier": "CHC",
+      "eduTe": "1 డిగ్రీ, 4 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "అగ్రో ప్రాసెసింగ్, కాయిర్ & ఇటుక బట్టీలు",
+      "industryKey": "coir_lace",
+      "pensionsEst": 8896,
+      "icdsHub": "ఆచంట ICDS ప్రాజెక్ట్",
+      "riverBoundary": true,
+      "coastal": false
+    }
   },
   {
     "id": 14,
@@ -822,7 +1095,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.66316,
         81.81471
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 72884,
+      "urbanPct": 0,
+      "literacyPct": 72.3,
+      "density": 830,
+      "soilTe": "గోదావరి డెల్టా ఒండ్రు నేలలు",
+      "aquaSharePct": 5,
+      "netSownPct": 70,
+      "cropFocusTe": "వరి, కొబ్బరి & ఆయిల్ పామ్",
+      "cropKey": "paddy",
+      "healthTe": "2 PHCs, 26 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "SVKP డిగ్రీ & PG కళాశాల, 5 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్, నూనె & వ్యవసాయ వాణిజ్యం",
+      "industryKey": "rice",
+      "pensionsEst": 9757,
+      "icdsHub": "పెనుగొండ ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 15,
@@ -871,7 +1165,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.61947,
         81.59105
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 61917,
+      "urbanPct": 0,
+      "literacyPct": 71.4,
+      "density": 745,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 12,
+      "netSownPct": 65,
+      "cropFocusTe": "వరి (Paddy) & కొబ్బరి",
+      "cropKey": "paddy",
+      "healthTe": "2 PHCs, 24 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "3 జూనియర్ కళాశాలలు, 1 ITI",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్ & అగ్రో పరిశ్రమలు",
+      "industryKey": "rice",
+      "pensionsEst": 8513,
+      "icdsHub": "పెనుగొండ ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 16,
@@ -928,7 +1243,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.855,
         81.445
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 169059,
+      "urbanPct": 60.4,
+      "literacyPct": 74.8,
+      "density": 1120,
+      "soilTe": "నల్లరేగడి & ఎర్ర నేలల సమ్మేళనం",
+      "aquaSharePct": 12,
+      "netSownPct": 52,
+      "cropFocusTe": "వరి, ఆయిల్ పామ్ (Oil Palm), మామిడి & జామ",
+      "cropKey": "oilpalm_paddy",
+      "healthTe": "ఏరియా ఆసుపత్రి (1 AH), 3 UPHCs, 2 PHCs",
+      "healthTier": "AH",
+      "eduTe": "NIT ఆంధ్రప్రదేశ్ (Govt Engg), YSR ఉద్యాన విశ్వవిద్యాలయం (2 Engg)",
+      "enggCount": 2,
+      "industryTe": "ధాన్యం మార్కెట్, ఆయిల్ మిల్స్, ఫుడ్ ప్రాసెసింగ్, ఇటుక పరిశ్రమలు",
+      "industryKey": "sugar_chem",
+      "pensionsEst": 17601,
+      "icdsHub": "తాడేపల్లిగూడెం ICDS ప్రాజెక్ట్",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 17,
@@ -977,7 +1313,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.81061,
         81.45108
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 67449,
+      "urbanPct": 0,
+      "literacyPct": 69.6,
+      "density": 690,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 15,
+      "netSownPct": 60,
+      "cropFocusTe": "వరి, ఆయిల్ పామ్ & మామిడి",
+      "cropKey": "oilpalm_paddy",
+      "healthTe": "2 PHCs, 26 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "1 పాలిటెక్నిక్, 4 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్, ఇటుక & వ్యవసాయ పరిశ్రమలు",
+      "industryKey": "rice",
+      "pensionsEst": 9087,
+      "icdsHub": "తాడేపల్లిగూడెం ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 18,
@@ -1034,7 +1391,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.74777,
         81.74673
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 144118,
+      "urbanPct": 62.5,
+      "literacyPct": 76.9,
+      "density": 1360,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 4,
+      "netSownPct": 58,
+      "cropFocusTe": "వరి, చెరకు & ఆయిల్ పామ్",
+      "cropKey": "oilpalm_paddy",
+      "healthTe": "ఏరియా ఆసుపత్రి (1 AH), 3 UPHCs, 1 PHC, 2 ESI",
+      "healthTier": "AH",
+      "eduTe": "1 ఇంజనీరింగ్, 4 డిగ్రీ, 14 జూనియర్, 2 పాలిటెక్నిక్",
+      "enggCount": 1,
+      "industryTe": "చక్కెర (Sugar), రసాయనాలు & ఎరువులు (Andhra Sugars), ఫార్మా",
+      "industryKey": "sugar_chem",
+      "pensionsEst": 14157,
+      "icdsHub": "తణుకు ICDS ప్రాజెక్ట్",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 19,
@@ -1083,7 +1461,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.6525,
         81.525
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 66187,
+      "urbanPct": 0,
+      "literacyPct": 71,
+      "density": 790,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 14,
+      "netSownPct": 64,
+      "cropFocusTe": "వరి (Paddy) & ఆయిల్ పామ్",
+      "cropKey": "paddy",
+      "healthTe": "2 PHCs, 24 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "1 డిగ్రీ కళాశాల, 5 జూనియర్ కళాశాలలు",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్ & అగ్రో వ్యాపారం",
+      "industryKey": "rice",
+      "pensionsEst": 8992,
+      "icdsHub": "తణుకు ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   },
   {
     "id": 20,
@@ -1128,7 +1527,28 @@ var WEST_GODAVARI_20_MANDALS = [
         16.73632,
         81.75618
       ]
-    ]
+    ],
+    "theme": {
+      "popEst": 66573,
+      "urbanPct": 0,
+      "literacyPct": 70.6,
+      "density": 750,
+      "soilTe": "నల్లరేగడి (Black Cotton Delta)",
+      "aquaSharePct": 8,
+      "netSownPct": 68,
+      "cropFocusTe": "వరి (Paddy) & చెరకు / కొబ్బరి",
+      "cropKey": "paddy",
+      "healthTe": "2 PHCs, 26 HWCs",
+      "healthTier": "PHC",
+      "eduTe": "3 జూనియర్ కళాశాలలు, ఉన్నత పాఠశాలలు",
+      "enggCount": 0,
+      "industryTe": "రైస్ మిల్స్ & చక్కెర అనుబంధ పరిశ్రమలు",
+      "industryKey": "rice",
+      "pensionsEst": 9084,
+      "icdsHub": "తణుకు ICDS",
+      "riverBoundary": false,
+      "coastal": false
+    }
   }
 ];
 var WEST_GODAVARI_INFRASTRUCTURE = {
@@ -1473,6 +1893,150 @@ var WEST_GODAVARI_INFRASTRUCTURE = {
       "lat": 16.6015,
       "lng": 81.8065,
       "mandal": "Achanta"
+    }
+  ]
+};
+var WEST_GODAVARI_PDF_THEMATIC_MARKERS = {
+  "health": [
+    {
+      "nameTe": "జిల్లా ఆసుపత్రి (District Hospital), భీమవరం",
+      "detail": "1 District Hospital + 6 UPHCs",
+      "icon": "🏥",
+      "lat": 16.5418,
+      "lng": 81.519,
+      "color": "#ef4444"
+    },
+    {
+      "nameTe": "ఏరియా ఆసుపత్రి, తాడేపల్లిగూడెం",
+      "detail": "Area Hospital + 3 UPHCs",
+      "icon": "🏥",
+      "lat": 16.814,
+      "lng": 81.531,
+      "color": "#f97316"
+    },
+    {
+      "nameTe": "ఏరియా ఆసుపత్రి, తణుకు",
+      "detail": "Area Hospital + ESI Dispensary",
+      "icon": "🏥",
+      "lat": 16.754,
+      "lng": 81.685,
+      "color": "#f97316"
+    },
+    {
+      "nameTe": "ఏరియా ఆసుపత్రి, పాలకొల్లు",
+      "detail": "Area Hospital + 3 UPHCs",
+      "icon": "🏥",
+      "lat": 16.519,
+      "lng": 81.72,
+      "color": "#f97316"
+    },
+    {
+      "nameTe": "ఏరియా ఆసుపత్రి, నరసాపురం",
+      "detail": "Area Hospital + 3 UPHCs",
+      "icon": "🏥",
+      "lat": 16.436,
+      "lng": 81.692,
+      "color": "#f97316"
+    },
+    {
+      "nameTe": "24x7 CHC, ఆకివీడు",
+      "detail": "Round-the-clock Community Health Centre",
+      "icon": "🚑",
+      "lat": 16.584,
+      "lng": 81.38,
+      "color": "#06b6d4"
+    },
+    {
+      "nameTe": "24x7 CHC, గణపవరం",
+      "detail": "Round-the-clock Community Health Centre",
+      "icon": "🚑",
+      "lat": 16.696,
+      "lng": 81.471,
+      "color": "#06b6d4"
+    },
+    {
+      "nameTe": "24x7 CHC, ఆచంట",
+      "detail": "Round-the-clock Community Health Centre",
+      "icon": "🚑",
+      "lat": 16.603,
+      "lng": 81.801,
+      "color": "#06b6d4"
+    }
+  ],
+  "education": [
+    {
+      "nameTe": "NIT ఆంధ్రప్రదేశ్ & YSR ఉద్యాన వర్సిటీ",
+      "detail": "Govt Engineering (1) + Horticulture Univ • తాడేపల్లిగూడెం",
+      "icon": "🎓",
+      "lat": 16.835,
+      "lng": 81.538,
+      "color": "#38bdf8"
+    },
+    {
+      "nameTe": "భీమవరం ఇంజనీరింగ్ & డెంటల్ హబ్",
+      "detail": "SRKR, SVECW, విష్ణు డెంటల్ (1), DNR • 4 Engg Colleges",
+      "icon": "🎓",
+      "lat": 16.544,
+      "lng": 81.501,
+      "color": "#38bdf8"
+    },
+    {
+      "nameTe": "నరసాపురం ఇంజనీరింగ్ క్లస్టర్",
+      "detail": "స్వర్ణాంధ్ర & శ్రీ వాసవి • 2 Engg Colleges",
+      "icon": "🎓",
+      "lat": 16.458,
+      "lng": 81.682,
+      "color": "#38bdf8"
+    },
+    {
+      "nameTe": "తణుకు సాంకేతిక & డిగ్రీ హబ్",
+      "detail": "1 Engg + 4 Degree + 2 Polytechnics",
+      "icon": "🎓",
+      "lat": 16.759,
+      "lng": 81.676,
+      "color": "#38bdf8"
+    },
+    {
+      "nameTe": "పాలకొల్లు విద్యా కేంద్రం",
+      "detail": "1 Engg + 4 Degree + 11 Junior Colleges",
+      "icon": "🎓",
+      "lat": 16.521,
+      "lng": 81.732,
+      "color": "#38bdf8"
+    }
+  ],
+  "industries": [
+    {
+      "nameTe": "తణుకు – తాడేపల్లిగూడెం పారిశ్రామిక కారిడార్",
+      "detail": "చక్కెర (Sugar), రసాయనాలు & ఎరువులు, ఆయిల్ & ధాన్యం మిల్స్",
+      "icon": "🏭",
+      "lat": 16.768,
+      "lng": 81.64,
+      "color": "#f59e0b"
+    },
+    {
+      "nameTe": "భీమవరం – ఆకివీడు – కాళ్ళ ఆక్వా హబ్",
+      "detail": "51,501 ha చేపల చెరువులు • ఆక్వా & ఫుడ్ ప్రాసెసింగ్",
+      "icon": "🦐",
+      "lat": 16.53,
+      "lng": 81.455,
+      "color": "#0ea5e9"
+    },
+    {
+      "nameTe": "నరసాపురం – పాలకొల్లు లేస్ & కాయిర్ క్లస్టర్",
+      "detail": "క్రోచెట్ లేస్ (GI), కొబ్బరి పీచు (Coir) & ఇటుక పరిశ్రమలు",
+      "icon": "🧶",
+      "lat": 16.465,
+      "lng": 81.715,
+      "color": "#a855f7"
+    },
+    {
+      "nameTe": "19 కి.మీ సముద్ర తీర ప్రాంతం (Coastal Belt)",
+      "detail": "తీర ఇసుక నేలలు • పేరుపాలెం – అంతర్వేది",
+      "icon": "🏖️",
+      "lat": 16.345,
+      "lng": 81.615,
+      "color": "#22d3ee"
     }
   ]
 };
@@ -1969,6 +2533,7 @@ if (typeof module !== 'undefined' && module.exports) {
     WEST_GODAVARI_DISTRICT_BOUNDARY,
     WEST_GODAVARI_20_MANDALS,
     WEST_GODAVARI_INFRASTRUCTURE,
+    WEST_GODAVARI_PDF_THEMATIC_MARKERS,
     WEST_GODAVARI_DISTRICT_PROFILE
   };
 }

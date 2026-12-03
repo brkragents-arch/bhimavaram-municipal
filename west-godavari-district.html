@@ -39,7 +39,8 @@
     }
     #wgGisMap {
       width: 100%;
-      height: 560px;
+      height: 100%;
+      min-height: 580px;
       background: #090d16;
     }
     .mandal-badge {
@@ -82,6 +83,10 @@
       border: 2px solid #0f172a !important;
       transform: translate(-50%, -50%) scale(1.12);
       z-index: 9999 !important;
+    }
+    html.light .bg-cyan-600.text-white,
+    html.light .bg-emerald-600.text-white {
+      color: #ffffff !important;
     }
     .blend-multiply {
       mix-blend-mode: multiply;
@@ -222,6 +227,19 @@
           </div>
         </div>
 
+        <!-- PDF-Derived 6 Thematic GIS Maps Switcher -->
+        <div class="bg-slate-950/85 border border-cyan-500/30 rounded-xl p-2 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[11px] font-bold text-cyan-300 px-1.5 flex items-center gap-1">
+            <span>🛰️ PDF ఆధారిత 6 GIS మ్యాప్ లేయర్లు:</span>
+          </span>
+          <button onclick="setThematicGisLayer('divisions')" id="themeBtn_divisions" class="px-2.5 py-1 rounded-lg font-bold bg-cyan-600 text-white shadow-sm transition">🏛️ 1. పరిపాలన & 3 డివిజన్లు</button>
+          <button onclick="setThematicGisLayer('demographics')" id="themeBtn_demographics" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">👥 2. జనాభా & పట్టణీకరణ</button>
+          <button onclick="setThematicGisLayer('land_aqua')" id="themeBtn_land_aqua" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🦐 3. భూ వినియోగం & ఆక్వా (51,501 ha)</button>
+          <button onclick="setThematicGisLayer('crops_irr')" id="themeBtn_crops_irr" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🌾 4. నీటిపారుదల & ప్రధాన పంటలు</button>
+          <button onclick="setThematicGisLayer('health_edu')" id="themeBtn_health_edu" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🏥 5. ఆరోగ్యం & విద్యా సంస్థలు</button>
+          <button onclick="setThematicGisLayer('industry_welfare')" id="themeBtn_industry_welfare" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition">🏭 6. పరిశ్రమలు, తీరం & పెన్షన్లు</button>
+        </div>
+
         <!-- Filters & Layer Controls -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1 text-xs">
           <!-- Revenue Division Filter -->
@@ -266,8 +284,16 @@
       <!-- GIS Map + Right Mandal Intelligence Panel -->
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <!-- Left: Leaflet GIS Map Canvas (8 cols) -->
-        <div class="lg:col-span-8 relative border-b lg:border-b-0 lg:border-r border-slate-800">
-          <div id="wgGisMap"></div>
+        <div class="lg:col-span-8 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-800">
+          <div class="relative flex-1 min-h-[580px]">
+            <div id="wgGisMap"></div>
+
+            <!-- Dynamic Thematic GIS Legend Box (Pinned Inside Bottom-Left of Map Canvas) -->
+            <div id="wgGisLegend" class="absolute bottom-3 left-3 z-[600] bg-slate-900/95 backdrop-blur border border-slate-700 rounded-xl p-2.5 shadow-2xl max-w-[265px] text-[11px] pointer-events-auto">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
           <!-- Map Status Strip -->
           <div class="bg-slate-950/95 border-t border-slate-800 px-3 py-1.5 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
             <div class="flex flex-wrap items-center gap-3">
@@ -307,6 +333,15 @@
               <div><span class="text-slate-400 text-[10px] block">🌊 నదులు / కాలువలు:</span><span id="mandalWater" class="text-sky-300 font-medium">-</span></div>
             </div>
 
+            <!-- Active PDF Thematic Layer Readout for Selected Mandal -->
+            <div id="mandalThemeCard" class="bg-slate-950/75 p-2.5 rounded-lg border border-cyan-500/40 text-xs space-y-1.5">
+              <div class="text-[10px] font-bold text-cyan-300 uppercase flex items-center justify-between">
+                <span id="mandalThemeTitle">📊 PDF GIS థీమ్ వివరాలు</span>
+                <span id="mandalThemeBadge" class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-mono text-[9px]">GIS</span>
+              </div>
+              <div id="mandalThemeBody" class="space-y-1 text-[11px] text-slate-200"></div>
+            </div>
+
             <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 text-xs">
               <span class="text-slate-400 text-[10px] font-semibold block mb-1">⭐ మండల ప్రత్యేకతలు & ముఖ్యాంశాలు:</span>
               <p id="mandalHighlightsTe" class="text-slate-200 telugu-font leading-relaxed">-</p>
@@ -334,6 +369,19 @@
               <!-- Populated via JS -->
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 6 PDF-Derived Thematic GIS Atlas Cards (Quick Switcher Gallery) -->
+      <div class="border-t border-slate-800 bg-slate-950/70 p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span>🗂️ డిస్ట్రిక్ట్ ప్రొఫైల్ PDF నుండి రూపొందించిన 6 థీమాటిక్ GIS మ్యాప్‌లు (Interactive GIS Atlas)</span>
+          </h3>
+          <span class="text-[10px] text-slate-400">ఏదైనా కార్డుపై క్లిక్ చేస్తే ఆ GIS లేయర్ పటంపై తక్షణమే లోడ్ అవుతుంది</span>
+        </div>
+        <div id="pdfThematicGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 text-xs">
+          <!-- Populated via JS -->
         </div>
       </div>
     </section>
@@ -693,9 +741,238 @@
     let officialMapOverlay;
     let mandalLayers = {};
     let mandalMarkers = [];
+    let thematicPinLayers = [];
     let infraGroups = { highways: [], waterways: [], landmarks: [] };
     let activeDivisionFilter = 'all';
+    let activeThematicLayer = 'divisions';
     let selectedMandalId = 1;
+
+    // 6 Thematic GIS Maps derived from Official West Godavari District Profile PDF
+    const THEMATIC_GIS_CONFIG = {
+      divisions: {
+        id: 'divisions', icon: '🏛️',
+        titleTe: 'పరిపాలన & 3 రెవెన్యూ డివిజన్ల GIS',
+        titleEn: 'Admin Divisions & 20 Mandals (318 Villages)',
+        statBadge: '3 Div • 20 Mandals • 5+1 ULBs',
+        descTe: 'భీమవరం (7), నరసాపురం (8), తాడేపల్లిగూడెం (5) డివిజన్లు, 409 GPలు, 535 సచివాలయాలు.',
+        legend: [
+          { color: '#38bdf8', label: 'భీమవరం డివిజన్ (7 మండలాలు • 117 గ్రామాలు)' },
+          { color: '#10b981', label: 'నరసాపురం డివిజన్ (8 మండలాలు • 111 గ్రామాలు)' },
+          { color: '#f59e0b', label: 'తాడేపల్లిగూడెం డివిజన్ (5 మండలాలు • 90 గ్రామాలు)' }
+        ],
+        getColor: (m) => DIVISION_COLORS[m.division] || '#38bdf8',
+        getTooltipExtra: (m) => `<div class="text-[10px] text-emerald-300">${m.ulbTe}</div>`
+      },
+      demographics: {
+        id: 'demographics', icon: '👥',
+        titleTe: 'జనాభా, సాంద్రత & పట్టణీకరణ GIS',
+        titleEn: 'Population (18.45L), Density (810/km²) & Literacy (70.11%)',
+        statBadge: '18,44,898 Pop • 70.11% Lit',
+        descTe: 'పట్టణ (25.42%) vs గ్రామీణ (74.58%) జనాభా, లింగ నిష్పత్తి 1,001 & అక్షరాస్యత విస్తరణ.',
+        legend: [
+          { color: '#ef4444', label: 'అధిక సాంద్రత / పట్టణ కేంద్రాలు (>1,100/చ.కి.మీ)' },
+          { color: '#f59e0b', label: 'మధ్యస్థ-అధిక సాంద్రత (800 – 1,100/చ.కి.మీ)' },
+          { color: '#38bdf8', label: 'గ్రామీణ డెల్టా సాంద్రత (700 – 800/చ.కి.మీ)' },
+          { color: '#22c55e', label: 'తక్కువ సాంద్రత / తీర & ఆక్వా (<700/చ.కి.మీ)' }
+        ],
+        getColor: (m) => {
+          const d = (m.theme && m.theme.density) || 750;
+          if (d >= 1100) return '#ef4444';
+          if (d >= 800) return '#f59e0b';
+          if (d >= 700) return '#38bdf8';
+          return '#22c55e';
+        },
+        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-cyan-300">👥 ~${m.theme.popEst.toLocaleString('en-IN')} | సాంద్రత: ${m.theme.density}/చ.కి.మీ | అక్షరాస్యత: ${m.theme.literacyPct}%</div>` : ''
+      },
+      land_aqua: {
+        id: 'land_aqua', icon: '🦐',
+        titleTe: 'భూ వినియోగం, నేలలు & ఆక్వాకల్చర్ GIS',
+        titleEn: 'Land Use (2.28L ha), Fish Ponds (51,501 ha) & Soils',
+        statBadge: '51,501 ha Aqua • 0 ha Forest',
+        descTe: 'నల్లరేగడి vs తీర ఇసుక నేలలు, 51,501 ha ఆక్వా చెరువుల జోన్ & 1,00,657 ha నికర సాగు.',
+        legend: [
+          { color: '#0284c7', label: 'అధిక ఆక్వాకల్చర్ బెల్ట్ (≥40% చేపల చెరువులు)' },
+          { color: '#38bdf8', label: 'మధ్యస్థ ఆక్వా & వరి మిశ్రమ జోన్ (20% – 39%)' },
+          { color: '#22c55e', label: 'సారవంతమైన నల్లరేగడి సాగు భూమి (<20% ఆక్వా)' },
+          { color: '#eab308', label: 'తీర ప్రాంత ఇసుక నేలలు (19 కి.మీ సముద్ర తీరం)' }
+        ],
+        getColor: (m) => {
+          const t = m.theme;
+          if (!t) return '#22c55e';
+          if (t.coastal && t.aquaSharePct < 35) return '#eab308';
+          if (t.aquaSharePct >= 40) return '#0284c7';
+          if (t.aquaSharePct >= 20) return '#38bdf8';
+          return '#22c55e';
+        },
+        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-sky-300">🦐 ఆక్వా: ~${m.theme.aquaSharePct}% | నికర సాగు: ~${m.theme.netSownPct}% | ${m.theme.soilTe}</div>` : ''
+      },
+      crops_irr: {
+        id: 'crops_irr', icon: '🌾',
+        titleTe: 'నీటిపారుదల, ప్రధాన పంటలు & వర్షపాతం GIS',
+        titleEn: 'Western Delta (98.3% Irrigated) & Principal Crops 2023-24',
+        statBadge: '85,708 ha Paddy • 98.3% Irr',
+        descTe: 'గోదావరి పశ్చిమ డెల్టా కాలువలు (86,658 ha), వరి, కొబ్బరి (6,730 ha), ఆయిల్ పామ్ (1,464 ha).',
+        legend: [
+          { color: '#22c55e', label: 'ప్రధాన వరి డెల్టా జోన్ (Paddy – 85,708 ha)' },
+          { color: '#0ea5e9', label: 'వరి + ఆక్వా డెల్టా బెల్ట్ (కాలువ + చెరువులు)' },
+          { color: '#10b981', label: 'కొబ్బరి & అరటి తోటల బెల్ట్ (Coconut – 6,730 ha)' },
+          { color: '#f59e0b', label: 'ఆయిల్ పామ్, మామిడి & చెరకు జోన్ (1,464 ha)' }
+        ],
+        getColor: (m) => {
+          const k = m.theme && m.theme.cropKey;
+          if (k === 'aqua_heavy' || k === 'paddy_aqua' || k === 'coastal_aqua') return '#0ea5e9';
+          if (k === 'coconut_paddy') return '#10b981';
+          if (k === 'oilpalm_paddy') return '#f59e0b';
+          return '#22c55e';
+        },
+        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-emerald-300">🌾 పంటలు: ${m.theme.cropFocusTe}</div>` : ''
+      },
+      health_edu: {
+        id: 'health_edu', icon: '🏥',
+        titleTe: 'ఆరోగ్యం & విద్యా సంస్థల GIS నెట్‌వర్క్',
+        titleEn: '1 DH, 4 Area Hospitals, 3 CHCs & 10 Engineering Colleges',
+        statBadge: '611 Health • 2,110 Edu',
+        descTe: 'జిల్లా ఆసుపత్రి, 4 ఏరియా ఆసుపత్రులు, 34 PHCs, 10 ఇంజనీరింగ్ & 26 డిగ్రీ కళాశాలలు.',
+        legend: [
+          { color: '#ef4444', label: 'జిల్లా ఆసుపత్రి (DH) & 4 ఇంజనీరింగ్ కళాశాలల హబ్' },
+          { color: '#f97316', label: 'ఏరియా ఆసుపత్రులు (4 AH) & ఉన్నత విద్యా కేంద్రాలు' },
+          { color: '#06b6d4', label: '24x7 సామాజిక ఆరోగ్య కేంద్రాలు (3 CHCs)' },
+          { color: '#6366f1', label: 'ప్రాథమిక ఆరోగ్య కేంద్రాలు (34 PHCs & 535 HWCs)' }
+        ],
+        getColor: (m) => {
+          const t = m.theme && m.theme.healthTier;
+          if (t === 'DH') return '#ef4444';
+          if (t === 'AH') return '#f97316';
+          if (t === 'CHC') return '#06b6d4';
+          return '#6366f1';
+        },
+        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-rose-300">🏥 ${m.theme.healthTe}</div><div class="text-[10px] text-cyan-300">🎓 ${m.theme.eduTe}</div>` : ''
+      },
+      industry_welfare: {
+        id: 'industry_welfare', icon: '🏭',
+        titleTe: 'పరిశ్రమలు, నదీ/సముద్ర తీరం & NTR పెన్షన్లు GIS',
+        titleEn: 'Primary Industries, 3 River Mandals, 19km Coast & 2.33L Pensions',
+        statBadge: '2,33,397 Pensions • 19 km Coast',
+        descTe: 'చక్కెర/రసాయనాలు (తణుకు), ఆక్వా (భీమవరం), లేస్/కాయిర్ (నరసాపురం), 3 గోదావరి తీర మండలాలు.',
+        legend: [
+          { color: '#f59e0b', label: 'చక్కెర, రసాయనాలు & ధాన్యం కారిడార్ (తణుకు–గూడెం)' },
+          { color: '#0ea5e9', label: 'ఆక్వా & ఫుడ్ ప్రాసెసింగ్ హబ్ (భీమవరం–ఆకివీడు–కాళ్ళ)' },
+          { color: '#a855f7', label: 'గోదావరి తీరం / లేస్ & కాయిర్ బెల్ట్ (నరసాపురం–ఆచంట–యలమంచిలి)' },
+          { color: '#22c55e', label: 'రైస్ మిల్స్ & అగ్రో ప్రాసెసింగ్ మండలాలు' }
+        ],
+        getColor: (m) => {
+          const k = m.theme && m.theme.industryKey;
+          if (k === 'sugar_chem') return '#f59e0b';
+          if (k === 'aqua' || k === 'rice_aqua') return '#0ea5e9';
+          if (k === 'coir_lace') return '#a855f7';
+          return '#22c55e';
+        },
+        getTooltipExtra: (m) => m.theme ? `<div class="text-[10px] text-amber-300">🏭 ${m.theme.industryTe}</div><div class="text-[10px] text-purple-300">🤝 NTR పెన్షన్లు: ~${m.theme.pensionsEst.toLocaleString('en-IN')}</div>` : ''
+      }
+    };
+
+    function getMandalLayerColor(m) {
+      const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
+      return cfg.getColor(m);
+    }
+
+    function setThematicGisLayer(layerId) {
+      if (!THEMATIC_GIS_CONFIG[layerId]) return;
+      activeThematicLayer = layerId;
+
+      Object.keys(THEMATIC_GIS_CONFIG).forEach(k => {
+        const b = document.getElementById('themeBtn_' + k);
+        if (b) {
+          b.className = (k === layerId)
+            ? 'px-2.5 py-1 rounded-lg font-bold bg-cyan-600 text-white shadow-sm transition'
+            : 'px-2.5 py-1 rounded-lg text-slate-300 hover:bg-slate-800 transition';
+        }
+      });
+
+      renderMandalsLayer();
+      renderThematicOverlayPins();
+      renderGisLegend();
+      renderThematicAtlasGallery();
+      selectMandal(selectedMandalId, false);
+    }
+
+    function renderThematicOverlayPins() {
+      thematicPinLayers.forEach(l => wgMap.removeLayer(l));
+      thematicPinLayers = [];
+      if (typeof WEST_GODAVARI_PDF_THEMATIC_MARKERS === 'undefined') return;
+
+      let pins = [];
+      if (activeThematicLayer === 'health_edu') {
+        pins = [...WEST_GODAVARI_PDF_THEMATIC_MARKERS.health, ...WEST_GODAVARI_PDF_THEMATIC_MARKERS.education];
+      } else if (activeThematicLayer === 'industry_welfare' || activeThematicLayer === 'land_aqua') {
+        pins = WEST_GODAVARI_PDF_THEMATIC_MARKERS.industries;
+      }
+
+      pins.forEach(p => {
+        const icon = L.divIcon({
+          className: '',
+          iconSize: [28, 28],
+          iconAnchor: [-8, 28],
+          html: `<div class="w-7 h-7 rounded-full flex items-center justify-center text-sm shadow-xl border-2 border-white cursor-pointer hover:scale-125 transition" style="background:${p.color};" title="${p.nameTe}">${p.icon}</div>`
+        });
+        const mk = L.marker([p.lat, p.lng], { icon, pane: 'thematicPinPane' }).bindPopup(`
+          <div class="text-xs p-1">
+            <div class="font-bold text-amber-300">${p.icon} ${p.nameTe}</div>
+            <div class="text-[11px] text-slate-200 mt-1">${p.detail}</div>
+          </div>
+        `);
+        mk.addTo(wgMap);
+        thematicPinLayers.push(mk);
+      });
+    }
+
+    function renderGisLegend() {
+      const box = document.getElementById('wgGisLegend');
+      if (!box) return;
+      const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
+      box.innerHTML = `
+        <div class="font-bold text-white text-[11px] mb-1.5 flex items-center gap-1 border-b border-slate-700 pb-1">
+          <span>${cfg.icon}</span>
+          <span>${cfg.titleTe}</span>
+        </div>
+        <div class="space-y-1">
+          ${cfg.legend.map(it => `
+            <div class="flex items-center gap-1.5 text-[10px] text-slate-200 leading-tight">
+              <span class="w-3 h-3 rounded-sm flex-shrink-0 border border-white/40" style="background:${it.color};"></span>
+              <span>${it.label}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderThematicAtlasGallery() {
+      const grid = document.getElementById('pdfThematicGallery');
+      if (!grid) return;
+      grid.innerHTML = Object.values(THEMATIC_GIS_CONFIG).map(cfg => {
+        const isActive = cfg.id === activeThematicLayer;
+        return `
+          <button onclick="setThematicGisLayer('${cfg.id}'); document.getElementById('gis-section').scrollIntoView({behavior:'smooth'});"
+            class="text-left p-2.5 rounded-xl border transition flex flex-col justify-between gap-1.5 ${
+              isActive
+                ? 'bg-cyan-950/80 border-cyan-400 ring-2 ring-cyan-400/40 shadow-lg'
+                : 'bg-slate-900/90 border-slate-800 hover:border-cyan-500/60 hover:bg-slate-800/80'
+            }">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-base">${cfg.icon}</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${isActive ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800 text-cyan-300'}">${cfg.statBadge}</span>
+              </div>
+              <div class="font-bold text-white text-[11px] mt-1 telugu-font leading-snug">${cfg.titleTe}</div>
+              <p class="text-[10px] text-slate-400 mt-0.5 telugu-font leading-snug">${cfg.descTe}</p>
+            </div>
+            <div class="flex items-center gap-1 pt-1">
+              ${cfg.legend.map(l => `<span class="h-1.5 flex-1 rounded-full" style="background:${l.color};"></span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
 
     function initDistrictMap() {
       wgMap = L.map('wgGisMap', {
@@ -715,6 +992,8 @@
       wgMap.getPane('poiPane').style.zIndex = 490;
       wgMap.createPane('mandalLabelPane');
       wgMap.getPane('mandalLabelPane').style.zIndex = 560;
+      wgMap.createPane('thematicPinPane');
+      wgMap.getPane('thematicPinPane').style.zIndex = 580;
 
       wgBaseLayers.streets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
         maxZoom: 19,
@@ -751,9 +1030,16 @@
 
       renderMandalsLayer();
       renderInfrastructure();
+      renderThematicOverlayPins();
+      renderGisLegend();
+      renderThematicAtlasGallery();
       selectMandal(1, false);
 
       wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
+      setTimeout(() => {
+        wgMap.invalidateSize();
+        wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
+      }, 150);
 
       wgMap.on('mousemove', e => {
         const el = document.getElementById('wgCoordsDisplay');
@@ -769,14 +1055,15 @@
 
       WEST_GODAVARI_20_MANDALS.forEach(m => {
         const visible = activeDivisionFilter === 'all' || m.division === activeDivisionFilter;
-        const color = DIVISION_COLORS[m.division] || '#38bdf8';
+        const color = getMandalLayerColor(m);
+        const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
 
         const poly = L.polygon(m.polygon, {
           color: color,
           weight: m.id === selectedMandalId ? 3.8 : 2,
           opacity: visible ? 0.95 : 0.2,
           fillColor: color,
-          fillOpacity: visible ? (m.id === selectedMandalId ? 0.42 : 0.22) : 0.04,
+          fillOpacity: visible ? (m.id === selectedMandalId ? 0.48 : 0.28) : 0.04,
           pane: 'mandalPolyPane'
         });
 
@@ -784,7 +1071,7 @@
           <div class="text-xs font-sans">
             <div class="font-bold text-amber-300">${m.nameTe} (${m.nameEn})</div>
             <div class="text-[10px] text-slate-300">${m.divisionTe} • ${m.villages} గ్రామాలు</div>
-            <div class="text-[10px] text-emerald-300">${m.ulbTe}</div>
+            ${cfg.getTooltipExtra(m)}
           </div>
         `, { sticky: true });
 
@@ -869,12 +1156,12 @@
         const poly = mandalLayers[x.id];
         if (!poly) return;
         const vis = activeDivisionFilter === 'all' || x.division === activeDivisionFilter;
-        const col = DIVISION_COLORS[x.division] || '#38bdf8';
+        const col = getMandalLayerColor(x);
         if (x.id === id) {
-          poly.setStyle({ weight: 4, color: '#ffffff', fillColor: col, fillOpacity: 0.48 });
+          poly.setStyle({ weight: 4, color: '#ffffff', fillColor: col, fillOpacity: 0.52 });
           poly.bringToFront();
         } else {
-          poly.setStyle({ weight: 2, color: col, fillColor: col, fillOpacity: vis ? 0.22 : 0.04, opacity: vis ? 0.95 : 0.2 });
+          poly.setStyle({ weight: 2, color: col, fillColor: col, fillOpacity: vis ? 0.28 : 0.04, opacity: vis ? 0.95 : 0.2 });
         }
       });
 
@@ -892,6 +1179,28 @@
       document.getElementById('mandalWater').textContent = m.water;
       document.getElementById('mandalHighlightsTe').textContent = m.highlightsTe;
       document.getElementById('mandalHighlightsEn').textContent = m.highlightsEn;
+
+      // Populate Active PDF Thematic GIS Readout
+      const t = m.theme;
+      const cfg = THEMATIC_GIS_CONFIG[activeThematicLayer] || THEMATIC_GIS_CONFIG.divisions;
+      const tTitle = document.getElementById('mandalThemeTitle');
+      const tBadge = document.getElementById('mandalThemeBadge');
+      const tBody = document.getElementById('mandalThemeBody');
+      if (t && tTitle && tBadge && tBody) {
+        tTitle.textContent = `${cfg.icon} ${cfg.titleTe}`;
+        tBadge.textContent = cfg.statBadge;
+        const riverTag = t.riverBoundary ? '🌊 గోదావరి తీర మండలం' : '';
+        const coastTag = t.coastal ? '🏖️ 19 కి.మీ తీర బెల్ట్' : '';
+        const geoTags = [riverTag, coastTag].filter(Boolean).join(' • ');
+        tBody.innerHTML = `
+          <div><span class="text-slate-400">👥 అంచనా జనాభా / సాంద్రత:</span> <strong class="text-cyan-300 mono-font">${t.popEst.toLocaleString('en-IN')}</strong> <span class="text-slate-400">(${t.density}/చ.కి.మీ • అక్షరాస్యత ${t.literacyPct}%)</span></div>
+          <div><span class="text-slate-400">🦐 నేల & ఆక్వా/సాగు:</span> <strong class="text-sky-300">${t.soilTe}</strong> • ఆక్వా ~${t.aquaSharePct}% | సాగు ~${t.netSownPct}%</div>
+          <div><span class="text-slate-400">🌾 ప్రధాన పంటలు:</span> <strong class="text-emerald-300">${t.cropFocusTe}</strong></div>
+          <div><span class="text-slate-400">🏥 ఆరోగ్యం / 🎓 విద్య:</span> <span class="text-rose-300">${t.healthTe}</span> | <span class="text-amber-300">${t.eduTe}</span></div>
+          <div><span class="text-slate-400">🏭 పరిశ్రమలు / 🤝 పెన్షన్లు:</span> <span class="text-slate-200">${t.industryTe}</span> • <strong class="text-purple-300 mono-font">~${t.pensionsEst.toLocaleString('en-IN')}</strong></div>
+          ${geoTags ? `<div class="text-[10px] font-bold text-cyan-300 pt-0.5">${geoTags}</div>` : ''}
+        `;
+      }
 
       const cta = document.getElementById('bhimavaramPortalCta');
       if (cta) cta.classList.toggle('hidden', m.id !== 1);
@@ -968,6 +1277,10 @@
     function resetDistrictView() {
       filterDivision('all');
       wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
+      setTimeout(() => {
+        wgMap.invalidateSize();
+        wgMap.fitBounds(L.polygon(WEST_GODAVARI_DISTRICT_BOUNDARY).getBounds(), { padding: [22, 22] });
+      }, 150);
     }
 
     function flyToLandmark(lat, lng) {
