@@ -42,8 +42,108 @@
       border-color: transparent !important;
       box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
     }
-    html.light .tier-tab-btn.active {
+    html.light button.tier-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+      background-color: #0284c7 !important;
       color: #ffffff !important;
+      border-color: #0284c7 !important;
+    }
+    html.light button.tier-tab-btn.active span {
+      color: #ffffff !important;
+    }
+
+    /* Light Mode: High-Contrast Banners, Boxes & Accents */
+    html.light [class*="from-cyan-950"] {
+      background: linear-gradient(135deg, #ecfeff, #f0f9ff) !important;
+      border-bottom-color: #bae6fd !important;
+    }
+    html.light [class*="from-amber-950"] {
+      background: linear-gradient(135deg, #fffbeb, #fff7ed) !important;
+      border-bottom-color: #fde68a !important;
+    }
+    html.light [class*="from-emerald-950"] {
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa) !important;
+      border-bottom-color: #a7f3d0 !important;
+    }
+
+    /* Sanction Limit Boxes & Table Headers in Light Mode */
+    html.light div[class*="bg-emerald-950"],
+    html.light th[class*="bg-emerald-950"] {
+      background-color: #ecfdf5 !important;
+      border-color: #6ee7b7 !important;
+      color: #065f46 !important;
+    }
+    html.light div[class*="bg-cyan-950"],
+    html.light th[class*="bg-cyan-950"] {
+      background-color: #ecfeff !important;
+      border-color: #67e8f9 !important;
+      color: #155e75 !important;
+    }
+    html.light div[class*="bg-amber-950"],
+    html.light th[class*="bg-amber-950"] {
+      background-color: #fffbeb !important;
+      border-color: #fcd34d !important;
+      color: #92400e !important;
+    }
+    html.light div[class*="bg-rose-950"],
+    html.light th[class*="bg-rose-950"] {
+      background-color: #fff1f2 !important;
+      border-color: #fda4af !important;
+      color: #9f1239 !important;
+    }
+
+    /* Accent Text Colors Not Covered by Global theme.css */
+    html.light .text-cyan-200 { color: #0369a1 !important; }
+    html.light .text-amber-200 { color: #92400e !important; }
+    html.light .text-emerald-200 { color: #065f46 !important; }
+    html.light .text-rose-300 { color: #be123c !important; }
+    html.light .text-teal-300 { color: #0f766e !important; }
+    html.light .text-orange-300 { color: #c2410c !important; }
+    html.light .text-pink-300 { color: #be185d !important; }
+
+    /* Source CTA Buttons on Banners */
+    html.light button.bg-cyan-600,
+    html.light button.bg-cyan-600 span {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    html.light button.bg-amber-500,
+    html.light button.bg-amber-500 span {
+      background-color: #d97706 !important;
+      color: #ffffff !important;
+    }
+    html.light button.bg-emerald-500,
+    html.light button.bg-emerald-500 span {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    html.light a[class*="from-cyan-500"] {
+      background: linear-gradient(135deg, #0284c7, #059669) !important;
+      color: #ffffff !important;
+    }
+
+    /* Search Input & Footer in Light Mode */
+    html.light #dutySearchInput {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light #dutySearchInput::placeholder {
+      color: #64748b !important;
+    }
+    html.light footer {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #334155 !important;
+    }
+
+    /* Source Lightbox Modal in Light Mode */
+    html.light #sourceModal > div {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light #sourceModalTitle {
+      color: #0f172a !important;
     }
     .search-hit {
       outline: 2px solid #f59e0b !important;
