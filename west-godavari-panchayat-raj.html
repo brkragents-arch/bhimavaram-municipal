@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>పశ్చిమ గోదావరి జిల్లా – జిల్లా పరిషత్, మండల పరిషత్ & సర్పంచి విధులు మరియు బాధ్యతలు</title>
+
+  <meta name="description" content="పశ్చిమ గోదావరి జిల్లా 3-అంచెల పంచాయతీరాజ్ వ్యవస్థ: జిల్లా పరిషత్ (ZP), మండల ప్రజా పరిషత్ (MPP) మరియు గ్రామ పంచాయతీ సర్పంచి అధికారాలు, విధులు, బాధ్యతలు, నిధులు, కేంద్ర & రాష్ట్ర పథకాల సమగ్ర గైడ్ (మూలం: ఈనాడు, ఏపీ పంచాయతీరాజ్ చట్టం 1994).">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine (Light & Dark) -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', 'Tiro Telugu', sans-serif;
+    }
+    .telugu-font {
+      font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif;
+    }
+    .mono-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tier-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tier-card:hover {
+      transform: translateY(-2px);
+    }
+    .tier-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+    html.light .tier-tab-btn.active {
+      color: #ffffff !important;
+    }
+    .search-hit {
+      outline: 2px solid #f59e0b !important;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18) !important;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/95 backdrop-blur px-3 sm:px-5 py-2.5 shadow-xl">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-emerald-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 text-white font-bold text-xl border border-white/20">
+          ⚖️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white">
+              జిల్లా పరిషత్, మండల పరిషత్ & సర్పంచి – విధులు మరియు బాధ్యతలు
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              పశ్చిమ గోదావరి • 3-అంచెల పంచాయతీరాజ్
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 telugu-font hidden sm:block">
+            West Godavari District Panchayat Raj Governance Guide — Zilla Parishad (ZP), Mandal Praja Parishad (MPP) & Gram Panchayat (Sarpanch) • AP Panchayat Raj Act 1994
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-1.5 rounded-lg font-bold transition shadow-sm" title="లైట్ / డార్క్ మోడ్">
+          <span id="themeToggleIcon" class="theme-toggle-icon">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+        <a href="west-godavari-district.html" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black shadow-md transition">
+          ⬅️ పశ్చిమ గోదావరి ప్రొఫైల్
+        </a>
+        <a href="west-godavari-gis-map.html" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition">
+          🗺️ సూక్ష్మ GIS పటం
+        </a>
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition">
+          🏛️ భీమవరం పోర్టల్
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-5 space-y-6 flex-1">
+
+    <!-- Executive KPI Strip: West Godavari 3-Tier Panchayat Raj Architecture -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-cyan-500/30 rounded-xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span class="font-semibold text-cyan-300">అంచె 1 • జిల్లా పరిషత్ (ZP)</span>
+          <span class="text-lg">🏛️</span>
+        </div>
+        <div class="text-lg font-extrabold text-white mt-1">1 జిల్లా పరిషత్ • 7 స్థాయీసంఘాలు</div>
+        <div class="text-[11px] text-slate-400 mt-1 telugu-font">
+          సెక్షన్ 192 అధికారాలు • <strong class="text-cyan-300">90 రోజులకు</strong> ఒకసారి సమావేశం తప్పనిసరి
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-amber-500/30 rounded-xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span class="font-semibold text-amber-300">అంచె 2 • మండల ప్రజా పరిషత్ (MPP)</span>
+          <span class="text-lg">🏢</span>
+        </div>
+        <div class="text-lg font-extrabold text-white mt-1">20 మండలాలు • 3 రెవెన్యూ డివిజన్లు</div>
+        <div class="text-[11px] text-slate-400 mt-1 telugu-font">
+          <strong class="text-amber-300">నెలకోసారి</strong> సమావేశం • రూ.10 లక్షల వరకు మంజూరు అధికారం
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span class="font-semibold text-emerald-300">అంచె 3 • గ్రామ పంచాయతీ (GP)</span>
+          <span class="text-lg">🏡</span>
+        </div>
+        <div class="text-lg font-extrabold text-white mt-1">409 పంచాయతీలు • 318 గ్రామాలు</div>
+        <div class="text-[11px] text-slate-400 mt-1 telugu-font">
+          సర్పంచి పదవీకాలం <strong class="text-emerald-300">5 ఏళ్లు</strong> • గ్రామసభ & 11 కేంద్ర/రాష్ట్ర పథకాలు
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-indigo-500/30 rounded-xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span class="font-semibold text-indigo-300">చట్టం & సమాచార మూలం</span>
+          <span class="text-lg">📰</span>
+        </div>
+        <div class="text-lg font-extrabold text-white mt-1">AP PR Act 1994 & ఈనాడు</div>
+        <div class="text-[11px] text-slate-400 mt-1 telugu-font">
+          ఈనాడు ప్రత్యేక కథనాలు: <span class="mono-font text-indigo-300">22/11, 23/11, 12/12/2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky-Friendly Tier Filter & Search Bar -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="selectTier('all')" id="tabBtn_all" class="tier-tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-slate-200 transition">
+            📋 అన్నీ (3 అంచెలు)
+          </button>
+          <button onclick="selectTier('zp')" id="tabBtn_zp" class="tier-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-cyan-300 hover:bg-slate-700 transition">
+            🏛️ జిల్లా పరిషత్ (ZP)
+          </button>
+          <button onclick="selectTier('mpp')" id="tabBtn_mpp" class="tier-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-amber-300 hover:bg-slate-700 transition">
+            🏢 మండల ప్రజా పరిషత్ (MPP)
+          </button>
+          <button onclick="selectTier('gp')" id="tabBtn_gp" class="tier-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-emerald-300 hover:bg-slate-700 transition">
+            🏡 గ్రామ పంచాయతీ / సర్పంచి
+          </button>
+          <button onclick="selectTier('compare')" id="tabBtn_compare" class="tier-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800 text-purple-300 hover:bg-slate-700 transition">
+            ⚖️ తులనాత్మక పట్టిక
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 w-full lg:w-80">
+          <div class="relative flex-1">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <input
+              type="text"
+              id="dutySearchInput"
+              oninput="filterDutyCards(this.value)"
+              placeholder="విధులు, నిధులు, సెక్షన్, పథకాలు వెతకండి..."
+              class="w-full pl-8 pr-8 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 telugu-font"
+            />
+            <button onclick="clearDutySearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold">✕</button>
+          </div>
+        </div>
+      </div>
+      <div id="searchStatusMsg" class="hidden mt-2 text-[11px] text-amber-300 font-semibold"></div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 1: ZILLA PARISHAD (జిల్లా పరిషత్ — జడ్పీ చైర్‌పర్సన్ & ఉపాధ్యక్షుడు) -->
+    <!-- ========================================================================= -->
+    <section id="tier-zp" class="tier-section bg-slate-900 border border-cyan-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-cyan-950/90 via-slate-900 to-blue-950/90 border-b border-slate-800 p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1.5 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                అంచె 1 • జిల్లా స్థాయి పాలన
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                మూలం: ఈనాడు, అమరావతి (22/11/2026)
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white telugu-font">
+              🏛️ జిల్లా పరిషత్ (Zilla Parishad) — “గ్రామీణ వికాసం మీ చేతుల్లోనే”
+            </h2>
+            <p class="text-xs sm:text-sm text-cyan-200 font-semibold telugu-font">
+              పల్లెల్లో మౌలిక సదుపాయాల కల్పనే ఎజెండా కావాలి • జిల్లా గ్రామీణాభివృద్ధికి సమగ్ర ప్రణాళికలు అమలుచేయాలి • జడ్పీ చైర్‌పర్సన్ల అధికారాల సమర్థ వినియోగంతోనే అభివృద్ధి
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed telugu-font pt-1">
+              గ్రామీణాభివృద్ధిలో జిల్లా పరిషత్ చైర్‌పర్సన్ పాత్ర కీలకం. పంచాయతీరాజ్ చట్టంలో పరిషత్‌లకు కల్పించిన అధికారాల సమర్థ వినియోగంతో గ్రామీణాభివృద్ధికి బాటలు వేయొచ్చు. జడ్పీ సమావేశాలకు అధ్యక్షత వహించడం నుంచి అభివృద్ధి ప్రణాళికల రూపకల్పన, నిధుల వినియోగం, మండల పరిషత్‌ల పనితీరు పర్యవేక్షణ వరకు అనేక అంశాల్లో చైర్‌పర్సన్లు క్రియాశీలకంగా వ్యవహరించాలి. 90 రోజులకోసారి సర్వసభ్య సమావేశాల నిర్వహణతో పాటు సభ్యులు ప్రస్తావించిన ప్రజాసమస్యల పరిష్కారానికి ప్రాధాన్యమివ్వాలి.
+            </p>
+          </div>
+
+          <button onclick="openSourceModal('assets/eenadu_zilla_parishad_duties.jpg', 'జిల్లా పరిషత్ (ZP) — ఈనాడు (22/11/2026)')" class="shrink-0 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
+            <span>📰</span>
+            <span>మూల పత్రిక చూడండి</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+        <!-- Card 1: Section 192 Powers -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-cyan-300 telugu-font">⚖️ జిల్లా పరిషత్‌కు ఉన్న అధికారాలు (సెక్షన్ 192)</h3>
+            <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Sec 192</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>పంచాయతీరాజ్ చట్టంలోని <strong>సెక్షన్ 192</strong> ప్రకారం జిల్లా పరిషత్‌కు అనేక విస్తృత అధికారాలు ఉన్నాయి.</li>
+            <li><strong>మండల పరిషత్‌ల బడ్జెట్లు</strong> పరిశీలించి ఆమోదించాలి.</li>
+            <li>కేంద్ర, రాష్ట్ర ప్రభుత్వాల నుంచి జిల్లాకు వచ్చే నిధులను <strong>మండల పరిషత్‌లకు పంపిణీ</strong> చేయాలి.</li>
+            <li>మండలాల అభివృద్ధి ప్రణాళికలను సమన్వయం చేసి <strong>జిల్లా ప్రణాళిక</strong> రూపొందించాలి.</li>
+            <li>పరిషత్‌కు సంబంధించిన అన్ని <strong>రికార్డులను చైర్‌పర్సన్ పరిశీలించొచ్చు</strong>.</li>
+          </ul>
+        </article>
+
+        <!-- Card 2: Infrastructure & Welfare -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-emerald-300 telugu-font">🛣️ మౌలిక సదుపాయాల కల్పన & సంక్షేమం</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">ప్రాధాన్యం</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>గ్రామీణ <strong>రహదారుల అభివృద్ధి, మరమ్మతులకు</strong> ప్రాధాన్యమివ్వాలి.</li>
+            <li><strong>తాగునీటి సరఫరా, పారిశుద్ధ్యం, మురుగునీటి నిర్వహణపై</strong> దృష్టి పెట్టాలి.</li>
+            <li>ప్రభుత్వ <strong>పాఠశాలలు, ఆసుపత్రుల్లో</strong> మౌలిక వసతుల అభివృద్ధికి చర్యలు తీసుకోవాలి.</li>
+            <li>మహిళలు, పిల్లలు, ఎస్సీ, ఎస్టీ, బీసీ వర్గాల <strong>సంక్షేమ కార్యక్రమాల అమలును సమీక్షించాలి</strong>.</li>
+            <li>కేంద్ర, రాష్ట్ర ప్రభుత్వ పథకాలు <strong>అర్హులకు చేరుతున్నాయో లేదో</strong> పర్యవేక్షించాలి.</li>
+          </ul>
+        </article>
+
+        <!-- Card 3: Funds to Zilla Parishads -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-amber-300 telugu-font">💰 జడ్పీలకు వచ్చే నిధులివి</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">నిధులు</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li><strong>కేంద్ర ఆర్థిక సంఘం నిధులు</strong>:
+              <ul class="list-circle pl-4 mt-1 space-y-1 text-slate-300">
+                <li><strong>అన్ టైడ్ గ్రాంట్</strong>: స్థానిక అవసరాలు, గ్రామీణాభివృద్ధికి వినియోగించాలి.</li>
+                <li><strong>టైడ్ గ్రాంట్</strong>: తాగునీరు, పారిశుద్ధ్యం, వర్షపునీటి సంరక్షణకు ఖర్చుచేయాలి.</li>
+              </ul>
+            </li>
+            <li>రాష్ట్ర ప్రభుత్వం నుంచి జనాభా ప్రాతిపదికన <strong>రూ.4 చొప్పున తలసరి గ్రాంట్</strong>.</li>
+            <li>జిల్లాలో ఖనిజాలు, ఇసుక తవ్వకాలపై వసూలయ్యే రుసుముల్లో <strong>సీనరేజ్ వాటా నిధులు</strong>.</li>
+            <li>భూముల విక్రయాలపై <strong>స్టాంపుడ్యూటీ సర్‌ఛార్జిలో వాటా</strong>.</li>
+            <li>గ్రామీణ రహదారులు, చెరువులు, తాగునీరు, ఇతర మౌలిక సదుపాయాల కల్పనకు కేటాయించే నిధులు.</li>
+          </ul>
+        </article>
+
+        <!-- Card 4: Local Revenue & 7 Standing Committees -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-sky-300 telugu-font mb-1.5">🏪 స్థానికంగా వచ్చే ఆదాయం</h3>
+            <ul class="space-y-1 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li>జడ్పీకి చెందిన <strong>దుకాణ సముదాయాలు, మార్కెట్లు, సంతల అద్దెలు</strong>.</li>
+              <li><strong>పడవ రవాణా, రేవులు, చేపల చెరువులపై లీజులు</strong>.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-slate-800">
+            <h3 class="text-sm font-extrabold text-indigo-300 telugu-font mb-1.5">👥 ఏడు (7) స్థాయీసంఘాలతో పర్యవేక్షణ</h3>
+            <ul class="space-y-1 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li>జిల్లా పరిషత్ పాలనలో <strong>ఏడు స్థాయీసంఘాలు</strong> కీలకం.</li>
+              <li><strong>చైర్‌పర్సన్ నాలుగింటికి (4)</strong> అధ్యక్షత వహిస్తారు.</li>
+              <li>మరో <strong>రెండింటికి (2) మహిళా సభ్యుల్లోంచి</strong> నామినేట్ చేస్తారు.</li>
+              <li><strong>జడ్పీ ఉపాధ్యక్షుడు</strong> <strong>వ్యవసాయ స్థాయీసంఘానికి (1)</strong> అధ్యక్షుడిగా వ్యవహరిస్తారు.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 5: Vice-Chairperson Role -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-amber-300 telugu-font">🤝 ఉపాధ్యక్షుడి పాత్ర కీలకమే</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Vice-Chair</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>పాలనలో జడ్పీ ఉపాధ్యక్షుడికి ప్రత్యేక బాధ్యతలున్నాయి.</li>
+            <li>చైర్‌పర్సన్ <strong>లిఖితపూర్వకంగా అప్పగించిన అధికారాలను</strong> వినియోగించుకోవాలి.</li>
+            <li>చైర్‌పర్సన్ పదవి ఖాళీ అయితే <strong>కొత్తవారు ఎన్నికయ్యేవరకూ</strong> విధులు నిర్వర్తించాలి.</li>
+            <li>చైర్‌పర్సన్ వరుసగా <strong>15 రోజులకు మించి విధులకు దూరంగా</strong> ఉంటే చట్టప్రకారం ఆయన అధికారాలను ఉపాధ్యక్షుడే చేపట్టాలి.</li>
+          </ul>
+        </article>
+
+        <!-- Card 6: Mandatory Meetings & Key Reminders -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-rose-500/30 rounded-xl p-4 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <h3 class="text-sm font-extrabold text-rose-300 telugu-font">⏰ సమావేశాల నిర్వహణలో నిర్లక్ష్యం వద్దు</h3>
+              <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">90 Days Rule</span>
+            </div>
+            <p class="text-xs text-slate-200 telugu-font leading-relaxed">
+              <strong>90 రోజులకు కనీసం ఒకసారైనా</strong> జడ్పీ సమావేశం నిర్వహించాలి. సభ్యులు లేవనెత్తే సమస్యలు, అభివృద్ధి ప్రతిపాదనలను చర్చించి నిర్ణయాలు తీసుకోవాలి. <span class="text-rose-300 font-bold">గడువులోగా సమావేశం నిర్వహించకపోతే పదవిని కోల్పోతారు.</span>
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-800">
+            <h3 class="text-sm font-extrabold text-cyan-300 telugu-font mb-1.5">📌 గుర్తుంచుకోవాల్సిన అంశాలు</h3>
+            <ul class="space-y-1 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li>జడ్పీ నిధులు, బడ్జెట్, ఖర్చులపై అవగాహన పెంచుకోవాలి.</li>
+              <li>మండలాల వారీగా అభివృద్ధి పనుల ప్రాధాన్యక్రమాన్ని రూపొందించాలి.</li>
+              <li><strong>సీఈఓ (CEO), అధికారులతో సమన్వయం</strong> చేసుకోవాలి.</li>
+              <li>స్థాయీసంఘాలను క్రియాశీలం చేసి వాటిద్వారా సమస్యలను పరిష్కరించాలి.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 2: MANDAL PRAJA PARISHAD (మండల ప్రజా పరిషత్ — ఎంపీపీ & ఎంపీటీసీ)  -->
+    <!-- ========================================================================= -->
+    <section id="tier-mpp" class="tier-section bg-slate-900 border border-amber-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-amber-950/80 via-slate-900 to-orange-950/80 border-b border-slate-800 p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1.5 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                అంచె 2 • మండల స్థాయి పాలన
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                మూలం: ఈనాడు, అమరావతి / తాడేపల్లిగూడెం (23/11/2026)
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white telugu-font">
+              🏢 మండల ప్రజా పరిషత్ (Mandal Praja Parishad / MPP) — “మండలాధ్యక్షా.. అభివృద్ధి మీ చేతుల్లోనే!”
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-200 font-semibold telugu-font">
+              మీకున్న అధికారాలతో ప్రగతికి బాటలు వేయొచ్చు • విధులు తెలుసుకుని ముందడుగు వేయండి • మౌలిక సదుపాయాల కల్పన, పథకాల అమలులో మీదే కీలకపాత్ర
+            </p>
+            <p class="text-xs text-slate-300 leading-relaxed telugu-font pt-1">
+              మండల ప్రజా పరిషత్ అధ్యక్షుడికి (ఎంపీపీ) పంచాయతీరాజ్ చట్టం ప్రత్యేక అధికారాలు కల్పించింది. వాటితో పాటు పలు బాధ్యతలూ ఉంటాయి. వీటిపై అవగాహన పెంచుకుంటే ఎంపీపీలు తమ మండలాలను అభివృద్ధి పథంలో నడిపించగలుగుతారు.
+            </p>
+          </div>
+
+          <button onclick="openSourceModal('assets/eenadu_mandal_parishad_duties.jpg', 'మండల ప్రజా పరిషత్ (MPP) — ఈనాడు (23/11/2026)')" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
+            <span>📰</span>
+            <span>మూల పత్రిక చూడండి</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+        <!-- Card 1: Meetings -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-amber-300 telugu-font">📅 మీ నాయకత్వంలోనే సమావేశాలు</h3>
+            <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Monthly</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li><strong>కనీసం నెలకోసారి</strong> మండల పరిషత్ సమావేశం ఎంపీపీ అధ్యక్షతన నిర్వహించాలి.</li>
+            <li>సమావేశాలు, చర్చల నిర్వహణలో కీలకపాత్ర పోషించాలి.</li>
+            <li>అభివృద్ధి పనులు, పథకాలు, ప్రజా సమస్యలపై దృష్టి పెట్టాలి.</li>
+            <li>సభ్యులు ప్రస్తావించే సమస్యలు, అభివృద్ధి ప్రతిపాదనలపై చర్చలు జరిగేలా చూడాలి.</li>
+            <li>సమావేశాల నిర్వహణకు ప్రభుత్వం నిర్దేశించిన ప్రమాణాలు పాటించాలి.</li>
+            <li>సభ్యులు లేవనెత్తిన సమస్యలు, సూచనలను పరిగణనలోకి తీసుకోవాలి.</li>
+            <li>మండల పరిషత్ నిర్ణయాలు, తీర్మానాల అమలుపైనా దృష్టి పెట్టాలి; గత సమావేశాల తీర్మానాల అమలు స్థితిని తెలుసుకోవాలి.</li>
+          </ul>
+        </article>
+
+        <!-- Card 2: Admin Control & Emergency Powers -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-cyan-300 telugu-font mb-1.5">🏛️ పరిపాలన నియంత్రణ అధికారం</h3>
+            <p class="text-xs text-slate-200 telugu-font leading-relaxed">
+              <strong>మండల పరిషత్ అభివృద్ధి అధికారి (ఎంపీడీవో / MPDO)</strong>పై అధ్యక్షుడికి పరిపాలనా నియంత్రణ అధికారాన్ని చట్టంలో కల్పించారు. పరిషత్ ఆమోదించిన అభివృద్ధి పనులు, నిర్ణయాలు కార్యరూపం దాల్చేలా పర్యవేక్షించొచ్చు.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-800">
+            <h3 class="text-sm font-extrabold text-rose-300 telugu-font mb-1.5">🚨 అత్యవసర పరిస్థితుల్లో నిర్ణయాధికారం</h3>
+            <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li>ప్రజా సేవలు, ప్రజల భద్రతకు సంబంధించి అత్యవసర పరిస్థితి ఏర్పడితే.. మండల పరిషత్ అనుమతులు అవసరమైన పనులను సైతం <strong>ఎంపీడీవోను సంప్రదించి వెంటనే చేపట్టాలని</strong> ఆదేశించొచ్చు.</li>
+              <li>అందుకు గల కారణాలను తదుపరి మండల పరిషత్ సమావేశంలో నివేదించాలి. <strong>ప్రభుత్వ ఆదేశాలకు విరుద్ధంగా</strong> ఎలాంటి నిర్ణయమూ తీసుకోరాదు.</li>
+              <li>మండల ప్రజా పరిషత్‌కు సంబంధించి <strong>అన్ని రికార్డులూ పరిశీలించే పూర్తి అధికారం</strong> అధ్యక్షుడికి ఉంది.</li>
+              <li>విపత్తులు, అత్యవసర పరిస్థితుల్లో సహాయక చర్యల సమన్వయం చేయాలి.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3: Village Problems Responsibility -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-purple-500/30 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-purple-300 telugu-font">🌾 గ్రామాల్లో సమస్యలపై మీ బాధ్యత</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">క్షేత్రస్థాయి</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>గ్రామాల్లో <strong>తాగునీటి సమస్యల పరిష్కారం, రహదారుల నిర్మాణం, మరమ్మతుల</strong> పురోగతిని పరిశీలించాలి.</li>
+            <li><strong>పాఠశాలల్లో ఉపాధ్యాయులు, విద్యార్థుల హాజరును</strong> సమీక్షించాలి.</li>
+            <li><strong>ఆసుపత్రుల్లో మౌలిక సదుపాయాల</strong> పరిస్థితులపై దృష్టి పెట్టాలి.</li>
+            <li><strong>పారిశుద్ధ్యం, డ్రైనేజీ, దోమల నివారణ</strong> వంటి సమస్యల పరిష్కారానికి సంబంధిత అధికారుల దృష్టికి తీసుకెళ్లాలి.</li>
+            <li><strong>సంక్షేమ పథకాలు</strong> అర్హులకు అందుతున్నాయో లేదో చూడాలి.</li>
+            <li><strong>వ్యవసాయం, పశుసంవర్ధక రంగాల</strong> సమస్యలను సంబంధిత అధికారుల దృష్టికి తీసుకెళ్లాలి.</li>
+            <li><strong>ఎస్సీ, ఎస్టీ కాలనీలు, మారుమూల గ్రామాల్లో</strong> అభివృద్ధి పనులపై ప్రత్యేక దృష్టి పెట్టాలి.</li>
+          </ul>
+        </article>
+
+        <!-- Card 4: Funds Supervision & Financial Sanction Limits -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-emerald-500/30 rounded-xl p-4 space-y-3 md:col-span-2 xl:col-span-1">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-emerald-300 telugu-font">💰 నిధుల వినియోగం & మంజూరు పరిమితులు</h3>
+            <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">₹ Limits</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>మండల పరిషత్ ఆమోదించిన పనుల పురోగతిని, నిధుల వినియోగం & ఖర్చుల వివరాలను పరిశీలించాలి.</li>
+            <li>పనుల్లో జాప్యం, నాణ్యత లోపాలుంటే అధికారుల దృష్టికి తీసుకెళ్లాలి; అసంపూర్తి పనులను పూర్తి చేయించాలి.</li>
+            <li>నిధులు నిర్దేశించిన ప్రయోజనాలకే వినియోగించేలా పర్యవేక్షిస్తూ ఆర్థిక పారదర్శకతకు ప్రాధాన్యమివ్వాలి.</li>
+            <li class="text-slate-300"><strong>గ్రామ పంచాయతీ పరిధి గమనిక:</strong> గ్రామ పంచాయతీల పరిధిలోని అన్ని పనులపై ఎంపీపీకి ప్రత్యక్ష కార్యనిర్వాహక అధికారం ఉండదు — గ్రామ పరిపాలన పంచాయతీకి, దాని సర్పంచి, కార్యనిర్వాహక అధికారులకు చట్టం నిర్దేశించిన పరిధిలో ఉంటుంది.</li>
+          </ul>
+          <!-- Sanction Limit Visual Box -->
+          <div class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 space-y-1.5">
+            <div class="text-[11px] font-bold text-amber-300 telugu-font">📊 అభివృద్ధి పనుల మంజూరు అధికార పరిమితులు:</div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[10.5px]">
+              <div class="bg-emerald-950/70 border border-emerald-500/40 rounded p-1.5">
+                <div class="font-extrabold text-emerald-300 mono-font">≤ ₹10 లక్షలు</div>
+                <div class="text-slate-200 telugu-font mt-0.5">మండల పరిషత్ మంజూరు</div>
+              </div>
+              <div class="bg-cyan-950/70 border border-cyan-500/40 rounded p-1.5">
+                <div class="font-extrabold text-cyan-300 mono-font">₹10–25 లక్షలు</div>
+                <div class="text-slate-200 telugu-font mt-0.5">జిల్లా పరిషత్ ఆమోదం</div>
+              </div>
+              <div class="bg-rose-950/70 border border-rose-500/40 rounded p-1.5">
+                <div class="font-extrabold text-rose-300 mono-font">&gt; ₹25 లక్షలు</div>
+                <div class="text-slate-200 telugu-font mt-0.5">ప్రభుత్వ అనుమతి</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Vice-President Powers -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-teal-500/30 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-teal-300 telugu-font">🤝 ఉపాధ్యక్షుడి అధికారాలు (Vice-MPP)</h3>
+            <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">15-Day Rule</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>అధ్యక్షుడు తన అధికారాలను <strong>లిఖితపూర్వకంగా అప్పగిస్తే</strong> వాటిని నిర్వహించొచ్చు.</li>
+            <li>అధ్యక్ష పదవి ఖాళీగా ఉంటే <strong>కొత్త అధ్యక్షుడి ఎన్నిక వరకు</strong> బాధ్యతలు నిర్వర్తించొచ్చు.</li>
+            <li>అధ్యక్షుడు వరుసగా <strong>15 రోజులకు మించి గైర్హాజరైనా</strong>, 15 రోజులకు మించి అనారోగ్యం తదితర కారణాలతో విధులు నిర్వహించలేని పరిస్థితి ఏర్పడినా ఆయన అధికారాలు ఉపాధ్యక్షుడికి సంక్రమిస్తాయి.</li>
+            <li>అధ్యక్షుడు, ఉపాధ్యక్షుడు <strong>ఇద్దరూ అందుబాటులో లేని పరిస్థితుల్లో</strong> ప్రభుత్వం నియమించిన <strong>ఎంపీటీసీ సభ్యుడు</strong> తాత్కాలిక అధ్యక్షుడిగా వ్యవహరిస్తారు.</li>
+          </ul>
+        </article>
+
+        <!-- Card 6: MPTC Special Rights -->
+        <article class="duty-card tier-card bg-slate-950/70 border border-rose-500/30 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-rose-300 telugu-font">🗳️ సభ్యులకు (MPTC) ప్రత్యేక హక్కులు</h3>
+            <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Sec 166</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+            <li>మండల పరిషత్ సభ్యులకు (ఎంపీటీసీ) పంచాయతీరాజ్ చట్టం <strong>సెక్షన్ 166</strong> ప్రకారం ప్రత్యేక హక్కులున్నాయి.</li>
+            <li>పనుల అమలులో <strong>నిర్లక్ష్యాన్ని</strong> అధ్యక్షుడి దృష్టికి తీసుకెళ్లొచ్చు.</li>
+            <li><strong>ఆస్తుల దుర్వినియోగాన్ని</strong> సమావేశాల్లో ప్రస్తావించొచ్చు.</li>
+            <li>తమ ప్రాంతానికి అవసరమైన <strong>అభివృద్ధి పనులు సూచించొచ్చు</strong>.</li>
+            <li>స్థానిక సమస్యల పరిష్కారానికి <strong>మెరుగైన మార్గాలు ప్రతిపాదించొచ్చు</strong>.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 3: GRAM PANCHAYAT / SARPANCH (గ్రామ పంచాయతీ — సర్పంచి)             -->
+    <!-- ========================================================================= -->
+    <section id="tier-gp" class="tier-section bg-slate-900 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-emerald-950/85 via-slate-900 to-teal-950/85 border-b border-slate-800 p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1.5 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                అంచె 3 • గ్రామ స్థాయి పాలన
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                మూలం: ఈనాడు, ఆంధ్రప్రదేశ్ (12/12/2026)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                పదవీకాలం: 5 ఏళ్లు (తొలి సమావేశం తేదీ నుంచి)
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white telugu-font">
+              🏡 గ్రామ పంచాయతీ & సర్పంచి (Gram Panchayat / Sarpanch) — “ఊరికి కొత్త సంబరం!”
+            </h2>
+            <p class="text-xs text-slate-300 leading-relaxed telugu-font pt-0.5">
+              ఏపీ పంచాయతీరాజ్ చట్టం–1994 ప్రకారం సాధారణ ఎన్నికల్లో ఎన్నికైన సర్పంచి పదవీకాలం ఐదేళ్లు (తొలి సమావేశం జరిగిన తేదీ నుంచి ఈ కాలపరిమితి ప్రారంభమవుతుంది). గ్రామసభ, ఉప సర్పంచి, వార్డు సభ్యులు మరియు కేంద్ర–రాష్ట్ర పథకాల సమన్వయంతో గ్రామ సమగ్రాభివృద్ధి సాధించడంలో సర్పంచి పాత్ర అత్యంత కీలకం.
+            </p>
+          </div>
+
+          <button onclick="openSourceModal('assets/eenadu_sarpanch_duties.jpg', 'గ్రామ పంచాయతీ / సర్పంచి — ఈనాడు (12/12/2026)')" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
+            <span>📰</span>
+            <span>మూల పత్రిక చూడండి</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Row: Legal Powers, Revenue, Gram Sabha, Coordination -->
+      <div class="p-4 sm:p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+
+          <!-- Card 1: Statutory Powers -->
+          <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-emerald-300 telugu-font">⚖️ చట్టం కల్పించిన అధికారాలు</h3>
+              <span class="text-[10px] mono-font px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Act 1994</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li><strong>ఏపీ పంచాయతీరాజ్ చట్టం–1994</strong> ప్రకారం సర్పంచులకు నిర్దిష్ట అధికారాలు, విధులు ఉన్నాయి.</li>
+              <li>పంచాయతీ <strong>రికార్డులు పూర్తిగా పరిశీలించొచ్చు</strong>.</li>
+              <li>తీర్మానాల అమలులో <strong>కార్యనిర్వాహక అధికారిపై పరిపాలన నియంత్రణ</strong> ఉంటుంది.</li>
+              <li>గ్రామంలో <strong>పారిశుద్ధ్య నిర్వహణ బాధ్యత సర్పంచిదే</strong>.</li>
+              <li>గ్రామాల అభివృద్ధికి సంబంధించిన సమాచారాన్ని కార్యనిర్వాహక అధికారుల నుంచి అడిగి తీసుకోవచ్చు.</li>
+              <li>పంచాయతీ తీర్మానాలు, చట్ట నిబంధనలు, అనుమతులకు లోబడి వ్యవహరించాలి.</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Revenue Sources -->
+          <article class="duty-card tier-card bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-amber-300 telugu-font">💰 పంచాయతీల ప్రధాన ఆదాయ మార్గాలు</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">ఆదాయం</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li><strong>ఇళ్లు, భవనాలు, ఖాళీ స్థలాలపై పన్ను</strong> (House & Property Tax).</li>
+              <li><strong>నీటి సరఫరా, ఇతర సేవలకు</strong> సంబంధించిన యూజర్ ఛార్జీలు.</li>
+              <li><strong>కేంద్ర, రాష్ట్ర ఆర్థిక సంఘాల నిధులు</strong> (Finance Commission Grants).</li>
+              <li>ప్రభుత్వం మంజూరు చేసే <strong>ప్రత్యేక అభివృద్ధి నిధులు</strong>.</li>
+              <li>వివిధ <strong>గ్రామీణాభివృద్ధి పథకాల</strong> కింద వచ్చే నిధులు.</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Gram Sabha -->
+          <article class="duty-card tier-card bg-slate-950/70 border border-cyan-500/30 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-cyan-300 telugu-font">🗣️ గ్రామసభ అత్యంత కీలకం</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">ప్రజా వేదిక</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li>గ్రామంలో ఏ పనులు చేపట్టాలి, ఏ ప్రాంతానికి ప్రాధాన్యం ఇవ్వాలి, <strong>పేదలు, వృద్ధులు, మహిళలు, దివ్యాంగులకు</strong> ఏయే సౌకర్యాలు కల్పించాలి అన్న అంశాలపై గ్రామసభలో చర్చించాలి.</li>
+              <li>ప్రజల అభిప్రాయాలను పరిగణనలోకి తీసుకొని <strong>అభివృద్ధి ప్రణాళికలు</strong> రూపొందించాలి.</li>
+              <li>గ్రామసభ నిర్వహణలో సర్పంచి కీలక పాత్ర పోషించి, ప్రజలకు అందుబాటులో ఉండి వారి సమస్యలు వినాలి.</li>
+              <li>గ్రామసభలో తీసుకున్న నిర్ణయాలు, పంచాయతీ తీర్మానాల అమలును పర్యవేక్షించాలి.</li>
+            </ul>
+          </article>
+
+          <!-- Card 4: Coordination -->
+          <article class="duty-card tier-card bg-slate-950/70 border border-indigo-500/30 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-indigo-300 telugu-font">🤝 ఉప సర్పంచి, వార్డు సభ్యులతో సమన్వయం</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">సమిష్టి పాలన</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200 telugu-font list-disc pl-4 leading-relaxed">
+              <li>సర్పంచి ఒక్కరే గ్రామాభివృద్ధి చేయలేరు — <strong>ఉప సర్పంచి, వార్డు సభ్యులను కలుపుకొని</strong> పనిచేయాలి.</li>
+              <li><strong>ప్రతి వార్డులో సమస్యలను గుర్తించి</strong> ప్రాధాన్య క్రమంలో పరిష్కరించాలి.</li>
+              <li><strong>పంచాయతీ కార్యదర్శి</strong> మరియు ఇతర ప్రభుత్వ శాఖల అధికారులతో నిరంతర సమన్వయం చేసుకోవాలి.</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <!-- Central Schemes & State Programs Split -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+          <!-- Central Schemes (7 Schemes) -->
+          <div class="xl:col-span-8 bg-slate-950/70 border border-rose-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-rose-300 telugu-font">
+                🇮🇳 కేంద్ర పథకాలు.. ఇలా వినియోగించుకోవచ్చు (7 ప్రధాన పథకాలు)
+              </h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold">Central Schemes</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-amber-300 telugu-font">1. వీబీ జీ రామ్ జీ (VB G RAM G)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  గ్రామీణ కుటుంబాలకు ఉపాధి కల్పన, గ్రామంలో ఉపయోగకరమైన ఆస్తుల నిర్మాణం. ప్రజల అవసరాలు గుర్తించి పనులు ప్రతిపాదించడం, శ్రామికులకు పని కల్పన, రికార్డుల నిర్వహణలో పంచాయతీలే కీలకం.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-orange-300 telugu-font">2. ప్రధానమంత్రి ఆవాస్ యోజన గ్రామీణ్ (PMAY-G)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  ఇళ్లు లేని అర్హులైన పేద కుటుంబాలను గుర్తించడం, లబ్ధిదారుల జాబితాల తయారీ, పరిశీలన, ప్రభుత్వం మంజూరు చేసిన ఇళ్ల నిర్మాణం, పురోగతిని పర్యవేక్షించడం.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-sky-300 telugu-font">3. జల్ జీవన్ మిషన్ (Jal Jeevan Mission)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  ప్రతి ఇంటికీ కుళాయి కనెక్షన్, నిరంతర తాగునీటి సరఫరా లక్ష్యంగా పనిచేయడం. నీటి సంఘాల ఏర్పాటు, పైపులైన్ల నిర్వహణ, నీటి నాణ్యత పరిశీలనలో భాగస్వామ్యం.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-emerald-300 telugu-font">4. స్వచ్ఛ భారత్ మిషన్ గ్రామీణ్ (SBM-G)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  వ్యక్తిగత, సామూహిక మరుగుదొడ్ల నిర్మాణం, ఇళ్ల నుంచి చెత్త సేకరణ, తడి–పొడి చెత్త వేరు చేయడం, కంపోస్టు తయారీ, మురుగునీటి నిర్వహణ.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-yellow-300 telugu-font">5. ఆర్థిక సంఘం నిధులు (Finance Commission)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  తాగునీరు, పారిశుద్ధ్యం, వర్షపు నీటి సంరక్షణ, నీటి పునర్వినియోగం వంటి అవసరాలకు నిబంధనల ప్రకారం నిధులు వినియోగించాలి.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-cyan-300 telugu-font">6. ప్రధానమంత్రి గ్రామ సడక్ యోజన (PMGSY)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  గ్రామాలు, ఆవాసాలకు రహదారి సదుపాయం కల్పించే ప్రతిపాదనలను సంబంధిత శాఖకు పంపడం, పనుల నాణ్యతను పర్యవేక్షించడం.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3 md:col-span-2">
+                <div class="text-xs font-extrabold text-pink-300 telugu-font">7. జాతీయ గ్రామీణ జీవనోపాధి మిషన్ (NRLM)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  మహిళా స్వయం సహాయక సంఘాలను ప్రోత్సహించడం, ఉపాధి అవకాశాలు, చిన్న పరిశ్రమలు, స్వయం ఉపాధి కార్యక్రమాలకు సహకరించాలి.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- State Programs (4 Programs) -->
+          <div class="xl:col-span-4 bg-slate-950/70 border border-sky-500/30 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-sky-300 telugu-font">
+                🏛️ రాష్ట్ర ప్రభుత్వ కార్యక్రమాలతో గ్రామీణాభివృద్ధి
+              </h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">AP State</span>
+            </div>
+            <div class="space-y-3">
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-sky-300 telugu-font">🛣️ పల్లె పండగ (Palle Panduga)</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  గ్రామాల్లో సీసీ రోడ్లు, బీటీ రోడ్లు, డ్రెయిన్లు, పశువుల షెడ్లు, పంట కుంటలు, ఇతర మౌలిక వసతుల కల్పనకు ఈ కార్యక్రమం ఉపయోగపడుతుంది. గ్రామానికి అవసరమైన పనులను గుర్తించి ప్రతిపాదనలు పంపాలి.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-cyan-300 telugu-font">🚰 గ్రామీణ తాగునీటి పథకాలు</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  ఇంటింటికీ కుళాయి కనెక్షన్లు, పైపులైన్ల విస్తరణ, నీటి ట్యాంకుల నిర్వహణ, నీటి వనరుల సంరక్షణకు ప్రాధాన్యమివ్వాలి.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-emerald-300 telugu-font">🧹 పారిశుద్ధ్య కార్యక్రమాలు</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  గ్రామాల్లో చెత్త సేకరణ, తడి చెత్తతో కంపోస్టు తయారీ, పొడి చెత్త వేరు చేయడం, మురుగునీటి నిర్వహణకు స్వచ్ఛ భారత్ మిషన్ నిధులు, ఇతర వనరులను అనుసంధానం చేసుకోవాలి.
+                </p>
+              </div>
+
+              <div class="duty-card bg-slate-900/90 border border-slate-800 rounded-lg p-3">
+                <div class="text-xs font-extrabold text-pink-300 telugu-font">👩‍🌾 మహిళా సంఘాలకు ప్రోత్సాహం</div>
+                <p class="text-[11.5px] text-slate-300 telugu-font mt-1 leading-relaxed">
+                  డ్వాక్రా, స్వయం సహాయక సంఘాల ద్వారా మహిళలకు ఉపాధి, ఆర్థిక భరోసా కల్పించే కార్యక్రమాలకు సహకరించాలి. గ్రామంలో చిన్న పరిశ్రమలు, ఆహార ఉత్పత్తుల తయారీ, పశుపోషణ వంటి ఉపాధి మార్గాలను ప్రోత్సహించాలి.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 4: 3-TIER COMPARISON MATRIX (తులనాత్మక పట్టిక)                    -->
+    <!-- ========================================================================= -->
+    <section id="tier-compare" class="tier-section bg-slate-900 border border-purple-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="border-b border-slate-800 p-4 bg-slate-900/95 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white telugu-font">
+            ⚖️ 3-అంచెల పంచాయతీరాజ్ వ్యవస్థ — తులనాత్మక పట్టిక (Quick Comparison)
+          </h2>
+          <p class="text-[11px] text-slate-400 telugu-font">
+            జిల్లా పరిషత్ (ZP), మండల ప్రజా పరిషత్ (MPP) మరియు గ్రామ పంచాయతీ (GP) మధ్య అధికారాలు, సమావేశాలు & నిధుల పోలిక
+          </p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+          AP Panchayat Raj Act 1994
+        </span>
+      </div>
+
+      <div class="overflow-x-auto p-4">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-300">
+              <th class="py-2.5 px-3 font-bold bg-slate-950/70 rounded-tl-lg">అంశం</th>
+              <th class="py-2.5 px-3 font-extrabold text-cyan-300 bg-cyan-950/30">🏛️ జిల్లా పరిషత్ (ZP)</th>
+              <th class="py-2.5 px-3 font-extrabold text-amber-300 bg-amber-950/30">🏢 మండల ప్రజా పరిషత్ (MPP)</th>
+              <th class="py-2.5 px-3 font-extrabold text-emerald-300 bg-emerald-950/30 rounded-tr-lg">🏡 గ్రామ పంచాయతీ (GP)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 telugu-font">
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">పశ్చిమ గోదావరి సంఖ్య</td>
+              <td class="py-2.5 px-3 text-slate-200">1 జిల్లా పరిషత్</td>
+              <td class="py-2.5 px-3 text-slate-200">20 మండల పరిషత్‌లు</td>
+              <td class="py-2.5 px-3 text-slate-200">409 గ్రామ పంచాయతీలు (318 గ్రామాలు)</td>
+            </tr>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">ప్రజాప్రతినిధి & సభ్యులు</td>
+              <td class="py-2.5 px-3 text-slate-200">జడ్పీ చైర్‌పర్సన్, ఉపాధ్యక్షుడు, ZPTC సభ్యులు</td>
+              <td class="py-2.5 px-3 text-slate-200">ఎంపీపీ అధ్యక్షుడు, ఉపాధ్యక్షుడు, MPTC సభ్యులు</td>
+              <td class="py-2.5 px-3 text-slate-200">సర్పంచి (5 ఏళ్ల పదవీకాలం), ఉప సర్పంచి, వార్డు సభ్యులు</td>
+            </tr>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">ప్రధాన చట్ట సెక్షన్</td>
+              <td class="py-2.5 px-3 text-cyan-300 font-semibold">సెక్షన్ 192 (జిల్లా ప్రణాళిక & బడ్జెట్ ఆమోదం)</td>
+              <td class="py-2.5 px-3 text-amber-300 font-semibold">సెక్షన్ 166 (MPTC సభ్యుల ప్రత్యేక హక్కులు)</td>
+              <td class="py-2.5 px-3 text-emerald-300 font-semibold">ఏపీ పంచాయతీరాజ్ చట్టం–1994 & గ్రామసభ</td>
+            </tr>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">సమావేశాల గడువు</td>
+              <td class="py-2.5 px-3 text-rose-300 font-bold">90 రోజులకు ఒకసారి (తప్పనిసరి; లేకుంటే పదవి కోల్పోతారు)</td>
+              <td class="py-2.5 px-3 text-amber-300 font-bold">కనీసం నెలకోసారి సమావేశం</td>
+              <td class="py-2.5 px-3 text-emerald-300 font-bold">గ్రామసభ & పంచాయతీ సమావేశాలు</td>
+            </tr>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">అధికారులతో సమన్వయం</td>
+              <td class="py-2.5 px-3 text-slate-200">జడ్పీ సీఈఓ (CEO) & జిల్లా స్థాయి అధికారులు</td>
+              <td class="py-2.5 px-3 text-slate-200">ఎంపీడీవో (MPDO)పై పరిపాలన నియంత్రణ</td>
+              <td class="py-2.5 px-3 text-slate-200">పంచాయతీ కార్యదర్శి / కార్యనిర్వాహక అధికారిపై నియంత్రణ</td>
+            </tr>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">ఉపాధ్యక్షుడి / 15 రోజుల నిబంధన</td>
+              <td class="py-2.5 px-3 text-slate-200">చైర్‌పర్సన్ 15 రోజులకు మించి దూరంగా ఉన్నా/ఖాళీ అయితే ఉపాధ్యక్షుడు; వ్యవసాయ స్థాయీసంఘ అధ్యక్షుడు</td>
+              <td class="py-2.5 px-3 text-slate-200">అధ్యక్షుడు 15 రోజులకు మించి గైర్హాజరైనా/ఖాళీ అయితే ఉపాధ్యక్షుడు; ఇద్దరూ లేకుంటే ప్రభుత్వ నియమిత MPTC</td>
+              <td class="py-2.5 px-3 text-slate-200">ఉప సర్పంచి & వార్డు సభ్యులతో సమిష్టి సమన్వయం</td>
+            </tr>
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-3 font-bold text-slate-200">నిధులు & మంజూరు పరిమితి</td>
+              <td class="py-2.5 px-3 text-slate-200">కేంద్ర FC (టైడ్/అన్‌టైడ్), రూ.4 తలసరి, సీనరేజ్, స్టాంపుడ్యూటీ, దుకాణాలు/లీజులు; ₹10–25 లక్షల మండల పనులకు ఆమోదం</td>
+              <td class="py-2.5 px-3 text-slate-200">₹10 లక్షల లోపు పనుల మంజూరు (&gt;₹10–25L జడ్పీకి, &gt;₹25L ప్రభుత్వానికి); అత్యవసర పనుల ఆదేశం</td>
+              <td class="py-2.5 px-3 text-slate-200">ఇంటి పన్నులు, యూజర్ ఛార్జీలు, కేంద్ర/రాష్ట్ర FC నిధులు, VB G RAM G, PMAY-G, JJM, SBM-G, పల్లె పండగ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 5: ORIGINAL EENADU SOURCE CLIPPINGS GALLERY                       -->
+    <!-- ========================================================================= -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-white telugu-font">
+            📰 అధికారిక సమాచార మూలాలు (ఈనాడు ప్రత్యేక కథనాలు — క్లిక్ చేసి పూర్తిగా చూడండి)
+          </h2>
+          <p class="text-[11px] text-slate-400 telugu-font">
+            ఈ పేజీలోని విధులు, అధికారాలు, నిధులు మరియు పథకాల వివరాలన్నీ ఈనాడు పత్రికలో ప్రచురితమైన ఈ మూడు ప్రత్యేక కథనాల ఆధారంగా రూపొందించబడ్డాయి.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div onclick="openSourceModal('assets/eenadu_zilla_parishad_duties.jpg', 'జిల్లా పరిషత్ (ZP) — ఈనాడు (22/11/2026)')" class="cursor-pointer group bg-slate-950 border border-slate-800 hover:border-cyan-400 rounded-xl overflow-hidden transition shadow-md">
+          <div class="h-48 overflow-hidden bg-slate-900">
+            <img src="assets/eenadu_zilla_parishad_duties.jpg" alt="ఈనాడు జిల్లా పరిషత్ విధులు" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" loading="lazy">
+          </div>
+          <div class="p-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-cyan-300 telugu-font">🏛️ జిల్లా పరిషత్ — గ్రామీణ వికాసం మీ చేతుల్లోనే</div>
+              <div class="text-[10px] text-slate-400 mono-font mt-0.5">Eenadu • 22/11/2026 • Andhra Pradesh</div>
+            </div>
+            <span class="text-xs text-cyan-300 font-bold">🔍 జూమ్</span>
+          </div>
+        </div>
+
+        <div onclick="openSourceModal('assets/eenadu_mandal_parishad_duties.jpg', 'మండల ప్రజా పరిషత్ (MPP) — ఈనాడు (23/11/2026)')" class="cursor-pointer group bg-slate-950 border border-slate-800 hover:border-amber-400 rounded-xl overflow-hidden transition shadow-md">
+          <div class="h-48 overflow-hidden bg-slate-900">
+            <img src="assets/eenadu_mandal_parishad_duties.jpg" alt="ఈనాడు మండల పరిషత్ విధులు" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" loading="lazy">
+          </div>
+          <div class="p-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-amber-300 telugu-font">🏢 మండల పరిషత్ — మండలాధ్యక్షా.. అభివృద్ధి మీ చేతుల్లోనే!</div>
+              <div class="text-[10px] text-slate-400 mono-font mt-0.5">Eenadu • 23/11/2026 • Tadepalligudem</div>
+            </div>
+            <span class="text-xs text-amber-300 font-bold">🔍 జూమ్</span>
+          </div>
+        </div>
+
+        <div onclick="openSourceModal('assets/eenadu_sarpanch_duties.jpg', 'గ్రామ పంచాయతీ / సర్పంచి — ఈనాడు (12/12/2026)')" class="cursor-pointer group bg-slate-950 border border-slate-800 hover:border-emerald-400 rounded-xl overflow-hidden transition shadow-md">
+          <div class="h-48 overflow-hidden bg-slate-900">
+            <img src="assets/eenadu_sarpanch_duties.jpg" alt="ఈనాడు సర్పంచి విధులు" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" loading="lazy">
+          </div>
+          <div class="p-3 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-emerald-300 telugu-font">🏡 గ్రామ పంచాయతీ / సర్పంచి — ఊరికి కొత్త సంబరం!</div>
+              <div class="text-[10px] text-slate-400 mono-font mt-0.5">Eenadu • 12/12/2026 • Andhra Pradesh</div>
+            </div>
+            <span class="text-xs text-emerald-300 font-bold">🔍 జూమ్</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-900/90 py-4 px-4 text-center text-xs text-slate-400">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="telugu-font">
+        పశ్చిమ గోదావరి జిల్లా పోర్టల్ • పంచాయతీరాజ్ 3-అంచెల పాలన (జడ్పీ, ఎంపీపీ, సర్పంచి) • ఆంధ్రప్రదేశ్ పంచాయతీరాజ్ చట్టం–1994
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="west-godavari-district.html" class="text-cyan-400 hover:underline font-semibold">⬅️ పశ్చిమ గోదావరి ప్రొఫైల్</a>
+        <a href="index.html" class="text-amber-400 hover:underline font-semibold">🏛️ భీమవరం పోర్టల్</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Source Clippings -->
+  <div id="sourceModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="if(event.target === this) closeSourceModal()">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <h3 id="sourceModalTitle" class="text-sm font-extrabold text-white telugu-font">మూల పత్రిక</h3>
+        <button onclick="closeSourceModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">✕ మూసివేయండి</button>
+      </div>
+      <div class="overflow-auto p-3 flex-1 bg-slate-950 flex items-start justify-center">
+        <img id="sourceModalImg" src="" alt="Source Clipping" class="max-w-full h-auto rounded-lg shadow-lg">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectTier(tier) {
+      const tiers = ['all', 'zp', 'mpp', 'gp', 'compare'];
+      tiers.forEach(t => {
+        const btn = document.getElementById('tabBtn_' + t);
+        if (btn) {
+          btn.classList.toggle('active', t === tier);
+        }
+      });
+
+      const sections = {
+        zp: document.getElementById('tier-zp'),
+        mpp: document.getElementById('tier-mpp'),
+        gp: document.getElementById('tier-gp'),
+        compare: document.getElementById('tier-compare')
+      };
+
+      Object.entries(sections).forEach(([key, el]) => {
+        if (!el) return;
+        if (tier === 'all' || tier === key) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      if (tier !== 'all' && sections[tier]) {
+        sections[tier].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function filterDutyCards(query) {
+      const q = (query || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const statusMsg = document.getElementById('searchStatusMsg');
+      const cards = document.querySelectorAll('.duty-card');
+
+      if (!q) {
+        clearBtn.classList.add('hidden');
+        statusMsg.classList.add('hidden');
+        cards.forEach(c => {
+          c.classList.remove('hidden', 'search-hit');
+        });
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      selectTier('all');
+
+      let matchCount = 0;
+      cards.forEach(c => {
+        const text = c.textContent.toLowerCase();
+        if (text.includes(q)) {
+          c.classList.remove('hidden');
+          c.classList.add('search-hit');
+          matchCount++;
+        } else {
+          c.classList.add('hidden');
+          c.classList.remove('search-hit');
+        }
+      });
+
+      statusMsg.classList.remove('hidden');
+      statusMsg.textContent = matchCount > 0
+        ? `🔍 "${query}" కోసం ${matchCount} సంబంధిత విభాగాలు కనుగొనబడ్డాయి.`
+        : `⚠️ "${query}" కోసం ఫలితాలు లేవు. వేరే పదంతో ప్రయత్నించండి (ఉదా: సెక్షన్, నిధులు, పారిశుద్ధ్యం, గ్రామసభ, పల్లె పండగ).`;
+    }
+
+    function clearDutySearch() {
+      const input = document.getElementById('dutySearchInput');
+      input.value = '';
+      filterDutyCards('');
+    }
+
+    function openSourceModal(src, title) {
+      const modal = document.getElementById('sourceModal');
+      document.getElementById('sourceModalImg').src = src;
+      document.getElementById('sourceModalTitle').textContent = title;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSourceModal() {
+      const modal = document.getElementById('sourceModal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSourceModal();
+      }
+    });
+  </script>
+</body>
+</html>
