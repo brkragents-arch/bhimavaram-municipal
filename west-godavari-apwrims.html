@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>పశ్చిమ గోదావరి జిల్లా – APWRIMS జలవనరుల డ్యాష్‌బోర్డ్ (భీమవరం, భీమవరం రూరల్, చినఅమిరం & రాయలం)</title>
+
+  <meta name="description" content="APWRIMS (apwrims.ap.gov.in) అధికారిక డేటా ఆధారంగా పశ్చిమ గోదావరి జిల్లా సమగ్ర జలవనరుల డ్యాష్‌బోర్డ్ మరియు భీమవరం, భీమవరం రూరల్, చినఅమిరం (రూరల్), రాయలం వర్షపాతం, భూగర్భజలం, నేల తేమ, జల ఆడిట్ & WC నిర్మాణాల చార్టులు.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine (Light & Dark) -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Chart.js v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Verified APWRIMS Dataset -->
+  <script src="assets/west_godavari_apwrims_data.js"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 290px;
+    }
+    .chart-box-sm {
+      position: relative;
+      width: 100%;
+      height: 250px;
+    }
+    .chart-box-lg {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+
+    .scope-pill {
+      transition: all 0.18s ease;
+    }
+    .scope-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+    html.light button.scope-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488) !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+    }
+    html.light button.scope-pill.active span {
+      color: #ffffff !important;
+    }
+
+    .rf-toggle-btn.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+    html.light button.rf-toggle-btn.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+    }
+
+    .unit-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .unit-card:hover {
+      transform: translateY(-2px);
+    }
+    .unit-card.highlighted {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 12px 24px -8px rgba(2, 132, 199, 0.35) !important;
+    }
+
+    /* Hero Banner Theme Immunity */
+    .apwrims-hero {
+      background: linear-gradient(135deg, #082f49 0%, #0f172a 52%, #042f2e 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.25) !important;
+    }
+    html.light .apwrims-hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 55%, #ecfdf5 100%) !important;
+      border: 1px solid #bae6fd !important;
+    }
+    html.light .apwrims-hero h2 { color: #0f172a !important; }
+    html.light .apwrims-hero p { color: #1e293b !important; }
+    html.light .apwrims-hero .hero-badge {
+      background-color: #ffffff !important;
+      color: #0369a1 !important;
+      border-color: #7dd3fc !important;
+    }
+
+    /* Light Mode Accent Polish */
+    html.light .text-cyan-200, html.light .text-cyan-300 { color: #0369a1 !important; }
+    html.light .text-emerald-200, html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857 !important; }
+    html.light .text-amber-200, html.light .text-amber-300, html.light .text-amber-400 { color: #b45309 !important; }
+    html.light .text-purple-200, html.light .text-purple-300, html.light .text-purple-400 { color: #7e22ce !important; }
+    html.light .text-rose-300, html.light .text-rose-400 { color: #be123c !important; }
+    html.light .text-sky-200, html.light .text-sky-300 { color: #0369a1 !important; }
+    html.light header a[href="https://apwrims.ap.gov.in/"] {
+      background-color: #e0f2fe !important;
+      color: #0369a1 !important;
+      border-color: #7dd3fc !important;
+    }
+    html.light .text-indigo-200, html.light .text-indigo-300 { color: #4338ca !important; }
+    html.light footer {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #334155 !important;
+    }
+    html.light thead tr {
+      background-color: #f1f5f9 !important;
+    }
+    html.light tr.highlight-row {
+      background-color: #e0f2fe !important;
+    }
+    tr.highlight-row {
+      background-color: rgba(14, 165, 233, 0.14);
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.7); }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/95 backdrop-blur px-3 sm:px-5 py-2.5 shadow-xl">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-sky-500 via-cyan-500 to-teal-500 flex items-center justify-center shadow-lg shadow-cyan-500/25 text-white font-bold text-xl border border-white/20">
+          💧
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-white">
+              APWRIMS జలవనరుల డ్యాష్‌బోర్డ్ – పశ్చిమ గోదావరి & భీమవరం
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+              Water Year 2026–27 • 15 Dec 2026
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 telugu-font hidden sm:block">
+            West Godavari District Cumulative • Bhimavaram • Bhimavaram Rural • Chinamiram (Rural) • Rayalam (Source: apwrims.ap.gov.in)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="handleThemeToggle()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-1.5 rounded-lg font-bold transition shadow-sm" title="లైట్ / డార్క్ మోడ్">
+          <span id="themeToggleIcon" class="theme-toggle-icon">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+        <a href="#rainfall-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-semibold transition">🌧️ వర్షపాతం</a>
+        <a href="#groundwater-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-semibold transition">🧭 భూగర్భజలం</a>
+        <a href="#local-units-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition">📍 4 ప్రాంతాలు</a>
+        <a href="#water-audit-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition">⚖️ జల ఆడిట్</a>
+        <a href="https://apwrims.ap.gov.in/" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-sky-900/70 hover:bg-sky-800 text-sky-200 border border-sky-500/40 font-semibold transition">🌐 APWRIMS ↗</a>
+        <a href="west-godavari-district.html" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black shadow-md transition">⬅️ పశ్చిమ గోదావరి ప్రొఫైల్</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 space-y-6 flex-1">
+
+    <!-- Hero & Interactive Scope Filter -->
+    <section class="apwrims-hero rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1.5 max-w-4xl">
+          <div class="flex flex-wrap items-center gap-2 text-[11px]">
+            <span class="hero-badge px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 font-bold">
+              📡 మూలం: https://apwrims.ap.gov.in/
+            </span>
+            <span class="hero-badge px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">
+              📅 జూన్ 01 – డిసెంబర్ 15, 2026 (జల సంవత్సరం 2026–27)
+            </span>
+            <span class="hero-badge px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 font-semibold">
+              🏛️ పశ్చిమ గోదావరి జిల్లా సమగ్రం + 4 భీమవరం ప్రాంతాలు
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            పశ్చిమ గోదావరి జిల్లా సమగ్ర & భీమవరం, భీమవరం రూరల్, చినఅమిరం (రూరల్), రాయలం — APWRIMS జలవనరుల విశ్లేషణ
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 telugu-font leading-relaxed">
+            ఆంధ్రప్రదేశ్ జలవనరుల సమాచార & నిర్వహణ వ్యవస్థ (APWRIMS) నుండి సేకరించిన వర్షపాతం (DES/AWS & IMD GRID), భూగర్భజల పీజోమీటర్ మట్టాలు, నేల తేమ (5–150 సెం.మీ), జల ఆడిట్ (TMC), MI చెరువులు, నీటి సంరక్షణ (WC) నిర్మాణాలు, లిఫ్ట్ ఇరిగేషన్ మరియు డ్రెయిన్ గేజ్ గణాంకాల సమగ్ర ఇంటరాక్టివ్ చార్టులు.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <a href="west-godavari-gis-map.html" class="px-3 py-1.5 rounded-lg bg-slate-900/80 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold transition">
+            🗺️ సూక్ష్మ GIS పటం ↗
+          </a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition shadow">
+            🏛️ భీమవరం పోర్టల్
+          </a>
+        </div>
+      </div>
+
+      <!-- Area Focus Filter Pills -->
+      <div class="pt-2 border-t border-cyan-500/20 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-400 font-bold mr-1">🎯 ప్రాంతం ఎంచుకోండి:</span>
+        <button onclick="setFocusScope('all')" id="scopeBtn_all" class="scope-pill active px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-bold">
+          🌐 అన్నీ / సమగ్ర పోలిక
+        </button>
+        <button onclick="setFocusScope('west_godavari')" id="scopeBtn_west_godavari" class="scope-pill px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800">
+          🏛️ పశ్చిమ గోదావరి (సమగ్రం)
+        </button>
+        <button onclick="setFocusScope('bhimavaram_urban')" id="scopeBtn_bhimavaram_urban" class="scope-pill px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800">
+          🏙️ భీమవరం (M) & మండలం
+        </button>
+        <button onclick="setFocusScope('bhimavaram_rural')" id="scopeBtn_bhimavaram_rural" class="scope-pill px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800">
+          🌾 భీమవరం రూరల్
+        </button>
+        <button onclick="setFocusScope('chinamiram_rural')" id="scopeBtn_chinamiram_rural" class="scope-pill px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800">
+          🏡 చినఅమిరం (రూరల్)
+        </button>
+        <button onclick="setFocusScope('rayalam_rural')" id="scopeBtn_rayalam_rural" class="scope-pill px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold hover:bg-slate-800">
+          📍 రాయలం (రూరల్)
+        </button>
+      </div>
+
+      <!-- Dynamic Spotlight Banner (Updates on Scope Selection) -->
+      <div id="scopeSpotlight" class="rounded-xl bg-slate-950/75 border border-cyan-500/30 p-3.5 text-xs">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 6 Executive KPI Cards -->
+    <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>జిల్లా వర్షపాతం (AWS)</span><span>🌧️</span>
+        </div>
+        <div class="text-lg font-extrabold text-sky-300 mono-font mt-1">989.28 <span class="text-xs font-normal text-slate-400">mm</span></div>
+        <div class="text-[10px] text-amber-300 mt-0.5">సాధారణం: 1,099.92 (-10.06%)</div>
+        <div class="text-[10px] text-emerald-400 mt-0.5">IMD: 1,262.23 mm (+15.07%)</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>భీమవరం వర్షపాతం (AWS)</span><span>☔</span>
+        </div>
+        <div class="text-lg font-extrabold text-cyan-300 mono-font mt-1">1,013.90 <span class="text-xs font-normal text-slate-400">mm</span></div>
+        <div class="text-[10px] text-emerald-300 mt-0.5">సాధారణం: 1,057.50 (-4.12%)</div>
+        <div class="text-[10px] text-sky-300 mt-0.5">IMD: 1,242.29 mm (+17.84%)</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>జిల్లా భూగర్భజలం</span><span>🧭</span>
+        </div>
+        <div class="text-lg font-extrabold text-emerald-300 mono-font mt-1">6.22 <span class="text-xs font-normal text-slate-400">m Bgl</span></div>
+        <div class="text-[10px] text-emerald-400 mt-0.5">గత ఏడాది కంటే +1.53 m పెరుగుదల</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">లభ్యత: <strong class="text-cyan-300">18.64 TMC</strong> • 42/46 కేంద్రాలు</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>భీమవరం పీజోమీటర్లు</span><span>📍</span>
+        </div>
+        <div class="text-lg font-extrabold text-purple-300 mono-font mt-1">9.23 <span class="text-xs font-normal text-slate-400">m Bgl</span></div>
+        <div class="text-[10px] text-emerald-400 mt-0.5">భీమవరం రూరల్: 7.20 m (+0.79m)</div>
+        <div class="text-[10px] text-rose-400 mt-0.5">రాయలం: 11.25 m (-0.96m)</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>జిల్లా జల ఆడిట్ ఇన్‌ఫ్లో</span><span>⚖️</span>
+        </div>
+        <div class="text-lg font-extrabold text-amber-300 mono-font mt-1">73.13 <span class="text-xs font-normal text-slate-400">TMC</span></div>
+        <div class="text-[10px] text-slate-400 mt-0.5">అవుట్‌ఫ్లో: 58.20 TMC • నిల్వ: +14.93</div>
+        <div class="text-[10px] text-cyan-300 mt-0.5">భీమవరం ఇన్‌ఫ్లో: 7.09 TMC</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>WC నిర్మాణాలు & MI చెరువులు</span><span>🏗️</span>
+        </div>
+        <div class="text-lg font-extrabold text-teal-300 mono-font mt-1">49,983 <span class="text-xs font-normal text-slate-400">WC</span></div>
+        <div class="text-[10px] text-amber-300 mt-0.5">భీమవరం మండలం: 2,974 • చినఅమిరం: 181</div>
+        <div class="text-[10px] text-sky-300 mt-0.5">55 MI చెరువులు: 48.08% నిల్వ</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: RAINFALL ANALYTICS (AWS vs IMD GRID)           -->
+    <!-- ========================================================= -->
+    <section id="rainfall-section" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span>🌧️ 1. వర్షపాత విశ్లేషణ – పశ్చిమ గోదావరి జిల్లా సమగ్రం vs భీమవరం మండలం</span>
+            <span class="px-2 py-0.5 text-[10px] rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold">
+              Jun 01 – Dec 15, 2026
+            </span>
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            DES/AWS ఆటోమేటిక్ స్టేషన్లు & IMD GRID డేటా పోలిక (భీమవరం పట్టణం, భీమవరం రూరల్, చినఅమిరం & రాయలం అన్నీ భీమవరం మండల వర్షపాత పరిధిలోకి వస్తాయి).
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-lg border border-slate-800 text-xs">
+          <button onclick="setRainfallSource('aws')" id="rfBtn_aws" class="rf-toggle-btn active px-3 py-1 rounded-md font-bold transition">
+            📡 DES / AWS
+          </button>
+          <button onclick="setRainfallSource('imd')" id="rfBtn_imd" class="rf-toggle-btn px-3 py-1 rounded-md text-slate-300 hover:bg-slate-800 font-semibold transition">
+            🛰️ IMD GRID
+          </button>
+          <button onclick="setRainfallSource('both')" id="rfBtn_both" class="rf-toggle-btn px-3 py-1 rounded-md text-slate-300 hover:bg-slate-800 font-semibold transition">
+            🔀 రెండూ (AWS vs IMD)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 id="rfCumTitle" class="text-xs font-bold text-cyan-300">సమగ్ర వర్షపాతం: సాధారణం vs వాస్తవం (mm)</h4>
+            <span id="rfRainyDaysBadge" class="text-[10px] mono-font px-2 py-0.5 rounded bg-slate-800 text-slate-300">జిల్లా: 45 రోజులు • భీమవరం: 38 రోజులు</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="rainfallCumulativeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 id="rfMonthlyTitle" class="text-xs font-bold text-emerald-300">నెలవారీ వర్షపాత ధోరణి (అక్టోబర్ – డిసెంబర్ 15, 2026)</h4>
+            <span class="text-[10px] text-amber-300 font-semibold">నవంబర్‌లో భారీ వర్షపాతం (+176% నుండి +292%)</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="rainfallMonthlyChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: GROUNDWATER DEPTH & PIEZOMETER STATIONS        -->
+    <!-- ========================================================= -->
+    <section id="groundwater-section" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span>🧭 2. భూగర్భజల మట్టాలు & పీజోమీటర్ స్టేషన్లు (Depth in m Bgl)</span>
+            <span class="px-2 py-0.5 text-[10px] rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">
+              15 Dec 2026 vs 15 Dec 2025
+            </span>
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            తక్కువ మీటర్లు (m Bgl) = భూమి ఉపరితలానికి దగ్గరగా మెరుగైన నీటి మట్టం. భీమవరం మండలంలో రెండు క్రియాశీల పీజోమీటర్లు ఉన్నాయి: <strong>భీమవరం రూరల్ (SWAN)</strong> & <strong>రాయలం (Encardio)</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] mono-font">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/30 text-emerald-300">జిల్లా: 42/46 క్రియాశీలం</span>
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-950/70 border border-cyan-500/30 text-cyan-300">లభ్యత: 18.64 TMC</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-emerald-300">జిల్లా, భీమవరం మండలం, భీమవరం రూరల్ & రాయలం — ఈరోజు vs గత ఏడాది (m Bgl)</h4>
+            <span class="text-[10px] text-slate-400">తక్కువ లోతు = మెరుగైన జలమట్టం</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="groundwaterCompareChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-purple-300">సీజనల్ భూగర్భజల ప్రయాణం (May-26 → Nov-26 → Dec-26)</h4>
+            <span class="text-[10px] text-emerald-400">జిల్లా +2.01 m • భీమవరం +0.67 m</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="groundwaterTrendChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: 4 LOCAL UNITS SPOTLIGHT & WC STRUCTURES        -->
+    <!-- ========================================================= -->
+    <section id="local-units-section" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span>📍 3. భీమవరం, భీమవరం రూరల్, చినఅమిరం (రూరల్) & రాయలం — ప్రత్యేక పోలిక</span>
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            APWRIMS పోర్టల్‌లో గ్రామ/పట్టణ స్థాయిలో అందుబాటులో ఉన్న పీజోమీటర్ మరియు నీటి సంరక్షణ (WC) నిర్మాణాల గణాంకాలు + మండల స్థాయి వర్షపాత/నేల తేమ వివరాలు.
+          </p>
+        </div>
+        <span class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-500/30 text-amber-300 font-semibold">
+          మొత్తం భీమవరం మండలం WC: 2,974 (సామర్థ్యం: 0.78 mcft • నిల్వ: 0.48 mcft)
+        </span>
+      </div>
+
+      <!-- 4 Dedicated Local Unit Cards -->
+      <div id="localUnitCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- WC Structures Charts + Comparison Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-amber-300">4 ప్రాంతాల నీటి సంరక్షణ (WC) నిర్మాణాల సంఖ్య</h4>
+            <span class="text-[10px] mono-font text-amber-300">చినఅమిరం ప్రథమం (181)</span>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="localWcChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 overflow-x-auto">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-cyan-300">సమగ్ర పోలిక పట్టిక (జిల్లా + మండలం + 4 స్థానిక ప్రాంతాలు)</h4>
+            <span class="text-[10px] text-slate-400">APWRIMS Official Snapshot</span>
+          </div>
+          <table class="w-full text-left text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                <th class="py-2 px-2.5 font-bold">ప్రాంతం</th>
+                <th class="py-2 px-2 font-bold">వర్షపాతం (AWS / IMD)</th>
+                <th class="py-2 px-2 font-bold">భూగర్భజలం (Dec 15)</th>
+                <th class="py-2 px-2 font-bold">YoY మార్పు</th>
+                <th class="py-2 px-2 font-bold text-right">WC నిర్మాణాలు</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTableBody" class="divide-y divide-slate-800/80">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: SOIL MOISTURE & WATER AUDIT / BALANCE          -->
+    <!-- ========================================================= -->
+    <section id="water-audit-section" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span>⚖️ 4. నేల తేమ (Soil Moisture) & జల ఆడిట్ / జల సమతుల్యత (Water Balance – TMC)</span>
+            <span class="px-2 py-0.5 text-[10px] rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold">
+              Jun 01 – Dec 13/15, 2026
+            </span>
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            NRSC 0.05° నేల తేమ ప్రొఫైల్ (5–150 సెం.మీ) మరియు పశ్చిమ గోదావరి జిల్లా (73.13 TMC) vs భీమవరం మండలం (7.09 TMC) జల ఇన్‌ఫ్లో–అవుట్‌ఫ్లో విశ్లేషణ.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Soil Moisture Chart -->
+        <div class="lg:col-span-4 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-teal-300">నేల తేమ ప్రొఫైల్ (% Max WHC)</h4>
+            <span class="text-[10px] text-slate-400">5 cm → 150 cm</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="soilMoistureChart"></canvas>
+          </div>
+        </div>
+
+        <!-- District Water Audit Chart -->
+        <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-sky-300">పశ్చిమ గోదావరి జల ఆడిట్ (TMC)</h4>
+            <span class="text-[10px] mono-font text-emerald-300">Inflow 73.13 = Out 58.20 + Δ14.93</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="districtWaterAuditChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Bhimavaram Mandal Water Audit Chart -->
+        <div class="lg:col-span-3 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-amber-300">భీమవరం మండలం (TMC)</h4>
+            <span class="text-[10px] mono-font text-amber-300">964.69 mm</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="bhimavaramWaterAuditChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: MI TANKS, LIFT IRRIGATION, RESERVOIRS & GAUGES -->
+    <!-- ========================================================= -->
+    <section id="infra-section" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white">
+            🌊 5. జిల్లా MI చెరువులు, లిఫ్ట్ ఇరిగేషన్ పథకాలు, సమీప రిజర్వాయర్లు & డ్రెయిన్ గేజ్ కేంద్రాలు
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            పశ్చిమ గోదావరి జిల్లాలో 55 MI చెరువులు (తాడేపల్లిగూడెం మండలం), 13 లిఫ్ట్ ఇరిగేషన్ పథకాలు (21,547 ఎకరాలు), గోదావరి–ఏలూరు బేసిన్ రిజర్వాయర్లు & యనమదుర్రు డ్రెయిన్ నీటి మట్టాలు.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- MI Tanks Fill Distribution -->
+        <div class="lg:col-span-5 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-cyan-300">55 MI చెరువుల నిల్వ పంపిణీ (48.08% – 297.05 / 617.82 mcft)</h4>
+            <span class="text-[10px] text-rose-400">YoY: -175.54 mcft</span>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="miTanksChart"></canvas>
+          </div>
+          <p class="text-[10px] text-slate-400 mt-2">
+            ℹ️ అన్ని 55 MI చెరువులు తాడేపల్లిగూడెం మండలంలో ఉన్నాయి; భీమవరం మండలం డెల్టా కాలువలపై ఆధారపడుతుంది (0 MI చెరువులు).
+          </p>
+        </div>
+
+        <!-- Lift Irrigation Schemes -->
+        <div class="lg:col-span-7 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-emerald-300">13 లిఫ్ట్ ఇరిగేషన్ (LI) పథకాల ఆయకట్టు స్థితి (21,547 ఎకరాలు – APSIDC)</h4>
+            <span class="text-[10px] text-amber-300">1 పూర్తిగా • 9 పాక్షికంగా • 1 పనిచేయనిది • 2 నిరుపయోగం</span>
+          </div>
+          <div class="chart-box-sm">
+            <canvas id="liftIrrigationChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nearby Reservoirs & Local River/Drain Gauges -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 overflow-x-auto">
+          <h4 class="text-xs font-bold text-sky-300 mb-2.5">🏞️ సమీప గోదావరి & ఏలూరు బేసిన్ రిజర్వాయర్లు (15 Dec 2026)</h4>
+          <table class="w-full text-left text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                <th class="py-2 px-2">రిజర్వాయర్</th>
+                <th class="py-2 px-2 text-right">సామర్థ్యం (TMC)</th>
+                <th class="py-2 px-2 text-right">ప్రస్తుత నిల్వ</th>
+                <th class="py-2 px-2 text-right">నిల్వ %</th>
+              </tr>
+            </thead>
+            <tbody id="reservoirsTableBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+
+        <div class="lg:col-span-6 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 overflow-x-auto">
+          <h4 class="text-xs font-bold text-teal-300 mb-2.5">📏 స్థానిక డ్రెయిన్ & నది గేజ్ స్టేషన్లు (m MSL)</h4>
+          <table class="w-full text-left text-[11px] border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                <th class="py-2 px-2">స్టేషన్</th>
+                <th class="py-2 px-2 text-right">నీటి మట్టం</th>
+                <th class="py-2 px-2">సమయం & ప్రాముఖ్యత</th>
+              </tr>
+            </thead>
+            <tbody id="gaugesTableBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-900/90 px-4 py-4 text-xs text-slate-400">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <strong class="text-slate-200">పశ్చిమ గోదావరి జిల్లా – APWRIMS జలవనరుల డ్యాష్‌బోర్డ్</strong> • అధికారిక మూలం:
+        <a href="https://apwrims.ap.gov.in/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-semibold">https://apwrims.ap.gov.in/</a>
+        (DES/AWS, IMD GRID, Ground Water & Water Audit Dept, NRSC, APSIDC, CWC/NHP).
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="west-godavari-district.html" class="text-emerald-400 hover:underline font-semibold">⬅️ పశ్చిమ గోదావరి ప్రొఫైల్</a>
+        <a href="index.html" class="text-amber-400 hover:underline font-semibold">🏛️ భీమవరం మున్సిపల్ పోర్టల్</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const D = window.APWRIMS_DATA;
+    let activeScope = 'all';
+    let activeRfSource = 'aws';
+    const charts = {};
+
+    function isLightMode() {
+      return document.documentElement.classList.contains('light');
+    }
+
+    function getChartPalette() {
+      const light = isLightMode();
+      return {
+        text: light ? '#1e293b' : '#cbd5e1',
+        muted: light ? '#475569' : '#94a3b8',
+        grid: light ? 'rgba(148, 163, 184, 0.28)' : 'rgba(148, 163, 184, 0.14)',
+        tooltipBg: light ? 'rgba(15, 23, 42, 0.94)' : 'rgba(15, 23, 42, 0.96)',
+        tooltipText: '#f8fafc',
+        border: light ? '#cbd5e1' : '#334155'
+      };
+    }
+
+    function baseChartOptions(yTitle, extra = {}) {
+      const p = getChartPalette();
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: p.text,
+              font: { family: 'Inter, Tiro Telugu, sans-serif', size: 11, weight: '600' },
+              boxWidth: 12,
+              padding: 12
+            }
+          },
+          tooltip: {
+            backgroundColor: p.tooltipBg,
+            titleColor: p.tooltipText,
+            bodyColor: p.tooltipText,
+            borderColor: '#38bdf8',
+            borderWidth: 1,
+            padding: 10
+          },
+          ...(extra.plugins || {})
+        },
+        scales: extra.scales === false ? undefined : {
+          x: {
+            ticks: { color: p.text, font: { size: 11, weight: '600' } },
+            grid: { color: p.grid }
+          },
+          y: {
+            title: yTitle ? { display: true, text: yTitle, color: p.muted, font: { size: 11, weight: '600' } } : undefined,
+            ticks: { color: p.muted, font: { size: 11 } },
+            grid: { color: p.grid }
+          },
+          ...(extra.scales || {})
+        }
+      };
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) {
+        charts[id].destroy();
+        delete charts[id];
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 1. RAINFALL CHARTS
+    // ------------------------------------------------------------------------
+    function renderRainfallCharts() {
+      const wgAws = D.district.rainfall.aws;
+      const wgImd = D.district.rainfall.imd;
+      const bvAws = D.bhimavaramMandal.rainfall.aws;
+      const bvImd = D.bhimavaramMandal.rainfall.imd;
+
+      // Cumulative Chart
+      destroyChart('rainfallCumulativeChart');
+      let cumDatasets = [];
+      if (activeRfSource === 'aws') {
+        document.getElementById('rfCumTitle').textContent = 'సమగ్ర వర్షపాతం (DES / AWS): సాధారణం vs వాస్తవం (mm)';
+        document.getElementById('rfRainyDaysBadge').textContent = `వర్షపు రోజులు — జిల్లా: ${wgAws.rainyDays} • భీమవరం: ${bvAws.rainyDays}`;
+        cumDatasets = [
+          { label: 'సాధారణం (Normal mm)', data: [wgAws.normal, bvAws.normal], backgroundColor: 'rgba(148, 163, 184, 0.55)', borderColor: '#94a3b8', borderWidth: 1.5, borderRadius: 6 },
+          { label: 'వాస్తవం (Actual AWS mm)', data: [wgAws.actual, bvAws.actual], backgroundColor: ['rgba(14, 165, 233, 0.85)', 'rgba(16, 185, 129, 0.85)'], borderColor: ['#38bdf8', '#34d399'], borderWidth: 1.5, borderRadius: 6 }
+        ];
+      } else if (activeRfSource === 'imd') {
+        document.getElementById('rfCumTitle').textContent = 'సమగ్ర వర్షపాతం (IMD GRID): సాధారణం vs వాస్తవం (mm)';
+        document.getElementById('rfRainyDaysBadge').textContent = `వర్షపు రోజులు — జిల్లా: ${wgImd.rainyDays} • భీమవరం: ${bvImd.rainyDays}`;
+        cumDatasets = [
+          { label: 'సాధారణం (Normal mm)', data: [wgImd.normal, bvImd.normal], backgroundColor: 'rgba(148, 163, 184, 0.55)', borderColor: '#94a3b8', borderWidth: 1.5, borderRadius: 6 },
+          { label: 'వాస్తవం (Actual IMD mm)', data: [wgImd.actual, bvImd.actual], backgroundColor: ['rgba(99, 102, 241, 0.85)', 'rgba(20, 184, 166, 0.85)'], borderColor: ['#818cf8', '#2dd4bf'], borderWidth: 1.5, borderRadius: 6 }
+        ];
+      } else {
+        document.getElementById('rfCumTitle').textContent = 'AWS vs IMD GRID సమగ్ర వర్షపాతం పోలిక (mm)';
+        document.getElementById('rfRainyDaysBadge').textContent = `AWS: ${wgAws.rainyDays}/${bvAws.rainyDays} రోజులు • IMD: ${wgImd.rainyDays}/${bvImd.rainyDays}`;
+        cumDatasets = [
+          { label: 'సాధారణం (Normal)', data: [wgAws.normal, bvAws.normal], backgroundColor: 'rgba(148, 163, 184, 0.5)', borderRadius: 5 },
+          { label: 'DES / AWS వాస్తవం', data: [wgAws.actual, bvAws.actual], backgroundColor: 'rgba(14, 165, 233, 0.85)', borderRadius: 5 },
+          { label: 'IMD GRID వాస్తవం', data: [wgImd.actual, bvImd.actual], backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 5 }
+        ];
+      }
+
+      charts['rainfallCumulativeChart'] = new Chart(document.getElementById('rainfallCumulativeChart'), {
+        type: 'bar',
+        data: {
+          labels: ['పశ్చిమ గోదావరి (సమగ్రం)', 'భీమవరం మండలం'],
+          datasets: cumDatasets
+        },
+        options: baseChartOptions('వర్షపాతం (mm)')
+      });
+
+      // Monthly Chart
+      destroyChart('rainfallMonthlyChart');
+      const srcKey = activeRfSource === 'imd' ? 'imd' : 'aws';
+      const wgM = D.district.rainfall[srcKey].monthly;
+      const bvM = D.bhimavaramMandal.rainfall[srcKey].monthly;
+      document.getElementById('rfMonthlyTitle').textContent =
+        activeRfSource === 'both'
+          ? 'నెలవారీ వాస్తవ వర్షపాతం: AWS vs IMD (అక్టో – డిసెం 15)'
+          : `నెలవారీ వర్షపాతం (${srcKey.toUpperCase()}): సాధారణం vs వాస్తవం (అక్టో – డిసెం 15)`;
+
+      const monthlyDatasets = activeRfSource === 'both' ? [
+        { label: 'జిల్లా (AWS)', data: wgAws.monthly.map(m => m.actual), backgroundColor: 'rgba(14, 165, 233, 0.85)', borderRadius: 5 },
+        { label: 'జిల్లా (IMD)', data: wgImd.monthly.map(m => m.actual), backgroundColor: 'rgba(99, 102, 241, 0.85)', borderRadius: 5 },
+        { label: 'భీమవరం (AWS)', data: bvAws.monthly.map(m => m.actual), backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 5 },
+        { label: 'భీమవరం (IMD)', data: bvImd.monthly.map(m => m.actual), backgroundColor: 'rgba(245, 158, 11, 0.85)', borderRadius: 5 }
+      ] : [
+        { label: 'జిల్లా సాధారణం', data: wgM.map(m => m.normal), backgroundColor: 'rgba(148, 163, 184, 0.45)', borderRadius: 5 },
+        { label: 'జిల్లా వాస్తవం', data: wgM.map(m => m.actual), backgroundColor: 'rgba(14, 165, 233, 0.85)', borderRadius: 5 },
+        { label: 'భీమవరం సాధారణం', data: bvM.map(m => m.normal), backgroundColor: 'rgba(100, 116, 139, 0.45)', borderRadius: 5 },
+        { label: 'భీమవరం వాస్తవం', data: bvM.map(m => m.actual), backgroundColor: 'rgba(16, 185, 129, 0.85)', borderRadius: 5 }
+      ];
+
+      charts['rainfallMonthlyChart'] = new Chart(document.getElementById('rainfallMonthlyChart'), {
+        type: 'bar',
+        data: {
+          labels: wgM.map(m => `${m.monthTe} (${m.month})`),
+          datasets: monthlyDatasets
+        },
+        options: baseChartOptions('వర్షపాతం (mm)')
+      });
+    }
+
+    function setRainfallSource(src) {
+      activeRfSource = src;
+      ['aws', 'imd', 'both'].forEach(k => {
+        const btn = document.getElementById('rfBtn_' + k);
+        if (btn) btn.classList.toggle('active', k === src);
+      });
+      renderRainfallCharts();
+    }
+
+    // ------------------------------------------------------------------------
+    // 2. GROUNDWATER CHARTS
+    // ------------------------------------------------------------------------
+    function renderGroundwaterCharts() {
+      const wgGw = D.district.groundwater;
+      const bvGw = D.bhimavaramMandal.groundwater;
+      const bvr = D.localUnits.find(u => u.id === 'bhimavaram_rural');
+      const ray = D.localUnits.find(u => u.id === 'rayalam_rural');
+
+      destroyChart('groundwaterCompareChart');
+      charts['groundwaterCompareChart'] = new Chart(document.getElementById('groundwaterCompareChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'పశ్చిమ గోదావరి (జిల్లా)',
+            'భీమవరం మండలం',
+            'భీమవరం రూరల్ (SWAN)',
+            'రాయలం రూరల్ (Encardio)'
+          ],
+          datasets: [
+            {
+              label: 'ఈరోజు (15 Dec 2026) m Bgl',
+              data: [wgGw.todayDepthM, bvGw.todayDepthM, bvr.gwTodayM, ray.gwTodayM],
+              backgroundColor: ['#06b6d4', '#3b82f6', '#10b981', '#a855f7'],
+              borderRadius: 6
+            },
+            {
+              label: 'గత ఏడాది (15 Dec 2025) m Bgl',
+              data: [wgGw.lastYearDepthM, bvGw.lastYearDepthM, bvr.gwLastYearM, ray.gwLastYearM],
+              backgroundColor: 'rgba(148, 163, 184, 0.5)',
+              borderColor: '#94a3b8',
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: baseChartOptions('భూగర్భజల లోతు (m Bgl)')
+      });
+
+      destroyChart('groundwaterTrendChart');
+      charts['groundwaterTrendChart'] = new Chart(document.getElementById('groundwaterTrendChart'), {
+        type: 'line',
+        data: {
+          labels: ['ప్రీ-మాన్సూన్ (May-26)', 'పోస్ట్-మాన్సూన్ (Nov-26)', 'ప్రస్తుతం (15 Dec 2026)'],
+          datasets: [
+            {
+              label: 'పశ్చిమ గోదావరి జిల్లా (m Bgl)',
+              data: [wgGw.preMonsoonMay26M, wgGw.postMonsoonNov26M, wgGw.todayDepthM],
+              borderColor: '#06b6d4',
+              backgroundColor: 'rgba(6, 182, 212, 0.16)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 5,
+              borderWidth: 2.5
+            },
+            {
+              label: 'భీమవరం మండలం (m Bgl)',
+              data: [bvGw.preMonsoonMay26M, bvGw.postMonsoonNov26M, bvGw.todayDepthM],
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.12)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 5,
+              borderWidth: 2.5
+            }
+          ]
+        },
+        options: baseChartOptions('లోతు (m Bgl — తక్కువ లోతు ఉత్తమం)')
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. LOCAL UNITS WC CHART + CARDS + COMPARISON TABLE
+    // ------------------------------------------------------------------------
+    function renderLocalUnitsSection() {
+      // Cards
+      const grid = document.getElementById('localUnitCardsGrid');
+      grid.innerHTML = D.localUnits.map(u => {
+        const isHi = activeScope === u.id;
+        const gwText = u.hasPiezometer
+          ? `<div class="text-lg font-extrabold mono-font text-white">${u.gwTodayM.toFixed(2)} <span class="text-xs font-normal text-slate-400">m Bgl</span></div>
+             <div class="text-[10px] ${u.gwYoyChangeM >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">
+               గత ఏడాది: ${u.gwLastYearM.toFixed(2)} m (${u.gwYoyChangeM >= 0 ? '+' : ''}${u.gwYoyChangeM.toFixed(2)} m)
+             </div>
+             <div class="text-[10px] text-slate-400 mt-0.5">${u.gwMaker} • ${u.gwTimestamp}</div>`
+          : `<div class="text-xs font-bold text-slate-300">ప్రత్యేక పీజోమీటర్ లేదు</div>
+             <div class="text-[10px] text-slate-400 mt-0.5">${u.stationNameTe}</div>`;
+
+        return `
+          <div onclick="setFocusScope('${u.id}')" class="unit-card cursor-pointer bg-slate-950/75 border ${isHi ? 'highlighted border-sky-400' : 'border-slate-800'} rounded-xl p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-white">${u.nameTe}</h4>
+                <div class="text-[10px] text-slate-400">${u.nameEn}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border" style="background:${u.color}22; color:${u.color}; border-color:${u.color}66">
+                ${u.badgeTe}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+                <div class="text-[10px] text-slate-400">నీటి సంరక్షణ (WC)</div>
+                <div class="text-lg font-extrabold mono-font text-amber-300 mt-0.5">${u.wcStructures.toLocaleString('en-IN')}</div>
+                <div class="text-[10px] text-slate-400">Others (APWRIMS)</div>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2.5">
+                <div class="text-[10px] text-slate-400">భూగర్భజలం</div>
+                <div class="mt-0.5">${gwText}</div>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-300 telugu-font leading-relaxed pt-1 border-t border-slate-800/80">
+              ${u.notesTe}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Local WC Bar Chart
+      destroyChart('localWcChart');
+      charts['localWcChart'] = new Chart(document.getElementById('localWcChart'), {
+        type: 'bar',
+        data: {
+          labels: D.localUnits.map(u => u.shortTe),
+          datasets: [{
+            label: 'నీటి సంరక్షణ (WC) నిర్మాణాలు',
+            data: D.localUnits.map(u => u.wcStructures),
+            backgroundColor: D.localUnits.map(u => u.color),
+            borderRadius: 7
+          }]
+        },
+        options: baseChartOptions('నిర్మాణాల సంఖ్య')
+      });
+
+      // Comparison Matrix Table
+      const rows = [
+        {
+          scopeId: 'west_godavari',
+          name: '🏛️ పశ్చిమ గోదావరి జిల్లా (సమగ్రం)',
+          rf: '989.28 mm (-10.1%) / IMD 1,262.23 (+15.1%)',
+          gw: '6.22 m Bgl (42/46)',
+          yoy: '+1.53 m ▲',
+          yoyClass: 'text-emerald-400',
+          wc: '49,983 (21.40 mcft)'
+        },
+        {
+          scopeId: 'bhimavaram_urban',
+          name: '📌 భీమవరం మండలం (సమగ్రం)',
+          rf: '1,013.90 mm (-4.1%) / IMD 1,242.29 (+17.8%)',
+          gw: '9.23 m Bgl (2/2)',
+          yoy: '-0.09 m ▼',
+          yoyClass: 'text-amber-300',
+          wc: '2,974 (0.78 mcft)'
+        },
+        {
+          scopeId: 'bhimavaram_urban',
+          name: '🏙️ భీమవరం (M) / పట్టణం',
+          rf: 'మండల స్థాయి (1,013.90 / 1,242.29 mm)',
+          gw: 'మండల సగటు (9.23 m)',
+          yoy: '—',
+          yoyClass: 'text-slate-400',
+          wc: '2'
+        },
+        {
+          scopeId: 'bhimavaram_rural',
+          name: '🌾 భీమవరం (రూరల్)',
+          rf: 'మండల స్థాయి (1,013.90 / 1,242.29 mm)',
+          gw: '7.20 m Bgl (SWAN)',
+          yoy: '+0.79 m ▲',
+          yoyClass: 'text-emerald-400',
+          wc: '6'
+        },
+        {
+          scopeId: 'chinamiram_rural',
+          name: '🏡 చినఅమిరం (రూరల్)',
+          rf: 'మండల స్థాయి (1,013.90 / 1,242.29 mm)',
+          gw: 'ప్రత్యేక స్టేషన్ లేదు*',
+          yoy: '—',
+          yoyClass: 'text-slate-400',
+          wc: '181'
+        },
+        {
+          scopeId: 'rayalam_rural',
+          name: '📍 రాయలం (రూరల్)',
+          rf: 'మండల స్థాయి (1,013.90 / 1,242.29 mm)',
+          gw: '11.25 m Bgl (Encardio)',
+          yoy: '-0.96 m ▼',
+          yoyClass: 'text-rose-400',
+          wc: '105'
+        }
+      ];
+
+      document.getElementById('comparisonTableBody').innerHTML = rows.map(r => `
+        <tr class="${activeScope === r.scopeId ? 'highlight-row' : 'hover:bg-slate-900/60'} transition">
+          <td class="py-2 px-2.5 font-bold text-slate-100 whitespace-nowrap">${r.name}</td>
+          <td class="py-2 px-2 text-slate-300 mono-font text-[10.5px]">${r.rf}</td>
+          <td class="py-2 px-2 font-semibold text-cyan-300 mono-font whitespace-nowrap">${r.gw}</td>
+          <td class="py-2 px-2 font-bold mono-font whitespace-nowrap ${r.yoyClass}">${r.yoy}</td>
+          <td class="py-2 px-2 font-bold text-amber-300 mono-font text-right whitespace-nowrap">${r.wc}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. SOIL MOISTURE & WATER AUDIT CHARTS
+    // ------------------------------------------------------------------------
+    function renderSoilAndAuditCharts() {
+      // Soil Moisture
+      destroyChart('soilMoistureChart');
+      charts['soilMoistureChart'] = new Chart(document.getElementById('soilMoistureChart'), {
+        type: 'bar',
+        data: {
+          labels: D.district.soilMoisture.map(s => s.labelTe),
+          datasets: [
+            {
+              label: 'పశ్చిమ గోదావరి (% WHC)',
+              data: D.district.soilMoisture.map(s => s.pctWhc),
+              backgroundColor: 'rgba(14, 165, 233, 0.85)',
+              borderRadius: 6
+            },
+            {
+              label: 'భీమవరం మండలం (% WHC)',
+              data: D.bhimavaramMandal.soilMoisture.map(s => s.pctWhc),
+              backgroundColor: 'rgba(20, 184, 166, 0.85)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: baseChartOptions('గరిష్ట నీటి నిల్వ సామర్థ్యం (%)', {
+          scales: { y: { max: 100 } }
+        })
+      });
+
+      // District Water Audit
+      const wa = D.district.waterAudit;
+      destroyChart('districtWaterAuditChart');
+      charts['districtWaterAuditChart'] = new Chart(document.getElementById('districtWaterAuditChart'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'మొత్తం ఇన్‌ఫ్లో (వర్షం)',
+            'బాష్పీభవనం (ET)',
+            'భూగర్భజల నిల్వ మార్పు',
+            'సముద్రంలోకి ప్రవాహం',
+            'ఉపరితల/భూగర్భ అవుట్‌ఫ్లో',
+            'వినియోగం (గృహ/GW/పరిశ్రమ)',
+            'నేల తేమ + MI చెరువులు'
+          ],
+          datasets: [{
+            label: 'పరిమాణం (TMC)',
+            data: [
+              wa.inflowTotalTmc,
+              wa.evapoTranspirationTmc,
+              wa.storageChangeGwTmc,
+              wa.outflowToSeaTmc,
+              wa.surfaceSubsurfaceOutflowTmc,
+              wa.consumptionTotalTmc,
+              +(wa.storageChangeSoilMoistureTmc + wa.storageChangeMiTanksTmc).toFixed(2)
+            ],
+            backgroundColor: [
+              '#0284c7',
+              '#f59e0b',
+              '#10b981',
+              '#6366f1',
+              '#ec4899',
+              '#ef4444',
+              '#14b8a6'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          ...baseChartOptions(null),
+          indexAxis: 'y',
+          plugins: {
+            ...baseChartOptions(null).plugins,
+            legend: { display: false }
+          }
+        }
+      });
+
+      // Bhimavaram Mandal Water Audit
+      const bwa = D.bhimavaramMandal.waterAudit;
+      destroyChart('bhimavaramWaterAuditChart');
+      charts['bhimavaramWaterAuditChart'] = new Chart(document.getElementById('bhimavaramWaterAuditChart'), {
+        type: 'bar',
+        data: {
+          labels: ['వర్షపాత ఇన్‌ఫ్లో', 'బాష్పీభవనం (ET)', 'సముద్ర అవుట్‌ఫ్లో', 'నేల తేమ మార్పు', 'భూగర్భజల మార్పు'],
+          datasets: [{
+            label: 'భీమవరం మండలం (TMC)',
+            data: [
+              bwa.rainfallTmc,
+              bwa.evapoTranspirationTmc,
+              bwa.microBasinSeaOutflowTmc,
+              bwa.soilMoistureChangeTmc,
+              bwa.dynamicGwChangeTmc
+            ],
+            backgroundColor: ['#06b6d4', '#f59e0b', '#6366f1', '#14b8a6', '#10b981'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          ...baseChartOptions('TMC'),
+          plugins: {
+            ...baseChartOptions('TMC').plugins,
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. MI TANKS, LIFT IRRIGATION, RESERVOIRS & GAUGES
+    // ------------------------------------------------------------------------
+    function renderInfraSection() {
+      // MI Tanks Donut
+      const mi = D.district.miTanks;
+      destroyChart('miTanksChart');
+      charts['miTanksChart'] = new Chart(document.getElementById('miTanksChart'), {
+        type: 'doughnut',
+        data: {
+          labels: mi.distribution.map(b => `${b.bucketTe} (${b.count})`),
+          datasets: [{
+            data: mi.distribution.map(b => b.count),
+            backgroundColor: mi.distribution.map(b => b.color),
+            borderColor: isLightMode() ? '#ffffff' : '#0f172a',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          ...baseChartOptions(null, { scales: false }),
+          cutout: '58%'
+        }
+      });
+
+      // Lift Irrigation Schemes
+      const li = D.district.liftIrrigation;
+      destroyChart('liftIrrigationChart');
+      charts['liftIrrigationChart'] = new Chart(document.getElementById('liftIrrigationChart'), {
+        type: 'bar',
+        data: {
+          labels: li.categories.map(c => `${c.statusTe} (${c.schemes})`),
+          datasets: [{
+            label: 'ఆయకట్టు విస్తీర్ణం (ఎకరాలు)',
+            data: li.categories.map(c => c.ayacutAcres),
+            backgroundColor: li.categories.map(c => c.color),
+            borderRadius: 6
+          }]
+        },
+        options: baseChartOptions('ఆయకట్టు (ఎకరాలు)')
+      });
+
+      // Nearby Reservoirs Table
+      document.getElementById('reservoirsTableBody').innerHTML = D.nearbyReservoirs.map(r => `
+        <tr class="hover:bg-slate-900/60">
+          <td class="py-2 px-2 font-semibold text-slate-100">
+            ${r.nameTe}
+            <div class="text-[10px] text-slate-400">${r.basin}${r.inflowCusecs ? ` • ఇన్/అవుట్: ${r.inflowCusecs.toLocaleString('en-IN')} cusecs` : ''}</div>
+          </td>
+          <td class="py-2 px-2 text-right mono-font text-slate-300">${r.capacityTmc.toFixed(3)}</td>
+          <td class="py-2 px-2 text-right mono-font text-cyan-300 font-bold">${r.storageTmc.toFixed(3)}</td>
+          <td class="py-2 px-2 text-right mono-font font-bold ${r.fillPct >= 80 ? 'text-emerald-400' : 'text-amber-300'}">${r.fillPct.toFixed(2)}%</td>
+        </tr>
+      `).join('');
+
+      // Local River / Drain Gauges Table
+      document.getElementById('gaugesTableBody').innerHTML = D.riverGauges.map(g => `
+        <tr class="hover:bg-slate-900/60">
+          <td class="py-2 px-2 font-semibold text-slate-100">
+            ${g.stationTe}
+            <div class="text-[10px] text-slate-400">${g.stream} (${g.agency})</div>
+          </td>
+          <td class="py-2 px-2 text-right mono-font font-extrabold text-teal-300 whitespace-nowrap">${g.levelMsl.toFixed(2)} m MSL</td>
+          <td class="py-2 px-2 text-slate-300 text-[10.5px]">
+            <div>${g.timestamp}</div>
+            <div class="text-cyan-300">${g.relevance}</div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ------------------------------------------------------------------------
+    // SCOPE SPOTLIGHT SWITCHER
+    // ------------------------------------------------------------------------
+    function setFocusScope(scope) {
+      activeScope = scope;
+      ['all', 'west_godavari', 'bhimavaram_urban', 'bhimavaram_rural', 'chinamiram_rural', 'rayalam_rural'].forEach(k => {
+        const btn = document.getElementById('scopeBtn_' + k);
+        if (btn) btn.classList.toggle('active', k === scope);
+      });
+
+      const el = document.getElementById('scopeSpotlight');
+      if (scope === 'all') {
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-extrabold text-cyan-300">🌐 సమగ్ర పోలిక దృశ్యం:</span>
+              <span class="text-slate-300 telugu-font ml-1">
+                పశ్చిమ గోదావరి జిల్లా సమగ్ర గణాంకాలతో పాటు భీమవరం (M), భీమవరం రూరల్, చినఅమిరం (రూరల్), మరియు రాయలం (రూరల్) డేటాను ఒకే వేదికపై విశ్లేషిస్తోంది.
+              </span>
+            </div>
+            <span class="mono-font text-[11px] text-emerald-300 font-bold">జిల్లా GW: 6.22 m | భీమవరం రూరల్: 7.20 m | రాయలం: 11.25 m</span>
+          </div>`;
+      } else if (scope === 'west_godavari') {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div><div class="text-[10px] text-slate-400">జిల్లా వర్షపాతం (Jun–Dec 15)</div><div class="font-extrabold text-sky-300 mono-font">AWS 989.28 mm (-10.06%) | IMD 1,262.23 (+15.07%)</div></div>
+            <div><div class="text-[10px] text-slate-400">భూగర్భజలం (42/46 Active)</div><div class="font-extrabold text-emerald-300 mono-font">6.22 m Bgl (+1.53 m YoY) • 18.64 TMC</div></div>
+            <div><div class="text-[10px] text-slate-400">జల ఆడిట్ (Jun–Dec 13)</div><div class="font-extrabold text-amber-300 mono-font">Inflow 73.13 | Outflow 58.20 | Δ+14.93 TMC</div></div>
+            <div><div class="text-[10px] text-slate-400">WC & MI మౌలిక వసతులు</div><div class="font-extrabold text-teal-300 mono-font">49,983 WC (21.4 mcft) • 55 MI Tanks (48.08%)</div></div>
+          </div>`;
+      } else {
+        const u = D.localUnits.find(x => x.id === scope);
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="font-extrabold text-white text-sm">${u.nameTe} <span class="text-xs font-normal text-cyan-300">(${u.nameEn})</span></div>
+              <div class="text-slate-300 telugu-font">${u.notesTe}</div>
+            </div>
+            <div class="flex flex-wrap gap-2 mono-font text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 text-amber-300 font-bold">WC: ${u.wcStructures}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold">
+                GW: ${u.hasPiezometer ? `${u.gwTodayM.toFixed(2)} m Bgl (${u.gwYoyChangeM >= 0 ? '+' : ''}${u.gwYoyChangeM.toFixed(2)} m)` : 'మండల సగటు 9.23 m'}
+              </span>
+            </div>
+          </div>`;
+      }
+
+      renderLocalUnitsSection();
+    }
+
+    function renderAllCharts() {
+      renderRainfallCharts();
+      renderGroundwaterCharts();
+      renderLocalUnitsSection();
+      renderSoilAndAuditCharts();
+      renderInfraSection();
+    }
+
+    function handleThemeToggle() {
+      if (typeof toggleTheme === 'function') {
+        toggleTheme();
+      }
+      setTimeout(renderAllCharts, 40);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setFocusScope('all');
+      renderAllCharts();
+    });
+  </script>
+</body>
+</html>
