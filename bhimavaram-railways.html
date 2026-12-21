@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>భీమవరం రైల్వే స్టేషన్లు & లైవ్ ట్రైన్ స్టేటస్ – BVRT & BVRM (Bhimavaram Trains & Live Status)</title>
+
+  <meta name="description" content="భీమవరం టౌన్ (BVRT) మరియు భీమవరం జంక్షన్ (BVRM) రైల్వే స్టేషన్ల పూర్తి రైళ్ల సమయపట్టిక, IST లైవ్ ట్రైన్ స్టేటస్ బోర్డ్, ప్లాట్‌ఫారమ్ వివరాలు, రైల్వే GIS మ్యాప్ మరియు NTES లైవ్ ట్రాకింగ్ పోర్టల్.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine (Light & Dark) -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Leaflet GIS (Local first with CDN fallback) -->
+  <link rel="stylesheet" href="leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
+  <script src="leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"></script>
+
+  <!-- Chart.js v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bhimavaram Trains Dataset -->
+  <script src="assets/bhimavaram_trains_data.js?v=20261221"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    #railMap {
+      width: 100%;
+      height: 360px;
+      background: #0b1120;
+      z-index: 1;
+    }
+
+    .station-tab-btn.active,
+    html.light button.station-tab-btn.active {
+      background-color: #0284c7 !important;
+      background-image: linear-gradient(135deg, #0284c7, #2563eb) !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35) !important;
+    }
+    html.light button.station-tab-btn.active span {
+      color: #ffffff !important;
+    }
+
+    .window-pill.active,
+    html.light button.window-pill.active {
+      background-color: #0284c7 !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+    }
+
+    .rail-hero {
+      background: linear-gradient(135deg, #0c1938 0%, #0f172a 55%, #172554 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    }
+    html.light .rail-hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 55%, #eef2ff 100%) !important;
+      border: 1px solid #bae6fd !important;
+    }
+    html.light .rail-hero h2 { color: #0f172a !important; }
+    html.light .rail-hero p { color: #334155 !important; }
+
+    /* LED Live Board Styling */
+    .led-board {
+      background: #060b16;
+      border: 1px solid #1e293b;
+    }
+    html.light .led-board {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    html.light .led-board-header {
+      background: #f1f5f9 !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    /* Light Mode Text Polish */
+    html.light .text-cyan-300, html.light .text-cyan-400 { color: #0369a1 !important; }
+    html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857 !important; }
+    html.light .text-amber-300, html.light .text-amber-400 { color: #b45309 !important; }
+    html.light .text-purple-300, html.light .text-purple-400 { color: #7e22ce !important; }
+    html.light .text-sky-300, html.light .text-sky-400 { color: #0284c7 !important; }
+    html.light .text-rose-300, html.light .text-rose-400 { color: #be123c !important; }
+
+    .station-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 11px;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-sky-600 via-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25 text-white text-xl border border-sky-400/40">
+          🚆
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">
+              భీమవరం రైల్వే స్టేషన్లు & లైవ్ ట్రైన్ స్టేటస్
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 mono-font">
+              BVRT • BVRM
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 telugu-font">
+            భీమవరం టౌన్ (BVRT) & భీమవరం జంక్షన్ (BVRM) • రియల్-టైమ్ IST లైవ్ బోర్డ్, రైళ్ల సమయపట్టిక & NTES ట్రాకింగ్
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 text-xs">
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-md transition-all hover:scale-105 active:scale-95" title="లైట్ / డార్క్ మోడ్ మార్చండి">
+          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
+          <span>🏛️</span>
+          <span>హోమ్ (52 వార్డులు)</span>
+        </a>
+        <a href="traffic-mobility-system.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold transition">
+          <span>🚦</span>
+          <span>స్మార్ట్ ట్రాఫిక్</span>
+        </a>
+        <a href="west-godavari-district.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold transition">
+          <span>🗺️</span>
+          <span>పశ్చిమ గోదావరి GIS</span>
+        </a>
+        <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md shadow-emerald-600/25 transition">
+          <span>📡</span>
+          <span>Official NTES ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 py-5 space-y-6 flex-1">
+
+    <!-- Hero Banner + Real-Time IST Clock & Station Switcher -->
+    <section class="rail-hero rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+              LIVE IST SCHEDULE ENGINE
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+              Vijayawada Division (BZA) • SCoR / SCR
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            Bhimavaram Town (<span class="text-sky-400 mono-font">BVRT</span>) &amp; Bhimavaram Junction (<span class="text-amber-400 mono-font">BVRM</span>)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+            భీమవరం పట్టణంలోని రెండు ప్రధాన రైల్వే స్టేషన్ల (టౌన్ & జంక్షన్) లైవ్ ట్రైన్ స్టేటస్, రాకపోకల సమయాలు, ప్లాట్‌ఫారమ్ నంబర్లు మరియు విజయవాడ, హైదరాబాద్, బెంగళూరు, చెన్నై, విశాఖపట్నం, కాకినాడ, నరసాపురం రైళ్ల పూర్తి సమాచారం.
+          </p>
+        </div>
+
+        <!-- Live IST Digital Clock Card -->
+        <div class="bg-slate-900/90 border border-sky-500/40 rounded-xl px-4 py-3 flex items-center gap-4 shrink-0 shadow-lg">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Indian Standard Time (IST)</div>
+            <div id="istClockTime" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mono-font leading-tight">--:--:--</div>
+            <div id="istClockDate" class="text-[11px] text-slate-300 font-medium mt-0.5">Loading IST...</div>
+          </div>
+          <div class="border-l border-slate-700 pl-3 text-right">
+            <div class="text-[10px] text-slate-400 font-semibold">Railway Helpline</div>
+            <div class="text-lg font-black text-amber-400 mono-font">139</div>
+            <button onclick="refreshLiveBoards()" class="mt-1 px-2 py-0.5 rounded bg-sky-600/30 hover:bg-sky-600/50 text-sky-300 text-[10px] font-bold border border-sky-500/40 transition">
+              ↻ Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+        <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400 font-semibold">మొత్తం రైళ్లు (Total Trains)</div>
+          <div class="text-xl font-black text-white mono-font mt-0.5" id="kpiTotalTrains">--</div>
+          <div class="text-[10px] text-emerald-400 mt-0.5" id="kpiRunningToday">-- running today</div>
+        </div>
+        <div class="bg-slate-900/75 border border-sky-500/30 rounded-xl p-3">
+          <div class="text-[11px] text-sky-300 font-semibold">భీమవరం టౌన్ (BVRT)</div>
+          <div class="text-xl font-black text-sky-400 mono-font mt-0.5" id="kpiBvrtCount">--</div>
+          <div class="text-[10px] text-slate-300 mt-0.5 truncate" id="kpiBvrtNext">Next: --</div>
+        </div>
+        <div class="bg-slate-900/75 border border-amber-500/30 rounded-xl p-3">
+          <div class="text-[11px] text-amber-300 font-semibold">భీమవరం జంక్షన్ (BVRM)</div>
+          <div class="text-xl font-black text-amber-400 mono-font mt-0.5" id="kpiBvrmCount">--</div>
+          <div class="text-[10px] text-slate-300 mt-0.5 truncate" id="kpiBvrmNext">Next: --</div>
+        </div>
+        <div class="bg-slate-900/75 border border-purple-500/30 rounded-xl p-3">
+          <div class="text-[11px] text-purple-300 font-semibold">రెండు స్టేషన్లలో ఆగేవి (Both)</div>
+          <div class="text-xl font-black text-purple-400 mono-font mt-0.5" id="kpiBothCount">--</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">2.2 km Rail Link • 6 Total PFs</div>
+        </div>
+      </div>
+
+      <!-- Station Focus Switcher Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800/80">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setStationScope('BOTH')" id="tab-scope-BOTH" class="station-tab-btn active px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-extrabold transition">
+            🚆 రెండు స్టేషన్లు (BVRT + BVRM)
+          </button>
+          <button onclick="setStationScope('BVRT')" id="tab-scope-BVRT" class="station-tab-btn px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 text-xs font-bold transition">
+            🏢 భీమవరం టౌన్ (BVRT)
+          </button>
+          <button onclick="setStationScope('BVRM')" id="tab-scope-BVRM" class="station-tab-btn px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 text-xs font-bold transition">
+            🚉 భీమవరం జంక్షన్ (BVRM)
+          </button>
+        </div>
+
+        <!-- Live Time Window Controls -->
+        <div class="flex items-center flex-wrap gap-1.5 text-[11px]">
+          <span class="text-slate-400 font-semibold mr-1">Live Window:</span>
+          <button onclick="setLiveWindow(2)" id="win-2" class="window-pill px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Next 2h</button>
+          <button onclick="setLiveWindow(4)" id="win-4" class="window-pill active px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Next 4h</button>
+          <button onclick="setLiveWindow(8)" id="win-8" class="window-pill px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Next 8h</button>
+          <button onclick="setLiveWindow(24)" id="win-24" class="window-pill px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Full Day (24h)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TRAIN STATUS BOARDS (BVRT & BVRM) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+            <span>లైవ్ ట్రైన్ స్టేటస్ బోర్డులు (Live Station Arrival &amp; Departure Boards)</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            ప్రస్తుత IST సమయానికి అనుగుణంగా రాబోయే, ప్లాట్‌ఫారమ్‌పై ఉన్న మరియు ఇటీవల వెళ్లిన రైళ్ల వివరాలు • రియల్-టైమ్ GPS డిలే కోసం ప్రతి రైలుపై <strong>NTES / Live</strong> క్లిక్ చేయండి.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-[11px]">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">● At Platform</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">● Arriving &lt;30m</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-semibold">● Upcoming</span>
+        </div>
+      </div>
+
+      <!-- Dual / Single Live Board Grid -->
+      <div id="liveBoardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- BVRT Live Board -->
+        <div id="liveCard-BVRT" class="led-board rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <div class="led-board-header bg-slate-900/95 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-black mono-font text-xs">BVRT</span>
+              <div>
+                <div class="font-extrabold text-white text-sm">భీమవరం టౌన్ (Bhimavaram Town)</div>
+                <div class="text-[11px] text-slate-400">2 Platforms • One-Town • Live IST Board</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="https://railradar.in/station/bvrt" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition">
+                RailRadar ↗
+              </a>
+              <a href="https://erail.in/station-live/bhimavaram-town-bvrt" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px] transition">
+                eRail Live ↗
+              </a>
+              <a href="https://www.railyatri.in/live-station/bhimavaram-town-bvrt" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold text-[11px] transition">
+                RailYatri ↗
+              </a>
+            </div>
+          </div>
+          <div id="liveList-BVRT" class="divide-y divide-slate-800/80 max-h-[420px] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- BVRM Live Board -->
+        <div id="liveCard-BVRM" class="led-board rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <div class="led-board-header bg-slate-900/95 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black mono-font text-xs">BVRM</span>
+              <div>
+                <div class="font-extrabold text-white text-sm">భీమవరం జంక్షన్ (Bhimavaram Junction)</div>
+                <div class="text-[11px] text-slate-400">4 Platforms • Two-Town Junction • Live IST Board</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="https://railradar.in/station/bvrm" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition">
+                RailRadar ↗
+              </a>
+              <a href="https://erail.in/station-live/bhimavaram-jn-bvrm" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] transition">
+                eRail Live ↗
+              </a>
+              <a href="https://www.railyatri.in/live-station/bhimavaram-jn-bvrm" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold text-[11px] transition">
+                RailYatri ↗
+              </a>
+            </div>
+          </div>
+          <div id="liveList-BVRM" class="divide-y divide-slate-800/80 max-h-[420px] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Live Running Status Checker (Any Train Number) -->
+      <div class="bg-slate-900/90 border border-cyan-500/35 rounded-2xl p-4 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span>📡</span>
+              <span>ఏదైనా రైలు లైవ్ రన్నింగ్ స్టేటస్ తనిఖీ (Check Live GPS Train Running Status)</span>
+            </h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              5 అంకెల రైలు నంబర్ నమోదు చేసి అధికారిక NTES / ConfirmTkt / RailYatri లో తక్షణమే ప్రస్తుత రైలు లోకేషన్ &amp; ఆలస్యం (Delay) చూడండి.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="text"
+              id="liveTrainNoInput"
+              maxlength="5"
+              placeholder="Train No (e.g. 17255)"
+              class="w-40 bg-slate-950 border border-slate-700 text-white px-3 py-1.5 rounded-lg text-xs mono-font font-bold focus:outline-none focus:border-cyan-400"
+            />
+            <button onclick="launchExternalTrainLive('confirmtkt')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+              ConfirmTkt Live ↗
+            </button>
+            <button onclick="launchExternalTrainLive('railyatri')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">
+              RailYatri Live ↗
+            </button>
+            <button onclick="launchExternalTrainLive('ntes')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">
+              Official NTES ↗
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-800 text-[11px]">
+          <span class="text-slate-400 font-semibold">Popular Trains:</span>
+          <button onclick="quickSelectTrain('17255')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">17255 Narasapur–Hyd</button>
+          <button onclick="quickSelectTrain('17256')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">17256 Hyd–Narasapur</button>
+          <button onclick="quickSelectTrain('12775')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">12775 Cocanada SF</button>
+          <button onclick="quickSelectTrain('17209')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">17209 Seshadri Exp</button>
+          <button onclick="quickSelectTrain('17643')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">17643 Circar Exp</button>
+          <button onclick="quickSelectTrain('17225')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">17225 Amaravathi Exp</button>
+          <button onclick="quickSelectTrain('17219')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">17219 MTM–VSKP Exp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RAILRADAR REAL-TIME LIVE MAP & DUAL STATION RADAR (railradar.in) -->
+    <section id="railRadarSection" class="bg-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">
+              🛰️ RailRadar రియల్-టైమ్ లైవ్ మ్యాప్ &amp; స్టేషన్ రాడార్ (BVRT &amp; BVRM)
+            </h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono-font">
+              railradar.in LIVE
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            భీమవరం టౌన్ (BVRT) మరియు భీమవరం జంక్షన్ (BVRM) స్టేషన్ల ప్రత్యక్ష RailRadar లైవ్ మ్యాప్ &amp; GPS రైలు ట్రాకింగ్ (Live via railradar.in).
+          </p>
+        </div>
+
+        <!-- RailRadar View Mode Switcher -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button onclick="setRailRadarView('SPLIT')" id="rr-btn-SPLIT" class="window-pill active px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold transition">
+            ⚡ Dual Stations (BVRT + BVRM)
+          </button>
+          <button onclick="setRailRadarView('MAP')" id="rr-btn-MAP" class="window-pill px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold transition">
+            🗺️ Live India Train Map
+          </button>
+          <button onclick="setRailRadarView('BVRT')" id="rr-btn-BVRT" class="window-pill px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold transition">
+            🏢 BVRT Full View
+          </button>
+          <button onclick="setRailRadarView('BVRM')" id="rr-btn-BVRM" class="window-pill px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold transition">
+            🚉 BVRM Full View
+          </button>
+          <button onclick="reloadRailRadarFrames()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold transition" title="Reload Live Radar">
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Station Split View (BVRT + BVRM) -->
+      <div id="rr-panel-SPLIT" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl overflow-hidden border border-sky-500/40 bg-slate-950 flex flex-col">
+          <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-black mono-font text-[11px]">BVRT</span>
+              <span class="font-bold text-white">Bhimavaram Town • RailRadar Live</span>
+            </div>
+            <a href="https://railradar.in/station/bvrt" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-white font-bold text-[11px]">
+              Open Fullscreen ↗
+            </a>
+          </div>
+          <iframe
+            id="rrFrame-BVRT"
+            src="https://railradar.in/station/bvrt"
+            title="RailRadar Live Map & Station Board - Bhimavaram Town (BVRT)"
+            class="w-full h-[520px] bg-slate-950"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-amber-500/40 bg-slate-950 flex flex-col">
+          <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black mono-font text-[11px]">BVRM</span>
+              <span class="font-bold text-white">Bhimavaram Junction • RailRadar Live</span>
+            </div>
+            <a href="https://railradar.in/station/bvrm" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-white font-bold text-[11px]">
+              Open Fullscreen ↗
+            </a>
+          </div>
+          <iframe
+            id="rrFrame-BVRM"
+            src="https://railradar.in/station/bvrm"
+            title="RailRadar Live Map & Station Board - Bhimavaram Junction (BVRM)"
+            class="w-full h-[520px] bg-slate-950"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Full-Width Live Radar Map / Single Station Panel -->
+      <div id="rr-panel-SINGLE" class="hidden rounded-xl overflow-hidden border border-emerald-500/40 bg-slate-950 flex flex-col">
+        <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+            <span id="rrSingleTitle" class="font-bold text-white">RailRadar Live Real-Time Train Map</span>
+          </div>
+          <a id="rrSingleLink" href="https://railradar.in/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-white font-bold text-[11px]">
+            Open on railradar.in ↗
+          </a>
+        </div>
+        <iframe
+          id="rrFrame-SINGLE"
+          src="about:blank"
+          title="RailRadar Real-Time Train Map"
+          class="w-full h-[580px] bg-slate-950"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- COMPLETE TRAIN TIMETABLE & FILTER EXPLORER -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span>📋</span>
+            <span>భీమవరం టౌన్ (BVRT) &amp; జంక్షన్ (BVRM) పూర్తి రైళ్ల సమయపట్టిక (Complete Train Timetable)</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            రైలు నంబర్, పేరు లేదా గమ్యస్థానం (ఉదా: Hyderabad, Bengaluru, Vijayawada, Visakhapatnam, Tirupati) ద్వారా వెతకండి. వివరాల కోసం ఏదైనా రైలుపై క్లిక్ చేయండి.
+          </p>
+        </div>
+        <span id="tableCountBadge" class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 text-xs font-bold">
+          Showing -- trains
+        </span>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 text-xs">
+        <div class="lg:col-span-4 relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">🔍</span>
+          <input
+            type="text"
+            id="trainSearchInput"
+            oninput="renderTrainTable()"
+            placeholder="రైలు నంబర్, పేరు లేదా నగరం వెతకండి..."
+            class="w-full bg-slate-950 border border-slate-700 text-slate-100 pl-9 pr-3 py-2 rounded-xl focus:outline-none focus:border-cyan-500"
+          />
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterStation" onchange="renderTrainTable()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl focus:outline-none focus:border-cyan-500">
+            <option value="ALL">All Stations (BVRT &amp; BVRM)</option>
+            <option value="BVRT">Bhimavaram Town (BVRT)</option>
+            <option value="BVRM">Bhimavaram Jn (BVRM)</option>
+            <option value="BOTH_STOPS">Stops at Both Stations</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterCategory" onchange="renderTrainTable()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl focus:outline-none focus:border-cyan-500">
+            <option value="ALL">All Train Types</option>
+            <option value="Superfast">Superfast</option>
+            <option value="Express">Express</option>
+            <option value="MEMU / Passenger">MEMU / Passenger</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterCorridor" onchange="renderTrainTable()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl focus:outline-none focus:border-cyan-500">
+            <option value="ALL">All Destinations / Corridors</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2 flex items-center">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer w-full justify-center hover:border-emerald-500/50 transition">
+            <input type="checkbox" id="filterRunningToday" onchange="renderTrainTable()" class="accent-emerald-500 w-3.5 h-3.5">
+            <span class="font-semibold text-emerald-300">Running Today</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Timetable Responsive Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-950/90 text-slate-300 border-b border-slate-800 uppercase text-[10px] tracking-wider">
+              <th class="py-3 px-3">Train No &amp; Name</th>
+              <th class="py-3 px-3">Route (Origin → Dest)</th>
+              <th class="py-3 px-3">Days</th>
+              <th class="py-3 px-3 text-sky-300">BVRT (Town) Arr / Dep</th>
+              <th class="py-3 px-3 text-amber-300">BVRM (Jn) Arr / Dep</th>
+              <th class="py-3 px-3">Today's IST Status</th>
+              <th class="py-3 px-3 text-right">Live Tracking</th>
+            </tr>
+          </thead>
+          <tbody id="trainTableBody" class="divide-y divide-slate-800/70">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE RAILWAY GIS MAP & STATION PROFILES -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Map Card -->
+      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <span>🗺️</span>
+              <span>భీమవరం రైల్వే కారిడార్ GIS మ్యాప్ (BVRT ⇄ BVRM &amp; Branch Lines)</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">స్టేషన్ పిన్ పై క్లిక్ చేస్తే ఆ స్టేషన్ రైళ్లు ఫిల్టర్ అవుతాయి</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <button onclick="setRailBaseMap('streets')" id="rm-streets" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold">Streets</button>
+            <button onclick="setRailBaseMap('satellite')" id="rm-satellite" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold">Satellite</button>
+            <button onclick="setRailBaseMap('osm')" id="rm-osm" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold">OSM</button>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-800 flex-1">
+          <div id="railMap"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mt-2.5 text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-amber-400 rounded"></span> BVRT ⇄ BVRM Link (2.2 km)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-sky-400 rounded"></span> Towards Vijayawada/Hyd</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-emerald-400 rounded"></span> Towards Nidadavolu/VSKP</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-purple-400 rounded"></span> Towards Narasapur</span>
+        </div>
+      </div>
+
+      <!-- Station Comparison & Amenities Cards -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- BVRT Info Card -->
+        <div class="bg-slate-900 border border-sky-500/40 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-black mono-font text-xs">BVRT</span>
+                <h4 class="font-extrabold text-white text-sm">భీమవరం టౌన్ రైల్వే స్టేషన్</h4>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Bhimavaram Town • Pin: 534201 • One-Town Central</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-slate-800 text-sky-300 text-[10px] font-bold border border-slate-700">2 Platforms • NSG-4</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-2">
+            మవుళ్ళమ్మ గుడి, బస్టాండ్ &amp; వన్-టౌన్ ప్రధాన వాణిజ్య ప్రాంతానికి అత్యంత సమీపంలో ఉన్న స్టేషన్. కాకినాడ–బెంగళూరు, చెన్నై, హైదరాబాద్ ఎక్స్‌ప్రెస్ రైళ్లకు ప్రధాన హాల్ట్.
+          </p>
+          <div class="flex flex-wrap gap-1.5 mt-2.5" id="bvrtAmenities"></div>
+        </div>
+
+        <!-- BVRM Info Card -->
+        <div class="bg-slate-900 border border-amber-500/40 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black mono-font text-xs">BVRM</span>
+                <h4 class="font-extrabold text-white text-sm">భీమవరం జంక్షన్ రైల్వే స్టేషన్</h4>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Bhimavaram Junction • Pin: 534202 • Two-Town Hub</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 text-[10px] font-bold border border-slate-700">4 Platforms • NSG-4</span>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-2">
+            గుడివాడ–నరసాపురం మరియు భీమవరం–నిడదవోలు రైల్వే లైన్లు కలిసే ప్రధాన జంక్షన్. మచిలీపట్నం–విశాఖపట్నం, నరసాపురం–హైదరాబాద్, హుబ్బళ్లి, ధర్మవరం &amp; మెము రైళ్ల కూడలి.
+          </p>
+          <div class="flex flex-wrap gap-1.5 mt-2.5" id="bvrmAmenities"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS CHARTS -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
+          <span>📊</span>
+          <span>24 గంటల రైళ్ల రాకపోకల విశ్లేషణ (Hourly Train Traffic: BVRT vs BVRM)</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mb-3">ప్రతి 3 గంటల స్లాట్‌లో భీమవరం టౌన్ &amp; జంక్షన్ స్టేషన్లలో ఆగే రైళ్ల సంఖ్య</p>
+        <div class="chart-box">
+          <canvas id="hourlyTrafficChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
+          <span>🧭</span>
+          <span>ప్రధాన రైల్వే మార్గాలు &amp; కేటగిరీలు (Corridors &amp; Service Mix)</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mb-3">గమ్యస్థాన కారిడార్ వారీగా భీమవరం నుండి అందుబాటులో ఉన్న రైలు సేవలు</p>
+        <div class="chart-box">
+          <canvas id="corridorChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Train Detail Modal -->
+  <div id="trainDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeTrainModal()">
+    <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modalTrainNo" class="px-2.5 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-black mono-font text-sm"></span>
+            <span id="modalTrainCat" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700"></span>
+          </div>
+          <h3 id="modalTrainNameEn" class="text-lg font-extrabold text-white mt-1.5"></h3>
+          <p id="modalTrainNameTe" class="text-xs text-slate-300 telugu-font"></p>
+        </div>
+        <button onclick="closeTrainModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div id="modalTrainBody" class="space-y-3 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-900/90 mt-8 py-4 px-4 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>🏛️ భీమవరం పురపాలక సంఘం • అర్బన్ ఇంటెలిజెన్స్ &amp; రైల్వే మొబిలిటీ పోర్టల్ (BVRT &amp; BVRM)</span>
+      <span>⚠️ Note: Live IST board is schedule-synced. Always verify exact GPS delays via Official NTES (139) before boarding.</span>
+    </div>
+  </footer>
+
+  <script>
+    const RAIL_DATA = window.BHIMAVARAM_RAILWAY_DATA;
+    let currentStationScope = 'BOTH'; // 'BOTH', 'BVRT', 'BVRM'
+    let currentLiveWindowHrs = 4;     // 2, 4, 8, 24
+    let railMap = null;
+    let railBaseLayers = {};
+    let activeRailBaseLayer = null;
+    let hourlyChart = null;
+    let corridorChart = null;
+
+    // --- IST Time Helpers ---
+    function getISTNow() {
+      const now = new Date();
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      return new Date(utcMs + (5.5 * 3600000));
+    }
+
+    function parseHHMM(str) {
+      if (!str || str === 'Origin' || str === 'Terminates') return null;
+      const parts = str.split(':');
+      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    }
+
+    function getRefMinutes(stop) {
+      return parseHHMM(stop.arr) ?? parseHHMM(stop.dep);
+    }
+
+    function getDepMinutes(stop) {
+      return parseHHMM(stop.dep) ?? parseHHMM(stop.arr);
+    }
+
+    function formatCountdown(diffMin) {
+      if (diffMin === 0) return 'Now';
+      const abs = Math.abs(diffMin);
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      const str = h > 0 ? `${h}h ${m}m` : `${m}m`;
+      return diffMin > 0 ? `in ${str}` : `${str} ago`;
+    }
+
+    function computeTrainLiveState(train, stationCode, istNow) {
+      const stop = train.stops[stationCode];
+      if (!stop) return null;
+
+      const todayDay = istNow.getDay();
+      const runsToday = train.days.includes(todayDay);
+      const nowMin = istNow.getHours() * 60 + istNow.getMinutes();
+
+      const arrMin = getRefMinutes(stop);
+      const depMin = getDepMinutes(stop);
+
+      if (!runsToday) {
+        return {
+          status: 'NOT_TODAY',
+          badge: 'Not Running Today',
+          badgeClass: 'bg-slate-800 text-slate-400 border-slate-700',
+          diffMin: 9999,
+          countdown: train.daysLabel,
+          runsToday: false
+        };
+      }
+
+      // Check if currently at platform (between arr and dep + 2 min buffer)
+      if (nowMin >= arrMin - 1 && nowMin <= depMin + 2) {
+        return {
+          status: 'AT_PLATFORM',
+          badge: 'AT PLATFORM',
+          badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
+          diffMin: 0,
+          countdown: `Dep ${stop.dep}`,
+          runsToday: true
+        };
+      }
+
+      const diffToArr = arrMin - nowMin;
+      if (diffToArr > 0 && diffToArr <= 30) {
+        return {
+          status: 'ARRIVING',
+          badge: 'ARRIVING SOON',
+          badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
+          diffMin: diffToArr,
+          countdown: formatCountdown(diffToArr),
+          runsToday: true
+        };
+      }
+
+      if (diffToArr > 30) {
+        return {
+          status: 'UPCOMING',
+          badge: 'ON SCHEDULE',
+          badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/40',
+          diffMin: diffToArr,
+          countdown: formatCountdown(diffToArr),
+          runsToday: true
+        };
+      }
+
+      // Already departed today
+      const minsSinceDep = nowMin - depMin;
+      return {
+        status: 'DEPARTED',
+        badge: 'DEPARTED',
+        badgeClass: 'bg-slate-800/90 text-slate-400 border-slate-700',
+        diffMin: -minsSinceDep,
+        countdown: formatCountdown(-minsSinceDep),
+        runsToday: true
+      };
+    }
+
+    // --- Live Clock ---
+    function updateISTClock() {
+      const ist = getISTNow();
+      const pad = n => String(n).padStart(2, '0');
+      const timeStr = `${pad(ist.getHours())}:${pad(ist.getMinutes())}:${pad(ist.getSeconds())}`;
+      const daysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const daysTe = ['ఆదివారం', 'సోమవారం', 'మంగళవారం', 'బుధవారం', 'గురువారం', 'శుక్రవారం', 'శనివారం'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      document.getElementById('istClockTime').textContent = timeStr;
+      document.getElementById('istClockDate').textContent =
+        `${daysEn[ist.getDay()]} (${daysTe[ist.getDay()]}) • ${pad(ist.getDate())} ${months[ist.getMonth()]} ${ist.getFullYear()}`;
+    }
+
+    // --- Station Scope & Window Controls ---
+    function setStationScope(scope) {
+      currentStationScope = scope;
+      ['BOTH', 'BVRT', 'BVRM'].forEach(s => {
+        const btn = document.getElementById(`tab-scope-${s}`);
+        if (btn) btn.classList.toggle('active', s === scope);
+      });
+
+      const grid = document.getElementById('liveBoardsGrid');
+      const cardBvrt = document.getElementById('liveCard-BVRT');
+      const cardBvrm = document.getElementById('liveCard-BVRM');
+
+      if (scope === 'BOTH') {
+        grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+        cardBvrt.classList.remove('hidden');
+        cardBvrm.classList.remove('hidden');
+        document.getElementById('filterStation').value = 'ALL';
+      } else if (scope === 'BVRT') {
+        grid.className = 'grid grid-cols-1 gap-4';
+        cardBvrt.classList.remove('hidden');
+        cardBvrm.classList.add('hidden');
+        document.getElementById('filterStation').value = 'BVRT';
+      } else {
+        grid.className = 'grid grid-cols-1 gap-4';
+        cardBvrt.classList.add('hidden');
+        cardBvrm.classList.remove('hidden');
+        document.getElementById('filterStation').value = 'BVRM';
+      }
+
+      renderTrainTable();
+    }
+
+    function setLiveWindow(hrs) {
+      currentLiveWindowHrs = hrs;
+      [2, 4, 8, 24].forEach(w => {
+        const btn = document.getElementById(`win-${w}`);
+        if (btn) btn.classList.toggle('active', w === hrs);
+      });
+      refreshLiveBoards();
+    }
+
+    // --- Render Live Station Boards ---
+    function renderSingleLiveBoard(stationCode) {
+      const ist = getISTNow();
+      const container = document.getElementById(`liveList-${stationCode}`);
+      const maxMin = currentLiveWindowHrs * 60;
+
+      const items = [];
+      RAIL_DATA.trains.forEach(train => {
+        if (!train.stops[stationCode]) return;
+        const live = computeTrainLiveState(train, stationCode, ist);
+        if (!live || !live.runsToday) return;
+
+        // Include AT_PLATFORM, upcoming within window, or departed in last 45 mins (or all if 24h)
+        const inWindow =
+          currentLiveWindowHrs === 24 ||
+          live.status === 'AT_PLATFORM' ||
+          (live.diffMin > 0 && live.diffMin <= maxMin) ||
+          (live.status === 'DEPARTED' && Math.abs(live.diffMin) <= 45);
+
+        if (inWindow) {
+          items.push({ train, stop: train.stops[stationCode], live });
+        }
+      });
+
+      // Sort: AT_PLATFORM first, then ARRIVING/UPCOMING by soonest, then recently DEPARTED
+      items.sort((a, b) => {
+        const rank = s => s === 'AT_PLATFORM' ? 0 : (s === 'ARRIVING' ? 1 : (s === 'UPCOMING' ? 2 : 3));
+        const ra = rank(a.live.status), rb = rank(b.live.status);
+        if (ra !== rb) return ra - rb;
+        if (ra <= 2) return a.live.diffMin - b.live.diffMin;
+        return b.live.diffMin - a.live.diffMin; // most recently departed first
+      });
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-xs text-slate-400">
+            <div class="text-2xl mb-1">🕒</div>
+            <div class="font-semibold text-slate-300">No trains scheduled at ${stationCode} in the next ${currentLiveWindowHrs} hours.</div>
+            <button onclick="setLiveWindow(24)" class="mt-2 px-3 py-1 rounded-lg bg-sky-600/25 text-sky-300 border border-sky-500/40 font-bold hover:bg-sky-600/40 transition">
+              View Full Day (24h) Schedule
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(({ train, stop, live }) => {
+        const isHot = live.status === 'AT_PLATFORM' || live.status === 'ARRIVING';
+        const dotColor = live.status === 'AT_PLATFORM' ? 'bg-emerald-400 live-dot' : (live.status === 'ARRIVING' ? 'bg-amber-400 live-dot' : (live.status === 'UPCOMING' ? 'bg-sky-400' : 'bg-slate-500'));
+        return `
+          <div onclick="openTrainModal('${train.number}')" class="px-4 py-3 hover:bg-slate-800/60 transition cursor-pointer flex flex-wrap items-center justify-between gap-2 ${isHot ? 'bg-slate-900/60' : ''}">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+                <span class="mono-font font-black text-cyan-300 text-xs">${train.number}</span>
+                <span class="font-bold text-white text-xs truncate">${train.nameEn}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${live.badgeClass}">${live.badge}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-2">
+                <span class="telugu-font">${train.nameTe}</span>
+                <span>•</span>
+                <span>${train.fromCode} ➔ ${train.toCode}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <div class="mono-font font-extrabold text-xs text-white">
+                  ${stop.arr === 'Origin' ? 'Origin' : stop.arr} <span class="text-slate-500">/</span> ${stop.dep === 'Terminates' ? 'End' : stop.dep}
+                </div>
+                <div class="text-[10px] font-bold ${live.status === 'DEPARTED' ? 'text-slate-500' : 'text-emerald-400'}">
+                  ${live.countdown} • PF ${stop.pf}
+                </div>
+              </div>
+              <a href="https://www.confirmtkt.com/train-running-status/${train.number}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 text-[10px] font-bold transition" title="Check Live GPS Delay on ConfirmTkt">
+                Live ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateKPIs() {
+      const ist = getISTNow();
+      const trains = RAIL_DATA.trains;
+      const todayDay = ist.getDay();
+
+      const total = trains.length;
+      const runningToday = trains.filter(t => t.days.includes(todayDay)).length;
+      const bvrtTrains = trains.filter(t => t.stops.BVRT);
+      const bvrmTrains = trains.filter(t => t.stops.BVRM);
+      const bothCount = trains.filter(t => t.stops.BVRT && t.stops.BVRM).length;
+
+      document.getElementById('kpiTotalTrains').textContent = total;
+      document.getElementById('kpiRunningToday').textContent = `${runningToday} trains running today`;
+      document.getElementById('kpiBvrtCount').textContent = `${bvrtTrains.length} Trains`;
+      document.getElementById('kpiBvrmCount').textContent = `${bvrmTrains.length} Trains`;
+      document.getElementById('kpiBothCount').textContent = `${bothCount} Trains`;
+
+      const findNext = (code) => {
+        const upcoming = trains
+          .filter(t => t.stops[code] && t.days.includes(todayDay))
+          .map(t => ({ t, live: computeTrainLiveState(t, code, ist) }))
+          .filter(x => x.live.status === 'AT_PLATFORM' || x.live.diffMin > 0)
+          .sort((a, b) => a.live.diffMin - b.live.diffMin);
+        if (!upcoming.length) return 'Next: Tomorrow morning';
+        const first = upcoming[0];
+        return `Next: ${first.t.number} (${first.live.countdown})`;
+      };
+
+      document.getElementById('kpiBvrtNext').textContent = findNext('BVRT');
+      document.getElementById('kpiBvrmNext').textContent = findNext('BVRM');
+    }
+
+    function refreshLiveBoards() {
+      updateISTClock();
+      updateKPIs();
+      renderSingleLiveBoard('BVRT');
+      renderSingleLiveBoard('BVRM');
+    }
+
+    // --- Timetable Table ---
+    function populateCorridorFilter() {
+      const select = document.getElementById('filterCorridor');
+      const corridors = [...new Set(RAIL_DATA.trains.map(t => t.corridor))].sort();
+      corridors.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderTrainTable() {
+      const ist = getISTNow();
+      const q = (document.getElementById('trainSearchInput').value || '').trim().toLowerCase();
+      const stFilter = document.getElementById('filterStation').value;
+      const catFilter = document.getElementById('filterCategory').value;
+      const corFilter = document.getElementById('filterCorridor').value;
+      const todayOnly = document.getElementById('filterRunningToday').checked;
+      const todayDay = ist.getDay();
+
+      const filtered = RAIL_DATA.trains.filter(t => {
+        if (stFilter === 'BVRT' && !t.stops.BVRT) return false;
+        if (stFilter === 'BVRM' && !t.stops.BVRM) return false;
+        if (stFilter === 'BOTH_STOPS' && !(t.stops.BVRT && t.stops.BVRM)) return false;
+        if (catFilter !== 'ALL' && t.category !== catFilter) return false;
+        if (corFilter !== 'ALL' && t.corridor !== corFilter) return false;
+        if (todayOnly && !t.days.includes(todayDay)) return false;
+
+        if (q) {
+          const hay = `${t.number} ${t.nameEn} ${t.nameTe} ${t.fromCode} ${t.fromName} ${t.toCode} ${t.toName} ${t.corridor}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Sort by earliest time at BVRT or BVRM
+      filtered.sort((a, b) => {
+        const ta = getRefMinutes(a.stops.BVRT || a.stops.BVRM) ?? 9999;
+        const tb = getRefMinutes(b.stops.BVRT || b.stops.BVRM) ?? 9999;
+        return ta - tb;
+      });
+
+      document.getElementById('tableCountBadge').textContent = `Showing ${filtered.length} of ${RAIL_DATA.trains.length} trains`;
+
+      const tbody = document.getElementById('trainTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No matching trains found. Try clearing filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => {
+        const bvrt = t.stops.BVRT;
+        const bvrm = t.stops.BVRM;
+        const primaryCode = (stFilter === 'BVRM' && bvrm) ? 'BVRM' : (bvrt ? 'BVRT' : 'BVRM');
+        const live = computeTrainLiveState(t, primaryCode, ist);
+
+        const catColors = {
+          'Superfast': 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+          'Express': 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+          'MEMU / Passenger': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+        };
+
+        return `
+          <tr onclick="openTrainModal('${t.number}')" class="hover:bg-slate-800/50 transition cursor-pointer">
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2">
+                <span class="mono-font font-black text-cyan-300">${t.number}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${catColors[t.category] || ''}">${t.category}</span>
+              </div>
+              <div class="font-bold text-white mt-0.5">${t.nameEn}</div>
+              <div class="text-[11px] text-slate-400 telugu-font">${t.nameTe}</div>
+            </td>
+            <td class="py-3 px-3">
+              <div class="font-semibold text-slate-200">${t.fromName} <span class="text-slate-500">(${t.fromCode})</span></div>
+              <div class="text-slate-400">➔ ${t.toName} <span class="text-slate-500">(${t.toCode})</span></div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-[10px]">${t.daysLabel}</span>
+            </td>
+            <td class="py-3 px-3 mono-font">
+              ${bvrt ? `
+                <div class="font-bold text-sky-300">${bvrt.arr} / ${bvrt.dep}</div>
+                <div class="text-[10px] text-slate-400">PF ${bvrt.pf} ${bvrt.halt ? `• ${bvrt.halt}m halt` : ''}</div>
+              ` : `<span class="text-slate-600 text-[11px]">No Stop</span>`}
+            </td>
+            <td class="py-3 px-3 mono-font">
+              ${bvrm ? `
+                <div class="font-bold text-amber-300">${bvrm.arr} / ${bvrm.dep}</div>
+                <div class="text-[10px] text-slate-400">PF ${bvrm.pf} ${bvrm.halt ? `• ${bvrm.halt}m halt` : ''}</div>
+              ` : `<span class="text-slate-600 text-[11px]">No Stop</span>`}
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold border ${live.badgeClass}">${live.badge}</span>
+              <div class="text-[10px] text-slate-400 mt-0.5">${primaryCode}: ${live.countdown}</div>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <a href="https://www.confirmtkt.com/train-running-status/${t.number}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 font-bold text-[11px] transition">
+                📡 Live ↗
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // --- External Live Status Launcher ---
+    function quickSelectTrain(no) {
+      document.getElementById('liveTrainNoInput').value = no;
+      openTrainModal(no);
+    }
+
+    function launchExternalTrainLive(provider) {
+      const no = (document.getElementById('liveTrainNoInput').value || '').trim().replace(/\D/g, '');
+      if (!no || no.length < 4) {
+        alert('దయచేసి సరైన 5 అంకెల రైలు నంబర్ నమోదు చేయండి (ఉదా: 17255)');
+        return;
+      }
+      let url = 'https://enquiry.indianrail.gov.in/mntes/';
+      if (provider === 'confirmtkt') url = `https://www.confirmtkt.com/train-running-status/${no}`;
+      if (provider === 'railyatri') url = `https://www.railyatri.in/live-train-status/${no}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // --- Train Detail Modal ---
+    function openTrainModal(trainNo) {
+      const t = RAIL_DATA.trains.find(x => x.number === trainNo);
+      if (!t) return;
+
+      const ist = getISTNow();
+      document.getElementById('modalTrainNo').textContent = t.number;
+      document.getElementById('modalTrainCat').textContent = `${t.category} • ${t.daysLabel}`;
+      document.getElementById('modalTrainNameEn').textContent = t.nameEn;
+      document.getElementById('modalTrainNameTe').textContent = t.nameTe;
+
+      const stopBox = (code, label, accent) => {
+        const s = t.stops[code];
+        if (!s) {
+          return `<div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-slate-500"><strong>${label} (${code}):</strong> Does not halt at this station.</div>`;
+        }
+        const live = computeTrainLiveState(t, code, ist);
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-${accent}-500/40 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-${accent}-300">${label} (${code})</div>
+              <div class="mono-font text-sm font-extrabold text-white mt-0.5">Arr: ${s.arr} • Dep: ${s.dep}</div>
+              <div class="text-[11px] text-slate-400">Platform ${s.pf} ${s.halt ? `• Halt: ${s.halt} min` : ''}</div>
+            </div>
+            <div class="text-right">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${live.badgeClass}">${live.badge}</span>
+              <div class="text-[11px] text-emerald-400 font-semibold mt-1">${live.countdown}</div>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('modalTrainBody').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+          <div>
+            <div class="text-slate-400 text-[10px] uppercase">Origin</div>
+            <div class="font-bold text-white">${t.fromName} (${t.fromCode})</div>
+          </div>
+          <div class="text-cyan-400 font-black text-base">➔</div>
+          <div class="text-right">
+            <div class="text-slate-400 text-[10px] uppercase">Destination</div>
+            <div class="font-bold text-white">${t.toName} (${t.toCode})</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          ${stopBox('BVRT', 'Bhimavaram Town', 'sky')}
+          ${stopBox('BVRM', 'Bhimavaram Junction', 'amber')}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-slate-400 font-semibold">Classes:</span>
+          ${t.classes.map(c => `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-bold mono-font text-[10px]">${c}</span>`).join('')}
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2">
+          <a href="https://www.confirmtkt.com/train-running-status/${t.number}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+            📡 ConfirmTkt Live Status ↗
+          </a>
+          <a href="https://www.railyatri.in/live-train-status/${t.number}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold transition">
+            🚆 RailYatri Live ↗
+          </a>
+          <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">
+            🏛️ Official NTES ↗
+          </a>
+        </div>
+      `;
+
+      document.getElementById('trainDetailModal').classList.remove('hidden');
+    }
+
+    function closeTrainModal() {
+      document.getElementById('trainDetailModal').classList.add('hidden');
+    }
+
+    // --- Station Amenities ---
+    function renderAmenities() {
+      const renderPills = (id, list, colorClass) => {
+        document.getElementById(id).innerHTML = list.map(item =>
+          `<span class="px-2 py-0.5 rounded-lg text-[10px] font-semibold ${colorClass}">${item}</span>`
+        ).join('');
+      };
+      renderPills('bvrtAmenities', RAIL_DATA.stations.BVRT.amenities, 'bg-sky-500/15 text-sky-300 border border-sky-500/30');
+      renderPills('bvrmAmenities', RAIL_DATA.stations.BVRM.amenities, 'bg-amber-500/15 text-amber-300 border border-amber-500/30');
+    }
+
+    // --- Leaflet Railway Corridor Map ---
+    function initRailMap() {
+      railMap = L.map('railMap', { zoomControl: true }).setView([16.5458, 81.5290], 13);
+
+      railBaseLayers = {
+        streets: L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          maxZoom: 20, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], attribution: '© Google Maps'
+        }),
+        satellite: L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20, subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], attribution: '© Google Hybrid'
+        }),
+        osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19, attribution: '© OpenStreetMap'
+        })
+      };
+
+      activeRailBaseLayer = railBaseLayers.streets.addTo(railMap);
+
+      // Draw rail corridors
+      RAIL_DATA.railCorridors.forEach(c => {
+        L.polyline(c.coords, {
+          color: c.color,
+          weight: c.id === 'link' ? 5 : 3.5,
+          dashArray: c.id === 'link' ? null : '8, 6',
+          opacity: 0.9
+        }).bindTooltip(`<strong>${c.nameEn}</strong><br>${c.nameTe}`, { sticky: true }).addTo(railMap);
+      });
+
+      // Station Markers (offset horizontally so BVRT & BVRM labels never overlap)
+      const addStationMarker = (st, bg, alignTransform) => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="station-pin" style="background:${bg};transform:${alignTransform};">🚉 ${st.code} • ${st.nameEn}</div>`,
+          iconSize: [0, 0]
+        });
+        const marker = L.marker([st.lat, st.lng], { icon }).addTo(railMap);
+        marker.bindPopup(`
+          <div style="font-size:12px;min-width:200px;">
+            <div style="font-weight:800;font-size:13px;">${st.nameTe} (${st.code})</div>
+            <div style="color:#94a3b8;margin-top:2px;">${st.platforms} Platforms • ${st.category} • ${st.division}</div>
+            <div style="margin-top:6px;">
+              <button onclick="setStationScope('${st.code}')" style="background:#0284c7;color:#fff;border:none;padding:4px 10px;border-radius:6px;font-weight:700;cursor:pointer;">Filter ${st.code} Trains</button>
+            </div>
+          </div>
+        `);
+      };
+
+      addStationMarker(RAIL_DATA.stations.BVRT, '#0284c7', 'translate(-95%, -115%)');
+      addStationMarker(RAIL_DATA.stations.BVRM, '#d97706', 'translate(-5%, 15%)');
+    }
+
+    function setRailBaseMap(type) {
+      if (activeRailBaseLayer) railMap.removeLayer(activeRailBaseLayer);
+      activeRailBaseLayer = railBaseLayers[type].addTo(railMap);
+      ['streets', 'satellite', 'osm'].forEach(k => {
+        const btn = document.getElementById(`rm-${k}`);
+        if (k === type) {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold';
+        }
+      });
+    }
+
+    // --- Chart.js Analytics ---
+    function renderCharts() {
+      const isLight = document.documentElement.classList.contains('light');
+      const textColor = isLight ? '#334155' : '#cbd5e1';
+      const gridColor = isLight ? 'rgba(148,163,184,0.25)' : 'rgba(51,65,85,0.5)';
+
+      // 1. Hourly Traffic (8 x 3-hour buckets)
+      const labels = ['00–03', '03–06', '06–09', '09–12', '12–15', '15–18', '18–21', '21–24'];
+      const bvrtBins = new Array(8).fill(0);
+      const bvrmBins = new Array(8).fill(0);
+
+      RAIL_DATA.trains.forEach(t => {
+        if (t.stops.BVRT) {
+          const m = getRefMinutes(t.stops.BVRT);
+          if (m !== null) bvrtBins[Math.min(7, Math.floor(m / 180))]++;
+        }
+        if (t.stops.BVRM) {
+          const m = getRefMinutes(t.stops.BVRM);
+          if (m !== null) bvrmBins[Math.min(7, Math.floor(m / 180))]++;
+        }
+      });
+
+      if (hourlyChart) hourlyChart.destroy();
+      hourlyChart = new Chart(document.getElementById('hourlyTrafficChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Bhimavaram Town (BVRT)', data: bvrtBins, backgroundColor: 'rgba(14, 165, 233, 0.8)', borderRadius: 6 },
+            { label: 'Bhimavaram Jn (BVRM)', data: bvrmBins, backgroundColor: 'rgba(245, 158, 11, 0.85)', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor, font: { size: 11, weight: 'bold' } } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      // 2. Corridor Breakdown
+      const corridorMap = {};
+      RAIL_DATA.trains.forEach(t => {
+        corridorMap[t.corridor] = (corridorMap[t.corridor] || 0) + 1;
+      });
+      const corLabels = Object.keys(corridorMap);
+      const corValues = Object.values(corridorMap);
+
+      if (corridorChart) corridorChart.destroy();
+      corridorChart = new Chart(document.getElementById('corridorChart'), {
+        type: 'doughnut',
+        data: {
+          labels: corLabels,
+          datasets: [{
+            data: corValues,
+            backgroundColor: ['#0ea5e9', '#f59e0b', '#10b981', '#a855f7', '#f43f5e', '#6366f1', '#14b8a6', '#eab308'],
+            borderWidth: 1,
+            borderColor: isLight ? '#ffffff' : '#0f172a'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { color: textColor, font: { size: 10 }, boxWidth: 12 } }
+          }
+        }
+      });
+    }
+
+    // --- RailRadar Live Map Switcher ---
+    let currentRailRadarMode = 'SPLIT';
+
+    function setRailRadarView(mode) {
+      currentRailRadarMode = mode;
+      ['SPLIT', 'MAP', 'BVRT', 'BVRM'].forEach(m => {
+        const btn = document.getElementById(`rr-btn-${m}`);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+
+      const splitPanel = document.getElementById('rr-panel-SPLIT');
+      const singlePanel = document.getElementById('rr-panel-SINGLE');
+      const singleFrame = document.getElementById('rrFrame-SINGLE');
+      const singleTitle = document.getElementById('rrSingleTitle');
+      const singleLink = document.getElementById('rrSingleLink');
+
+      if (mode === 'SPLIT') {
+        splitPanel.classList.remove('hidden');
+        singlePanel.classList.add('hidden');
+        return;
+      }
+
+      splitPanel.classList.add('hidden');
+      singlePanel.classList.remove('hidden');
+
+      const targets = {
+        MAP:  { url: 'https://railradar.in/', title: 'RailRadar Live Real-Time Indian Railways Map (railradar.in)' },
+        BVRT: { url: 'https://railradar.in/station/bvrt', title: 'Bhimavaram Town (BVRT) • RailRadar Live Station & Map' },
+        BVRM: { url: 'https://railradar.in/station/bvrm', title: 'Bhimavaram Junction (BVRM) • RailRadar Live Station & Map' }
+      };
+      const t = targets[mode];
+      singleTitle.textContent = t.title;
+      singleLink.href = t.url;
+      if (singleFrame.src !== t.url) {
+        singleFrame.src = t.url;
+      }
+    }
+
+    function reloadRailRadarFrames() {
+      if (currentRailRadarMode === 'SPLIT') {
+        const f1 = document.getElementById('rrFrame-BVRT');
+        const f2 = document.getElementById('rrFrame-BVRM');
+        f1.src = f1.src;
+        f2.src = f2.src;
+      } else {
+        const fs = document.getElementById('rrFrame-SINGLE');
+        fs.src = fs.src;
+      }
+    }
+
+    // Re-render charts on theme change
+    const origToggleTheme = window.toggleTheme;
+    if (typeof origToggleTheme === 'function') {
+      window.toggleTheme = function() {
+        origToggleTheme();
+        setTimeout(renderCharts, 50);
+      };
+    }
+
+    // --- Boot ---
+    document.addEventListener('DOMContentLoaded', () => {
+      populateCorridorFilter();
+      renderAmenities();
+      refreshLiveBoards();
+      renderTrainTable();
+      initRailMap();
+      renderCharts();
+
+      // Tick live IST clock every second & refresh boards every 30 seconds
+      setInterval(updateISTClock, 1000);
+      setInterval(refreshLiveBoards, 30000);
+    });
+  </script>
+</body>
+</html>
