@@ -195,6 +195,31 @@
 
   <main class="max-w-7xl mx-auto w-full px-4 py-5 space-y-6 flex-1">
 
+    <!-- ANALYTICS CHARTS (Top Overview) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
+          <span>📊</span>
+          <span>24 గంటల రైళ్ల రాకపోకల విశ్లేషణ (Hourly Train Traffic: BVRT vs BVRM)</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mb-3">ప్రతి 3 గంటల స్లాట్‌లో భీమవరం టౌన్ &amp; జంక్షన్ స్టేషన్లలో ఆగే రైళ్ల సంఖ్య</p>
+        <div class="chart-box">
+          <canvas id="hourlyTrafficChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
+          <span>🧭</span>
+          <span>ప్రధాన రైల్వే మార్గాలు &amp; కేటగిరీలు (Corridors &amp; Service Mix)</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mb-3">గమ్యస్థాన కారిడార్ వారీగా భీమవరం నుండి అందుబాటులో ఉన్న రైలు సేవలు</p>
+        <div class="chart-box">
+          <canvas id="corridorChart"></canvas>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Banner + Real-Time IST Clock & Station Switcher -->
     <section class="rail-hero rounded-2xl p-4 sm:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -649,31 +674,6 @@
             గుడివాడ–నరసాపురం మరియు భీమవరం–నిడదవోలు రైల్వే లైన్లు కలిసే ప్రధాన జంక్షన్. మచిలీపట్నం–విశాఖపట్నం, నరసాపురం–హైదరాబాద్, హుబ్బళ్లి, ధర్మవరం &amp; మెము రైళ్ల కూడలి.
           </p>
           <div class="flex flex-wrap gap-1.5 mt-2.5" id="bvrmAmenities"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ANALYTICS CHARTS -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
-          <span>📊</span>
-          <span>24 గంటల రైళ్ల రాకపోకల విశ్లేషణ (Hourly Train Traffic: BVRT vs BVRM)</span>
-        </h3>
-        <p class="text-[11px] text-slate-400 mb-3">ప్రతి 3 గంటల స్లాట్‌లో భీమవరం టౌన్ &amp; జంక్షన్ స్టేషన్లలో ఆగే రైళ్ల సంఖ్య</p>
-        <div class="chart-box">
-          <canvas id="hourlyTrafficChart"></canvas>
-        </div>
-      </div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
-          <span>🧭</span>
-          <span>ప్రధాన రైల్వే మార్గాలు &amp; కేటగిరీలు (Corridors &amp; Service Mix)</span>
-        </h3>
-        <p class="text-[11px] text-slate-400 mb-3">గమ్యస్థాన కారిడార్ వారీగా భీమవరం నుండి అందుబాటులో ఉన్న రైలు సేవలు</p>
-        <div class="chart-box">
-          <canvas id="corridorChart"></canvas>
         </div>
       </div>
     </section>
