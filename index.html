@@ -120,6 +120,8 @@
   <script src="assets/bhimavaram_election_candidates.js?v=20261203-cdma"></script>
   <script src="assets/bhimavaram_waterbodies_data.js"></script>
   <script src="assets/bhimavaram_polling_stations.js"></script>
+  <!-- Complete Site Live Refresh & Source Sync Engine -->
+  <script src="assets/site_sync_engine.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
 
@@ -146,11 +148,22 @@
           </div>
         </div>
 
-        <!-- Universal Theme Toggle Button (Always prominently visible beside title) -->
-        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-md transition-all hover:scale-105 active:scale-95 shrink-0" title="లైట్ / డార్క్ మోడ్ మార్చండి">
-          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
-          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
-        </button>
+        <!-- Refresh All Site Data Button + Last Updated Timestamp + Universal Theme Toggle -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="refreshCompleteSiteData()" id="siteRefreshBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/25 border border-emerald-300/60 transition-all hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-wait" title="అన్ని అధికారిక మూలాల నుండి పూర్తి సైట్ డేటాను తాజాగా అప్‌డేట్ చేయండి (Refresh All Site Data)">
+            <span id="siteRefreshIcon" class="inline-block text-sm">🔄</span>
+            <span id="siteRefreshText">డేటా రిఫ్రెష్</span>
+          </button>
+          <button onclick="toggleSyncReportModal()" id="lastUpdatedBadgeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/95 hover:bg-slate-700 text-cyan-200 border border-cyan-500/40 text-[11px] font-semibold shadow-sm transition" title="చివరి అప్‌డేట్ తేదీ & సమయం — పూర్తి సింక్ నివేదిక చూడండి">
+            <span>🕒</span>
+            <span class="text-slate-400 hidden sm:inline">అప్‌డేట్:</span>
+            <span id="lastUpdatedDisplay" class="font-mono font-bold text-amber-300">--</span>
+          </button>
+          <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-md transition-all hover:scale-105 active:scale-95 shrink-0" title="లైట్ / డార్క్ మోడ్ మార్చండి">
+            <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+            <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+          </button>
+        </div>
       </div>
 
       <!-- Prominent Buttons to all Integrated Modules & System Overview -->
@@ -250,6 +263,29 @@
         <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> అమరం క్లస్టర్</span>
         <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> రాయలం జోన్</span>
         <span class="flex items-center gap-1"><span class="w-3 h-1 bg-sky-400"></span> కాలువ / డ్రెయిన్</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Data Update Timestamp & External Sources Status Strip -->
+  <div id="liveSyncStatusBar" class="bg-slate-900/90 border-b border-cyan-500/25 px-4 py-1.5 text-[11px]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2.5 text-slate-300">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-cyan-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>తాజా అప్‌డేట్ తేదీ &amp; సమయం:</span>
+          <strong id="syncBarTimestamp" class="font-mono text-amber-300">--</strong>
+        </span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span id="liveWeatherPill" class="text-slate-200">🌤️ భీమవరం వాతావరణం: రిఫ్రెష్ చేసి చూడండి</span>
+        <span class="text-slate-600 hidden md:inline">|</span>
+        <span id="liveAqiPill" class="text-slate-200 hidden md:inline">🍃 వాయు నాణ్యత (AQI): --</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="syncSourcesSummary" class="text-emerald-400 font-semibold hidden lg:inline">✅ అన్ని అధికారిక డేటాసెట్లు సిద్ధంగా ఉన్నాయి</span>
+        <button onclick="toggleSyncReportModal()" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold transition">
+          📋 సింక్ నివేదిక
+        </button>
       </div>
     </div>
   </div>
@@ -1805,5 +1841,59 @@
       }
     });
   </script>
+
+  <!-- Complete Site Data Refresh & Source Sync Report Modal -->
+  <div id="syncReportModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3" onclick="if(event.target===this) toggleSyncReportModal()">
+    <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-900/95">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span>🔄 పూర్తి సైట్ డేటా సింక్ &amp; అప్‌డేట్ నివేదిక</span>
+            <span id="syncModalMode" class="px-2 py-0.5 text-[10px] rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono">Live Sync</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">
+            చివరి అప్‌డేట్ తేదీ &amp; సమయం: <strong id="syncModalTimestamp" class="text-amber-300 font-mono">--</strong>
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="refreshCompleteSiteData()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs shadow transition">
+            🔄 ఇప్పుడే మళ్ళీ అప్‌డేట్ చేయండి
+          </button>
+          <button onclick="toggleSyncReportModal()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-800 font-bold text-lg">✕</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div>
+          <h4 class="text-xs font-bold text-cyan-300 mb-2 flex items-center gap-1.5">
+            <span>🌐 లైవ్ అధికారిక మూలాల స్థితి (External Live Sources)</span>
+          </h4>
+          <div id="syncModalSourcesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div class="text-xs text-slate-400">డేటా రిఫ్రెష్ బటన్ నొక్కి లైవ్ మూలాలను తనిఖీ చేయండి.</div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-emerald-300 mb-2 flex items-center gap-1.5">
+            <span>📦 సైట్ అంతటా ఉన్న అధికారిక డేటాసెట్లు (Verified Site Datasets)</span>
+          </h4>
+          <div class="rounded-xl border border-slate-800 overflow-x-auto bg-slate-950/60">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800 text-[11px]">
+                <tr>
+                  <th class="py-2 px-2">విభాగం</th>
+                  <th class="py-2 px-2">ఫైల్</th>
+                  <th class="py-2 px-2 text-right">పరిమాణం</th>
+                  <th class="py-2 px-2 text-center">స్థితి</th>
+                </tr>
+              </thead>
+              <tbody id="syncModalDatasetsList" class="divide-y divide-slate-800/70">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

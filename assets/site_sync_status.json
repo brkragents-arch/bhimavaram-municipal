@@ -1,0 +1,186 @@
+{
+  "ok": true,
+  "mode": "server-live-sync",
+  "updatedAtIso": "2026-12-21T06:50:38.913Z",
+  "updatedAtIst": "21/12/2026, 12:20:38 pm IST",
+  "cacheVersion": "1797835838913",
+  "weather": {
+    "tempC": 28.4,
+    "feelsLikeC": 32.6,
+    "humidityPct": 58,
+    "rainMm": 0,
+    "precipitationMm": 0,
+    "windKmh": 3.6,
+    "weatherCode": 1,
+    "todayRainSumMm": 0,
+    "todayMaxC": 29.4,
+    "todayMinC": 20.5,
+    "observedAt": "2026-12-21T12:15"
+  },
+  "airQuality": {
+    "usAqi": 171,
+    "pm25": 72.4,
+    "pm10": 77.8,
+    "observedAt": "2026-12-21T11:30"
+  },
+  "sources": [
+    {
+      "id": "cdma_portal",
+      "nameTe": "AP CDMA భీమవరం ULB & GIS పోర్టల్",
+      "nameEn": "AP CDMA Bhimavaram GIS Portal",
+      "url": "https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map",
+      "status": "synced",
+      "httpCode": 200,
+      "latencyMs": 1670,
+      "detail": "Live portal verified (46 Sachivalayams / 52 Wards)"
+    },
+    {
+      "id": "westgodavari_portal",
+      "nameTe": "పశ్చిమ గోదావరి జిల్లా అధికారిక పోర్టల్",
+      "nameEn": "West Godavari District Official Portal",
+      "url": "https://westgodavari.ap.gov.in/map-of-district/",
+      "status": "synced",
+      "httpCode": 200,
+      "latencyMs": 689,
+      "detail": "Live district portal verified (20 Mandals / 318 Villages)"
+    },
+    {
+      "id": "open_meteo_weather",
+      "nameTe": "భీమవరం లైవ్ వాతావరణం & వర్షపాతం",
+      "nameEn": "Live Weather & Rainfall (Open-Meteo)",
+      "url": "https://open-meteo.com/",
+      "status": "synced",
+      "httpCode": 200,
+      "latencyMs": 844,
+      "detail": "28.4°C • తేమ 58% • వర్షం 0 mm"
+    },
+    {
+      "id": "open_meteo_aqi",
+      "nameTe": "భీమవరం వాయు నాణ్యత (AQI / PM2.5)",
+      "nameEn": "Live Air Quality Index (Open-Meteo)",
+      "url": "https://open-meteo.com/",
+      "status": "synced",
+      "httpCode": 200,
+      "latencyMs": 843,
+      "detail": "US AQI: 171 • PM2.5: 72.4 µg/m³"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "wards52",
+      "labelTe": "52 వార్డుల సరిహద్దులు & జనాభా",
+      "labelEn": "52 Wards Boundaries & Demographics",
+      "rel": "assets/bhimavaram_52_wards_boundaries.js",
+      "ok": true,
+      "sizeKb": 278.4,
+      "mtimeIso": "2026-12-02T22:55:09.438Z",
+      "mtimeIst": "03/12/2026, 04:25:09 am IST"
+    },
+    {
+      "id": "cdmaGis",
+      "labelTe": "AP CDMA GIS పాలిగాన్లు",
+      "labelEn": "AP CDMA Official GIS GeoJSON",
+      "rel": "assets/bhimavaram_cdma_gis.geojson",
+      "ok": true,
+      "sizeKb": 229.7,
+      "mtimeIso": "2026-12-02T22:54:04.456Z",
+      "mtimeIst": "03/12/2026, 04:24:04 am IST"
+    },
+    {
+      "id": "elections",
+      "labelTe": "మున్సిపల్ ఎన్నికల అభ్యర్థులు",
+      "labelEn": "Municipal Election Candidates",
+      "rel": "assets/bhimavaram_election_candidates.js",
+      "ok": true,
+      "sizeKb": 12.2,
+      "mtimeIso": "2026-12-03T00:08:17.298Z",
+      "mtimeIst": "03/12/2026, 05:38:17 am IST"
+    },
+    {
+      "id": "polling",
+      "labelTe": "పోలింగ్ కేంద్రాలు (బూతులు)",
+      "labelEn": "Polling Stations Registry",
+      "rel": "assets/bhimavaram_polling_stations.js",
+      "ok": true,
+      "sizeKb": 207.6,
+      "mtimeIso": "2026-11-18T00:38:20.946Z",
+      "mtimeIst": "18/11/2026, 06:08:20 am IST"
+    },
+    {
+      "id": "waterbodies",
+      "labelTe": "APSAC చెరువులు & కాలువలు",
+      "labelEn": "APSAC Waterbodies & Canals",
+      "rel": "assets/bhimavaram_waterbodies_data.js",
+      "ok": true,
+      "sizeKb": 21.4,
+      "mtimeIso": "2026-11-03T22:38:05.938Z",
+      "mtimeIst": "04/11/2026, 04:08:05 am IST"
+    },
+    {
+      "id": "flood",
+      "labelTe": "వరద ప్రవాహ AI ఇంటెలిజెన్స్",
+      "labelEn": "Flood Flow AI Dataset",
+      "rel": "assets/bhimavaram_flood_intelligence.js",
+      "ok": true,
+      "sizeKb": 102.5,
+      "mtimeIso": "2026-11-17T22:25:26.119Z",
+      "mtimeIst": "18/11/2026, 03:55:26 am IST"
+    },
+    {
+      "id": "traffic",
+      "labelTe": "స్మార్ట్ ట్రాఫిక్ & మొబిలిటీ",
+      "labelEn": "Smart Traffic & Mobility Data",
+      "rel": "assets/bhimavaram_traffic_data.js",
+      "ok": true,
+      "sizeKb": 131.4,
+      "mtimeIso": "2026-11-17T22:24:24.557Z",
+      "mtimeIst": "18/11/2026, 03:54:24 am IST"
+    },
+    {
+      "id": "transport",
+      "labelTe": "రైల్వే & APSRTC రవాణా నెట్‌వర్క్",
+      "labelEn": "Railways & APSRTC Bus Data",
+      "rel": "assets/bhimavaram_bus_data.js",
+      "ok": true,
+      "sizeKb": 49.7,
+      "mtimeIso": "2026-12-21T02:39:59.199Z",
+      "mtimeIst": "21/12/2026, 08:09:59 am IST"
+    },
+    {
+      "id": "district",
+      "labelTe": "పశ్చిమ గోదావరి 20 మండలాల GIS",
+      "labelEn": "West Godavari District 20-Mandal GIS",
+      "rel": "assets/west_godavari_gis_data.js",
+      "ok": true,
+      "sizeKb": 227.8,
+      "mtimeIso": "2026-12-03T02:37:39.516Z",
+      "mtimeIst": "03/12/2026, 08:07:39 am IST"
+    },
+    {
+      "id": "dsrAtlas",
+      "labelTe": "DSR-2018 25 థీమాటిక్ GIS పటాలు",
+      "labelEn": "DSR-2018 25 Thematic GIS Maps",
+      "rel": "assets/west_godavari_dsr_gis_layers.js",
+      "ok": true,
+      "sizeKb": 46.9,
+      "mtimeIso": "2026-12-03T02:30:36.316Z",
+      "mtimeIst": "03/12/2026, 08:00:36 am IST"
+    },
+    {
+      "id": "apwrims",
+      "labelTe": "APWRIMS జలవనరుల డేటా",
+      "labelEn": "APWRIMS Water Resources Data",
+      "rel": "assets/west_godavari_apwrims_data.js",
+      "ok": true,
+      "sizeKb": 18.2,
+      "mtimeIso": "2026-12-15T03:34:26.005Z",
+      "mtimeIst": "15/12/2026, 09:04:26 am IST"
+    }
+  ],
+  "summary": {
+    "totalSources": 4,
+    "liveSourcesSynced": 4,
+    "totalDatasets": 11,
+    "verifiedDatasets": 11
+  }
+}
