@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>భీమవరం ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్ – Rail &amp; Road Live Status (Bhimavaram Transport Network)</title>
+  <meta name="description" content="భీమవరం సమగ్ర ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్: భీమవరం టౌన్ (BVRT) & జంక్షన్ (BVRM) రైల్వే లైవ్ స్టేటస్ మరియు APSRTC భీమవరం బస్ స్టేషన్ (BVM) లైవ్ బస్ మ్యాప్ & అన్ని 8 తరగతుల బస్సుల సమయపట్టిక ఒకే వేదికపై.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine (Light & Dark) -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    .tn-tab-btn.active-rail,
+    html.light button.tn-tab-btn.active-rail {
+      background-image: linear-gradient(135deg, #0284c7, #2563eb) !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35) !important;
+    }
+
+    .tn-tab-btn.active-road,
+    html.light button.tn-tab-btn.active-road {
+      background-image: linear-gradient(135deg, #059669, #0d9488) !important;
+      color: #ffffff !important;
+      border-color: #34d399 !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+    }
+
+    html.light button.tn-tab-btn.active-rail span,
+    html.light button.tn-tab-btn.active-road span {
+      color: #ffffff !important;
+    }
+
+    .tn-frame-wrap {
+      position: relative;
+      flex: 1 1 0%;
+      min-height: 0;
+      width: 100%;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-screen antialiased flex flex-col overflow-hidden">
+
+  <!-- Unified Transport Network Header -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur z-40 px-4 py-2.5 shadow-md shrink-0">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 via-teal-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-teal-500/25 text-white text-lg border border-teal-400/40">
+          🚆🚌
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">
+              భీమవరం ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్ (Transport Network)
+            </h1>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono-font">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+              RAIL + ROAD LIVE
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 telugu-font">
+            రైల్వే (BVRT / BVRM) &amp; రోడ్డు రవాణా (APSRTC BVM డిపో) సమగ్ర లైవ్ ట్రాకింగ్, మ్యాప్ &amp; సమయపట్టిక
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 text-xs">
+        <button onclick="handleUnifiedThemeToggle()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-md transition-all hover:scale-105 active:scale-95" title="లైట్ / డార్క్ మోడ్ మార్చండి">
+          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
+          <span>🏛️</span>
+          <span>హోమ్ (52 వార్డులు)</span>
+        </a>
+        <a href="traffic-mobility-system.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold transition">
+          <span>🚦</span>
+          <span>స్మార్ట్ ట్రాఫిక్</span>
+        </a>
+        <a href="west-godavari-district.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold transition hidden sm:inline-flex">
+          <span>🗺️</span>
+          <span>పశ్చిమ గోదావరి GIS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Network Mode Switcher Bar (Rail Network vs Road Transport) -->
+  <div class="border-b border-slate-800 bg-slate-900/80 px-4 py-2 shrink-0">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Transport Network Modes">
+        <button
+          id="tab-rail"
+          role="tab"
+          aria-selected="true"
+          onclick="switchTransportTab('rail')"
+          class="tn-tab-btn active-rail inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-extrabold transition"
+        >
+          <span class="text-sm">🚆</span>
+          <span>Rail Network (BVRT &amp; BVRM Live Trains)</span>
+          <span class="px-1.5 py-0.5 rounded bg-black/20 text-[10px] mono-font">RailRadar + NTES</span>
+        </button>
+
+        <button
+          id="tab-road"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTransportTab('road')"
+          class="tn-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold transition"
+        >
+          <span class="text-sm">🚌</span>
+          <span>Road Transport (APSRTC Live Map &amp; All 8 Bus Classes)</span>
+          <span class="px-1.5 py-0.5 rounded bg-black/20 text-[10px] mono-font">56 Services</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-[11px] text-slate-400">
+        <a id="openStandaloneLink" href="bhimavaram-railways.html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition">
+          Open Full Page ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seamless Embedded Module Container -->
+  <div class="tn-frame-wrap relative w-full flex-1 min-h-0 bg-slate-950">
+    <iframe
+      id="frame-rail"
+      src="bhimavaram-railways.html?embed=1"
+      title="Bhimavaram Rail Network (BVRT & BVRM)"
+      class="absolute inset-0 w-full h-full border-0 block"
+    ></iframe>
+
+    <iframe
+      id="frame-road"
+      src="about:blank"
+      data-src="bhimavaram-road-transport.html?embed=1"
+      title="Bhimavaram Road Transport (APSRTC Live Bus Map & Schedules)"
+      class="absolute inset-0 w-full h-full border-0 hidden"
+    ></iframe>
+  </div>
+
+  <script>
+    let activeTab = 'rail';
+    let roadLoaded = false;
+
+    function syncThemeToFrames() {
+      const theme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      ['frame-rail', 'frame-road'].forEach(id => {
+        const iframe = document.getElementById(id);
+        if (iframe && iframe.contentWindow) {
+          try {
+            iframe.contentWindow.postMessage({ type: 'SYNC_THEME', theme }, '*');
+          } catch (e) {}
+        }
+      });
+    }
+
+    function handleUnifiedThemeToggle() {
+      if (typeof toggleTheme === 'function') toggleTheme();
+      setTimeout(syncThemeToFrames, 50);
+    }
+
+    function switchTransportTab(mode) {
+      activeTab = mode === 'road' ? 'road' : 'rail';
+
+      const railBtn = document.getElementById('tab-rail');
+      const roadBtn = document.getElementById('tab-road');
+      const railFrame = document.getElementById('frame-rail');
+      const roadFrame = document.getElementById('frame-road');
+      const standaloneLink = document.getElementById('openStandaloneLink');
+
+      if (activeTab === 'road') {
+        if (!roadLoaded) {
+          roadFrame.src = roadFrame.getAttribute('data-src');
+          roadLoaded = true;
+          roadFrame.addEventListener('load', syncThemeToFrames, { once: true });
+        }
+        railFrame.classList.add('hidden');
+        railFrame.classList.remove('block');
+        roadFrame.classList.remove('hidden');
+        roadFrame.classList.add('block');
+
+        railBtn.classList.remove('active-rail');
+        railBtn.setAttribute('aria-selected', 'false');
+        roadBtn.classList.add('active-road');
+        roadBtn.setAttribute('aria-selected', 'true');
+        standaloneLink.href = 'bhimavaram-road-transport.html';
+      } else {
+        roadFrame.classList.add('hidden');
+        roadFrame.classList.remove('block');
+        railFrame.classList.remove('hidden');
+        railFrame.classList.add('block');
+
+        roadBtn.classList.remove('active-road');
+        roadBtn.setAttribute('aria-selected', 'false');
+        railBtn.classList.add('active-rail');
+        railBtn.setAttribute('aria-selected', 'true');
+        standaloneLink.href = 'bhimavaram-railways.html';
+      }
+
+      // Update URL hash cleanly without scrolling
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + activeTab);
+      }
+      setTimeout(syncThemeToFrames, 80);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const railFrame = document.getElementById('frame-rail');
+      railFrame.addEventListener('load', syncThemeToFrames);
+
+      const params = new URLSearchParams(window.location.search);
+      const initialMode = (params.get('mode') || window.location.hash.replace('#', '') || 'rail').toLowerCase();
+      if (initialMode === 'road') {
+        switchTransportTab('road');
+      }
+    });
+  </script>
+</body>
+</html>

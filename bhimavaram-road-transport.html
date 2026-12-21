@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>భీమవరం రోడ్డు రవాణా & బస్సు సర్వీసుల లైవ్ స్టేటస్ – APSRTC BVM Depot (Road Transport & Live Bus Map)</title>
+
+  <meta name="description" content="భీమవరం APSRTC బస్ స్టేషన్ (BVM డిపో) లైవ్ బస్ ట్రాకింగ్ మ్యాప్, అన్ని 8 తరగతుల బస్సు సర్వీసుల (వెన్నెల స్లీపర్, అమరావతి, ఇంద్ర A/C, సూపర్ లగ్జరీ, అల్ట్రా డీలక్స్, ఎక్స్‌ప్రెస్, పల్లె వెలుగు, ఆలయ స్పెషల్) పూర్తి సమయపట్టిక & IST లైవ్ డిపార్చర్ బోర్డ్.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Universal Theme Engine (Light & Dark) -->
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+
+  <!-- Leaflet GIS (Local first with CDN fallback) -->
+  <link rel="stylesheet" href="leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
+  <script src="leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"></script>
+
+  <!-- Chart.js v4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bhimavaram Bus Services Dataset -->
+  <script src="assets/bhimavaram_bus_data.js?v=20261221"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Gautami', 'Nirmala UI', sans-serif; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+    #busLiveMap {
+      width: 100%;
+      height: 480px;
+      background: #0b1120;
+      z-index: 1;
+    }
+
+    .road-hero {
+      background: linear-gradient(135deg, #06281e 0%, #0f172a 52%, #0c2340 100%) !important;
+      border: 1px solid rgba(16, 185, 129, 0.32) !important;
+    }
+    html.light .road-hero {
+      background: linear-gradient(135deg, #d1fae5 0%, #f8fafc 55%, #e0f2fe 100%) !important;
+      border: 1px solid #a7f3d0 !important;
+    }
+    html.light .road-hero h2 { color: #0f172a !important; }
+    html.light .road-hero p { color: #334155 !important; }
+
+    .led-board {
+      background: #060b16;
+      border: 1px solid #1e293b;
+    }
+    html.light .led-board {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+    html.light .led-board-header {
+      background: #f1f5f9 !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+    }
+
+    .window-pill.active,
+    html.light button.window-pill.active {
+      background-color: #059669 !important;
+      background-image: linear-gradient(135deg, #059669, #0d9488) !important;
+      color: #ffffff !important;
+      border-color: #059669 !important;
+    }
+
+    .class-filter-pill.active,
+    html.light button.class-filter-pill.active {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35) !important;
+    }
+
+    /* Light Mode Text Polish */
+    html.light .text-cyan-300, html.light .text-cyan-400 { color: #0369a1 !important; }
+    html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857 !important; }
+    html.light .text-amber-300, html.light .text-amber-400 { color: #b45309 !important; }
+    html.light .text-purple-300, html.light .text-purple-400 { color: #7e22ce !important; }
+    html.light .text-sky-300, html.light .text-sky-400 { color: #0284c7 !important; }
+    html.light .text-rose-300, html.light .text-rose-400 { color: #be123c !important; }
+    html.light .text-indigo-300, html.light .text-indigo-400 { color: #4338ca !important; }
+    html.light .text-orange-300, html.light .text-orange-400 { color: #c2410c !important; }
+
+    /* Live Map Markers */
+    .bus-hub-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 11px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+    }
+
+    .live-bus-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 10px;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease;
+    }
+    .live-bus-marker:hover {
+      transform: translate(-50%, -50%) scale(1.14);
+      z-index: 999 !important;
+    }
+
+    .bus-pulse-ring {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #ffffff;
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    .live-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 270px;
+    }
+
+    html.embed-mode header,
+    html.embed-mode footer {
+      display: none !important;
+    }
+  </style>
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'SYNC_THEME' && typeof applyTheme === 'function') {
+        applyTheme(e.data.theme);
+      }
+    });
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-emerald-500 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 text-white text-xl border border-emerald-400/40">
+          🚌
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">
+              భీమవరం రోడ్డు రవాణా &amp; బస్సు సర్వీసుల లైవ్ స్టేటస్
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono-font">
+              APSRTC • BVM DEPOT
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 telugu-font">
+            లైవ్ బస్ GIS మ్యాప్ • అన్ని 8 తరగతుల బస్సు సర్వీసుల (AC స్లీపర్ నుండి పల్లె వెలుగు వరకు) సమయపట్టిక &amp; రియల్-టైమ్ IST బోర్డ్
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2 text-xs">
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-md transition-all hover:scale-105 active:scale-95" title="లైట్ / డార్క్ మోడ్ మార్చండి">
+          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
+          <span>🏛️</span>
+          <span>హోమ్ (52 వార్డులు)</span>
+        </a>
+        <a href="bhimavaram-railways.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold transition">
+          <span>🚆</span>
+          <span>రైళ్లు (BVRT/BVRM)</span>
+        </a>
+        <a href="traffic-mobility-system.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold transition">
+          <span>🚦</span>
+          <span>స్మార్ట్ ట్రాఫిక్</span>
+        </a>
+        <a href="https://apsrtclivetrack.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md shadow-emerald-600/25 transition">
+          <span>📡</span>
+          <span>APSRTC Live Track ↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto w-full px-4 py-5 space-y-6 flex-1">
+
+    <!-- Hero Banner + Real-Time IST Clock & KPI Strip -->
+    <section class="road-hero rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+              LIVE ROAD TRANSPORT TELEMETRY (IST)
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              APSRTC West Godavari • 16 Platform Bays
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            Bhimavaram Road Transport (<span class="text-emerald-400 mono-font">BVM Depot</span>) — Live Bus Map &amp; All Classes Schedule
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
+            భీమవరం APSRTC బస్ స్టేషన్ నుండి నడిచే అన్ని తరగతుల బస్సుల (Vennela A/C Sleeper, Amaravati / Garuda Plus, Indra A/C, Super Luxury, Ultra Deluxe, Express, Palle Velugu, Pilgrim &amp; Town Shuttle) లైవ్ GPS కారిడార్ మ్యాప్ మరియు పూర్తి సమయపట్టిక.
+          </p>
+        </div>
+
+        <!-- Live IST Digital Clock Card -->
+        <div class="bg-slate-900/90 border border-emerald-500/40 rounded-xl px-4 py-3 flex items-center gap-4 shrink-0 shadow-lg">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold" id="clockModeLabel">Indian Standard Time (IST)</div>
+            <div id="istClockTime" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mono-font leading-tight">--:--:--</div>
+            <div id="istClockDate" class="text-[11px] text-slate-300 font-medium mt-0.5">Loading IST...</div>
+          </div>
+          <div class="border-l border-slate-700 pl-3 text-right">
+            <div class="text-[10px] text-slate-400 font-semibold">APSRTC Helpline</div>
+            <div class="text-lg font-black text-amber-400 mono-font">149</div>
+            <button onclick="refreshAllLiveViews()" class="mt-1 px-2 py-0.5 rounded bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 text-[10px] font-bold border border-emerald-500/40 transition">
+              ↻ Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+        <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400 font-semibold">మొత్తం షెడ్యూల్డ్ సర్వీసులు</div>
+          <div class="text-xl font-black text-white mono-font mt-0.5" id="kpiTotalServices">--</div>
+          <div class="text-[10px] text-emerald-400 mt-0.5">All 8 APSRTC Service Classes</div>
+        </div>
+        <div class="bg-slate-900/75 border border-emerald-500/35 rounded-xl p-3">
+          <div class="text-[11px] text-emerald-300 font-semibold">ప్రస్తుతం రోడ్డుపై ఉన్న బస్సులు (Live En-Route)</div>
+          <div class="text-xl font-black text-emerald-400 mono-font mt-0.5" id="kpiLiveEnRoute">--</div>
+          <div class="text-[10px] text-slate-300 mt-0.5">Tracked Live on Corridor Map</div>
+        </div>
+        <div class="bg-slate-900/75 border border-amber-500/35 rounded-xl p-3">
+          <div class="text-[11px] text-amber-300 font-semibold">బోర్డింగ్ / తదుపరి 30 ని.లలో</div>
+          <div class="text-xl font-black text-amber-400 mono-font mt-0.5" id="kpiBoardingSoon">--</div>
+          <div class="text-[10px] text-slate-300 mt-0.5 truncate" id="kpiNextBus">Next: --</div>
+        </div>
+        <div class="bg-slate-900/75 border border-cyan-500/35 rounded-xl p-3">
+          <div class="text-[11px] text-cyan-300 font-semibold">A/C &amp; ప్రీమియం సర్వీసులు</div>
+          <div class="text-xl font-black text-cyan-400 mono-font mt-0.5" id="kpiAcCount">--</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Vennela • Amaravati • Indra A/C</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE BUS STATUS INTERACTIVE GIS MAP -->
+    <section class="bg-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">
+              🗺️ భీమవరం లైవ్ బస్సుల స్టేటస్ GIS మ్యాప్ (Live Bus Tracking on Highway Corridors)
+            </h3>
+            <span id="mapActiveBusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono-font">
+              -- Live on Map
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            భీమవరం బస్టాండ్ నుండి హైదరాబాద్, విజయవాడ, విశాఖపట్నం, తిరుపతి, బెంగళూరు, రాజమండ్రి, ఏలూరు, పాలకొల్లు, మచిలీపట్నం కారిడార్లలో నడుస్తున్న బస్సుల లైవ్ పొజిషన్ • ఏదైనా బస్సు పిన్ పై క్లిక్ చేసి వివరాలు చూడండి.
+          </p>
+        </div>
+
+        <!-- Map Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <button onclick="setBusBaseMap('streets')" id="bm-streets" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold transition">Streets</button>
+          <button onclick="setBusBaseMap('satellite')" id="bm-satellite" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">Satellite</button>
+          <button onclick="setBusBaseMap('osm')" id="bm-osm" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">OSM</button>
+          <button onclick="centerOnBhimavaram()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold transition">📍 BVM Hub</button>
+          <button onclick="fitAllLiveBuses()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold transition">🔍 Fit Live Buses</button>
+        </div>
+      </div>
+
+      <!-- Map Class Filter Pills + Live/Simulated Time Control -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2.5">
+        <div class="flex items-center flex-wrap gap-1.5 text-[11px]" id="mapClassFilterBar">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Optional Time Preview Slider (Defaults to Real-Time IST) -->
+        <div class="flex items-center gap-2.5 text-[11px] shrink-0 border-t xl:border-t-0 xl:border-l border-slate-800 pt-2 xl:pt-0 xl:pl-3">
+          <button onclick="resetToRealTimeIST()" id="btnRealTimeMode" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold transition">
+            ● Live IST
+          </button>
+          <label for="simTimeSlider" class="text-slate-400 font-semibold whitespace-nowrap">Preview Hour:</label>
+          <input type="range" id="simTimeSlider" min="0" max="1439" step="15" oninput="onSimTimeChange(this.value)" class="w-28 accent-emerald-500 cursor-pointer">
+          <span id="simTimeReadout" class="mono-font font-bold text-cyan-300 w-12 text-right">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Leaflet Map Container -->
+      <div class="rounded-xl overflow-hidden border border-slate-800 relative">
+        <div id="busLiveMap"></div>
+      </div>
+
+      <!-- Corridor Legend -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-sky-400 rounded"></span> NH-165 Vijayawada</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-indigo-400 rounded"></span> NH-65 Hyderabad</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-rose-400 rounded"></span> NH-16 Tirupati/Blr/Chn</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-amber-400 rounded"></span> NH-16 Tanuku–VSKP</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-emerald-400 rounded"></span> SH-104 Undi–Eluru</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-purple-400 rounded"></span> NH-216 Palakollu–KKD</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-teal-400 rounded"></span> NH-216 Machilipatnam</span>
+        </div>
+        <span class="text-[10px] text-slate-500">Live corridor positions interpolated from APSRTC IST schedule • Click any bus for official GPS tracker</span>
+      </div>
+    </section>
+
+    <!-- LIVE BUS STATUS BOARDS (BAY DEPARTURES + EN-ROUTE CORRIDOR FEED) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+            <span>లైవ్ బస్ డిపార్చర్ &amp; రన్నింగ్ స్టేటస్ బోర్డులు (Live Bus Station &amp; En-Route Boards)</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            బస్టాండ్ బే (Platform) వారీగా బయలుదేరే బస్సులు మరియు ప్రస్తుతం హైవేలపై ప్రయాణిస్తున్న బస్సుల ప్రత్యక్ష స్థితి.
+          </p>
+        </div>
+
+        <!-- Live Time Window Selector -->
+        <div class="flex items-center flex-wrap gap-1.5 text-[11px]">
+          <span class="text-slate-400 font-semibold mr-1">Departure Window:</span>
+          <button onclick="setLiveWindow(2)" id="win-2" class="window-pill px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Next 2h</button>
+          <button onclick="setLiveWindow(4)" id="win-4" class="window-pill active px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Next 4h</button>
+          <button onclick="setLiveWindow(8)" id="win-8" class="window-pill px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Next 8h</button>
+          <button onclick="setLiveWindow(24)" id="win-24" class="window-pill px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">Full Day (24h)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Left Board: Live Station Departures -->
+        <div class="led-board rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <div class="led-board-header bg-slate-900/95 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black mono-font text-xs">BVM</span>
+              <div>
+                <div class="font-extrabold text-white text-sm">భీమవరం బస్టాండ్ లైవ్ డిపార్చర్స్ (Live Bay Board)</div>
+                <div class="text-[11px] text-slate-400">16 Platforms • Boarding Now &amp; Upcoming Departures</div>
+              </div>
+            </div>
+            <span id="depBoardCount" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold text-[11px] mono-font">-- buses</span>
+          </div>
+          <div id="liveDeparturesList" class="divide-y divide-slate-800/80 max-h-[420px] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Board: Currently En-Route on Highway -->
+        <div class="led-board rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <div class="led-board-header bg-slate-900/95 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-black mono-font text-xs">LIVE</span>
+              <div>
+                <div class="font-extrabold text-white text-sm">ప్రస్తుతం రోడ్డుపై ఉన్న బస్సులు (Currently En-Route)</div>
+                <div class="text-[11px] text-slate-400">Active GPS Corridor Progress • Click Locate to Zoom Map</div>
+              </div>
+            </div>
+            <span id="enRouteBoardCount" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold text-[11px] mono-font">-- active</span>
+          </div>
+          <div id="liveEnRouteList" class="divide-y divide-slate-800/80 max-h-[420px] overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Official APSRTC Service Tracker -->
+      <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-4 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span>📡</span>
+              <span>అధికారిక APSRTC లైవ్ బస్ ట్రాకింగ్ &amp; ఆన్‌లైన్ టికెట్ బుకింగ్ (Official APSRTC Track &amp; OPRS)</span>
+            </h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              4 అంకెల APSRTC సర్వీస్ నంబర్ నమోదు చేసి అధికారిక APSRTC Live Track లేదా OPRS పోర్టల్‌లో GPS లోకేషన్ &amp; సీట్ల లభ్యత చూడండి.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="text"
+              id="liveServiceNoInput"
+              maxlength="6"
+              placeholder="Service No (e.g. 4201)"
+              class="w-44 bg-slate-950 border border-slate-700 text-white px-3 py-1.5 rounded-lg text-xs mono-font font-bold focus:outline-none focus:border-emerald-400"
+            />
+            <button onclick="openOfficialApsrtc('livetrack')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+              APSRTC Live Track ↗
+            </button>
+            <button onclick="openOfficialApsrtc('oprs')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">
+              OPRS Booking / Timetable ↗
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-800 text-[11px]">
+          <span class="text-slate-400 font-semibold">Popular Bhimavaram Services:</span>
+          <button onclick="quickSelectService('4201')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 mono-font font-semibold">4201 Hyd Vennela</button>
+          <button onclick="quickSelectService('4210')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 mono-font font-semibold">4210 Hyd Amaravati</button>
+          <button onclick="quickSelectService('4214')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 mono-font font-semibold">4214 Blr Volvo</button>
+          <button onclick="quickSelectService('4221')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 mono-font font-semibold">4221 Vja Indra A/C</button>
+          <button onclick="quickSelectService('4235')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 mono-font font-semibold">4235 Vskp Super Lux</button>
+          <button onclick="quickSelectService('4301')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 mono-font font-semibold">4301 Vja Express</button>
+          <button onclick="quickSelectService('4401')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 mono-font font-semibold">4401 Palakollu PV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 8 CLASSES OF SERVICES FROM BHIMAVARAM -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span>🏷️</span>
+            <span>భీమవరం నుండి అందుబాటులో ఉన్న అన్ని బస్సు తరగతులు (All 8 Classes of Services)</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            ఏదైనా తరగతి కార్డ్‌పై క్లిక్ చేస్తే ఆ తరగతి బస్సులు లైవ్ మ్యాప్ మరియు సమయపట్టికలో ఫిల్టర్ అవుతాయి.
+          </p>
+        </div>
+        <button onclick="selectClassFilter('ALL')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+          Show All Classes
+        </button>
+      </div>
+      <div id="classesOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- COMPLETE SCHEDULED SERVICES TIMETABLE (ALL CLASSES) -->
+    <section id="timetableSection" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span>📋</span>
+            <span>భీమవరం నుండి అన్ని తరగతుల షెడ్యూల్డ్ బస్సుల సమయపట్టిక (Complete Bus Timetable)</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            సర్వీస్ నంబర్, గమ్యస్థానం (Hyderabad, Vijayawada, Visakhapatnam, Tirupati, Bengaluru, Tanuku, Palakollu...) లేదా వయా పట్టణం ద్వారా వెతకండి.
+          </p>
+        </div>
+        <span id="tableCountBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-xs font-bold">
+          Showing -- services
+        </span>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 text-xs">
+        <div class="lg:col-span-4 relative">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">🔍</span>
+          <input
+            type="text"
+            id="busSearchInput"
+            oninput="renderScheduleTable()"
+            placeholder="సర్వీస్ నంబర్, గమ్యస్థానం లేదా వయా గ్రామం వెతకండి..."
+            class="w-full bg-slate-950 border border-slate-700 text-slate-100 pl-9 pr-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+        <div class="lg:col-span-3">
+          <select id="filterClass" onchange="onClassSelectDropdown()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+            <option value="ALL">All 8 Service Classes</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterDestination" onchange="renderScheduleTable()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+            <option value="ALL">All Destinations</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterTimeSlot" onchange="renderScheduleTable()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 px-3 py-2 rounded-xl focus:outline-none focus:border-emerald-500">
+            <option value="ALL">All Time Slots</option>
+            <option value="MORNING">Morning (04:00–11:59)</option>
+            <option value="AFTERNOON">Afternoon (12:00–16:59)</option>
+            <option value="EVENING">Evening (17:00–20:59)</option>
+            <option value="NIGHT">Night (21:00–03:59)</option>
+          </select>
+        </div>
+        <div class="lg:col-span-1 flex items-center">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer w-full justify-center hover:border-cyan-500/50 transition">
+            <input type="checkbox" id="filterAcOnly" onchange="renderScheduleTable()" class="accent-cyan-500 w-3.5 h-3.5">
+            <span class="font-bold text-cyan-300">A/C</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Responsive Timetable Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-950/90 text-slate-300 border-b border-slate-800 uppercase text-[10px] tracking-wider">
+              <th class="py-3 px-3">Service &amp; Class</th>
+              <th class="py-3 px-3">Destination &amp; Via Route</th>
+              <th class="py-3 px-3">Dep → Arr (Dur)</th>
+              <th class="py-3 px-3">Bay / Freq</th>
+              <th class="py-3 px-3">Dist / Fare</th>
+              <th class="py-3 px-3">Live IST Status</th>
+              <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="busTableBody" class="divide-y divide-slate-800/70">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEPOT PROFILE & ANALYTICS CHARTS -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Depot Profile Card -->
+      <div class="lg:col-span-4 bg-slate-900 border border-emerald-500/35 rounded-2xl p-4 shadow-xl flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black mono-font text-[11px]">BVM DEPOT</span>
+              <h3 class="font-extrabold text-white text-base mt-1.5">APSRTC భీమవరం బస్ స్టేషన్</h3>
+              <p class="text-[11px] text-slate-400">West Godavari Region • Pin: 534201 • One-Town Central</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400">Enquiry</div>
+              <div class="font-black text-amber-400 mono-font text-xs">08816-222233</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            భీమవరం ప్రధాన బస్టాండ్ పశ్చిమ గోదావరి జిల్లాలోనే అత్యంత రద్దీగా ఉండే రోడ్డు రవాణా కేంద్రం. ఇక్కడి నుండి 16 ప్లాట్‌ఫారమ్ బేల ద్వారా రాష్ట్రంలోని అన్ని ప్రధాన నగరాలకు, హైదరాబాద్, బెంగళూరు, చెన్నైలకు నిరంతర బస్సు సౌకర్యం ఉంది.
+          </p>
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">Station Amenities &amp; Intermodal Links</div>
+            <div id="depotAmenities" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2 text-xs">
+          <a href="https://www.apsrtconline.in/oprs-web/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+            Book on APSRTC OPRS ↗
+          </a>
+          <a href="bhimavaram-railways.html" class="flex-1 text-center px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold transition">
+            Rail Connect (BVRT/BVRM)
+          </a>
+        </div>
+      </div>
+
+      <!-- Chart 1: Services by Class -->
+      <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
+          <span>📊</span>
+          <span>తరగతుల వారీగా బస్సు సర్వీసులు (By Service Class)</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mb-3">అన్ని 8 APSRTC బస్సు తరగతుల షెడ్యూల్డ్ సంఖ్య</p>
+        <div class="chart-box">
+          <canvas id="classBreakdownChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: 24h Departures -->
+      <div class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <h3 class="text-sm font-extrabold text-white mb-1 flex items-center gap-2">
+          <span>⏱️</span>
+          <span>24 గంటల బస్సు డిపార్చర్స్ (AC vs Non-AC)</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mb-3">ప్రతి 3 గంటల స్లాట్‌లో భీమవరం నుండి బయలుదేరే బస్సులు</p>
+        <div class="chart-box">
+          <canvas id="hourlyDeparturesChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Service Detail Modal -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeServiceModal()">
+    <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modalSvcNo" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono-font font-black text-xs">--</span>
+            <span id="modalSvcClass" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border">--</span>
+          </div>
+          <h3 id="modalSvcTitle" class="text-base sm:text-lg font-extrabold text-white mt-1.5">--</h3>
+          <p id="modalSvcTitleTe" class="text-xs text-slate-400 telugu-font">--</p>
+        </div>
+        <button onclick="closeServiceModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div id="modalSvcBody" class="space-y-3 text-xs">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-800 text-xs">
+        <button id="modalLocateBtn" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition">
+          📍 Locate on Live Map
+        </button>
+        <a href="https://apsrtclivetrack.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+          📡 Official APSRTC Live Track ↗
+        </a>
+        <a href="https://www.apsrtconline.in/oprs-web/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">
+          🎫 Book Ticket (OPRS) ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-slate-900/80 py-4 px-4 text-center text-[11px] text-slate-400 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>🏛️ భీమవరం పురపాలక సంఘం అర్బన్ ఇంటెలిజెన్స్ వేదిక • Road Transport &amp; APSRTC BVM Depot Module</span>
+      <span>Data Reference: APSRTC West Godavari Region • Helpline: 149 • <a href="https://apsrtclivetrack.com/" target="_blank" class="text-emerald-400 hover:underline">apsrtclivetrack.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = window.BHIMAVARAM_BUS_DATA;
+    const CLASS_MAP = {};
+    DATA.classes.forEach(c => { CLASS_MAP[c.id] = c; });
+
+    let liveWindowHours = 4;
+    let activeClassFilter = 'ALL';
+    let simulatedMinutes = null; // null = Real-Time IST
+
+    // Leaflet Map State
+    let busMap = null;
+    let baseLayers = {};
+    let currentBaseLayer = null;
+    let corridorLayerGroup = null;
+    let liveBusLayerGroup = null;
+    let busMarkersByService = {};
+    let classChart = null;
+    let hourlyChart = null;
+
+    // --- IST TIME UTILITIES ---
+    function getISTNowParts() {
+      const now = new Date();
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const istDate = new Date(utcMs + (5.5 * 3600000));
+      return {
+        dateObj: istDate,
+        hours: istDate.getHours(),
+        minutes: istDate.getMinutes(),
+        seconds: istDate.getSeconds(),
+        totalMins: istDate.getHours() * 60 + istDate.getMinutes()
+      };
+    }
+
+    function getActiveMinutesIST() {
+      if (simulatedMinutes !== null) return simulatedMinutes;
+      return getISTNowParts().totalMins;
+    }
+
+    function parseHHMM(str) {
+      const [h, m] = str.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMinsToHHMM(totalMins) {
+      const m = ((Math.floor(totalMins) % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function formatDuration(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return h > 0 ? `${h}h ${m}m` : `${m}m`;
+    }
+
+    // Compute live status of a bus service at current IST minute (handles overnight routes cleanly)
+    function computeBusLiveState(svc, nowMins) {
+      const dep = parseHHMM(svc.departure);
+      const dur = svc.durationMins;
+
+      // Check elapsed time since today's or yesterday's departure
+      let elapsedSinceDep = nowMins - dep;
+      if (elapsedSinceDep < -720) elapsedSinceDep += 1440;
+      if (elapsedSinceDep > 720) elapsedSinceDep -= 1440;
+
+      // Also compute minutes until next departure (0..1439)
+      let minsUntilDep = dep - nowMins;
+      if (minsUntilDep < 0) minsUntilDep += 1440;
+
+      // Check if currently en-route (departed within [0, dur])
+      let elapsedPositive = nowMins - dep;
+      if (elapsedPositive < 0) elapsedPositive += 1440;
+
+      if (elapsedPositive >= 0 && elapsedPositive < dur) {
+        const progress = Math.min(0.99, Math.max(0.01, elapsedPositive / dur));
+        const remainingMins = Math.max(1, Math.round(dur - elapsedPositive));
+        return {
+          status: 'EN_ROUTE',
+          label: 'En-Route (Live)',
+          badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+          progress,
+          elapsedMins: Math.round(elapsedPositive),
+          remainingMins,
+          minsUntilDep
+        };
+      }
+
+      if (minsUntilDep <= 20) {
+        return {
+          status: 'BOARDING',
+          label: `Boarding (${minsUntilDep}m)`,
+          badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          progress: 0,
+          elapsedMins: 0,
+          remainingMins: dur,
+          minsUntilDep
+        };
+      }
+
+      if (minsUntilDep <= 60) {
+        return {
+          status: 'DEPARTING_SOON',
+          label: `Departs in ${minsUntilDep}m`,
+          badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+          progress: 0,
+          elapsedMins: 0,
+          remainingMins: dur,
+          minsUntilDep
+        };
+      }
+
+      return {
+        status: 'SCHEDULED',
+        label: `In ${Math.floor(minsUntilDep / 60)}h ${minsUntilDep % 60}m`,
+        badgeClass: 'bg-slate-800 text-slate-300 border-slate-700',
+        progress: 0,
+        elapsedMins: 0,
+        remainingMins: dur,
+        minsUntilDep
+      };
+    }
+
+    // Interpolate GPS coordinate along a corridor polyline given progress [0..1]
+    function interpolateAlongCorridor(corridorId, progress) {
+      const corridor = DATA.corridors[corridorId];
+      if (!corridor || !corridor.waypoints.length) {
+        return { lat: DATA.depot.lat, lng: DATA.depot.lng, nearestStop: 'Bhimavaram Bus Stand' };
+      }
+      const pts = corridor.waypoints;
+      if (progress <= 0) return { lat: pts[0][0], lng: pts[0][1], nearestStop: pts[0][2] };
+      if (progress >= 1) {
+        const last = pts[pts.length - 1];
+        return { lat: last[0], lng: last[1], nearestStop: last[2] };
+      }
+
+      // Compute cumulative segment lengths
+      const segLengths = [];
+      let totalLen = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const dLat = pts[i + 1][0] - pts[i][0];
+        const dLng = pts[i + 1][1] - pts[i][1];
+        const len = Math.sqrt(dLat * dLat + dLng * dLng);
+        segLengths.push(len);
+        totalLen += len;
+      }
+
+      const targetDist = progress * totalLen;
+      let accum = 0;
+      for (let i = 0; i < segLengths.length; i++) {
+        if (accum + segLengths[i] >= targetDist || i === segLengths.length - 1) {
+          const segFrac = segLengths[i] > 0 ? (targetDist - accum) / segLengths[i] : 0;
+          const lat = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * segFrac;
+          const lng = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * segFrac;
+          const nearestStop = segFrac < 0.5 ? `Near ${pts[i][2]}` : `Approaching ${pts[i + 1][2]}`;
+          return { lat, lng, nearestStop };
+        }
+        accum += segLengths[i];
+      }
+      return { lat: pts[0][0], lng: pts[0][1], nearestStop: pts[0][2] };
+    }
+
+    // --- CLOCK & SIMULATION ---
+    function updateClockDisplay() {
+      const ist = getISTNowParts();
+      const clockEl = document.getElementById('istClockTime');
+      const dateEl = document.getElementById('istClockDate');
+      const modeEl = document.getElementById('clockModeLabel');
+
+      if (simulatedMinutes !== null) {
+        clockEl.textContent = formatMinsToHHMM(simulatedMinutes) + ':00';
+        modeEl.textContent = 'SIMULATED IST PREVIEW';
+        dateEl.textContent = 'Click "Live IST" to resume real-time';
+      } else {
+        const hh = String(ist.hours).padStart(2, '0');
+        const mm = String(ist.minutes).padStart(2, '0');
+        const ss = String(ist.seconds).padStart(2, '0');
+        clockEl.textContent = `${hh}:${mm}:${ss}`;
+        modeEl.textContent = 'Indian Standard Time (IST)';
+        dateEl.textContent = ist.dateObj.toLocaleDateString('en-IN', {
+          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+        });
+        document.getElementById('simTimeSlider').value = ist.totalMins;
+        document.getElementById('simTimeReadout').textContent = 'LIVE';
+      }
+    }
+
+    function onSimTimeChange(val) {
+      simulatedMinutes = Number(val);
+      document.getElementById('simTimeReadout').textContent = formatMinsToHHMM(simulatedMinutes);
+      document.getElementById('btnRealTimeMode').classList.remove('bg-emerald-600');
+      document.getElementById('btnRealTimeMode').classList.add('bg-amber-600');
+      document.getElementById('btnRealTimeMode').textContent = '↺ Live IST';
+      updateClockDisplay();
+      refreshAllLiveViews();
+    }
+
+    function resetToRealTimeIST() {
+      simulatedMinutes = null;
+      document.getElementById('btnRealTimeMode').classList.remove('bg-amber-600');
+      document.getElementById('btnRealTimeMode').classList.add('bg-emerald-600');
+      document.getElementById('btnRealTimeMode').textContent = '● Live IST';
+      updateClockDisplay();
+      refreshAllLiveViews();
+    }
+
+    // --- LEAFLET LIVE MAP ---
+    function initLiveBusMap() {
+      busMap = L.map('busLiveMap', {
+        center: [DATA.depot.lat, DATA.depot.lng],
+        zoom: 9,
+        zoomControl: true
+      });
+
+      baseLayers = {
+        streets: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          maxZoom: 20, attribution: 'Google Streets • APSRTC BVM'
+        }),
+        satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20, attribution: 'Google Hybrid Satellite'
+        }),
+        osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19, attribution: '© OpenStreetMap'
+        })
+      };
+
+      currentBaseLayer = baseLayers.streets;
+      currentBaseLayer.addTo(busMap);
+
+      corridorLayerGroup = L.layerGroup().addTo(busMap);
+      liveBusLayerGroup = L.layerGroup().addTo(busMap);
+
+      // Draw all highway corridors
+      Object.values(DATA.corridors).forEach(cor => {
+        const latlngs = cor.waypoints.map(w => [w[0], w[1]]);
+        L.polyline(latlngs, {
+          color: cor.color,
+          weight: cor.id === 'TOWN-LOOP' ? 3 : 3.5,
+          opacity: 0.72,
+          dashArray: cor.id === 'TOWN-LOOP' ? '5, 5' : null
+        }).bindTooltip(`<strong>${cor.name}</strong><br>${cor.nameTe}`, { sticky: true })
+          .addTo(corridorLayerGroup);
+
+        // Plot key destination waypoints
+        const dest = cor.waypoints[cor.waypoints.length - 1];
+        L.circleMarker([dest[0], dest[1]], {
+          radius: 4.5,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: cor.color,
+          fillOpacity: 0.95
+        }).bindTooltip(dest[2], { direction: 'top' }).addTo(corridorLayerGroup);
+      });
+
+      // Plot Bhimavaram Boarding Points
+      DATA.boardingPoints.forEach(bp => {
+        if (bp.id === 'bp-main') return;
+        L.circleMarker([bp.lat, bp.lng], {
+          radius: 5,
+          color: '#ffffff',
+          weight: 1.5,
+          fillColor: '#f59e0b',
+          fillOpacity: 0.9
+        }).bindPopup(`<div class="text-xs"><strong>${bp.nameEn}</strong><br>${bp.nameTe}<br><span class="text-slate-500">${bp.note}</span></div>`)
+          .addTo(corridorLayerGroup);
+      });
+
+      // Main APSRTC Bhimavaram Bus Stand Hub Pin
+      const hubIcon = L.divIcon({
+        className: '',
+        html: `<div class="bus-hub-pin"><span>🚌</span><span>BVM Bus Stand (16 Bays)</span></div>`,
+        iconSize: [0, 0]
+      });
+      L.marker([DATA.depot.lat, DATA.depot.lng], { icon: hubIcon, zIndexOffset: 1000 })
+        .bindPopup(`
+          <div style="min-width:210px;font-family:Inter,sans-serif;font-size:12px;">
+            <div style="font-weight:800;color:#059669;margin-bottom:4px;">🚌 APSRTC Bhimavaram Bus Station</div>
+            <div style="color:#334155;margin-bottom:4px;">BVM Depot • 16 Platform Bays • Pin 534201</div>
+            <div style="font-size:11px;color:#475569;">Helpline: <strong>149</strong> | Enquiry: <strong>${DATA.depot.depotPhone}</strong></div>
+          </div>
+        `)
+        .addTo(busMap);
+    }
+
+    function setBusBaseMap(type) {
+      if (!busMap || !baseLayers[type]) return;
+      if (currentBaseLayer) busMap.removeLayer(currentBaseLayer);
+      currentBaseLayer = baseLayers[type];
+      currentBaseLayer.addTo(busMap);
+      ['streets', 'satellite', 'osm'].forEach(k => {
+        const btn = document.getElementById('bm-' + k);
+        if (k === type) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold transition';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition';
+        }
+      });
+    }
+
+    function centerOnBhimavaram() {
+      if (busMap) busMap.setView([DATA.depot.lat, DATA.depot.lng], 12, { animate: true });
+    }
+
+    function fitAllLiveBuses() {
+      if (!busMap) return;
+      const markers = Object.values(busMarkersByService);
+      if (!markers.length) {
+        centerOnBhimavaram();
+        return;
+      }
+      const group = L.featureGroup(markers);
+      busMap.fitBounds(group.getBounds().pad(0.25), { animate: true, maxZoom: 11 });
+    }
+
+    function renderLiveBusesOnMap() {
+      if (!liveBusLayerGroup) return;
+      liveBusLayerGroup.clearLayers();
+      busMarkersByService = {};
+
+      const nowMins = getActiveMinutesIST();
+      let liveCount = 0;
+
+      DATA.services.forEach(svc => {
+        if (activeClassFilter !== 'ALL' && svc.serviceClass !== activeClassFilter) return;
+        const state = computeBusLiveState(svc, nowMins);
+        if (state.status !== 'EN_ROUTE' && state.status !== 'BOARDING') return;
+
+        liveCount++;
+        const cls = CLASS_MAP[svc.serviceClass] || { color: '#10b981', shortName: svc.serviceClass, avgSpeedKmph: 45 };
+        const pos = interpolateAlongCorridor(svc.corridorId, state.progress);
+
+        // Slight jitter for boarding buses at hub so markers don't overlap identically
+        const jitterLat = state.status === 'BOARDING' ? ((parseInt(svc.serviceNo, 10) % 7) - 3) * 0.0022 : 0;
+        const jitterLng = state.status === 'BOARDING' ? ((parseInt(svc.serviceNo, 10) % 5) - 2) * 0.0022 : 0;
+        const lat = pos.lat + jitterLat;
+        const lng = pos.lng + jitterLng;
+
+        const pct = Math.round(state.progress * 100);
+        const iconHtml = `
+          <div class="live-bus-marker" style="background:${cls.color};">
+            <span class="bus-pulse-ring"></span>
+            <span>🚌 ${svc.serviceNo}</span>
+            <span style="opacity:0.9;">${svc.destination.slice(0, 7)}</span>
+          </div>
+        `;
+        const busIcon = L.divIcon({ className: '', html: iconHtml, iconSize: [0, 0] });
+
+        const popupHtml = `
+          <div style="min-width:240px;font-family:Inter,sans-serif;font-size:12px;line-height:1.45;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+              <strong style="color:#0f172a;font-size:13px;">🚌 Service #${svc.serviceNo}</strong>
+              <span style="background:${cls.color};color:#fff;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:700;">${cls.shortName}</span>
+            </div>
+            <div style="font-weight:700;color:#0369a1;">${svc.routeName}</div>
+            <div style="font-size:11px;color:#475569;margin:4px 0;">
+              <strong>Status:</strong> ${state.status === 'EN_ROUTE' ? `En-Route (${pct}% completed)` : `Boarding at ${svc.platform} (Dep ${svc.departure})`}<br>
+              <strong>Location:</strong> ${pos.nearestStop}<br>
+              <strong>Dep / ETA:</strong> ${svc.departure} → ${svc.arrival} (${svc.distanceKm} km)<br>
+              <strong>Fare:</strong> ₹${svc.fareInr} • ${svc.platform}
+            </div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button onclick="openServiceModal('${svc.serviceNo}')" style="flex:1;background:#0f172a;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;">Details</button>
+              <a href="https://apsrtclivetrack.com/" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;background:#059669;color:#fff;text-decoration:none;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;">APSRTC GPS ↗</a>
+            </div>
+          </div>
+        `;
+
+        const marker = L.marker([lat, lng], { icon: busIcon })
+          .bindPopup(popupHtml)
+          .addTo(liveBusLayerGroup);
+
+        busMarkersByService[svc.serviceNo] = marker;
+      });
+
+      document.getElementById('mapActiveBusBadge').textContent = `${liveCount} Live on Map`;
+    }
+
+    function locateBusOnMap(serviceNo) {
+      const marker = busMarkersByService[serviceNo];
+      const mapEl = document.getElementById('busLiveMap');
+      mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (marker) {
+        setTimeout(() => {
+          busMap.setView(marker.getLatLng(), 10, { animate: true });
+          marker.openPopup();
+        }, 350);
+      } else {
+        // Show corridor & hub if bus is scheduled for later
+        const svc = DATA.services.find(s => s.serviceNo === serviceNo);
+        if (svc && DATA.corridors[svc.corridorId]) {
+          const pts = DATA.corridors[svc.corridorId].waypoints.map(w => [w[0], w[1]]);
+          setTimeout(() => {
+            busMap.fitBounds(L.latLngBounds(pts).pad(0.2), { animate: true });
+          }, 350);
+        }
+      }
+    }
+
+    // --- LIVE BOARDS & KPIs ---
+    function refreshAllLiveViews() {
+      const nowMins = getActiveMinutesIST();
+      const enriched = DATA.services.map(svc => ({
+        svc,
+        state: computeBusLiveState(svc, nowMins),
+        cls: CLASS_MAP[svc.serviceClass]
+      }));
+
+      // KPIs
+      const enRouteAll = enriched.filter(x => x.state.status === 'EN_ROUTE');
+      const boardingSoonAll = enriched.filter(x => x.state.minsUntilDep <= 30);
+      const acAll = enriched.filter(x => x.cls && x.cls.ac);
+      const nextBus = [...enriched].sort((a, b) => a.state.minsUntilDep - b.state.minsUntilDep)[0];
+
+      document.getElementById('kpiTotalServices').textContent = DATA.services.length;
+      document.getElementById('kpiLiveEnRoute').textContent = enRouteAll.length;
+      document.getElementById('kpiBoardingSoon').textContent = boardingSoonAll.length;
+      document.getElementById('kpiAcCount').textContent = acAll.length;
+      if (nextBus) {
+        document.getElementById('kpiNextBus').textContent = `Next: #${nextBus.svc.serviceNo} ${nextBus.svc.destination} (${nextBus.svc.departure})`;
+      }
+
+      // Render Map Live Buses
+      renderLiveBusesOnMap();
+
+      // Render Left Board: Departures within liveWindowHours
+      const maxWinMins = liveWindowHours * 60;
+      const upcoming = enriched
+        .filter(x => (activeClassFilter === 'ALL' || x.svc.serviceClass === activeClassFilter) && x.state.minsUntilDep <= maxWinMins)
+        .sort((a, b) => a.state.minsUntilDep - b.state.minsUntilDep);
+
+      document.getElementById('depBoardCount').textContent = `${upcoming.length} buses`;
+      const depContainer = document.getElementById('liveDeparturesList');
+      if (!upcoming.length) {
+        depContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">ఈ టైమ్ విండోలో ఎంచుకున్న తరగతి బస్సులు లేవు. "Full Day (24h)" ఎంచుకోండి.</div>`;
+      } else {
+        depContainer.innerHTML = upcoming.map(({ svc, state, cls }) => `
+          <div class="px-4 py-3 hover:bg-slate-800/40 transition flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="mono-font font-black text-xs text-white">#${svc.serviceNo}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls.bgClass}">${cls.shortName}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700 mono-font text-[10px] font-bold">${svc.platform}</span>
+              </div>
+              <div class="font-bold text-slate-100 text-xs mt-1 truncate">${svc.routeName}</div>
+              <div class="text-[11px] text-slate-400 truncate">Via: ${svc.via}</div>
+            </div>
+            <div class="text-right shrink-0 space-y-1">
+              <div class="mono-font font-black text-sm text-emerald-400">${svc.departure}</div>
+              <div class="inline-block px-2 py-0.5 rounded text-[10px] font-bold border ${state.badgeClass}">${state.label}</div>
+              <div>
+                <button onclick="openServiceModal('${svc.serviceNo}')" class="text-[10px] text-cyan-300 hover:underline font-semibold">Details →</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Right Board: Currently En-Route
+      const enRouteFiltered = enRouteAll
+        .filter(x => activeClassFilter === 'ALL' || x.svc.serviceClass === activeClassFilter)
+        .sort((a, b) => a.state.remainingMins - b.state.remainingMins);
+
+      document.getElementById('enRouteBoardCount').textContent = `${enRouteFiltered.length} active`;
+      const enRouteContainer = document.getElementById('liveEnRouteList');
+      if (!enRouteFiltered.length) {
+        enRouteContainer.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">ప్రస్తుతం ఈ తరగతిలో రోడ్డుపై ఉన్న బస్సులు లేవు. మ్యాప్ పై Preview Hour స్లైడర్ ద్వారా ఇతర సమయాలను చూడవచ్చు.</div>`;
+      } else {
+        enRouteContainer.innerHTML = enRouteFiltered.map(({ svc, state, cls }) => {
+          const pct = Math.round(state.progress * 100);
+          const pos = interpolateAlongCorridor(svc.corridorId, state.progress);
+          return `
+            <div class="px-4 py-3 hover:bg-slate-800/40 transition space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="mono-font font-black text-xs text-white">#${svc.serviceNo}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls.bgClass}">${cls.shortName}</span>
+                    <span class="text-xs font-bold text-slate-100 truncate">→ ${svc.destination}</span>
+                  </div>
+                  <div class="text-[11px] text-cyan-300 mt-0.5">📍 ${pos.nearestStop} • ETA ${svc.arrival} (${formatDuration(state.remainingMins)} left)</div>
+                </div>
+                <button onclick="locateBusOnMap('${svc.serviceNo}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/45 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold shrink-0 transition">
+                  🗺️ Locate
+                </button>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${cls.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Also refresh Timetable live badges
+      renderScheduleTable();
+    }
+
+    function setLiveWindow(hours) {
+      liveWindowHours = hours;
+      [2, 4, 8, 24].forEach(h => {
+        const btn = document.getElementById('win-' + h);
+        if (btn) btn.classList.toggle('active', h === hours);
+      });
+      refreshAllLiveViews();
+    }
+
+    // --- CLASS FILTERS & OVERVIEW CARDS ---
+    function renderClassFiltersAndCards() {
+      const mapBar = document.getElementById('mapClassFilterBar');
+      const dropdown = document.getElementById('filterClass');
+      const cardsGrid = document.getElementById('classesOverviewGrid');
+
+      // Map filter pills
+      const allBtn = `<button onclick="selectClassFilter('ALL')" id="pill-cls-ALL" class="class-filter-pill ${activeClassFilter === 'ALL' ? 'active' : ''} px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 font-bold transition">All Classes (${DATA.services.length})</button>`;
+      const classPills = DATA.classes.map(c => {
+        const count = DATA.services.filter(s => s.serviceClass === c.id).length;
+        return `<button onclick="selectClassFilter('${c.id}')" id="pill-cls-${c.id.replace(/[^a-zA-Z0-9]/g, '')}" class="class-filter-pill ${activeClassFilter === c.id ? 'active' : ''} px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-semibold transition flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:${c.color}"></span><span>${c.shortName} (${count})</span></button>`;
+      }).join('');
+      mapBar.innerHTML = allBtn + classPills;
+
+      // Populate dropdowns (once)
+      if (dropdown.options.length === 1) {
+        DATA.classes.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = `${c.id} (${c.nameTe})`;
+          dropdown.appendChild(opt);
+        });
+      }
+
+      const destDropdown = document.getElementById('filterDestination');
+      if (destDropdown.options.length === 1) {
+        const uniqueDests = [...new Set(DATA.services.map(s => s.destination))].sort();
+        uniqueDests.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          destDropdown.appendChild(opt);
+        });
+      }
+
+      // Render 8 Class Overview Cards
+      cardsGrid.innerHTML = DATA.classes.map(c => {
+        const svcs = DATA.services.filter(s => s.serviceClass === c.id);
+        const fares = svcs.map(s => s.fareInr);
+        const minFare = fares.length ? Math.min(...fares) : 0;
+        const maxFare = fares.length ? Math.max(...fares) : 0;
+        const isSelected = activeClassFilter === c.id;
+        return `
+          <button onclick="selectClassFilter('${c.id}')" class="text-left bg-slate-900 hover:bg-slate-800/90 border ${isSelected ? 'border-emerald-400 ring-2 ring-emerald-500/30' : 'border-slate-800'} rounded-2xl p-3.5 shadow-lg transition flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:${c.color}"></span>
+                  ${c.shortName}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black mono-font border ${c.bgClass}">${svcs.length} buses</span>
+              </div>
+              <div class="text-[11px] text-slate-300 telugu-font font-semibold mt-1">${c.nameTe}</div>
+              <p class="text-[10px] text-slate-400 mt-1 line-clamp-2">${c.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[10px]">
+              <span class="text-slate-300 font-semibold">${c.ac ? '❄️ A/C' : '🌬️ Non-AC'} • ${c.reservation}</span>
+              <span class="mono-font font-bold text-emerald-400">₹${minFare}–₹${maxFare}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectClassFilter(classId) {
+      activeClassFilter = classId;
+      document.getElementById('filterClass').value = classId;
+      renderClassFiltersAndCards();
+      refreshAllLiveViews();
+    }
+
+    function onClassSelectDropdown() {
+      activeClassFilter = document.getElementById('filterClass').value;
+      renderClassFiltersAndCards();
+      refreshAllLiveViews();
+    }
+
+    // --- SCHEDULED SERVICES TABLE ---
+    function renderScheduleTable() {
+      const q = (document.getElementById('busSearchInput').value || '').trim().toLowerCase();
+      const clsFilter = document.getElementById('filterClass').value;
+      const destFilter = document.getElementById('filterDestination').value;
+      const timeSlot = document.getElementById('filterTimeSlot').value;
+      const acOnly = document.getElementById('filterAcOnly').checked;
+      const nowMins = getActiveMinutesIST();
+
+      const filtered = DATA.services.filter(svc => {
+        const cls = CLASS_MAP[svc.serviceClass];
+        if (clsFilter !== 'ALL' && svc.serviceClass !== clsFilter) return false;
+        if (destFilter !== 'ALL' && svc.destination !== destFilter) return false;
+        if (acOnly && (!cls || !cls.ac)) return false;
+
+        if (timeSlot !== 'ALL') {
+          const depH = Math.floor(parseHHMM(svc.departure) / 60);
+          if (timeSlot === 'MORNING' && !(depH >= 4 && depH < 12)) return false;
+          if (timeSlot === 'AFTERNOON' && !(depH >= 12 && depH < 17)) return false;
+          if (timeSlot === 'EVENING' && !(depH >= 17 && depH < 21)) return false;
+          if (timeSlot === 'NIGHT' && !(depH >= 21 || depH < 4)) return false;
+        }
+
+        if (q) {
+          const hay = `${svc.serviceNo} ${svc.routeName} ${svc.routeNameTe} ${svc.destination} ${svc.destinationTe} ${svc.via} ${svc.serviceClass} ${svc.platform}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => parseHHMM(a.departure) - parseHHMM(b.departure));
+
+      document.getElementById('tableCountBadge').textContent = `Showing ${filtered.length} of ${DATA.services.length} services`;
+
+      const tbody = document.getElementById('busTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">మీ ఫిల్టర్లకు సరిపోయే బస్సు సర్వీసులు లేవు.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(svc => {
+        const cls = CLASS_MAP[svc.serviceClass];
+        const state = computeBusLiveState(svc, nowMins);
+        return `
+          <tr class="hover:bg-slate-800/45 transition cursor-pointer" onclick="openServiceModal('${svc.serviceNo}')">
+            <td class="py-3 px-3">
+              <div class="font-black mono-font text-white">#${svc.serviceNo}</div>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls.bgClass}">${cls.shortName}</span>
+            </td>
+            <td class="py-3 px-3">
+              <div class="font-bold text-slate-100">${svc.destination} <span class="text-slate-400 font-normal telugu-font">(${svc.destinationTe})</span></div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Via: ${svc.via}</div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="mono-font font-bold text-emerald-400">${svc.departure} <span class="text-slate-500">→</span> <span class="text-sky-300">${svc.arrival}</span></div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${formatDuration(svc.durationMins)} • ${svc.seats}</div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700 mono-font font-bold text-[10px]">${svc.platform}</span>
+              <div class="text-[10px] text-slate-400 mt-1">${svc.frequency}</div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="mono-font font-bold text-white">₹${svc.fareInr}</div>
+              <div class="text-[10px] text-slate-400">${svc.distanceKm} km • ${svc.reservation}</div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold border ${state.badgeClass}">${state.label}</span>
+            </td>
+            <td class="py-3 px-3 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="locateBusOnMap('${svc.serviceNo}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-[10px] font-bold transition" title="Show on Live Map">
+                  🗺️ Map
+                </button>
+                <a href="https://apsrtclivetrack.com/" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/45 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold transition">
+                  Live ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // --- SERVICE DETAIL MODAL ---
+    function openServiceModal(serviceNo) {
+      const svc = DATA.services.find(s => s.serviceNo === serviceNo);
+      if (!svc) return;
+      const cls = CLASS_MAP[svc.serviceClass];
+      const nowMins = getActiveMinutesIST();
+      const state = computeBusLiveState(svc, nowMins);
+      const pos = interpolateAlongCorridor(svc.corridorId, state.progress);
+      const cor = DATA.corridors[svc.corridorId];
+
+      document.getElementById('modalSvcNo').textContent = `SERVICE #${svc.serviceNo}`;
+      const clsEl = document.getElementById('modalSvcClass');
+      clsEl.textContent = `${cls.shortName} • ${cls.ac ? 'A/C' : 'Non-AC'}`;
+      clsEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${cls.bgClass}`;
+      document.getElementById('modalSvcTitle').textContent = svc.routeName;
+      document.getElementById('modalSvcTitleTe').textContent = svc.routeNameTe;
+
+      document.getElementById('modalSvcBody').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">Departure (BVM)</div>
+            <div class="mono-font font-black text-emerald-400 text-sm">${svc.departure}</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">Arrival (${svc.destination})</div>
+            <div class="mono-font font-black text-sky-400 text-sm">${svc.arrival}</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">Platform Bay</div>
+            <div class="mono-font font-black text-amber-400 text-sm">${svc.platform}</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">Est. Fare / Dist</div>
+            <div class="mono-font font-black text-white text-sm">₹${svc.fareInr} <span class="text-[10px] text-slate-400">(${svc.distanceKm} km)</span></div>
+          </div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 font-semibold">Live IST Status:</span>
+            <span class="px-2 py-0.5 rounded font-bold border ${state.badgeClass}">${state.label}</span>
+          </div>
+          ${state.status === 'EN_ROUTE' ? `
+            <div class="text-cyan-300 font-semibold">📍 Current Estimated Corridor Position: ${pos.nearestStop} (${Math.round(state.progress * 100)}%)</div>
+          ` : ''}
+          <div class="text-slate-300"><strong>Highway Corridor:</strong> ${cor ? cor.name : svc.corridorId}</div>
+          <div class="text-slate-300"><strong>Via Stops:</strong> ${svc.via}</div>
+          <div class="text-slate-400"><strong>Operator:</strong> ${svc.operator} • <strong>Seating:</strong> ${svc.seats} • <strong>Booking:</strong> ${svc.reservation}</div>
+        </div>
+      `;
+
+      document.getElementById('modalLocateBtn').onclick = () => {
+        closeServiceModal();
+        locateBusOnMap(svc.serviceNo);
+      };
+
+      const modal = document.getElementById('serviceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('serviceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- OFFICIAL TRACKER HELPERS ---
+    function quickSelectService(no) {
+      document.getElementById('liveServiceNoInput').value = no;
+      openServiceModal(no);
+    }
+
+    function openOfficialApsrtc(mode) {
+      const url = mode === 'oprs' ? DATA.depot.oprsUrl : DATA.depot.liveTrackUrl;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // --- DEPOT AMENITIES & CHARTS ---
+    function renderDepotAmenities() {
+      document.getElementById('depotAmenities').innerHTML = DATA.depot.amenities.map(a =>
+        `<span class="px-2 py-1 rounded-lg bg-slate-950 text-slate-300 border border-slate-800 text-[10px] font-semibold">✓ ${a}</span>`
+      ).join('');
+    }
+
+    function renderAnalyticsCharts() {
+      const isLight = document.documentElement.classList.contains('light');
+      const tickColor = isLight ? '#334155' : '#94a3b8';
+      const gridColor = isLight ? 'rgba(148,163,184,0.25)' : 'rgba(51,65,85,0.45)';
+
+      // Chart 1: Services by Class
+      const labels1 = DATA.classes.map(c => c.shortName);
+      const counts1 = DATA.classes.map(c => DATA.services.filter(s => s.serviceClass === c.id).length);
+      const colors1 = DATA.classes.map(c => c.color);
+
+      if (classChart) classChart.destroy();
+      classChart = new Chart(document.getElementById('classBreakdownChart'), {
+        type: 'bar',
+        data: {
+          labels: labels1,
+          datasets: [{
+            label: 'Scheduled Services',
+            data: counts1,
+            backgroundColor: colors1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickColor, stepSize: 2 }, grid: { color: gridColor } },
+            y: { ticks: { color: tickColor, font: { size: 10, weight: 'bold' } }, grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 2: 24h Departures (3-hour slots, AC vs Non-AC)
+      const slots = ['00–03', '03–06', '06–09', '09–12', '12–15', '15–18', '18–21', '21–24'];
+      const acCounts = new Array(8).fill(0);
+      const nonAcCounts = new Array(8).fill(0);
+      DATA.services.forEach(s => {
+        const slotIdx = Math.min(7, Math.floor(parseHHMM(s.departure) / 180));
+        if (CLASS_MAP[s.serviceClass]?.ac) acCounts[slotIdx]++;
+        else nonAcCounts[slotIdx]++;
+      });
+
+      if (hourlyChart) hourlyChart.destroy();
+      hourlyChart = new Chart(document.getElementById('hourlyDeparturesChart'), {
+        type: 'bar',
+        data: {
+          labels: slots,
+          datasets: [
+            { label: 'Non-AC Services', data: nonAcCounts, backgroundColor: '#10b981', borderRadius: 4 },
+            { label: 'A/C Premium', data: acCounts, backgroundColor: '#06b6d4', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: tickColor, font: { size: 10 } } } },
+          scales: {
+            x: { stacked: true, ticks: { color: tickColor, font: { size: 10 } }, grid: { display: false } },
+            y: { stacked: true, ticks: { color: tickColor, stepSize: 2 }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    // --- BOOTSTRAP ---
+    document.addEventListener('DOMContentLoaded', () => {
+      initLiveBusMap();
+      renderDepotAmenities();
+      renderClassFiltersAndCards();
+      updateClockDisplay();
+      refreshAllLiveViews();
+      renderAnalyticsCharts();
+
+      // Tick IST clock every 1s & refresh live bus positions every 15s
+      setInterval(updateClockDisplay, 1000);
+      setInterval(() => {
+        if (simulatedMinutes === null) refreshAllLiveViews();
+      }, 15000);
+
+      // Re-render charts on theme toggle
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => setTimeout(renderAnalyticsCharts, 80));
+      }
+    });
+  </script>
+</body>
+</html>

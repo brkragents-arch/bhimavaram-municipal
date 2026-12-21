@@ -123,7 +123,22 @@
     .live-dot {
       animation: livePulse 1.6s ease-in-out infinite;
     }
+
+    html.embed-mode header,
+    html.embed-mode footer {
+      display: none !important;
+    }
   </style>
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'SYNC_THEME' && typeof applyTheme === 'function') {
+        applyTheme(e.data.theme);
+      }
+    });
+  </script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
 
@@ -161,6 +176,10 @@
         <a href="traffic-mobility-system.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold transition">
           <span>🚦</span>
           <span>స్మార్ట్ ట్రాఫిక్</span>
+        </a>
+        <a href="bhimavaram-road-transport.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold transition">
+          <span>🚌</span>
+          <span>రోడ్డు రవాణా (బస్సులు)</span>
         </a>
         <a href="west-godavari-district.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold transition">
           <span>🗺️</span>
