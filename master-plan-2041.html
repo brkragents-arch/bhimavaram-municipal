@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>భీమవరం మాస్టర్ ప్లాన్ – 2041 GIS లేయర్లు (Bhimavaram Master Plan 2041 GIS)</title>
+  <meta name="description" content="భీమవరం మాస్టర్ ప్లాన్ 2041 (G.O.Ms.No. 09 MA&UD, dt. 17-01-2024) అధికారిక DTCP & EUDA ప్రతిపాదిత భూ వినియోగ GIS లేయర్లు, 6,611.32 హెక్టార్ల జోనింగ్ పటం, జియోరెఫరెన్స్‌డ్ రాస్టర్ ఓవర్‌లే & GeoJSON డౌన్‌లోడ్.">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="assets/theme.css?v=20261222-mp">
+  <script src="assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Master Plan 2041 Generated GIS Dataset -->
+  <script src="assets/bhimavaram_master_plan_2041_data.js?v=20261222"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Nirmala UI', sans-serif; }
+    #masterPlanMap {
+      width: 100%;
+      height: 620px;
+      z-index: 1;
+      background: #0f172a;
+    }
+    .mp-village-label {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .leaflet-popup-content-wrapper {
+      background: rgba(15, 23, 42, 0.97) !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px !important;
+    }
+    .leaflet-popup-tip { background: rgba(15, 23, 42, 0.97) !important; }
+    html.light .leaflet-popup-content-wrapper {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #0284c7;
+    }
+    html.light .leaflet-popup-tip { background: #ffffff !important; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-500 to-cyan-500 flex items-center justify-center text-white text-xl shadow-lg shadow-indigo-500/25 border border-indigo-300/40">
+          🗺️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              భీమవరం మాస్టర్ ప్లాన్ – 2041 (GIS Layers)
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/40">
+              G.O.Ms.No. 09 • 17-01-2024
+            </span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              6,611.32 Ha
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 telugu-font">
+            DTCP &amp; ఏలూరు అర్బన్ డెవలప్‌మెంట్ అథారిటీ (EUDA) • ప్రతిపాదిత భూ వినియోగ GIS లేయర్లు &amp; GeoJSON
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold border border-slate-700 transition">
+          <span>⬅️</span><span>ప్రధాన పోర్టల్ (Main)</span>
+        </a>
+        <a href="admin-dashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black shadow-md transition">
+          <span>🏛️</span><span>CDMA Admin Dashboard ➔</span>
+        </a>
+        <a href="https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold shadow-md transition" title="అధికారిక DTCP AP Master Plan 2041 PDF">
+          <span>📄</span><span>DTCP PDF</span>
+        </a>
+        <button onclick="downloadFullGeoJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black shadow-md transition" title="మొత్తం GIS లేయర్లను GeoJSON ఫార్మాట్‌లో డౌన్‌లోడ్ చేయండి">
+          <span>⬇️</span><span>GeoJSON</span>
+        </button>
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-md transition">
+          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Official Gazette & KPI Strip -->
+  <section class="bg-slate-900/70 border-b border-slate-800 px-4 py-3">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-slate-400 text-[11px]">మొత్తం ప్రణాళికా విస్తీర్ణం</div>
+        <div class="text-base font-black text-cyan-400">6,611.32 Ha</div>
+        <div class="text-[10px] text-slate-400">66.11 sq.km (Scale 1:15,000)</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-slate-400 text-[11px]">నివాస జోన్ (Residential)</div>
+        <div class="text-base font-black text-yellow-400">2,996.44 Ha</div>
+        <div class="text-[10px] text-slate-400">45.23% of Master Plan</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-slate-400 text-[11px]">వ్యవసాయ జోన్ (Agri)</div>
+        <div class="text-base font-black text-lime-400">1,070.98 Ha</div>
+        <div class="text-[10px] text-slate-400">16.19% Delta Belt</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-slate-400 text-[11px]">రవాణా &amp; రోడ్లు (Trans)</div>
+        <div class="text-base font-black text-slate-200">718.28 Ha</div>
+        <div class="text-[10px] text-slate-400">10.86% • NH-165 &amp; Ring Road</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-slate-400 text-[11px]">బ్లూ + గ్రీన్ రక్షిత జోన్</div>
+        <div class="text-base font-black text-sky-400">638.89 Ha</div>
+        <div class="text-[10px] text-slate-400">6.64% Blue + 3.01% Green</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-slate-400 text-[11px]">గెజిట్ నోటిఫికేషన్</div>
+        <div class="text-base font-black text-emerald-400">No. 3109</div>
+        <div class="text-[10px] text-slate-400">AP Gazette • 17-01-2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main GIS Workspace -->
+  <main class="max-w-7xl mx-auto w-full p-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- Left Sidebar: GIS Layer Controls & Raster Overlay Calibration -->
+    <aside class="lg:col-span-4 flex flex-col gap-3">
+      <!-- Georeferenced Official DTCP Raster Overlay Control -->
+      <div class="bg-slate-900 border border-indigo-500/40 rounded-xl p-3.5 shadow-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+            <span>🛰️</span> DTCP 2041 Official Map Overlay
+          </h2>
+          <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+            <input type="checkbox" id="toggleRasterOverlay" checked onchange="updateRasterOverlay()" class="accent-indigo-500 w-4 h-4">
+            <span class="text-slate-200">Show PDF Map</span>
+          </label>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="text-slate-400 shrink-0">Opacity:</span>
+          <input type="range" id="rasterOpacity" min="0" max="100" value="58" oninput="updateRasterOverlay()" class="flex-1 accent-cyan-400">
+          <span id="rasterOpacityVal" class="font-mono font-bold text-cyan-300 w-9 text-right">58%</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1.5">
+          Georeferenced from official DTCP A0 PDF (<code class="text-cyan-300">HZtDmykL.pdf</code>) using graticule ticks (81°27'E–81°35'30"E, 16°28'40"N–16°35'40"N).
+        </p>
+      </div>
+
+      <!-- Vector GIS Layer Switcher -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg flex-1 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+            <span>🗂️</span> Master Plan GIS Layers (14)
+          </h2>
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <button onclick="setAllLayers(true)" class="px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-bold border border-cyan-500/40">All On</button>
+            <button onclick="setAllLayers(false)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700">Clear</button>
+          </div>
+        </div>
+        <div id="layerControlsList" class="space-y-1.5 overflow-y-auto max-h-[430px] pr-1 text-xs"></div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Interactive Leaflet GIS Map + Selected Feature Inspector -->
+    <section class="lg:col-span-8 flex flex-col gap-3">
+      <!-- Map Toolbar -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-slate-400 font-semibold mr-1">Basemap:</span>
+          <button onclick="setBasemap('dark')" id="bm-dark" class="px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold transition">Dark GIS</button>
+          <button onclick="setBasemap('hybrid')" id="bm-hybrid" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">Satellite Hybrid</button>
+          <button onclick="setBasemap('streets')" id="bm-streets" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">Google Streets</button>
+          <button onclick="setBasemap('osm')" id="bm-osm" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">OpenStreetMap</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetMapView()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold">🎯 Reset View</button>
+          <span id="activeFeatureCount" class="px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono font-bold">49 GIS Features</span>
+        </div>
+      </div>
+
+      <!-- Leaflet Map Container -->
+      <div class="rounded-xl overflow-hidden border border-slate-800 shadow-2xl relative">
+        <div id="masterPlanMap"></div>
+      </div>
+
+      <!-- Selected GIS Feature Details Panel -->
+      <div id="featureInspector" class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-xs">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-extrabold text-cyan-300 uppercase tracking-wider">📌 GIS Feature Inspector</span>
+          <span class="text-slate-400">మ్యాప్‌లోని ఏదైనా జోన్, రోడ్డు లేదా గ్రామాన్ని క్లిక్ చేయండి</span>
+        </div>
+        <div id="featureInspectorBody" class="text-slate-300">
+          Click any Master Plan 2041 polygon, proposed road corridor, protected blue/green buffer, or periphery village marker on the map to inspect its zoning attributes and export its layer.
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Official Proposed Land Use Breakdown Table & Visual Bars -->
+    <section class="lg:col-span-12 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span>📊</span> అధికారిక ప్రతిపాదిత భూ వినియోగ వివరాలు — భీమవరం మాస్టర్ ప్లాన్ 2041 (Official Proposed Land Use Table)
+          </h2>
+          <p class="text-xs text-slate-400">
+            Extracted verbatim from DTCP AP Official Map (<a href="https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf" target="_blank" class="text-cyan-400 underline">HZtDmykL.pdf</a>) • Approved in G.O.Ms.No. 09 MA&amp;UD Dept. dt. 17-01-2024 • Click any row to focus that GIS layer on the map.
+          </p>
+        </div>
+        <button onclick="downloadFullGeoJSON()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow">
+          ⬇️ Download Complete GeoJSON (QGIS / ArcGIS Ready)
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+              <th class="py-2 px-3">Color</th>
+              <th class="py-2 px-3">Proposed Land Use Zone (English / తెలుగు)</th>
+              <th class="py-2 px-3 text-right">Area (Hectares)</th>
+              <th class="py-2 px-3 text-right">Area (Sq. Km)</th>
+              <th class="py-2 px-3 text-right">Landuse %</th>
+              <th class="py-2 px-3 w-48">Distribution</th>
+              <th class="py-2 px-3 text-right">GIS Action</th>
+            </tr>
+          </thead>
+          <tbody id="landUseTableBody" class="divide-y divide-slate-800/70"></tbody>
+          <tfoot>
+            <tr class="bg-slate-800/60 font-black text-white">
+              <td class="py-2.5 px-3">🏁</td>
+              <td class="py-2.5 px-3">TOTAL MASTER PLAN 2041 PLANNING AREA (మొత్తం ప్రణాళికా విస్తీర్ణం)</td>
+              <td class="py-2.5 px-3 text-right font-mono text-cyan-300">6,611.32</td>
+              <td class="py-2.5 px-3 text-right font-mono text-emerald-300">66.11</td>
+              <td class="py-2.5 px-3 text-right font-mono text-amber-300">100.00%</td>
+              <td class="py-2.5 px-3"><div class="w-full h-2 rounded-full bg-gradient-to-r from-yellow-400 via-cyan-400 to-emerald-400"></div></td>
+              <td class="py-2.5 px-3 text-right"><button onclick="setAllLayers(true); resetMapView();" class="text-cyan-300 hover:underline font-bold">Show All</button></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-900/80 py-3 px-4 text-center text-xs text-slate-400">
+    Bhimavaram Municipality Urban Intelligence Suite • Official Source: DTCP AP &amp; Eluru Urban Development Authority (EUDA) — G.O.Ms.No. 09 MA&amp;UD (17-01-2024)
+  </footer>
+
+  <script>
+    const MP = window.BHIMAVARAM_MASTER_PLAN_2041;
+    let map, rasterOverlayLayer;
+    const basemaps = {};
+    const gisLayerGroups = {};
+    const layerMetaList = [
+      { id: 'planning_boundary', labelEn: 'Master Plan 2041 Boundary', labelTe: 'మాస్టర్ ప్లాన్ సరిహద్దు', color: '#f43f5e', dashed: true, defaultOn: true },
+      { id: 'municipal_boundary', labelEn: 'Municipal Core Boundary (52 Wards)', labelTe: 'మున్సిపల్ కోర్ సరిహద్దు', color: '#38bdf8', dashed: true, defaultOn: true },
+      { id: 'residential', labelEn: 'Residential Use Zone (45.23%)', labelTe: 'నివాస జోన్', color: '#facc15', defaultOn: true },
+      { id: 'commercial', labelEn: 'Commercial Use Zone (5.11%)', labelTe: 'వాణిజ్య జోన్', color: '#2563eb', defaultOn: true },
+      { id: 'mixed_use', labelEn: 'Mixed Use Zone (7.61%)', labelTe: 'మిశ్రమ వినియోగ జోన్', color: '#fb923c', defaultOn: true },
+      { id: 'work_centre', labelEn: 'Work Centre Zone (0.81%)', labelTe: 'వర్క్ సెంటర్ జోన్', color: '#a855f7', defaultOn: true },
+      { id: 'public_semipublic', labelEn: 'Public & Semi Public (2.02%)', labelTe: 'ప్రజా & ప్రభుత్వ జోన్', color: '#f43f5e', defaultOn: true },
+      { id: 'public_utilities', labelEn: 'Public Utilities (1.00%)', labelTe: 'ప్రజా సేవా సదుపాయాలు', color: '#a16207', defaultOn: true },
+      { id: 'recreational', labelEn: 'Recreational Open Space (1.38%)', labelTe: 'వినోద & ఉద్యానవనాలు', color: '#a3e635', defaultOn: true },
+      { id: 'transportation', labelEn: 'Transportation & Proposed Roads (10.86%)', labelTe: 'రవాణా & ప్రతిపాదిత రోడ్లు', color: '#e2e8f0', defaultOn: true },
+      { id: 'agriculture', labelEn: 'Agriculture Use Zone (16.19%)', labelTe: 'వ్యవసాయ జోన్', color: '#84cc16', defaultOn: true },
+      { id: 'protected_blue', labelEn: 'Protected Zone – Blue (6.64%)', labelTe: 'రక్షిత జలవనరులు (బ్లూ)', color: '#0ea5e9', defaultOn: true },
+      { id: 'protected_green', labelEn: 'Protected Zone – Green (3.01%)', labelTe: 'రక్షిత హరిత బెల్ట్ (గ్రీన్)', color: '#22c55e', defaultOn: true },
+      { id: 'villages', labelEn: '8 Periphery Villages & Landmarks', labelTe: '8 పరిసర గ్రామాలు & ముఖ్య ప్రదేశాలు', color: '#f59e0b', defaultOn: true }
+    ];
+
+    function initMap() {
+      map = L.map('masterPlanMap', { center: [16.5415, 81.5230], zoom: 13, maxZoom: 19, minZoom: 11 });
+
+      basemaps.dark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; CARTO &copy; OSM' });
+      basemaps.hybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { attribution: '&copy; Google Satellite' });
+      basemaps.streets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { attribution: '&copy; Google Maps' });
+      basemaps.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' });
+      basemaps.dark.addTo(map);
+
+      // Georeferenced Official DTCP Master Plan 2041 Raster Overlay
+      rasterOverlayLayer = L.imageOverlay(MP.rasterOverlay.imagePath, MP.rasterOverlay.bounds, {
+        opacity: 0.58,
+        interactive: false
+      }).addTo(map);
+
+      // Build vector GIS layer groups
+      layerMetaList.forEach(meta => {
+        gisLayerGroups[meta.id] = L.layerGroup();
+      });
+
+      MP.geojson.features.forEach(feat => {
+        const p = feat.properties || {};
+        const targetGroupId = (p.layer === 'landmarks') ? 'villages' : p.layer;
+        const group = gisLayerGroups[targetGroupId];
+        if (!group) return;
+
+        const lu = MP.landUseSummary.find(x => x.id === p.zoneId);
+        let layer;
+
+        if (feat.geometry.type === 'Polygon') {
+          const isPlanning = p.layer === 'planning_boundary';
+          const isMuni = p.layer === 'municipal_boundary';
+          layer = L.geoJSON(feat, {
+            style: {
+              color: isPlanning ? '#f43f5e' : (isMuni ? '#38bdf8' : (lu ? lu.stroke : '#94a3b8')),
+              weight: isPlanning ? 3.5 : (isMuni ? 2.8 : 1.8),
+              dashArray: isPlanning ? '10,6' : (isMuni ? '6,4' : null),
+              fillColor: lu ? lu.color : 'transparent',
+              fillOpacity: (isPlanning || isMuni) ? 0.04 : 0.34
+            }
+          });
+        } else if (feat.geometry.type === 'LineString') {
+          const rt = p.roadType;
+          const color = rt === 'NH' ? '#ef4444' : rt === 'SH' ? '#f97316' : rt === 'PROPOSED_RING' ? '#eab308' : '#e2e8f0';
+          layer = L.geoJSON(feat, {
+            style: {
+              color,
+              weight: rt === 'NH' ? 5 : rt === 'PROPOSED_RING' ? 4 : 3.5,
+              dashArray: rt === 'PROPOSED_RING' ? '10,6' : (rt === 'RAILWAY' ? '6,6' : null),
+              opacity: 0.95
+            }
+          });
+        } else if (feat.geometry.type === 'Point') {
+          const [lng, lat] = feat.geometry.coordinates;
+          const isVillage = p.layer === 'villages';
+          layer = L.marker([lat, lng], {
+            icon: L.divIcon({
+              className: '',
+              html: `<div class="mp-village-label" style="border-color:${isVillage ? '#fbbf24' : '#38bdf8'}">${isVillage ? '🏘️' : '📍'} ${p.nameEn.split(' (')[0]}</div>`,
+              iconAnchor: [45, 10]
+            })
+          });
+        }
+
+        if (layer) {
+          const popupHtml = `
+            <div class="text-xs space-y-1 min-w-[220px]">
+              <div class="font-extrabold text-cyan-300 text-sm">${p.nameEn}</div>
+              ${p.nameTe ? `<div class="text-amber-300 telugu-font">${p.nameTe}</div>` : ''}
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px]">Layer: ${p.layer}</span>
+                ${p.areaHa ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">${p.areaHa} Ha</span>` : ''}
+                ${p.widthFt ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px]">ROW: ${p.widthFt}</span>` : ''}
+              </div>
+              ${p.description ? `<p class="text-[11px] text-slate-300 pt-1 leading-relaxed">${p.description}</p>` : ''}
+            </div>
+          `;
+          layer.bindPopup(popupHtml);
+          layer.on('click', () => inspectFeature(p));
+          layer.addTo(group);
+        }
+      });
+
+      layerMetaList.forEach(meta => {
+        if (meta.defaultOn) gisLayerGroups[meta.id].addTo(map);
+      });
+
+      renderLayerControls();
+      renderLandUseTable();
+    }
+
+    function inspectFeature(p) {
+      document.getElementById('featureInspectorBody').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-black text-white">${p.nameEn} <span class="text-amber-300 telugu-font font-normal">(${p.nameTe || ''})</span></div>
+            <p class="text-slate-300 mt-0.5">${p.description || 'Official DTCP Bhimavaram Master Plan 2041 GIS Feature.'}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${p.areaHa ? `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono font-bold">${p.areaHa} Ha</span>` : ''}
+            <button onclick="downloadLayerGeoJSON('${p.layer}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold">⬇️ Export Layer</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLayerControls() {
+      const container = document.getElementById('layerControlsList');
+      container.innerHTML = layerMetaList.map(meta => {
+        const count = MP.geojson.features.filter(f => (meta.id === 'villages' ? (f.properties.layer === 'villages' || f.properties.layer === 'landmarks') : f.properties.layer === meta.id)).length;
+        return `
+          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800 hover:border-cyan-500/40 transition">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" id="chk-${meta.id}" ${meta.defaultOn ? 'checked' : ''} onchange="toggleLayer('${meta.id}', this.checked)" class="accent-cyan-400 w-3.5 h-3.5 shrink-0">
+              <span class="w-3 h-3 rounded-sm shrink-0 border border-white/30" style="background:${meta.color}"></span>
+              <div class="truncate">
+                <div class="font-bold text-slate-100 truncate">${meta.labelEn}</div>
+                <div class="text-[10px] text-slate-400 telugu-font truncate">${meta.labelTe}</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-mono text-slate-400">${count}</span>
+              <button onclick="focusLayer('${meta.id}')" title="Zoom to layer" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-cyan-500/30 text-cyan-300 text-[10px] font-bold">🎯</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLandUseTable() {
+      const tbody = document.getElementById('landUseTableBody');
+      tbody.innerHTML = MP.landUseSummary.map(row => `
+        <tr class="hover:bg-slate-800/50 cursor-pointer transition" onclick="focusLayer('${row.id}')">
+          <td class="py-2 px-3">
+            <span class="inline-block w-4 h-4 rounded border border-white/30" style="background:${row.color}"></span>
+          </td>
+          <td class="py-2 px-3">
+            <div class="font-bold text-slate-100">${row.nameEn}</div>
+            <div class="text-[11px] text-slate-400 telugu-font">${row.nameTe}</div>
+          </td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-cyan-300">${row.areaHa.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
+          <td class="py-2 px-3 text-right font-mono text-slate-300">${(row.areaHa / 100).toFixed(2)}</td>
+          <td class="py-2 px-3 text-right font-mono font-bold text-amber-300">${row.pct.toFixed(2)}%</td>
+          <td class="py-2 px-3">
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.max(row.pct, row.pct > 0 ? 2 : 0)}%; background:${row.color}"></div>
+            </div>
+          </td>
+          <td class="py-2 px-3 text-right">
+            ${row.areaHa > 0 ? `<button onclick="event.stopPropagation(); downloadLayerGeoJSON('${row.id}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-indigo-600 text-slate-200 text-[11px] font-bold">GeoJSON</button>` : '<span class="text-slate-500 text-[11px]">Nil</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleLayer(id, checked) {
+      if (!gisLayerGroups[id]) return;
+      if (checked) gisLayerGroups[id].addTo(map);
+      else map.removeLayer(gisLayerGroups[id]);
+    }
+
+    function setAllLayers(state) {
+      layerMetaList.forEach(m => {
+        const el = document.getElementById('chk-' + m.id);
+        if (el) el.checked = state;
+        toggleLayer(m.id, state);
+      });
+    }
+
+    function focusLayer(id) {
+      if (!gisLayerGroups[id]) return;
+      const el = document.getElementById('chk-' + id);
+      if (el && !el.checked) { el.checked = true; toggleLayer(id, true); }
+      const bounds = L.latLngBounds([]);
+      gisLayerGroups[id].eachLayer(l => {
+        if (l.getBounds) bounds.extend(l.getBounds());
+        else if (l.getLatLng) bounds.extend(l.getLatLng());
+      });
+      if (bounds.isValid()) map.fitBounds(bounds.pad(0.18));
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function updateRasterOverlay() {
+      const show = document.getElementById('toggleRasterOverlay').checked;
+      const op = Number(document.getElementById('rasterOpacity').value) / 100;
+      document.getElementById('rasterOpacityVal').textContent = Math.round(op * 100) + '%';
+      if (show) {
+        if (!map.hasLayer(rasterOverlayLayer)) rasterOverlayLayer.addTo(map);
+        rasterOverlayLayer.setOpacity(op);
+      } else if (map.hasLayer(rasterOverlayLayer)) {
+        map.removeLayer(rasterOverlayLayer);
+      }
+    }
+
+    function setBasemap(key) {
+      Object.entries(basemaps).forEach(([k, layer]) => {
+        if (map.hasLayer(layer)) map.removeLayer(layer);
+        const btn = document.getElementById('bm-' + k);
+        if (btn) {
+          btn.className = k === key
+            ? 'px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold transition'
+            : 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition';
+        }
+      });
+      basemaps[key].addTo(map);
+    }
+
+    function resetMapView() {
+      map.setView([16.5415, 81.5230], 13);
+    }
+
+    function triggerDownload(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/geo+json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadFullGeoJSON() {
+      triggerDownload(MP.geojson, 'bhimavaram_master_plan_2041.geojson');
+    }
+
+    function downloadLayerGeoJSON(layerId) {
+      const filtered = {
+        ...MP.geojson,
+        name: `Bhimavaram_Master_Plan_2041_${layerId}`,
+        features: MP.geojson.features.filter(f => f.properties.layer === layerId)
+      };
+      triggerDownload(filtered, `bhimavaram_mp2041_${layerId}.geojson`);
+    }
+
+    window.addEventListener('DOMContentLoaded', initMap);
+  </script>
+</body>
+</html>

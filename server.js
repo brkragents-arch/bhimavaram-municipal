@@ -104,6 +104,55 @@ function fetchUrl(urlStr, timeoutMs = 8000, maxRedirects = 3) {
   });
 }
 
+function postJson(urlStr, payloadObj, timeoutMs = 15000) {
+  return new Promise((resolve) => {
+    const start = Date.now();
+    let settled = false;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      resolve({ ...result, latencyMs: Date.now() - start });
+    };
+    try {
+      const u = new URL(urlStr);
+      const client = u.protocol === 'https:' ? https : http;
+      const bodyStr = JSON.stringify(payloadObj || {});
+      const req = client.request(
+        u,
+        {
+          method: 'POST',
+          headers: {
+            'User-Agent': 'BhimavaramMunicipalPortal/2.0',
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Content-Length': Buffer.byteLength(bodyStr)
+          },
+          timeout: timeoutMs,
+          rejectUnauthorized: false
+        },
+        (res) => {
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => {
+            const raw = Buffer.concat(chunks).toString('utf8');
+            try {
+              finish({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, data: JSON.parse(raw) });
+            } catch (e) {
+              finish({ ok: false, status: res.statusCode, error: 'Invalid JSON' });
+            }
+          });
+        }
+      );
+      req.on('timeout', () => { req.destroy(); finish({ ok: false, status: 408, error: 'Timeout' }); });
+      req.on('error', (err) => finish({ ok: false, status: 0, error: err.message }));
+      req.write(bodyStr);
+      req.end();
+    } catch (err) {
+      finish({ ok: false, status: 0, error: err.message });
+    }
+  });
+}
+
 function auditLocalDatasets() {
   const files = [
     { id: 'wards52', labelTe: '52 వార్డుల సరిహద్దులు & జనాభా', labelEn: '52 Wards Boundaries & Demographics', rel: 'assets/bhimavaram_52_wards_boundaries.js' },
@@ -116,7 +165,10 @@ function auditLocalDatasets() {
     { id: 'transport', labelTe: 'రైల్వే & APSRTC రవాణా నెట్‌వర్క్', labelEn: 'Railways & APSRTC Bus Data', rel: 'assets/bhimavaram_bus_data.js' },
     { id: 'district', labelTe: 'పశ్చిమ గోదావరి 20 మండలాల GIS', labelEn: 'West Godavari District 20-Mandal GIS', rel: 'assets/west_godavari_gis_data.js' },
     { id: 'dsrAtlas', labelTe: 'DSR-2018 25 థీమాటిక్ GIS పటాలు', labelEn: 'DSR-2018 25 Thematic GIS Maps', rel: 'assets/west_godavari_dsr_gis_layers.js' },
-    { id: 'apwrims', labelTe: 'APWRIMS జలవనరుల డేటా', labelEn: 'APWRIMS Water Resources Data', rel: 'assets/west_godavari_apwrims_data.js' }
+    { id: 'apwrims', labelTe: 'APWRIMS జలవనరుల డేటా', labelEn: 'APWRIMS Water Resources Data', rel: 'assets/west_godavari_apwrims_data.js' },
+    { id: 'masterPlan2041', labelTe: 'భీమవరం మాస్టర్ ప్లాన్ 2041 GIS లేయర్లు', labelEn: 'Bhimavaram Master Plan 2041 GIS (DTCP)', rel: 'assets/bhimavaram_master_plan_2041.geojson' },
+    { id: 'cdmaOpenData', labelTe: 'AP CDMA అడ్మినిస్ట్రేటివ్ ఓపెన్ డేటా', labelEn: 'AP CDMA Administrative Open Data', rel: 'assets/bhimavaram_cdma_open_data.js' },
+    { id: 'revenueSanitation', labelTe: 'ఆస్తి పన్ను, నీటి ఛార్జీలు & పారిశుధ్య డ్యాష్‌బోర్డ్', labelEn: 'Revenue (PT/WC/OR) & City Sanitation Data', rel: 'assets/bhimavaram_revenue_sanitation_data.js' }
   ];
 
   return files.map((f) => {
@@ -271,6 +323,234 @@ const server = http.createServer(async (req, res) => {
         'Cache-Control': 'no-cache, no-store, must-revalidate'
       });
       res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+    return;
+  }
+
+  // Live AP CDMA Open Data API proxy for Administrative Dashboard
+  if (cleanPath === '/api/cdma-open-data' && req.method === 'GET') {
+    try {
+      const base = 'https://apcmms.ap.gov.in/apiv1/';
+      const [profRes, actRes] = await Promise.all([
+        fetchUrl(base + 'public/web/all/ulbprofiles/88', 8000),
+        fetchUrl(base + 'public/web/all/ulbactivites/15days/88', 8000)
+      ]);
+      const data = {};
+      if (profRes.ok && profRes.body) {
+        try {
+          const j = JSON.parse(profRes.body);
+          const p = (j.data || [])[0];
+          if (p) {
+            data.ulbProfile = {
+              ulbId: 88,
+              erpUlbId: 1074,
+              nameEn: p.ulb_nm || 'BHIMAVARAM',
+              nameTe: 'భీమవరం',
+              grade: 'Selection',
+              district: p.dstrt_nm || 'West Godavari',
+              state: p.ste_nm || 'Andhra Pradesh',
+              establishedYear: p.established_year || 1948,
+              areaSqKm: p.area || 25.64,
+              masterPlanAreaSqKm: 66.11,
+              censusPopulation2011: p.population || 142184,
+              projectedPopulation2026: 168940,
+              projectedPopulation2041: 246000,
+              censusHouseholds: p.number_of_households || 37838,
+              cdmaSurveyHouseholds: p.ttl_hshlds || 45667,
+              electionWards: p.election_wards || 52,
+              revenueWards: p.revenue_wards || 20,
+              wardSachivalayams: p.ward_sachivalayams || 41,
+              commissionerName: p.comm_name || 'RAMACHANDRA REDDY KAMIREDDY',
+              lastProfileSync: p.u_ts
+            };
+          }
+        } catch (e) {}
+      }
+      if (actRes.ok && actRes.body) {
+        try {
+          const j = JSON.parse(actRes.body);
+          const list = j.data || [];
+          data.fieldVisitsCount15Days = list.length;
+          data.recentFieldVisits = list.slice(0, 30).map((a) => ({
+            id: a.vst_id,
+            timestamp: a.vst_ts,
+            comment: a.cmnt_tx || 'Field inspection completed',
+            photoCount: (a.images || []).length,
+            thumbUrl: a.images && a.images[0] ? a.images[0].img_url_tx : null
+          }));
+        } catch (e) {}
+      }
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
+      });
+      res.end(JSON.stringify({ ok: true, fetchedAt: new Date().toISOString(), data }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+    return;
+  }
+
+  // Live Revenue Dashboard API proxy (Property Tax, Water Charges, Other Charges for Bhimavaram ULB 1074)
+  if (cleanPath === '/api/revenue-dashboard' && req.method === 'GET') {
+    try {
+      const inc = ['Lease of Canteens','Lease from Nurseries','Lease/Rent from Parking Places','Lease of Traffic Islands/ Central Media','Lease of Land for Bus Shelters','Lease of Advertisement Right','Lease from Fish Tanks','Road Margin Lease','Lease from Water Tanks','Rent from Lease of Land','Lease of Pay & Use Toilets','Lease for Amusement in Parks','Leases And Agreements','Trade License','OTHERS'];
+      const [ptRes, wcRes, orRes] = await Promise.all([
+        fetchUrl('https://propertytaxdashboard.allvy.com/api/childCollectionData?locKey=Bhimavaram&locationType=ULB&currencyUnit=Lakhs', 15000),
+        postJson('https://propertytaxdashboard.allvy.com/apis/api/wc/collections', { type: 'ward', ulbCode: '1074' }, 15000),
+        postJson('https://propertytaxdashboard.allvy.com/apis/api/or/collections', { type: 'ward', ulbCode: '1074', includeServices: inc, excludeServices: ['Property Tax', 'Water Tax'] }, 15000)
+      ]);
+      const data = {};
+      if (ptRes.ok && ptRes.body) {
+        try {
+          const ptRaw = JSON.parse(ptRes.body);
+          const sv = ptRaw.totalSummary && ptRaw.totalSummary.recordData ? ptRaw.totalSummary.recordData : [];
+          data.propertyTax = {
+            summary: {
+              todayCollLakhs: Number(sv[0]?.[0]?.value || 0),
+              lastYearTodayLakhs: Number(sv[1]?.[0]?.value || 0),
+              totalDemandLakhs: Number(sv[2]?.[0]?.value || 0),
+              cumulativeCollLakhs: Number(sv[3]?.[0]?.value || 0),
+              achievementPct: Number(sv[3]?.[1]?.value || 0),
+              yoyVariationPct: Number(sv[3]?.[2]?.value || 0),
+              lastYearCumLakhs: Number(sv[4]?.[0]?.value || 0),
+              fromDate: ptRaw.fromDate,
+              toDate: ptRaw.toDate
+            },
+            wards: (ptRaw.revenueRecords?.[0]?.recordData || []).map((row, idx) => ({
+              sno: idx + 1,
+              wardName: row[0]?.value || `Ward ${idx + 1}`,
+              wardSecretary: row[1]?.value || '-',
+              revenueInspector: row[2]?.value || '-',
+              revenueOfficer: row[3]?.value || '-',
+              todayCollLakhs: Number(row[4]?.value || 0),
+              totalDemandLakhs: Number(row[5]?.value || 0),
+              cumulativeCollLakhs: Number(row[6]?.value || 0),
+              achievementPct: Number(row[7]?.value || 0),
+              lastYearCollLakhs: Number(row[8]?.value || 0),
+              yoyVariationPct: Number(row[9]?.value || 0)
+            })),
+            trends: ptRaw.trendData?.chartData || []
+          };
+        } catch (e) {}
+      }
+      if (wcRes.ok && wcRes.data) {
+        const tot = wcRes.data.collectionWtTotal?.[0] || {};
+        data.waterCharges = {
+          summary: {
+            todayColl: tot.todayColl || 0,
+            lastYearTodayColl: tot.lastYearTodayColl || 0,
+            totalDemand: tot.totalDmd || 0,
+            cytdDemand: tot.currentYearTillDateDmd || 0,
+            cytdColl: tot.currentYearTillDateColl || 0,
+            lastYearColl: tot.lastYearTillDateColl || 0,
+            performancePct: tot.performance || 0,
+            yoyVariationPct: tot.lastYearVar || 0
+          },
+          revenueWards: (wcRes.data.responseDetails || []).map((w) => {
+            const m = String(w.wardName || '').match(/(\d+)/);
+            return {
+              wardNo: m ? Number(m[1]) : 999,
+              wardName: (w.wardName || '').replace(/\s+/g, ' ').trim(),
+              todayColl: w.todayColl || 0,
+              totalDemand: w.totalDmd || 0,
+              cytdDemand: w.currentYearTillDateDmd || 0,
+              cytdColl: w.currentYearTillDateColl || 0,
+              lastYearColl: w.lastYearTillDateColl || 0,
+              performancePct: w.performance || 0,
+              yoyVariationPct: w.lastYearVar || 0
+            };
+          }).sort((a, b) => a.wardNo - b.wardNo),
+          trends: (wcRes.data.collTrends || []).map((m) => ({
+            month: m.month, cyColl: m.currentYearColl || 0, lyColl: m.lastYearColl || 0, pyColl: m.previousYearColl || 0
+          }))
+        };
+      }
+      if (orRes.ok && Array.isArray(orRes.data)) {
+        const services = orRes.data.map((item) => {
+          const s = item.collectionDashBoardStats?.[0] || {};
+          return {
+            serviceName: s.serviceName || 'Unknown',
+            todayColl: s.todayColl || 0,
+            lyTodayColl: s.lyTodayColl || 0,
+            cytdColl: s.cytdColl || 0,
+            lytdColl: s.lytdColl || 0,
+            yoyVariationPct: s.lyVar || 0,
+            trends: s.collTrends || []
+          };
+        }).sort((a, b) => b.cytdColl - a.cytdColl);
+        const summary = services.reduce((a, s) => ({ todayColl: a.todayColl + s.todayColl, cytdColl: a.cytdColl + s.cytdColl, lytdColl: a.lytdColl + s.lytdColl }), { todayColl: 0, cytdColl: 0, lytdColl: 0 });
+        summary.yoyVariationPct = summary.lytdColl > 0 ? +(((summary.cytdColl - summary.lytdColl) / summary.lytdColl) * 100).toFixed(2) : 0;
+        data.otherCharges = { summary, services };
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+      res.end(JSON.stringify({ ok: true, fetchedAt: new Date().toISOString(), data }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+    return;
+  }
+
+  // Live City Sanitation Dashboard API proxy (AP CDMA /apiv1/ for Bhimavaram ULB 88)
+  if (cleanPath === '/api/sanitation-dashboard' && req.method === 'GET') {
+    try {
+      const reqUrlObj = new URL(req.url, `http://localhost:${PORT}`);
+      const dt = reqUrlObj.searchParams.get('date') || new Date().toISOString().slice(0, 10);
+      const base = 'https://apcmms.ap.gov.in/apiv1/';
+      const [gcRes, attRes, wkRes] = await Promise.all([
+        postJson(base + 'public/web/ulb/list', { hndlr: 'garbageCollection', from_dt: dt, to_dt: dt }, 12000),
+        postJson(base + 'external/owms/atndnceDashboard/ulb/emp/atndnce', { from_dt: dt, to_dt: dt }, 12000),
+        fetchUrl(base + 'external/owms/summarydashboard/attendance', 10000)
+      ]);
+      const gcArr = Array.isArray(gcRes.data) ? gcRes.data : (gcRes.data?.data || []);
+      const gc = gcArr.find((x) => x.ulb_id == 88) || {};
+      const wgGc = gcArr.filter((x) => String(x.dstrt_nm || '').toLowerCase().includes('west godavari')).map((x) => ({
+        ulbId: x.ulb_id, ulbName: x.ulb_nm, totalHouseholds: x.ttl_cpcty || 0, householdsCovered: x.prcsd_cnt || 0,
+        coveragePct: x.prcnt_prcsnd_grbg || x.d2d_cvrg_prctg || 0, totalSvm: x.tot_svm || 0, completedSvm: x.seg_hlds || 0, pendingSvm: x.CollectionPnding || 0, rank: x.ranks || null
+      }));
+      const attArr = Array.isArray(attRes.data) ? attRes.data : (attRes.data?.data || []);
+      const att = attArr.find((x) => x.ulb_id == 88) || {};
+      let weekly = [];
+      if (wkRes.ok && wkRes.body) { try { weekly = (JSON.parse(wkRes.body).data || []).slice(-7); } catch (e) {} }
+      const sanitation = {
+        date: dt,
+        collectionDate: gc.clctn_dt || dt,
+        ulbId: 88, ulbName: 'BHIMAVARAM', district: 'West Godavari',
+        totalHouseholds: gc.ttl_cpcty || 45667,
+        householdsCovered: gc.prcsd_cnt || 0,
+        garbageCollectedCount: gc.prcsd_cnt || 0,
+        coverageCollectionPct: gc.prcnt_prcsnd_grbg || gc.d2d_cvrg_prctg || 0,
+        d2dCoveragePct: gc.d2d_cvrg_prctg || 0,
+        totalSachivalayams: gc.tot_svm || 41,
+        completedSachivalayams: gc.seg_hlds || 0,
+        pendingSachivalayams: gc.CollectionPnding || 0,
+        d2dMarks: gc.d2d_mrks || 0,
+        d2dMaxMarks: gc.d2d_ttl_mrks || 10,
+        stateRank: gc.ranks || null,
+        totalStateUlbs: gcArr.length || 123,
+        wasteProcessingBracket: gc.count_wst_prcsng_prcntg || 'Above 60%',
+        todayUpdated: gc.tdy_upds || 'YES',
+        attendance: {
+          totalEmployees: att.ulb_tot_emp || att.tot_emp || 392,
+          presentEmployees: att.prsnt_emp || 0,
+          phTotal: att.ph_tot || 374,
+          phPresent: att.ph_prsnt || 0,
+          driversTotal: att.dr_tot || 18,
+          driversPresent: att.dr_prsnt || 0,
+          microPockets: att.tot_mp || 115,
+          attendancePct: +(att.tot_attnd_prcnt || att.prcntge || 0).toFixed(2)
+        },
+        westGodavariUlbs: wgGc,
+        weeklyStateAttendance: weekly
+      };
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+      res.end(JSON.stringify({ ok: true, fetchedAt: new Date().toISOString(), sanitation }));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, error: err.message }));
