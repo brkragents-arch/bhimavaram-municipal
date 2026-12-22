@@ -30,11 +30,7 @@
   
   <!-- 52 Wards Official Gazette & AP CDMA GIS Aligned Boundaries + Elections Data -->
   <script src="assets/bhimavaram_52_wards_boundaries.js?v=20261203-cdma"></script>
-  <script src="assets/bhimavaram_cdma_gis_data.js"></script>
   <script src="assets/bhimavaram_election_candidates.js?v=20261203-cdma"></script>
-
-  <!-- 39 Wards GIS Data (Exact Scanned Map Alignment) -->
-  <script src="assets/bhimavaram_39_wards_data.js"></script>
   
   <!-- Waterbodies & Temporal Changes Data (APSAC Satellite Survey) -->
   <script src="assets/bhimavaram_waterbodies_data.js"></script>
@@ -256,10 +252,6 @@
           <span>చెరువులు & కాలువలు</span>
           <span class="bg-sky-950/80 text-sky-200 text-[10px] px-1.5 py-0.5 rounded border border-sky-400/40">15 లేయర్లు</span>
         </button>
-        <a href="elections.html" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-red-600 via-amber-500 to-yellow-500 hover:from-red-500 hover:to-yellow-400 text-slate-950 font-black border border-amber-300/60 px-3 py-1.5 rounded-lg text-xs shadow-lg transition hover:scale-105 active:scale-95 animate-pulse" title="భీమవరం పురపాలక సంఘం ఎన్నికలు – 52 వార్డుల అభ్యర్థుల పటం">
-          <span class="text-sm">🗳️</span>
-          <span>ఎన్నికల అభ్యర్థులు ➔</span>
-        </a>
         <a href="ward-boundaries.html" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black border border-emerald-300/60 px-3 py-1.5 rounded-lg text-xs shadow-lg shadow-emerald-950/60 transition hover:scale-105 active:scale-95 animate-pulse" title="52 వార్డుల అధికారిక సరిహద్దులు (Source List) & Google Streets GIS">
           <span class="text-sm">📜</span>
           <span>52 వార్డుల సరిహద్దులు ➔</span>
@@ -290,16 +282,10 @@
   <div class="bg-slate-900/90 border-b border-slate-800 px-3 sm:px-4 py-2 flex-shrink-0 z-20">
     <div class="max-w-[1700px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
       
-      <!-- Left: Ward Mode Switcher (52 Wards CDMA+Gazette vs 46 AP CDMA Sachivalayams vs 39 Town Plan) -->
+      <!-- Left: 52 Wards Mode Badge -->
       <div class="flex items-center bg-slate-950/90 p-1 rounded-lg border border-slate-800 gap-1 flex-shrink-0 shadow-inner">
         <button onclick="switchWardMode(52)" id="btnMode52" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-emerald-600 text-white shadow-sm flex items-center gap-1" title="భీమవరం పురపాలక సంఘం – 52 వార్డుల అధికారిక AP CDMA GIS సరిహద్దులు & గెజిట్ నోటిఫికేషన్">
           <span>🏛️ 52 వార్డులు (CDMA GIS)</span>
-        </button>
-        <button onclick="switchWardMode('cdma')" id="btnModeCdma" class="px-2.5 py-1 rounded-md text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1" title="అధికారిక AP CDMA పోర్టల్ 46 సచివాలయాల GIS పాలిగాన్లు (bhimavaram.cdma.ap.gov.in)">
-          <span>🛰️ 46 సచివాలయాలు (CDMA)</span>
-        </button>
-        <button onclick="switchWardMode(39)" id="btnMode39" class="px-2.5 py-1 rounded-md text-xs font-medium transition text-slate-400 hover:text-white flex items-center gap-1" title="భీమవరం పురపాలక సంఘం – 39 వార్డుల పాత మాస్టర్ ప్లాన్">
-          <span>📜 39 వార్డులు</span>
         </button>
       </div>
 
@@ -382,10 +368,6 @@
           <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-slate-800 text-cyan-300 hover:border-cyan-500/50" title="అధికారిక APSAC శాటిలైట్ సర్వే పటాన్ని GIS మ్యాప్‌పై ఓవర్‌లే చేయండి">
             <input type="checkbox" id="chkShowApsacOverlay" onchange="toggleApsacOverlay(this.checked)" class="accent-cyan-500 rounded">
             <span class="text-cyan-300 text-[11px] font-medium">🛰️ APSAC మ్యాప్ ఓవర్‌లే</span>
-          </label>
-          <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-rose-500/40 text-rose-300 hover:border-rose-400" title="అధికారిక AP CDMA 46 సచివాలయాల ఎరుపు సరిహద్దు రేఖలను చూపించు/దాచు">
-            <input type="checkbox" id="chkShowCdmaOverlay" onchange="toggleCdmaOutlineOverlay(this.checked)" class="accent-rose-500 rounded">
-            <span class="text-rose-300 text-[11px] font-medium">🟥 CDMA సరిహద్దులు (46)</span>
           </label>
           <label class="flex items-center gap-1 cursor-pointer bg-slate-950/80 px-2 py-1 rounded border border-slate-800">
             <input type="checkbox" id="chkShowNumbers" checked onchange="toggleWardNumbers(this.checked)" class="accent-cyan-500 rounded">
@@ -1093,13 +1075,8 @@
       // Default highlight Ward 1
       selectWard(1, false);
 
-      // Check URL parameters
+      // Check URL parameters (52 Wards mode only)
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('mode') === '39') {
-        switchWardMode(39);
-      } else if (urlParams.get('mode') === 'cdma') {
-        switchWardMode('cdma');
-      }
       const qWard = parseInt(urlParams.get('ward'));
       if (qWard) {
         setTimeout(() => selectWard(qWard, true), 300);
@@ -1129,7 +1106,8 @@
     // Mode Switcher: 52 Wards (CDMA GIS) vs 46 CDMA Sachivalayams vs 39 Master Plan
     // ----------------------------------------------------
     function switchWardMode(mode) {
-      activeWardMode = mode;
+      activeWardMode = 52;
+      mode = 52;
 
       const btn52 = document.getElementById('btnMode52');
       const btnCdma = document.getElementById('btnModeCdma');

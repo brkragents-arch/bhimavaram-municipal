@@ -259,12 +259,17 @@ html.light button[class*="bg-sky-950"] span {
   font-weight: 700 !important;
 }
 
-/* 2. Emerald & Green (e.g. 52 వార్డుల సరిహద్దులు) */
+/* 2. Emerald, Teal & Green (e.g. 52 వార్డుల సరిహద్దులు, Transport Network) */
 html.light a[class*="bg-emerald-950"],
 html.light button[class*="bg-emerald-950"],
 html.light span[class*="bg-emerald-950"],
 html.light a[class*="bg-emerald-900"],
 html.light button[class*="bg-emerald-900"],
+html.light a[class*="bg-teal-950"],
+html.light button[class*="bg-teal-950"],
+html.light span[class*="bg-teal-950"],
+html.light a[class*="bg-teal-900"],
+html.light button[class*="bg-teal-900"],
 html.light a[class*="bg-green-950"],
 html.light button[class*="bg-green-950"],
 html.light span[class*="bg-green-950"] {
@@ -274,6 +279,10 @@ html.light span[class*="bg-green-950"] {
 }
 html.light a[class*="bg-emerald-950"]:hover,
 html.light button[class*="bg-emerald-950"]:hover,
+html.light a[class*="bg-teal-950"]:hover,
+html.light button[class*="bg-teal-950"]:hover,
+html.light a[class*="bg-teal-900"]:hover,
+html.light button[class*="bg-teal-900"]:hover,
 html.light a[class*="bg-green-950"]:hover,
 html.light button[class*="bg-green-950"]:hover {
   background-color: #dcfce7 !important;
@@ -284,6 +293,10 @@ html.light a[class*="bg-emerald-950"] span,
 html.light button[class*="bg-emerald-950"] span,
 html.light a[class*="bg-emerald-900"] span,
 html.light button[class*="bg-emerald-900"] span,
+html.light a[class*="bg-teal-950"] span,
+html.light button[class*="bg-teal-950"] span,
+html.light a[class*="bg-teal-900"] span,
+html.light button[class*="bg-teal-900"] span,
 html.light a[class*="bg-green-950"] span,
 html.light button[class*="bg-green-950"] span {
   color: #15803d !important;
@@ -433,24 +446,50 @@ html.light button.bg-cyan-600,
 html.light a.bg-cyan-600,
 html.light button.bg-blue-600,
 html.light a.bg-blue-600,
+html.light button.bg-sky-600,
+html.light a.bg-sky-600,
+html.light button.bg-teal-600,
+html.light a.bg-teal-600,
+html.light button.bg-indigo-600,
+html.light a.bg-indigo-600,
 html.light button.bg-amber-600,
 html.light a.bg-amber-600,
 html.light button.bg-emerald-600,
 html.light a.bg-emerald-600,
+html.light a[class*="bg-gradient-to-r"].text-white,
+html.light button[class*="bg-gradient-to-r"].text-white,
 html.light [class*="bg-gradient-to-r"][class*="from-amber-500"],
-html.light [class*="bg-gradient-to-r"][class*="from-cyan-600"] {
+html.light [class*="bg-gradient-to-r"][class*="from-cyan-600"],
+html.light [class*="bg-gradient-to-r"][class*="from-sky-500"],
+html.light [class*="bg-gradient-to-r"][class*="from-sky-600"],
+html.light [class*="bg-gradient-to-r"][class*="from-cyan-500"],
+html.light [class*="bg-gradient-to-r"][class*="from-teal-600"],
+html.light [class*="bg-gradient-to-r"][class*="from-indigo-600"] {
   color: #ffffff !important;
 }
 html.light button.bg-cyan-600 span,
 html.light a.bg-cyan-600 span,
 html.light button.bg-blue-600 span,
 html.light a.bg-blue-600 span,
+html.light button.bg-sky-600 span,
+html.light a.bg-sky-600 span,
+html.light button.bg-teal-600 span,
+html.light a.bg-teal-600 span,
+html.light button.bg-indigo-600 span,
+html.light a.bg-indigo-600 span,
 html.light button.bg-amber-600 span,
 html.light a.bg-amber-600 span,
 html.light button.bg-emerald-600 span,
 html.light a.bg-emerald-600 span,
+html.light a[class*="bg-gradient-to-r"].text-white span,
+html.light button[class*="bg-gradient-to-r"].text-white span,
 html.light [class*="bg-gradient-to-r"][class*="from-amber-500"] span,
-html.light [class*="bg-gradient-to-r"][class*="from-cyan-600"] span {
+html.light [class*="bg-gradient-to-r"][class*="from-cyan-600"] span,
+html.light [class*="bg-gradient-to-r"][class*="from-sky-500"] span,
+html.light [class*="bg-gradient-to-r"][class*="from-sky-600"] span,
+html.light [class*="bg-gradient-to-r"][class*="from-cyan-500"] span,
+html.light [class*="bg-gradient-to-r"][class*="from-teal-600"] span,
+html.light [class*="bg-gradient-to-r"][class*="from-indigo-600"] span {
   color: #ffffff !important;
 }
 
