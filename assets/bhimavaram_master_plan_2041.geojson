@@ -16,7 +16,7 @@
     "totalAreaHa": 6611.32,
     "totalAreaSqKm": 66.11,
     "sourcePdfUrl": "https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf",
-    "generatedAt": "2026-12-22T08:50:02.693Z"
+    "generatedAt": "2026-12-22T23:46:52.147Z"
   },
   "features": [
     {
@@ -293,7 +293,46 @@
         "nameTe": "చిన్న అమిరం & పెద్ద అమిరం నివాస జోన్",
         "areaHa": 486.4,
         "pct": 7.36,
-        "description": "Fast-growing eastern residential sector with gated layouts and institutional housing."
+        "description": "Fast-growing western residential sector covering Chinna Amiram & Pedda Amiram along Undi / NH-165 West corridor."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.477,
+              16.554
+            ],
+            [
+              81.499,
+              16.554
+            ],
+            [
+              81.5,
+              16.531
+            ],
+            [
+              81.478,
+              16.533
+            ],
+            [
+              81.477,
+              16.554
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "residential",
+        "zoneId": "residential",
+        "nameEn": "Kumudavalli – Vissakoderu North-East Residential Zone (R4B)",
+        "nameTe": "కుముదవల్లి – విస్సాకోడేరు ఈశాన్య నివాస జోన్",
+        "areaHa": 320,
+        "pct": 4.84,
+        "description": "North-eastern planned residential growth sector around Kumudavalli & Vissakoderu."
       },
       "geometry": {
         "type": "Polygon",
@@ -308,8 +347,8 @@
               16.573
             ],
             [
-              81.56,
-              16.553
+              81.568,
+              16.55
             ],
             [
               81.546,
@@ -688,34 +727,34 @@
         "layer": "public_semipublic",
         "zoneId": "public_semipublic",
         "nameEn": "SRKR Engineering & Chinna Amiram Institutional Hub",
-        "nameTe": "SRKR ఇంజనీరింగ్ & విద్యా సంస్థల జోన్",
+        "nameTe": "SRKR ఇంజనీరింగ్ & చిన్న అమిరం విద్యా సంస్థల జోన్",
         "areaHa": 54.2,
         "pct": 0.82,
-        "description": "Major higher education campus, research centres & public institutions."
+        "description": "SRKR Engineering College campus & higher education institutional hub in Chinna Amiram (West)."
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              81.536,
-              16.544
+              81.491,
+              16.548
             ],
             [
-              81.547,
-              16.544
+              81.501,
+              16.548
             ],
             [
-              81.547,
-              16.537
+              81.501,
+              16.54
             ],
             [
-              81.536,
-              16.537
+              81.491,
+              16.54
             ],
             [
-              81.536,
-              16.544
+              81.491,
+              16.548
             ]
           ]
         ]
@@ -730,7 +769,7 @@
         "nameTe": "విష్ణు విద్యా సంస్థల & కొవ్వాడ ప్రభుత్వ జోన్",
         "areaHa": 45.8,
         "pct": 0.69,
-        "description": "Vishnu Group of Institutions, healthcare & district administrative facilities."
+        "description": "Vishnu Group of Institutions (Vishnupur / Kovvada), healthcare & district administrative facilities."
       },
       "geometry": {
         "type": "Polygon",
@@ -738,23 +777,23 @@
           [
             [
               81.519,
-              16.566
+              16.569
             ],
             [
-              81.53,
-              16.566
+              81.529,
+              16.569
             ],
             [
-              81.53,
-              16.559
-            ],
-            [
-              81.519,
-              16.559
+              81.529,
+              16.562
             ],
             [
               81.519,
-              16.566
+              16.562
+            ],
+            [
+              81.519,
+              16.569
             ]
           ]
         ]
@@ -1566,13 +1605,13 @@
         "layer": "landmarks",
         "category": "Education",
         "nameEn": "SRKR Engineering College (Chinna Amiram)",
-        "nameTe": "SRKR ఇంజనీరింగ్ కళాశాల"
+        "nameTe": "SRKR ఇంజనీరింగ్ కళాశాల (చిన్న అమిరం)"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5415,
-          16.5405
+          81.49635,
+          16.54432
         ]
       }
     },
@@ -1581,14 +1620,14 @@
       "properties": {
         "layer": "landmarks",
         "category": "Education",
-        "nameEn": "Vishnu Educational Hub (Kovvada)",
-        "nameTe": "విష్ణు విద్యా సంస్థలు"
+        "nameEn": "Vishnu Educational Hub (Vishnupur / Kovvada)",
+        "nameTe": "విష్ణు విద్యా సంస్థలు (విష్ణుపూర్ / కొవ్వాడ)"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5245,
-          16.5628
+          81.52253,
+          16.56596
         ]
       }
     },
@@ -1603,8 +1642,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5175,
-          16.5785
+          81.56459,
+          16.5504
         ]
       }
     },
@@ -1619,8 +1658,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.522,
-          16.5695
+          81.51598,
+          16.56778
         ]
       }
     },
@@ -1635,7 +1674,7 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5035,
+          81.505,
           16.5685
         ]
       }
@@ -1651,8 +1690,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5465,
-          16.554
+          81.49238,
+          16.53726
         ]
       }
     },
@@ -1667,8 +1706,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5535,
-          16.5665
+          81.48231,
+          16.54668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "layer": "villages",
+        "category": "Village",
+        "nameEn": "Kumudavalli (Periphery Village)",
+        "nameTe": "కుముదవల్లి"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          81.53928,
+          16.56679
         ]
       }
     },
@@ -1699,8 +1754,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.5495,
-          16.5145
+          81.55769,
+          16.50865
         ]
       }
     },
@@ -1709,14 +1764,14 @@
       "properties": {
         "layer": "villages",
         "category": "Village",
-        "nameEn": "Bethapudi / Gollavanitippa Belt",
-        "nameTe": "బేతపూడి పరిసర ప్రాంతం"
+        "nameEn": "Bethapudi (Periphery Village)",
+        "nameTe": "బేతపూడి"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          81.4985,
-          16.5235
+          81.56384,
+          16.49334
         ]
       }
     }

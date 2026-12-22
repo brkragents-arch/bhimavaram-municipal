@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Master Plan 2041 Generated GIS Dataset -->
-  <script src="assets/bhimavaram_master_plan_2041_data.js?v=20261222"></script>
+  <script src="assets/bhimavaram_master_plan_2041_data.js?v=20261223"></script>
 
   <style>
     body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
@@ -343,8 +343,8 @@
           layer = L.marker([lat, lng], {
             icon: L.divIcon({
               className: '',
-              html: `<div class="mp-village-label" style="border-color:${isVillage ? '#fbbf24' : '#38bdf8'}">${isVillage ? '🏘️' : '📍'} ${p.nameEn.split(' (')[0]}</div>`,
-              iconAnchor: [45, 10]
+              iconSize: null,
+              html: `<div class="mp-village-label" style="display:inline-flex;align-items:center;gap:4px;transform:translate(-50%,-50%);border-color:${isVillage ? '#fbbf24' : '#38bdf8'}">${isVillage ? '🏘️' : '📍'} ${p.nameEn.split(' (')[0]}</div>`
             })
           });
         }
