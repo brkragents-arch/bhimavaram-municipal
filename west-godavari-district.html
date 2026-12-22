@@ -28,6 +28,8 @@
   <script src="assets/west_godavari_gis_data.js"></script>
   <!-- DSR-2018 (APSAC / GSI / NRSC) Extracted 25 Thematic GIS Maps & Interactive Vector Layers -->
   <script src="assets/west_godavari_dsr_gis_layers.js"></script>
+  <!-- West Godavari Highways (NH-216, NH-165, NH-216A, NH-16, SH-105), SmartMaps.in Land Acquisition Tracker & Work Progress -->
+  <script src="assets/west_godavari_highways_smartmaps_data.js?v=20261222"></script>
 
   <style>
     body {
@@ -154,6 +156,7 @@
           <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
         </button>
         <a href="#gis-section" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold transition">🗺️ GIS పటం</a>
+        <a href="#highways-smartmaps-section" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-orange-600 to-rose-600 hover:from-orange-500 hover:to-rose-500 text-white font-bold shadow transition">🛣️ NH-216 / NH-165 & భూసేకరణ</a>
         <a href="#dsr-atlas-section" class="px-2.5 py-1.5 rounded-lg bg-indigo-900/70 hover:bg-indigo-800 text-indigo-200 border border-indigo-500/40 font-semibold transition">🛰️ 25 DSR GIS పటాలు</a>
         <a href="west-godavari-panchayat-raj.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-900/70 hover:bg-emerald-800 text-emerald-200 border border-emerald-500/40 font-bold transition">⚖️ జడ్పీ, మండల & సర్పంచి విధులు</a>
         <a href="west-godavari-apwrims.html" class="px-2.5 py-1.5 rounded-lg bg-cyan-900/70 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 font-bold transition">💧 APWRIMS జలవనరుల డ్యాష్‌బోర్డ్</a>
@@ -445,6 +448,102 @@
     <!-- ========================================================================= -->
     <!-- SECTION 1B: DSR-2018 & APSAC EXTRACTED THEMATIC GIS MAPS ATLAS (25 MAPS)  -->
     <!-- ========================================================================= -->
+    <!-- ========================================================= -->
+    <!-- SECTION 1B: HIGHWAYS (NH-216, NH-165, NH-216A), SMARTMAPS -->
+    <!-- LAND ACQUISITION TRACKER & REGIONAL WORK PROGRESS         -->
+    <!-- ========================================================= -->
+    <section id="highways-smartmaps-section" class="bg-slate-900 border border-orange-500/35 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="border-b border-slate-800 p-4 bg-gradient-to-r from-slate-900 via-orange-950/35 to-slate-900 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-white flex flex-wrap items-center gap-2">
+            <span>🛣️ పశ్చిమ గోదావరి జాతీయ రహదారులు (NH-216, NH-165, NH-216A, NH-16), భూసేకరణ (SmartMaps.in) &amp; పనుల పురోగతి</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/40">Gazette of India • SmartMaps.in</span>
+          </h2>
+          <p class="text-[11px] text-slate-300 mt-0.5">
+            NH-216 (నరసాపురం బైపాస్), NH-165 (ఆకివీడు–భీమవరం–దిగమర్రు 4-లైన్), NH-216A, ROB &amp; SmartMaps.in అధికారిక గెజిట్ భూసేకరణ స్థితి (<a href="https://smartmaps.in/land-acquisition/andhra-pradesh/west-godavari/" target="_blank" rel="noopener" class="text-cyan-300 underline font-semibold">smartmaps.in ↗</a>)
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button onclick="syncSmartMapsLive()" id="btnSmartMapsSync" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black shadow transition">
+            🔄 Sync SmartMaps.in
+          </button>
+          <button onclick="exportSmartMapsCsv()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow transition">
+            ⬇️ Export Notices CSV
+          </button>
+          <a href="https://smartmaps.in/land-acquisition/andhra-pradesh/west-godavari/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold transition">
+            🗺️ Open SmartMaps ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 space-y-5">
+        <!-- Highway & SmartMaps KPI Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs" id="wgHighwayKpis"></div>
+
+        <!-- Highway Corridor & Work Progress Cards -->
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold text-amber-300 uppercase tracking-wider mb-2.5 flex items-center gap-2">
+            <span>🚧</span> ప్రధాన హైవే కారిడార్లు, భూసేకరణ % &amp; పనుల పురోగతి (Click any corridor to focus on GIS Map)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3" id="wgHighwayCardsGrid"></div>
+        </div>
+
+        <!-- Key Bypasses, Bridges & ROB Works Strip -->
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold text-cyan-300 uppercase tracking-wider mb-2.5 flex items-center gap-2">
+            <span>🏗️</span> ముఖ్య బైపాస్‌లు, వంతెనలు &amp; ROB పనులు (Key Highway Works in West Godavari)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs" id="wgKeyWorksGrid"></div>
+        </div>
+
+        <!-- SmartMaps.in Projects Summary -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-emerald-300 uppercase tracking-wider flex items-center gap-2">
+              <span>📜</span> SmartMaps.in భూసేకరణ ప్రాజెక్టులు (10 Active Gazette of India Projects)
+            </h3>
+            <span id="smartMapsSyncStatus" class="text-[11px] text-emerald-400 font-semibold">✅ Verified SmartMaps.in Gazette Snapshot (Latest: 12 Dec 2026)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs" id="wgSmartMapsProjectsGrid"></div>
+        </div>
+
+        <!-- Village-Wise Gazette Land Acquisition Tracker Table -->
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-white">📍 గ్రామాల వారీ భూసేకరణ ట్రాకర్ (Village-Wise Gazette Notices — SmartMaps.in)</h3>
+              <p class="text-[11px] text-slate-400">41 Villages • 55 Gazette Notifications with direct official <code class="text-cyan-300">egazette.gov.in</code> PDFs</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <input type="text" id="smVillageSearch" oninput="renderSmartMapsNoticesTable()" placeholder="Search village (e.g. Bheemavaram, Akividu)..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-cyan-400">
+              <select id="smProjectFilter" onchange="renderSmartMapsNoticesTable()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100">
+                <option value="all">All Projects (55)</option>
+                <option value="nh165">NH-165 Highway Only</option>
+                <option value="railway">Railway ROB Only</option>
+                <option value="pipeline">Pipelines Only</option>
+                <option value="vested">Land / ROU Vested (3D / 20E / 6(1))</option>
+              </select>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[380px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-slate-900 z-10">
+                <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                  <th class="py-2 px-2.5">#</th>
+                  <th class="py-2 px-2.5">Village</th>
+                  <th class="py-2 px-2.5">Project</th>
+                  <th class="py-2 px-2.5">Acquisition Stage</th>
+                  <th class="py-2 px-2.5">Since</th>
+                  <th class="py-2 px-2.5 text-right">Official Gazette PDF</th>
+                </tr>
+              </thead>
+              <tbody id="wgSmartMapsNoticesBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="dsr-atlas-section" class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
       <div class="border-b border-slate-800 p-4 sm:p-5 bg-slate-900/95 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1448,18 +1547,86 @@
       `).join('');
     }
 
+    let wgHighwayPolylines = {};
+    let wgWorkMarkers = {};
+
     function renderInfrastructure() {
-      // Highways
-      WEST_GODAVARI_INFRASTRUCTURE.highways.forEach(h => {
-        const line = L.polyline(h.coords, {
-          color: h.color,
-          weight: 3.5,
-          opacity: 0.9,
-          pane: 'infraPane'
-        }).bindTooltip(`<div class="text-xs font-bold text-amber-300">🛣️ ${h.nameTe}</div>`, { sticky: true });
-        line.addTo(wgMap);
-        infraGroups.highways.push(line);
-      });
+      // Enhanced Highways Layer (NH-216, NH-165, NH-216A, NH-16, SH-105 + Key Works & Bypasses)
+      const HW_DATA = window.WEST_GODAVARI_HIGHWAYS_SMARTMAPS;
+      if (HW_DATA && HW_DATA.highways) {
+        HW_DATA.highways.forEach(h => {
+          const line = L.polyline(h.coordinates, {
+            color: h.color,
+            weight: h.code.startsWith('NH-') ? 4.5 : 3.5,
+            opacity: 0.94,
+            pane: 'infraPane'
+          }).bindPopup(`
+            <div class="text-xs space-y-1.5 min-w-[240px]">
+              <div class="font-extrabold text-amber-300 text-sm">🛣️ ${h.code} — ${h.nameTe}</div>
+              <div class="text-[11px] text-slate-300">${h.nameEn}</div>
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <div class="bg-slate-800/80 rounded p-1.5"><span class="text-slate-400 block text-[10px]">Land Acquisition</span><strong class="text-emerald-300">${h.laProgressPct}%</strong></div>
+                <div class="bg-slate-800/80 rounded p-1.5"><span class="text-slate-400 block text-[10px]">Work Progress</span><strong class="text-cyan-300">${h.workProgressPct}%</strong></div>
+              </div>
+              <div class="text-[11px] text-slate-300">${h.highlights}</div>
+              <div class="text-[10px] text-amber-300 font-bold">Status: ${h.statusBadge}</div>
+            </div>
+          `).bindTooltip(`<div class="text-xs font-bold text-amber-300">🛣️ ${h.code} (${h.lengthWgKm} km • LA ${h.laProgressPct}% • Work ${h.workProgressPct}%)</div>`, { sticky: true });
+          line.addTo(wgMap);
+          infraGroups.highways.push(line);
+          wgHighwayPolylines[h.id] = line;
+
+          // Highway Shield Label at midpoint
+          const mid = h.coordinates[Math.floor(h.coordinates.length / 2)];
+          if (mid) {
+            const shield = L.marker(mid, {
+              pane: 'infraPane',
+              icon: L.divIcon({
+                className: '',
+                html: `<div style="background:${h.color};color:#fff;border:1.5px solid #fef08a;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.65);">${h.code}</div>`,
+                iconAnchor: [22, 8]
+              })
+            }).on('click', () => line.openPopup());
+            shield.addTo(wgMap);
+            infraGroups.highways.push(shield);
+          }
+        });
+
+        // Key Bypass, Bridge & ROB Work Progress Markers
+        (HW_DATA.keyWorks || []).forEach(w => {
+          const m = L.circleMarker([w.lat, w.lng], {
+            radius: 6.5,
+            color: '#fef08a',
+            weight: 2,
+            fillColor: '#f97316',
+            fillOpacity: 0.95,
+            pane: 'infraPane'
+          }).bindPopup(`
+            <div class="text-xs space-y-1 min-w-[220px]">
+              <div class="font-extrabold text-orange-300">🏗️ ${w.title}</div>
+              <div class="text-[11px] text-cyan-300 font-bold">${w.highway} • ${w.stage}</div>
+              <div class="flex gap-2 pt-1 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">LA: ${w.laPct}%</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">Work: ${w.workPct}%</span>
+              </div>
+            </div>
+          `).bindTooltip(`🏗️ ${w.title} (LA ${w.laPct}% • Work ${w.workPct}%)`, { direction: 'top' });
+          m.addTo(wgMap);
+          infraGroups.highways.push(m);
+          wgWorkMarkers[w.id] = m;
+        });
+      } else {
+        WEST_GODAVARI_INFRASTRUCTURE.highways.forEach(h => {
+          const line = L.polyline(h.coords, {
+            color: h.color,
+            weight: 3.5,
+            opacity: 0.9,
+            pane: 'infraPane'
+          }).bindTooltip(`<div class="text-xs font-bold text-amber-300">🛣️ ${h.nameTe}</div>`, { sticky: true });
+          line.addTo(wgMap);
+          infraGroups.highways.push(line);
+        });
+      }
 
       // Waterways
       WEST_GODAVARI_INFRASTRUCTURE.waterways.forEach(w => {
@@ -1819,9 +1986,219 @@
       `).join('');
     }
 
+    let WG_HW_SM = window.WEST_GODAVARI_HIGHWAYS_SMARTMAPS;
+
+    function stageBadgeHtml(stage) {
+      const s = (stage || '').toLowerCase();
+      if (s.includes('3d') || s.includes('20e') || s.includes('6(1)') || s.includes('vested')) {
+        return `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold text-[10px]">✅ ${stage}</span>`;
+      }
+      if (s.includes('lapsed')) {
+        return `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold text-[10px]">⚠️ ${stage}</span>`;
+      }
+      if (s.includes('3a') || s.includes('3(1)') || s.includes('intent')) {
+        return `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-[10px]">📋 ${stage}</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold text-[10px]">🧭 ${stage}</span>`;
+    }
+
+    function initHighwaysSmartMapsUI() {
+      if (!WG_HW_SM) return;
+      const sum = WG_HW_SM.summary;
+      document.getElementById('wgHighwayKpis').innerHTML = `
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <div class="text-slate-400 text-[11px]">ప్రధాన హైవే నెట్‌వర్క్ (WG)</div>
+          <div class="text-xl font-black text-amber-300 mono-font">${sum.totalHighwayKmWg} km</div>
+          <div class="text-[10px] text-slate-400">NH-216, NH-165, NH-216A, NH-16, SH-105</div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <div class="text-slate-400 text-[11px]">SmartMaps.in ప్రాజెక్టులు</div>
+          <div class="text-xl font-black text-cyan-300 mono-font">${WG_HW_SM.smartmapsProjects.length}</div>
+          <div class="text-[10px] text-slate-400">NH-165, Railway ROB &amp; ONGC Pipelines</div>
+        </div>
+        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+          <div class="text-slate-400 text-[11px]">గెజిట్ నోటిఫైడ్ గ్రామాలు</div>
+          <div class="text-xl font-black text-emerald-300 mono-font">${sum.uniqueVillages} <span class="text-xs text-slate-400">(${WG_HW_SM.smartmapsVillageNotices.length} notices)</span></div>
+          <div class="text-[10px] text-slate-400">Gazette of India • SmartMaps.in</div>
+        </div>
+        <div class="bg-slate-950/70 border border-orange-500/40 rounded-xl p-3">
+          <div class="text-orange-300 text-[11px] font-semibold">తాజా గెజిట్ నోటీసు తేదీ</div>
+          <div class="text-xl font-black text-white mono-font">${sum.newestNoticeDate}</div>
+          <div class="text-[10px] text-emerald-400">NH-165 • Pamarru–Akividu–Digamarru</div>
+        </div>
+      `;
+
+      document.getElementById('wgHighwayCardsGrid').innerHTML = WG_HW_SM.highways.map(h => `
+        <div class="bg-slate-950/80 border border-slate-800 hover:border-amber-500/50 rounded-xl p-3.5 flex flex-col justify-between gap-2.5 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded font-black text-xs text-white" style="background:${h.color}">${h.code}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">${h.lengthWgKm} km in WG</span>
+            </div>
+            <div class="font-extrabold text-slate-100 text-xs sm:text-sm">${h.nameTe}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${h.config}</div>
+            <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">${h.highlights}</p>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-slate-800/80">
+            <div>
+              <div class="flex justify-between text-[11px] mb-0.5">
+                <span class="text-slate-400">Land Acquisition Progress</span>
+                <span class="mono-font font-bold text-emerald-300">${h.laProgressPct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width:${h.laProgressPct}%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-0.5">
+                <span class="text-slate-400">Physical Work Progress</span>
+                <span class="mono-font font-bold text-cyan-300">${h.workProgressPct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-cyan-400 rounded-full" style="width:${h.workProgressPct}%"></div></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[10px] text-amber-300 font-bold truncate">${h.statusBadge}</span>
+              <button onclick="focusHighwayOnMap('${h.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0">🎯 Show on Map</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('wgKeyWorksGrid').innerHTML = (WG_HW_SM.keyWorks || []).map(w => `
+        <div onclick="focusWorkOnMap('${w.id}')" class="cursor-pointer bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-3 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-100">${w.title}</span>
+            <span class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 font-bold text-[10px] shrink-0">${w.highway}</span>
+          </div>
+          <div class="text-[11px] text-cyan-300 mt-1">${w.stage}</div>
+          <div class="flex items-center gap-3 mt-2 text-[11px] mono-font">
+            <span class="text-emerald-300 font-bold">LA: ${w.laPct}%</span>
+            <span class="text-amber-300 font-bold">Work: ${w.workPct}%</span>
+            <span class="ml-auto text-slate-400">📍 Zoom ↗</span>
+          </div>
+        </div>
+      `).join('');
+
+      renderSmartMapsProjects();
+      renderSmartMapsNoticesTable();
+    }
+
+    function renderSmartMapsProjects() {
+      document.getElementById('wgSmartMapsProjectsGrid').innerHTML = (WG_HW_SM.smartmapsProjects || []).map(p => {
+        const kCls = p.kind.toLowerCase().includes('highway')
+          ? 'bg-orange-500/20 text-orange-300 border-orange-500/40'
+          : p.kind.toLowerCase().includes('rail')
+            ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+            : 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+        return `
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${kCls}">${p.kind}</span>
+                <span class="text-[10px] text-slate-400 mono-font">${p.villagesCount} villages • ${p.newestNotice}</span>
+              </div>
+              <div class="font-bold text-slate-100 text-xs truncate" title="${p.name}">${p.name}</div>
+            </div>
+            <a href="${p.smartmapsUrl}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-600 text-cyan-300 hover:text-white font-bold text-[11px] shrink-0 transition">SmartMaps ↗</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSmartMapsNoticesTable() {
+      const q = (document.getElementById('smVillageSearch')?.value || '').trim().toLowerCase();
+      const flt = document.getElementById('smProjectFilter')?.value || 'all';
+      const rows = (WG_HW_SM.smartmapsVillageNotices || []).filter(n => {
+        if (q && !n.village.toLowerCase().includes(q) && !n.project.toLowerCase().includes(q) && !n.stage.toLowerCase().includes(q)) return false;
+        if (flt === 'nh165') return /nh-?165|165/i.test(n.project);
+        if (flt === 'railway') return /bridge|rail|level crossing/i.test(n.project);
+        if (flt === 'pipeline') return /pipeline|rou/i.test(n.project);
+        if (flt === 'vested') return /vested|3d|20e|6\(1\)/i.test(n.stage);
+        return true;
+      });
+      const tbody = document.getElementById('wgSmartMapsNoticesBody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400">No matching Gazette notices found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((n, i) => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-2 px-2.5 mono-font text-slate-400">${i + 1}</td>
+          <td class="py-2 px-2.5 font-extrabold text-cyan-300">${n.village}</td>
+          <td class="py-2 px-2.5 text-slate-200 max-w-xs truncate" title="${n.project}">${n.project}</td>
+          <td class="py-2 px-2.5">${stageBadgeHtml(n.stage)}</td>
+          <td class="py-2 px-2.5 mono-font text-slate-300 whitespace-nowrap">${n.since}</td>
+          <td class="py-2 px-2.5 text-right whitespace-nowrap">
+            ${n.gazettePdfUrl ? `<a href="${n.gazettePdfUrl}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-rose-600/80 hover:bg-rose-500 text-white font-bold text-[10px]">📄 ${n.noticeLabel} ↗</a>` : `<span class="text-slate-500">${n.noticeLabel}</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function focusHighwayOnMap(hwId) {
+      const chk = document.getElementById('chkHighways');
+      if (chk && !chk.checked) { chk.checked = true; toggleInfraLayer('highways', true); }
+      const line = wgHighwayPolylines[hwId];
+      if (line) {
+        wgMap.fitBounds(line.getBounds().pad(0.22));
+        line.openPopup();
+        document.getElementById('gis-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function focusWorkOnMap(workId) {
+      const chk = document.getElementById('chkHighways');
+      if (chk && !chk.checked) { chk.checked = true; toggleInfraLayer('highways', true); }
+      const m = wgWorkMarkers[workId];
+      if (m) {
+        wgMap.setView(m.getLatLng(), 12);
+        m.openPopup();
+        document.getElementById('gis-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    async function syncSmartMapsLive() {
+      const btn = document.getElementById('btnSmartMapsSync');
+      btn.disabled = true;
+      btn.textContent = 'Syncing SmartMaps...';
+      try {
+        const r = await fetch('/api/smartmaps-wg');
+        if (r.ok) {
+          const j = await r.json();
+          if (j.ok && j.smartmapsProjects?.length) {
+            WG_HW_SM.smartmapsProjects = j.smartmapsProjects;
+            WG_HW_SM.smartmapsVillageNotices = j.smartmapsVillageNotices;
+            WG_HW_SM.summary.uniqueVillages = [...new Set(j.smartmapsVillageNotices.map(v => v.village))].length;
+            WG_HW_SM.summary.newestNoticeDate = j.smartmapsProjects[0]?.newestNotice || WG_HW_SM.summary.newestNoticeDate;
+            initHighwaysSmartMapsUI();
+            document.getElementById('smartMapsSyncStatus').textContent = '✅ Live Synced from smartmaps.in (' + new Date(j.fetchedAt).toLocaleTimeString('en-IN') + ')';
+          }
+        }
+      } catch (e) {
+        document.getElementById('smartMapsSyncStatus').textContent = '✅ Using Verified Local SmartMaps Snapshot';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 Sync SmartMaps.in';
+      }
+    }
+
+    function exportSmartMapsCsv() {
+      const rows = [
+        ['Village', 'Project', 'Stage', 'Since', 'Notice', 'Gazette PDF URL'],
+        ...(WG_HW_SM.smartmapsVillageNotices || []).map(n => [n.village, n.project, n.stage, n.since, n.noticeLabel, n.gazettePdfUrl])
+      ];
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'west_godavari_smartmaps_land_acquisition.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       initDistrictMap();
       initDsrAtlasUI();
+      initHighwaysSmartMapsUI();
       populateDashboard();
     });
 

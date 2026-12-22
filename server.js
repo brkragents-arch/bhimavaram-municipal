@@ -168,7 +168,8 @@ function auditLocalDatasets() {
     { id: 'apwrims', labelTe: 'APWRIMS జలవనరుల డేటా', labelEn: 'APWRIMS Water Resources Data', rel: 'assets/west_godavari_apwrims_data.js' },
     { id: 'masterPlan2041', labelTe: 'భీమవరం మాస్టర్ ప్లాన్ 2041 GIS లేయర్లు', labelEn: 'Bhimavaram Master Plan 2041 GIS (DTCP)', rel: 'assets/bhimavaram_master_plan_2041.geojson' },
     { id: 'cdmaOpenData', labelTe: 'AP CDMA అడ్మినిస్ట్రేటివ్ ఓపెన్ డేటా', labelEn: 'AP CDMA Administrative Open Data', rel: 'assets/bhimavaram_cdma_open_data.js' },
-    { id: 'revenueSanitation', labelTe: 'ఆస్తి పన్ను, నీటి ఛార్జీలు & పారిశుధ్య డ్యాష్‌బోర్డ్', labelEn: 'Revenue (PT/WC/OR) & City Sanitation Data', rel: 'assets/bhimavaram_revenue_sanitation_data.js' }
+    { id: 'revenueSanitation', labelTe: 'ఆస్తి పన్ను, నీటి ఛార్జీలు & పారిశుధ్య డ్యాష్‌బోర్డ్', labelEn: 'Revenue (PT/WC/OR) & City Sanitation Data', rel: 'assets/bhimavaram_revenue_sanitation_data.js' },
+    { id: 'wgHighwaysSmartmaps', labelTe: 'పశ్చిమ గోదావరి హైవేలు & SmartMaps భూసేకరణ ట్రాకర్', labelEn: 'West Godavari Highways & SmartMaps LA Tracker', rel: 'assets/west_godavari_highways_smartmaps_data.js' }
   ];
 
   return files.map((f) => {
@@ -551,6 +552,52 @@ const server = http.createServer(async (req, res) => {
       };
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
       res.end(JSON.stringify({ ok: true, fetchedAt: new Date().toISOString(), sanitation }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+    return;
+  }
+
+  // Live SmartMaps.in West Godavari Land Acquisition Tracker proxy
+  if (cleanPath === '/api/smartmaps-wg' && req.method === 'GET') {
+    try {
+      const smRes = await fetchUrl('https://smartmaps.in/land-acquisition/andhra-pradesh/west-godavari/', 15000);
+      if (!smRes.ok || !smRes.body) {
+        res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: 'SmartMaps upstream unavailable' }));
+        return;
+      }
+      const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+      const tables = [...smRes.body.matchAll(/<table[\s\S]*?<\/table>/gi)].map((m) => m[0]);
+      const parseTbl = (t) => [...t.matchAll(/<tr[\s\S]*?<\/tr>/gi)].map((rm) =>
+        [...rm[0].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((cm) => {
+          const lnk = cm[1].match(/href=["']([^"']+)["']/i);
+          return { text: strip(cm[1]), href: lnk ? lnk[1] : null };
+        })
+      ).filter((r) => r.length > 0);
+      const t0 = tables[0] ? parseTbl(tables[0]) : [];
+      const t1 = tables[1] ? parseTbl(tables[1]) : [];
+      const smartmapsProjects = t0.slice(1).map((r, i) => ({
+        id: i + 1,
+        name: r[0]?.text || '',
+        smartmapsUrl: r[0]?.href ? (r[0].href.startsWith('http') ? r[0].href : 'https://smartmaps.in' + r[0].href) : 'https://smartmaps.in/land-acquisition/andhra-pradesh/west-godavari/',
+        kind: r[1]?.text || 'Infrastructure',
+        villagesCount: Number(r[2]?.text || 0),
+        newestNotice: r[3]?.text || ''
+      }));
+      const smartmapsVillageNotices = t1.slice(1).map((r, i) => ({
+        id: i + 1,
+        village: r[0]?.text || '',
+        project: r[1]?.text || '',
+        projectUrl: r[1]?.href ? (r[1].href.startsWith('http') ? r[1].href : 'https://smartmaps.in' + r[1].href) : '',
+        stage: r[2]?.text || '',
+        since: r[3]?.text || '',
+        noticeLabel: r[4]?.text || 'Gazette PDF',
+        gazettePdfUrl: r[4]?.href || ''
+      }));
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+      res.end(JSON.stringify({ ok: true, fetchedAt: new Date().toISOString(), smartmapsProjects, smartmapsVillageNotices }));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, error: err.message }));
