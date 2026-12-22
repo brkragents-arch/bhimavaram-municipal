@@ -519,7 +519,28 @@
       triggerDownload(filtered, `bhimavaram_mp2041_${layerId}.geojson`);
     }
 
-    window.addEventListener('DOMContentLoaded', initMap);
+    function applyMainPortalMasterPlanSync() {
+      try {
+        const raw = localStorage.getItem('bhimavaram_portal_live_cache_v1');
+        if (!raw) return;
+        const cache = JSON.parse(raw);
+        if (cache && cache.masterPlanSync) {
+          const badge = document.getElementById('activeFeatureCount');
+          if (badge) {
+            badge.textContent = `49 GIS Features • Synced ${cache.masterPlanSync.syncedAtIst || cache.updatedAtIst || ''}`;
+          }
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'bhimavaram_portal_live_cache_v1') applyMainPortalMasterPlanSync();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      applyMainPortalMasterPlanSync();
+    });
   </script>
 </body>
 </html>

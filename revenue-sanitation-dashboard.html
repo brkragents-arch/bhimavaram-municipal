@@ -736,7 +736,32 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    window.addEventListener('DOMContentLoaded', renderAll);
+    function applyMainPortalRevSanSync() {
+      try {
+        const raw = localStorage.getItem('bhimavaram_portal_live_cache_v1');
+        if (!raw) return;
+        const cache = JSON.parse(raw);
+        if (cache && cache.revenueSanitationData) {
+          const rs = cache.revenueSanitationData;
+          if (rs.propertyTax) DATA.propertyTax = rs.propertyTax;
+          if (rs.waterCharges) DATA.waterCharges = rs.waterCharges;
+          if (rs.otherCharges) DATA.otherCharges = rs.otherCharges;
+          if (rs.sanitation) DATA.sanitation = rs.sanitation;
+          DATA.fetchedAt = cache.updatedAtIso || DATA.fetchedAt;
+          renderAll();
+          document.getElementById('liveSyncStatus').textContent = '✅ Live Synced via Main Portal Refresh (' + (cache.updatedAtIst || '') + ')';
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'bhimavaram_portal_live_cache_v1') applyMainPortalRevSanSync();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      applyMainPortalRevSanSync();
+    });
   </script>
 </body>
 </html>

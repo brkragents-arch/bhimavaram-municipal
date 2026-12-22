@@ -1,7 +1,6 @@
 // Live Open-Source Municipal Administration Dataset collected from AP CDMA (https://cdma.ap.gov.in/)
-// Source APIs: https://apcmms.ap.gov.in/apiv1/ (ULB ID: 88, ERP ULB ID: 1074 - Bhimavaram Selection Grade Municipality)
 window.BHIMAVARAM_CDMA_OPEN_DATA = {
-  "fetchedAt": "2026-12-22T08:50:48.137Z",
+  "fetchedAt": "2026-12-22T09:56:24.519Z",
   "sourcePortal": "https://cdma.ap.gov.in/",
   "ulbPortal": "https://bhimavaram.cdma.ap.gov.in/",
   "openApiBase": "https://apcmms.ap.gov.in/apiv1/",
@@ -26,10 +25,7 @@ window.BHIMAVARAM_CDMA_OPEN_DATA = {
     "revenueWards": 20,
     "wardSachivalayams": 41,
     "commissionerName": "RAMACHANDRA REDDY KAMIREDDY",
-    "lastProfileSync": "2026-10-14 13:29:02",
-    "lat": 16.54472,
-    "lng": 81.52087,
-    "facebookPage": "BhimavaramMunicipalityOfficial"
+    "lastProfileSync": "2026-10-14 13:29:02"
   },
   "contact": {
     "address": "Near Luthern Grounds, Sarraju Vari Street, 28th Ward,Bhimavaram-534201.",

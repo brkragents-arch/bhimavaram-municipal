@@ -424,7 +424,27 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    window.addEventListener('DOMContentLoaded', renderDashboard);
+    function applyMainPortalCdmaSync() {
+      try {
+        const raw = localStorage.getItem('bhimavaram_portal_live_cache_v1');
+        if (!raw) return;
+        const cache = JSON.parse(raw);
+        if (cache && cache.cdmaOpenData) {
+          CDMA = { ...CDMA, ...cache.cdmaOpenData, fetchedAt: cache.updatedAtIso || CDMA.fetchedAt };
+          renderDashboard();
+          document.getElementById('syncStatusBadge').textContent = '✅ Live Synced via Main Portal Refresh (' + (cache.updatedAtIst || '') + ')';
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'bhimavaram_portal_live_cache_v1') applyMainPortalCdmaSync();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      applyMainPortalCdmaSync();
+    });
   </script>
 </body>
 </html>

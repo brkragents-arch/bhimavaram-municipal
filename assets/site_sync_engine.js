@@ -167,7 +167,10 @@
       { id: 'polling', labelTe: 'పోలింగ్ కేంద్రాలు (బూతులు)', labelEn: 'Polling Stations Registry', rel: 'assets/bhimavaram_polling_stations.js' },
       { id: 'waterbodies', labelTe: 'APSAC చెరువులు & కాలువలు', labelEn: 'APSAC Waterbodies & Canals', rel: 'assets/bhimavaram_waterbodies_data.js' },
       { id: 'district', labelTe: 'పశ్చిమ గోదావరి 20 మండలాల GIS', labelEn: 'West Godavari District GIS', rel: 'assets/west_godavari_gis_data.js' },
-      { id: 'dsrAtlas', labelTe: 'DSR-2018 25 థీమాటిక్ GIS పటాలు', labelEn: 'DSR-2018 25 Thematic Maps', rel: 'assets/west_godavari_dsr_gis_layers.js' }
+      { id: 'dsrAtlas', labelTe: 'DSR-2018 25 థీమాటిక్ GIS పటాలు', labelEn: 'DSR-2018 25 Thematic Maps', rel: 'assets/west_godavari_dsr_gis_layers.js' },
+      { id: 'masterPlan2041', labelTe: 'మాస్టర్ ప్లాన్ 2041 GIS లేయర్లు', labelEn: 'Bhimavaram Master Plan 2041 GIS (DTCP)', rel: 'assets/bhimavaram_master_plan_2041.geojson' },
+      { id: 'cdmaOpenData', labelTe: 'AP CDMA అడ్మినిస్ట్రేటివ్ ఓపెన్ డేటా', labelEn: 'AP CDMA Administrative Open Data', rel: 'assets/bhimavaram_cdma_open_data.js' },
+      { id: 'revenueSanitation', labelTe: 'ఆస్తి పన్ను, నీటి ఛార్జీలు & పారిశుధ్యం', labelEn: 'Revenue (PT/WC/OR) & City Sanitation Data', rel: 'assets/bhimavaram_revenue_sanitation_data.js' }
     ];
 
     const datasets = await Promise.all(
@@ -341,29 +344,44 @@
         result = await runDirectBrowserSync();
       }
 
-      // 2. Fetch fresh copies of core site datasets with cache-busting (safe for both var & const scripts)
+      // 2. Fetch fresh copies of core + Master Plan + CDMA + Sanitation datasets with cache-busting
       const ver = result.cacheVersion || String(Date.now());
       await Promise.all([
         refreshDatasetAsset('assets/bhimavaram_52_wards_boundaries.js', ver),
         refreshDatasetAsset('assets/bhimavaram_election_candidates.js', ver),
         refreshDatasetAsset('assets/bhimavaram_waterbodies_data.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_polling_stations.js', ver)
+        refreshDatasetAsset('assets/bhimavaram_polling_stations.js', ver),
+        refreshDatasetAsset('assets/bhimavaram_master_plan_2041.geojson', ver),
+        refreshDatasetAsset('assets/bhimavaram_master_plan_2041_data.js', ver),
+        refreshDatasetAsset('assets/bhimavaram_cdma_open_data.js', ver),
+        refreshDatasetAsset('assets/bhimavaram_revenue_sanitation_data.js', ver)
       ]);
 
-      // 3. Re-render main page visualizations & selected ward with refreshed datasets
+      // 3. Broadcast fresh Master Plan, CDMA, Revenue & Sanitation payloads to all sub-pages via localStorage
+      try {
+        localStorage.setItem('bhimavaram_portal_live_cache_v1', JSON.stringify({
+          updatedAtIso: result.updatedAtIso,
+          updatedAtIst: result.updatedAtIst,
+          masterPlanSync: result.masterPlanSync || null,
+          cdmaOpenData: result.cdmaOpenData || null,
+          revenueSanitationData: result.revenueSanitationData || null
+        }));
+      } catch (e) {}
+
+      // 4. Re-render main page visualizations & selected ward with refreshed datasets
       if (typeof window.renderMap === 'function') window.renderMap();
       if (typeof window.renderQuickPills === 'function') window.renderQuickPills();
       if (typeof window.selectWard === 'function') {
         window.selectWard(typeof window.selectedWardId !== 'undefined' ? window.selectedWardId : 1);
       }
 
-      // 4. Persist & display exact Date and Time of update
+      // 5. Persist & display exact Date and Time of update
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
       } catch (e) {}
       applySyncDataToUI(result);
 
-      showSyncToast(`<span>✅</span><span>మొత్తం పోర్టల్ తాజా డేటాతో అప్‌డేట్ అయింది! <span class="font-mono text-amber-300 ml-1">(${result.updatedAtIst})</span></span>`);
+      showSyncToast(`<span>✅</span><span>మొత్తం పోర్టల్ (Master Plan, CDMA, Revenue &amp; Sanitation సహా) తాజా డేటాతో అప్‌డేట్ అయింది! <span class="font-mono text-amber-300 ml-1">(${result.updatedAtIst})</span></span>`);
     } catch (err) {
       console.error('Site refresh failed:', err);
       showSyncToast(`<span>⚠️</span><span>రిఫ్రెష్ లోపం: ${err.message || 'Unknown error'}</span>`, true);

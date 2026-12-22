@@ -1,6 +1,6 @@
 // Live Revenue (Property Tax, Water Charges, Other Charges) & City Sanitation Data for Bhimavaram ULB (1074 / 88)
 window.BHIMAVARAM_REVENUE_SANITATION = {
-  "fetchedAt": "2026-12-22T09:07:58.401Z",
+  "fetchedAt": "2026-12-22T09:56:24.519Z",
   "sources": {
     "propertyTax": "https://propertytaxdashboard.allvy.com/#/revenue/collections/ULB/Bhimavaram",
     "waterCharges": "https://propertytaxdashboard.allvy.com/wc/",
@@ -9,15 +9,15 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
   },
   "propertyTax": {
     "summary": {
-      "todayCollLakhs": 3.87432,
+      "todayCollLakhs": 3.95857,
       "lastYearTodayLakhs": 9.87054,
       "totalDemandLakhs": 3942.19806,
-      "cumulativeCollLakhs": 1647.51072,
-      "achievementPct": 41.791678,
+      "cumulativeCollLakhs": 1647.59497,
+      "achievementPct": 41.793815,
       "yoyVariationPct": 8.2,
       "lastYearCumLakhs": 1522.40235,
-      "fromDate": "2026-04-01T09:00:37.768+0000",
-      "toDate": "2026-12-22T09:00:37.768+0000"
+      "fromDate": "2026-04-01T09:56:25.829+0000",
+      "toDate": "2026-12-22T09:56:25.829+0000"
     },
     "wards": [
       {
@@ -208,12 +208,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "Y.V.RAO (9490999171)",
         "revenueInspector": "M.Rama Krishna  (Incharge) (9849907045)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.11278,
+        "todayCollLakhs": 0.159,
         "totalDemandLakhs": 236.47486,
-        "cumulativeCollLakhs": 146.7213,
-        "achievementPct": 62.0452,
+        "cumulativeCollLakhs": 146.765,
+        "achievementPct": 62.06368,
         "lastYearCollLakhs": 137.21842,
-        "yoyVariationPct": 4.8
+        "yoyVariationPct": 4.9
       },
       {
         "sno": 16,
@@ -306,7 +306,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
           1473.10766,
           1515.97466,
           1588.79075,
-          1647.51072,
+          1647.59497,
           null,
           null,
           null
@@ -658,17 +658,17 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
   },
   "otherCharges": {
     "summary": {
-      "todayColl": 55412,
-      "cytdColl": 63623691,
+      "todayColl": 64112,
+      "cytdColl": 63632391,
       "lytdColl": 60630170,
-      "yoyVariationPct": 4.94
+      "yoyVariationPct": 4.95
     },
     "services": [
       {
         "serviceName": "OTHERS",
-        "todayColl": 55412,
+        "todayColl": 64112,
         "lyTodayColl": 463864,
-        "cytdColl": 58342253,
+        "cytdColl": 58350953,
         "lytdColl": 51267392,
         "yoyVariationPct": 13.8,
         "trends": [
@@ -724,7 +724,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
             "month": "December",
             "pyColl": 5195159,
             "lyColl": 5845414,
-            "cyColl": 1775778
+            "cyColl": 1784478
           },
           {
             "month": "January",
@@ -1918,14 +1918,82 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
     "todayUpdated": "YES",
     "attendance": {
       "totalEmployees": 392,
-      "presentEmployees": 17,
+      "presentEmployees": 18,
       "phTotal": 374,
-      "phPresent": 17,
+      "phPresent": 18,
       "driversTotal": 18,
       "driversPresent": 0,
       "microPockets": 115,
-      "attendancePct": 4.55
+      "attendancePct": 4.81
     },
+    "westGodavariUlbs": [
+      {
+        "ulbId": 122,
+        "ulbName": "AKIVEEDU",
+        "totalHouseholds": 10771,
+        "householdsCovered": 6484,
+        "coveragePct": 60.2,
+        "totalSvm": 5,
+        "completedSvm": 3,
+        "pendingSvm": 2,
+        "rank": 7
+      },
+      {
+        "ulbId": 88,
+        "ulbName": "BHIMAVARAM",
+        "totalHouseholds": 45667,
+        "householdsCovered": 38834,
+        "coveragePct": 85.04,
+        "totalSvm": 41,
+        "completedSvm": 34,
+        "pendingSvm": 7,
+        "rank": 9
+      },
+      {
+        "ulbId": 92,
+        "ulbName": "NARASAPUR",
+        "totalHouseholds": 19040,
+        "householdsCovered": 8212,
+        "coveragePct": 43.13,
+        "totalSvm": 15,
+        "completedSvm": 8,
+        "pendingSvm": 7,
+        "rank": 5
+      },
+      {
+        "ulbId": 94,
+        "ulbName": "PALAKOL",
+        "totalHouseholds": 21374,
+        "householdsCovered": 21330,
+        "coveragePct": 99.79,
+        "totalSvm": 14,
+        "completedSvm": 14,
+        "pendingSvm": 0,
+        "rank": 10
+      },
+      {
+        "ulbId": 95,
+        "ulbName": "TADEPALLIGUDEM",
+        "totalHouseholds": 34728,
+        "householdsCovered": 21909,
+        "coveragePct": 63.09,
+        "totalSvm": 35,
+        "completedSvm": 21,
+        "pendingSvm": 14,
+        "rank": 7
+      },
+      {
+        "ulbId": 96,
+        "ulbName": "TANUKU",
+        "totalHouseholds": 30428,
+        "householdsCovered": 24104,
+        "coveragePct": 79.22,
+        "totalSvm": 27,
+        "completedSvm": 23,
+        "pendingSvm": 4,
+        "rank": 8
+      }
+    ],
     "weeklyStateAttendance": [
       {
         "date": "16-12",
@@ -1984,10 +2052,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
       {
         "date": "22-12",
         "dt_id": 5000355,
-        "pr_cnt": 5743,
-        "ph_pr_cnt": 5226,
-        "ld_pr_cnt": 290,
-        "dr_pr_cnt": 75,
+        "pr_cnt": 5765,
+        "ph_pr_cnt": 5245,
+        "ld_pr_cnt": 292,
+        "dr_pr_cnt": 76,
         "sp_pr_cnt": 151
       }
     ]
