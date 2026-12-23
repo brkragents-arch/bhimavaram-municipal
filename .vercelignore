@@ -1,0 +1,7 @@
+scratch/
+node_modules/
+server.js
+.git/
+*.log
+.DS_Store
+Thumbs.db

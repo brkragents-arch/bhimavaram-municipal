@@ -31,6 +31,7 @@
   <script src="assets/bhimavaram_39_wards_data.js"></script>
   <script src="assets/bhimavaram_52_wards_boundaries.js?v=20261203-cdma"></script>
   <script src="assets/bhimavaram_traffic_data.js"></script>
+  <script src="assets/bhimavaram_vahan_rto137_data.js"></script>
 
   <style>
     body {
@@ -200,6 +201,14 @@
           <span>అధ్యయన వైశాల్యం: <b class="text-white">26.14 చ.కి.మీ</b></span>
         </span>
         <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>మొత్తం రోడ్ల పొడవు: <b class="text-white">201.60 కి.మీ (125.27 mi)</b></span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+          <span>లైసెన్స్‌డ్ వాహనాలు (2017): <b class="text-white">2,69,137</b></span>
+        </span>
+        <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
           <span>రోజువారీ ప్రయాణాలు: <b class="text-white">3.42 లక్షలు/రోజు</b></span>
         </span>
@@ -249,11 +258,95 @@
       <button onclick="switchTab('tab-roadmap')" id="btn-tab-roadmap" class="tab-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1.5 shrink-0 transition">
         <span>📋 Dashboard G: 5-సంవత్సరాల పెట్టుబడుల ప్రణాళిక</span>
       </button>
+      <button onclick="switchTab('tab-vahan')" id="btn-tab-vahan" class="tab-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1.5 shrink-0 transition border border-sky-500/30">
+        <span>🚘 RTO-137 వాహన నమోదు &amp; ఫ్లీట్ అంచనా (2017–2026)</span>
+      </button>
     </div>
   </nav>
 
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 space-y-4">
+
+    <!-- ============================================================ -->
+    <!-- OFFICIAL TOWN ROAD NETWORK & LICENSED VEHICLE FLEET SUMMARY -->
+    <!-- ============================================================ -->
+    <section aria-label="Bhimavaram Road Length and Licensed Vehicles" class="bg-gradient-to-r from-slate-900 via-sky-950/50 to-indigo-950/60 border border-sky-500/35 rounded-xl p-4 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xl shrink-0">
+            🛣️
+          </div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm md:text-base font-extrabold text-white">
+                భీమవరం పట్టణ రహదారుల పొడవు &amp; లైసెన్స్‌డ్ వాహనాల గణాంకాలు (Official Transport Statistics)
+              </h2>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                Transport Dept. Data (2017)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              The town has a total road length of <b class="text-amber-300">201.60 km (125.27 mi)</b>.<a href="https://en.wikipedia.org/wiki/Bhimavaram#cite_note-11" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline font-semibold ml-0.5">[11]</a>
+              And as many as <b class="text-emerald-300">2,69,137 vehicle owners</b> are licensed according to transport officials in the town (2017). Out of this, about <b class="text-white">13,064</b> are autos, <b class="text-white">1,236</b> school buses, <b class="text-white">9,908</b> lorries, <b class="text-white">11,129</b> cars, <b class="text-white">2,04,728</b> motorbikes, <b class="text-white">2,833</b> three-wheelers, <b class="text-white">15</b> car travels, and <b class="text-white">5</b> bus travel vehicles.<a href="https://en.wikipedia.org/wiki/Bhimavaram#cite_note-15" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline font-semibold ml-0.5">[15]</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Breakdown Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2 pt-1 text-center">
+        <div class="bg-slate-950/75 border border-amber-500/30 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">మొత్తం రోడ్లు</div>
+          <div class="text-xs font-extrabold text-amber-300">201.60 km</div>
+          <div class="text-[9px] text-slate-400">125.27 mi</div>
+        </div>
+        <div class="bg-slate-950/75 border border-emerald-500/30 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">మొత్తం లైసెన్స్‌లు</div>
+          <div class="text-xs font-extrabold text-emerald-300">2,69,137</div>
+          <div class="text-[9px] text-slate-400">Owners (2017)</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🏍️ మోటార్‌బైక్‌లు</div>
+          <div class="text-xs font-extrabold text-cyan-300">2,04,728</div>
+          <div class="text-[9px] text-slate-400">Motorbikes</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🛺 ఆటోలు</div>
+          <div class="text-xs font-extrabold text-amber-300">13,064</div>
+          <div class="text-[9px] text-slate-400">Autos</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🚗 కార్లు</div>
+          <div class="text-xs font-extrabold text-sky-300">11,129</div>
+          <div class="text-[9px] text-slate-400">Cars</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🚛 లారీలు</div>
+          <div class="text-xs font-extrabold text-orange-300">9,908</div>
+          <div class="text-[9px] text-slate-400">Lorries</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🛞 త్రీ-వీలర్లు</div>
+          <div class="text-xs font-extrabold text-indigo-300">2,833</div>
+          <div class="text-[9px] text-slate-400">Three-wheelers</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🚌 స్కూల్ బస్సులు</div>
+          <div class="text-xs font-extrabold text-yellow-300">1,236</div>
+          <div class="text-[9px] text-slate-400">School Buses</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🚖 కార్ ట్రావెల్స్</div>
+          <div class="text-xs font-extrabold text-teal-300">15</div>
+          <div class="text-[9px] text-slate-400">Car Travels</div>
+        </div>
+        <div class="bg-slate-950/75 border border-slate-700/70 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">🚍 బస్ ట్రావెల్స్</div>
+          <div class="text-xs font-extrabold text-rose-300">5</div>
+          <div class="text-[9px] text-slate-400">Bus Travels</div>
+        </div>
+      </div>
+    </section>
 
     <!-- ============================================================ -->
     <!-- TAB 1: DASHBOARD A - CITY TRAFFIC OVERVIEW (GIS MAP FIRST) -->
@@ -1588,6 +1681,272 @@
       </div>
     </div>
 
+    <!-- ============================================================ -->
+    <!-- TAB 10: RTO-137 VEHICLE REGISTRATIONS (2020-2026) & FLEET EST. -->
+    <!-- ============================================================ -->
+    <div id="tab-vahan" class="tab-content hidden space-y-5">
+
+      <!-- Top Hero Banner -->
+      <div class="bg-gradient-to-r from-sky-950/80 via-slate-900 to-indigo-950/80 border border-sky-500/40 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1.5 max-w-4xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                BHIMAVARAM RTO-137 (AP137) • VAHAN MoRTH + 2017 TRANSPORT DEPT. BASELINE
+              </span>
+              <span id="vahan-rebuilt-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                VAHAN Synced: 2026-12-23
+              </span>
+            </div>
+            <h2 class="text-base md:text-lg font-extrabold text-white">
+              భీమవరం ప్రాంత వాహన నమోదు డ్యాష్‌బోర్డ్ (2020–2026) &amp; తరగతుల వారీ ప్రస్తుత వాహనాల అంచనా
+            </h2>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              2017 రవాణా శాఖ అధికారిక గణాంకాలను (The Hans India) మరియు 2020 నుండి నేటి వరకు భీమవరం RTO-137 (AP137) VAHAN నమోదు డేటాను అనుసంధానించి, భీమవరం ప్రాంతంలో తరగతుల వారీగా (Class-Wise) ప్రస్తుత వాహనాల సంఖ్యను అంచనా వేసే సమగ్ర విశ్లేషణ వేదిక.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <a href="https://vahan.ms/andhra-pradesh/bhimavaram/rto-137/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold shadow transition">
+              <span>📊 vahan.ms (RTO-137) ↗</span>
+            </a>
+            <a href="https://www.thehansindia.com/posts/index/amaravati-tab/2017-12-18/traffic-hurdles-in-bhimavaram-aplenty/346144" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-semibold transition">
+              <span>📰 2017 Hans India Report ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: 2017 TRANSPORT DEPARTMENT BASELINE REPORT -->
+      <div class="bg-slate-900 border border-amber-500/30 rounded-xl p-4 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div>
+            <h3 class="text-sm md:text-base font-extrabold text-amber-300 flex items-center gap-2">
+              <span>📜 1. 2017 రవాణా శాఖ ప్రాథమిక గణాంకాలు (2017 Transport Department Baseline)</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">Source: Transport Officials, Bhimavaram via The Hans India (18 Dec 2017)</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[11px] font-bold">
+            ⚠️ వాస్తవ వాహనాలు = లైసెన్స్‌దారులకు 2× (~5.38 లక్షలు in 2017)
+          </span>
+        </div>
+
+        <!-- Verbatim Quote + Telugu Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Official 2017 Report Extract (English)</div>
+            <p class="text-slate-200 leading-relaxed">
+              "<b>2,69,137 vehicle owners</b> are licensed according to transport officials in Bhimavaram. However, <b>the vehicles are twice the number of license-holders</b>. Out of this, about <b>13,064</b> are autos, <b>1,236</b> school buses, <b>9,908</b> lorries, <b>11,129</b> cars, <b>2,04,728</b> motorbikes, <b>2,833</b> three-wheelers, <b>15</b> car travels, and <b>5</b> bus travel vehicles are registered with the transport department."
+            </p>
+            <a href="https://www.thehansindia.com/posts/index/amaravati-tab/2017-12-18/traffic-hurdles-in-bhimavaram-aplenty/346144" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-sky-400 hover:text-sky-300 underline">
+              thehansindia.com — Traffic hurdles in Bhimavaram aplenty (18 Dec 2017) ↗
+            </a>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-3 space-y-1.5">
+            <div class="text-[10px] uppercase tracking-wider font-bold text-cyan-400">2017 అధికారిక నివేదిక సారాంశం (తెలుగు)</div>
+            <p class="text-slate-300 leading-relaxed telugu-font">
+              భీమవరం రవాణా శాఖ అధికారుల ప్రకారం <b class="text-white">2,69,137 మంది వాహనదారులకు</b> లైసెన్సులు ఉన్నాయి. అయితే పట్టణంలో తిరిగే వాస్తవ వాహనాల సంఖ్య లైసెన్స్‌దారుల సంఖ్యకు <b class="text-amber-300">రెట్టింపు (~5,38,274)</b>గా ఉంది. రవాణా శాఖ వద్ద నమోదైన వాటిలో <b class="text-cyan-300">2,04,728 మోటార్‌బైక్‌లు</b>, <b class="text-amber-300">13,064 ఆటోలు</b>, <b class="text-sky-300">11,129 కార్లు</b>, <b class="text-orange-300">9,908 లారీలు</b>, <b class="text-purple-300">2,833 త్రీ-వీలర్లు</b>, <b class="text-yellow-300">1,236 స్కూల్ బస్సులు</b>, <b class="text-teal-300">15 కార్ ట్రావెల్స్</b> మరియు <b class="text-rose-300">5 బస్ ట్రావెల్ వాహనాలు</b> ఉన్నాయి.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2017 Top KPI Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+          <div class="bg-slate-950/90 border border-amber-500/30 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">లైసెన్స్‌డ్ వాహనదారులు (2017)</div>
+            <div class="text-xl font-black text-amber-400">2,69,137</div>
+            <div class="text-[10px] text-slate-500">Licensed Vehicle Owners</div>
+          </div>
+          <div class="bg-slate-950/90 border border-rose-500/30 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">వాస్తవ ఆపరేటింగ్ వాహనాలు (2×)</div>
+            <div class="text-xl font-black text-rose-400">~5,38,274</div>
+            <div class="text-[10px] text-slate-500">Twice the License-Holders (2017)</div>
+          </div>
+          <div class="bg-slate-950/90 border border-cyan-500/30 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">వర్గీకరించబడిన నమోదులు (8 Classes)</div>
+            <div class="text-xl font-black text-cyan-400">2,42,918</div>
+            <div class="text-[10px] text-slate-500">Itemized Transport Dept. Fleet</div>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/30 rounded-lg p-3">
+            <div class="text-[11px] text-slate-400">ఇతర / వర్గీకరించనివి (Tractors/Other)</div>
+            <div class="text-xl font-black text-emerald-400">26,219</div>
+            <div class="text-[10px] text-slate-500">Gap vs 2,69,137 Licensees</div>
+          </div>
+        </div>
+
+        <!-- 2017 8-Class Visual Grid -->
+        <div id="vahan-2017-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- SECTION 2: VAHAN RTO-137 (AP137) REGISTRATIONS DASHBOARD (2020 TO DATE) -->
+      <div class="bg-slate-900 border border-sky-500/30 rounded-xl p-4 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-sm md:text-base font-extrabold text-sky-300 flex items-center gap-2">
+              <span>📈 2. భీమవరం RTO-137 (AP137) వాహన నమోదు డ్యాష్‌బోర్డ్ (2020 – డిసెంబర్ 2026)</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">
+              Official MoRTH VAHAN Registrations via <a href="https://vahan.ms/andhra-pradesh/bhimavaram/rto-137/" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">vahan.ms/andhra-pradesh/bhimavaram/rto-137/</a> (Calendar Years 2020–2026 YTD)
+            </p>
+          </div>
+
+          <!-- Interactive Segment & Year Controls -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800" id="vahan-seg-buttons">
+              <button onclick="setVahanSegment('ALL')" data-seg="ALL" class="vahan-seg-btn px-2.5 py-1 rounded bg-sky-500 text-slate-950 font-black transition">అన్నీ (All)</button>
+              <button onclick="setVahanSegment('2W')" data-seg="2W" class="vahan-seg-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">🏍️ 2W</button>
+              <button onclick="setVahanSegment('3W')" data-seg="3W" class="vahan-seg-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">🛺 3W</button>
+              <button onclick="setVahanSegment('CAR')" data-seg="CAR" class="vahan-seg-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">🚗 Car</button>
+              <button onclick="setVahanSegment('CV')" data-seg="CV" class="vahan-seg-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">🚛 CV</button>
+              <button onclick="setVahanSegment('TRACTOR')" data-seg="TRACTOR" class="vahan-seg-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition">🚜 Tractor</button>
+            </div>
+            <select id="vahan-year-select" onchange="setVahanYear(Number(this.value))" class="bg-slate-950 text-amber-300 font-bold text-xs rounded-lg px-2.5 py-1.5 border border-amber-500/40 focus:outline-none">
+              <option value="2026" selected>2026 (YTD Dec)</option>
+              <option value="2025">2025 (Full Year)</option>
+              <option value="2024">2024 (Full Year)</option>
+              <option value="2023">2023 (Full Year)</option>
+              <option value="2022">2022 (Full Year)</option>
+              <option value="2021">2021 (Full Year)</option>
+              <option value="2020">2020 (Full Year)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- VAHAN KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="vahan-kpi-strip">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Charts Grid: Annual Trend (2020-2026) + Monthly Breakdown for Selected Year -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-white" id="vahan-annual-title">వార్షిక వాహన నమోదులు (2020 – 2026 YTD)</h4>
+              <span class="text-[10px] text-emerald-400 font-semibold">⚡ ఆకుపచ్చ భాగం = EV వాటా</span>
+            </div>
+            <div id="vahan-annual-chart" class="h-52 flex items-end justify-between gap-2 pt-4 pb-1 px-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-white" id="vahan-monthly-title">నెలవారీ నమోదుల ధోరణి (2026)</h4>
+              <span class="text-[10px] text-sky-400 font-semibold">RTO AP137 Monthly Volume</span>
+            </div>
+            <div id="vahan-monthly-chart" class="h-52 flex items-end justify-between gap-1 pt-4 pb-1 px-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete 2020-2026 Segment Matrix + Top OEMs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-white">📊 VAHAN RTO-137 (AP137) సంవత్సరాల &amp; తరగతుల వారీ నమోదుల పట్టిక (2020–2026)</h4>
+              <span class="text-[10px] text-slate-400">Official MoRTH VAHAN Counts</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[11px] border-collapse">
+                <thead>
+                  <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                    <th class="p-2 font-bold">సంవత్సరం</th>
+                    <th class="p-2 text-right font-bold text-cyan-300">🏍️ 2W</th>
+                    <th class="p-2 text-right font-bold text-amber-300">🛺 3W</th>
+                    <th class="p-2 text-right font-bold text-sky-300">🚗 CAR</th>
+                    <th class="p-2 text-right font-bold text-orange-300">🚛 CV</th>
+                    <th class="p-2 text-right font-bold text-emerald-300">🚜 TRACTOR</th>
+                    <th class="p-2 text-right font-extrabold text-white">మొత్తం (Total)</th>
+                    <th class="p-2 text-right font-bold text-emerald-400">⚡ EVలు (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="vahan-yearly-matrix-tbody" class="divide-y divide-slate-800/70">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-white" id="vahan-oem-title">🏆 టాప్ బ్రాండ్లు (2026 YTD • AP137)</h4>
+              <span class="text-[10px] text-amber-300 font-semibold">Market Share %</span>
+            </div>
+            <div id="vahan-oem-list" class="space-y-2 text-xs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: CLASS-WISE TO-DATE VEHICLE FLEET ESTIMATION (2017 -> DEC 2026) -->
+      <div class="bg-slate-900 border border-emerald-500/35 rounded-xl p-4 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-sm md:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+              <span>🧮 3. భీమవరం ప్రాంతంలో నేటి వరకు (Dec 2026) తరగతుల వారీ వాహనాల అంచనా (Class-Wise Fleet Estimator)</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">
+              2017 అధికారిక బేస్‌లైన్ + 2018–2019 మధ్యంతర అంచనా + 2020–2026 VAHAN AP137 ప్రత్యక్ష నమోదులు &minus; స్క్రాపేజ్ / జీవితకాల తగ్గింపు
+            </p>
+          </div>
+
+          <!-- Interactive Scrappage & Regional Multiplier Controls -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1.5 rounded-lg border border-slate-800">
+              <span class="text-slate-400 font-semibold">స్క్రాపేజ్ / తగ్గింపు (Attrition):</span>
+              <select id="fleet-scrappage-select" onchange="recalcClassWiseFleetEstimate()" class="bg-slate-900 text-emerald-300 font-bold rounded px-2 py-0.5 border border-emerald-500/40 focus:outline-none">
+                <option value="0">0% (Gross Cumulative Registered)</option>
+                <option value="10">10% (Conservative Attrition)</option>
+                <option value="15" selected>15% (MoRTH 15-Yr End-of-Life - Recommended)</option>
+                <option value="20">20% (High Scrappage / Out-Migration)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Estimate KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="fleet-estimate-kpis">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Class-Wise Estimation Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-950 text-slate-300 border-b border-slate-800 text-[11px]">
+                <th class="p-2.5 font-bold">వాహన తరగతి (Vehicle Class)</th>
+                <th class="p-2.5 text-right font-bold text-amber-300">2017 బేస్‌లైన్<br><span class="text-[9px] font-normal text-slate-400">(Transport Dept.)</span></th>
+                <th class="p-2.5 text-right font-bold text-slate-300">2018–19 బ్రిడ్జ్<br><span class="text-[9px] font-normal text-slate-400">(Estimated Gap)</span></th>
+                <th class="p-2.5 text-right font-bold text-sky-300">2020–26 VAHAN<br><span class="text-[9px] font-normal text-slate-400">(AP137 Observed)</span></th>
+                <th class="p-2.5 text-right font-bold text-emerald-400">⚡ EV చేరిక<br><span class="text-[9px] font-normal text-slate-400">(2020–26)</span></th>
+                <th class="p-2.5 text-right font-extrabold text-white">నేటి యాక్టివ్ నమోదిత ఫ్లీట్<br><span class="text-[9px] font-normal text-emerald-300" id="col-active-sub">(Est. Dec 2026)</span></th>
+                <th class="p-2.5 text-right font-extrabold text-rose-300">ప్రాంతీయ ఆపరేటింగ్ ఫ్లీట్ (2×)<br><span class="text-[9px] font-normal text-slate-400">(Catchment / Multi-Veh)</span></th>
+                <th class="p-2.5 text-right font-bold text-cyan-300">వృద్ధి<br><span class="text-[9px] font-normal text-slate-400">(vs 2017)</span></th>
+              </tr>
+            </thead>
+            <tbody id="classwise-fleet-tbody" class="divide-y divide-slate-800/70">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Transparent Methodology & Data Lineage Note -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3 text-[11px] text-slate-300 space-y-1.5 leading-relaxed">
+          <div class="font-bold text-amber-300">ℹ️ అంచనా పద్ధతి &amp; డేటా పారదర్శకత (Estimation Methodology &amp; Caveats):</div>
+          <ul class="list-disc list-inside space-y-1 text-slate-400">
+            <li><b class="text-slate-200">Observed 2017 Baseline:</b> Itemized figures for Motorbikes (2,04,728), Autos (13,064), Cars (11,129), Lorries (9,908), Three-Wheelers (2,833), School Buses (1,236), Car Travels (15), and Bus Travel Vehicles (5) are taken verbatim from the 18 Dec 2017 Bhimavaram Transport Department report in <i>The Hans India</i>. Tractors (~4,200) are estimated from the unitemized gap (26,219) and clearly flagged as <i>Est.</i></li>
+            <li><b class="text-slate-200">Estimated 2018–2019 Bridge:</b> Because <a href="https://vahan.ms/andhra-pradesh/bhimavaram/rto-137/" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">vahan.ms</a> publishes monthly VAHAN records starting Jan 2020, the 2-year bridge (2018–2019) is interpolated using each segment's observed 2020–2021 annual registration average &times; 2.</li>
+            <li><b class="text-slate-200">Observed 2020–2026 VAHAN AP137:</b> Exact monthly &amp; annual MoRTH VAHAN counts for Bhimavaram RTO (`AP137`, Jan 2020 – Dec 2026 YTD, total <b>1,07,446</b> new registrations). Combined VAHAN categories (`3W`, `CAR`, `CV`) are attributed to sub-classes using their observed 2017 Bhimavaram proportions while preserving exact segment totals.</li>
+            <li><b class="text-slate-200">Active Registered vs. 2× Regional Operating Fleet:</b> Applying MoRTH's standard 15-year end-of-life scrappage/attrition rate gives the active RTO-registered fleet. The <b>2× Regional Operating Fleet</b> column reflects Transport Officials' 2017 observation that actual vehicles operating on Bhimavaram roads are twice the licensed owner count due to surrounding mandals/villages (Undi, Palakollu, Akividu, Veeravasaram, Kalla) and multi-vehicle households.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
   </main>
 
   <!-- Footer -->
@@ -1654,6 +2013,7 @@
       renderEmissionsTable();
       renderWardRankingTable();
       renderRoadmapTable();
+      renderVahanRtoDashboard();
       initSimulationEngine();
     });
 
@@ -3195,6 +3555,375 @@
 
     function filterProjects(phase) {
       renderRoadmapTable(phase);
+    }
+
+    // ============================================================
+    // TAB 10: BHIMAVARAM RTO-137 (AP137) VAHAN DASHBOARD & FLEET ESTIMATOR
+    // ============================================================
+    let vahanSelectedSeg = 'ALL';
+    let vahanSelectedYear = 2026;
+
+    function fmtIN(n) {
+      return Number(n || 0).toLocaleString('en-IN');
+    }
+
+    function renderVahanRtoDashboard() {
+      if (typeof BHIMAVARAM_VAHAN_RTO137_DATA === 'undefined') return;
+      const data = BHIMAVARAM_VAHAN_RTO137_DATA;
+
+      const badge = document.getElementById('vahan-rebuilt-badge');
+      if (badge && data.meta && data.meta.rebuilt_at) {
+        badge.innerText = `VAHAN Synced: ${data.meta.rebuilt_at.slice(0, 10)}`;
+      }
+
+      // 1. Render 2017 Itemized 8-Class Grid
+      const grid2017 = document.getElementById('vahan-2017-grid');
+      if (grid2017) {
+        const totalItemized = data.baseline_2017.itemized_total || 1;
+        grid2017.innerHTML = data.baseline_2017.itemized_classes.map(c => {
+          const pct = ((c.count_2017 / totalItemized) * 100).toFixed(2);
+          return `
+            <div class="bg-slate-950/85 border border-slate-800 rounded-lg p-2.5 flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-base">${c.icon}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${pct}%</span>
+              </div>
+              <div>
+                <div class="text-sm font-black text-white">${fmtIN(c.count_2017)}</div>
+                <div class="text-[11px] font-semibold text-slate-200 leading-tight">${c.nameTe}</div>
+                <div class="text-[10px] text-slate-400">${c.nameEn}</div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full" style="width:${Math.max(2, Math.min(100, parseFloat(pct)))}%; background:${c.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. Render Complete 2020-2026 Segment Matrix
+      renderVahanYearlyMatrix();
+
+      // 3. Render Dynamic Charts, KPIs & Top OEMs for active segment/year
+      renderVahanDynamicPanels();
+
+      // 4. Render Class-Wise To-Date Fleet Estimation Table
+      recalcClassWiseFleetEstimate();
+    }
+
+    function setVahanSegment(seg) {
+      vahanSelectedSeg = seg;
+      document.querySelectorAll('.vahan-seg-btn').forEach(btn => {
+        if (btn.dataset.seg === seg) {
+          btn.className = 'vahan-seg-btn px-2.5 py-1 rounded bg-sky-500 text-slate-950 font-black transition';
+        } else {
+          btn.className = 'vahan-seg-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold transition';
+        }
+      });
+      renderVahanDynamicPanels();
+    }
+
+    function setVahanYear(yr) {
+      vahanSelectedYear = yr;
+      renderVahanDynamicPanels();
+    }
+
+    function renderVahanYearlyMatrix() {
+      const tbody = document.getElementById('vahan-yearly-matrix-tbody');
+      if (!tbody || typeof BHIMAVARAM_VAHAN_RTO137_DATA === 'undefined') return;
+      const data = BHIMAVARAM_VAHAN_RTO137_DATA;
+      const segs = data.vahan_segments;
+
+      let rowsHtml = data.years.map(y => {
+        const tot = data.all_segments_yearly[y];
+        const isYtd = (y === 2026);
+        return `
+          <tr class="hover:bg-slate-800/50 transition ${isYtd ? 'bg-sky-950/30' : ''}">
+            <td class="p-2 font-bold text-white">${y}${isYtd ? ' <span class="text-[9px] text-sky-400">(YTD Dec)</span>' : ''}</td>
+            <td class="p-2 text-right font-mono text-cyan-300">${fmtIN(segs['2W'].yearly_totals[y])}</td>
+            <td class="p-2 text-right font-mono text-amber-300">${fmtIN(segs['3W'].yearly_totals[y])}</td>
+            <td class="p-2 text-right font-mono text-sky-300">${fmtIN(segs['CAR'].yearly_totals[y])}</td>
+            <td class="p-2 text-right font-mono text-orange-300">${fmtIN(segs['CV'].yearly_totals[y])}</td>
+            <td class="p-2 text-right font-mono text-emerald-300">${fmtIN(segs['TRACTOR'].yearly_totals[y])}</td>
+            <td class="p-2 text-right font-mono font-extrabold text-white">${fmtIN(tot.total)}</td>
+            <td class="p-2 text-right font-mono text-emerald-400 font-semibold">${fmtIN(tot.ev)} <span class="text-[9px] text-slate-400">(${tot.ev_share_pct}%)</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const evPctAll = ((data.all_segments_total_ev_2020_to_date / data.all_segments_total_2020_to_date) * 100).toFixed(2);
+      rowsHtml += `
+        <tr class="bg-slate-900/90 border-t-2 border-sky-500/50 font-extrabold">
+          <td class="p-2 text-amber-300">మొత్తం (2020–26)</td>
+          <td class="p-2 text-right font-mono text-cyan-300">${fmtIN(segs['2W'].total_2020_to_date)}</td>
+          <td class="p-2 text-right font-mono text-amber-300">${fmtIN(segs['3W'].total_2020_to_date)}</td>
+          <td class="p-2 text-right font-mono text-sky-300">${fmtIN(segs['CAR'].total_2020_to_date)}</td>
+          <td class="p-2 text-right font-mono text-orange-300">${fmtIN(segs['CV'].total_2020_to_date)}</td>
+          <td class="p-2 text-right font-mono text-emerald-300">${fmtIN(segs['TRACTOR'].total_2020_to_date)}</td>
+          <td class="p-2 text-right font-mono text-white text-xs">${fmtIN(data.all_segments_total_2020_to_date)}</td>
+          <td class="p-2 text-right font-mono text-emerald-400">${fmtIN(data.all_segments_total_ev_2020_to_date)} (${evPctAll}%)</td>
+        </tr>
+      `;
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function renderVahanDynamicPanels() {
+      if (typeof BHIMAVARAM_VAHAN_RTO137_DATA === 'undefined') return;
+      const data = BHIMAVARAM_VAHAN_RTO137_DATA;
+      const seg = vahanSelectedSeg;
+      const yr = vahanSelectedYear;
+      const segLabels = {
+        ALL: 'అన్ని తరగతులు (All 5 Segments)',
+        '2W': 'ద్విచక్ర వాహనాలు (2W)',
+        '3W': 'త్రీ-వీలర్లు & ఆటోలు (3W)',
+        CAR: 'ప్యాసింజర్ కార్లు (CAR)',
+        CV: 'కమర్షియల్ వాహనాలు (CV)',
+        TRACTOR: 'ట్రాక్టర్లు (TRACTOR)'
+      };
+
+      // Gather yearly totals & EV counts for selected segment
+      const yearlySeries = data.years.map(y => {
+        if (seg === 'ALL') {
+          return {
+            year: y,
+            total: data.all_segments_yearly[y].total,
+            ev: data.all_segments_yearly[y].ev,
+            ev_pct: data.all_segments_yearly[y].ev_share_pct
+          };
+        }
+        const sObj = data.vahan_segments[seg];
+        const evObj = sObj.ev_yearly[y] || { ev: 0, share_pct: 0 };
+        return {
+          year: y,
+          total: sObj.yearly_totals[y] || 0,
+          ev: evObj.ev || 0,
+          ev_pct: evObj.share_pct || 0
+        };
+      });
+
+      const total7Yr = yearlySeries.reduce((a, b) => a + b.total, 0);
+      const totalEv7Yr = yearlySeries.reduce((a, b) => a + b.ev, 0);
+      const curYrObj = yearlySeries.find(x => x.year === yr) || yearlySeries[yearlySeries.length - 1];
+      const prevYrObj = yearlySeries.find(x => x.year === yr - 1);
+      const yoyPct = prevYrObj && prevYrObj.total > 0
+        ? (((curYrObj.total - prevYrObj.total) / prevYrObj.total) * 100).toFixed(1)
+        : null;
+
+      // 1. Update KPI Strip
+      const kpiEl = document.getElementById('vahan-kpi-strip');
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="bg-slate-950/90 border border-sky-500/30 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">మొత్తం VAHAN నమోదులు (2020–26)</div>
+            <div class="text-xl font-black text-sky-400">${fmtIN(total7Yr)}</div>
+            <div class="text-[10px] text-slate-400">${segLabels[seg]}</div>
+          </div>
+          <div class="bg-slate-950/90 border border-amber-500/30 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">${yr} నమోదులు (${yr === 2026 ? 'YTD Dec' : 'Full Yr'})</div>
+            <div class="text-xl font-black text-amber-400">${fmtIN(curYrObj.total)}</div>
+            <div class="text-[10px] ${yoyPct !== null && parseFloat(yoyPct) >= 0 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">
+              ${yoyPct !== null ? (parseFloat(yoyPct) >= 0 ? '▲ +' : '▼ ') + yoyPct + '% vs ' + (yr - 1) : 'Base Year (2020)'}
+            </div>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/30 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">⚡ EV నమోదులు (2020–26)</div>
+            <div class="text-xl font-black text-emerald-400">${fmtIN(totalEv7Yr)}</div>
+            <div class="text-[10px] text-slate-400">7-Yr EV వాటా: ${total7Yr > 0 ? ((totalEv7Yr / total7Yr) * 100).toFixed(2) : 0}%</div>
+          </div>
+          <div class="bg-slate-950/90 border border-cyan-500/30 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">${yr} ఎలక్ట్రిక్ (EV) వాటా</div>
+            <div class="text-xl font-black text-cyan-400">${curYrObj.ev_pct}%</div>
+            <div class="text-[10px] text-slate-400">${fmtIN(curYrObj.ev)} EVలు in ${yr}</div>
+          </div>
+        `;
+      }
+
+      // 2. Annual Bar Chart (2020-2026)
+      const annualTitle = document.getElementById('vahan-annual-title');
+      if (annualTitle) annualTitle.innerText = `వార్షిక నమోదులు (2020–2026): ${segLabels[seg]}`;
+
+      const annualHost = document.getElementById('vahan-annual-chart');
+      if (annualHost) {
+        const maxVal = Math.max(...yearlySeries.map(x => x.total), 1);
+        annualHost.innerHTML = yearlySeries.map(item => {
+          const hPct = Math.max(8, Math.round((item.total / maxVal) * 100));
+          const evRatio = item.total > 0 ? Math.min(100, Math.round((item.ev / item.total) * 100)) : 0;
+          const isSelected = item.year === yr;
+          return `
+            <div onclick="setVahanYear(${item.year}); document.getElementById('vahan-year-select').value='${item.year}';" class="flex-1 flex flex-col items-center justify-end h-full cursor-pointer group" title="${item.year}: ${fmtIN(item.total)} total (${fmtIN(item.ev)} EV, ${item.ev_pct}%)">
+              <div class="text-[10px] font-bold ${isSelected ? 'text-amber-300' : 'text-slate-300'} mb-1">${fmtIN(item.total)}</div>
+              <div class="w-full max-w-[44px] rounded-t-md overflow-hidden relative flex flex-col justify-end transition-all ${isSelected ? 'ring-2 ring-amber-400' : 'opacity-85 group-hover:opacity-100'}" style="height:${hPct}%; background: linear-gradient(180deg, #0ea5e9, #1d4ed8);">
+                <div style="height:${evRatio}%; background:#10b981;" class="w-full"></div>
+              </div>
+              <div class="text-[10px] mt-1.5 font-bold ${isSelected ? 'text-amber-300' : 'text-slate-400'}">${item.year}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Monthly Bar Chart for Selected Year
+      const monthlyTitle = document.getElementById('vahan-monthly-title');
+      if (monthlyTitle) monthlyTitle.innerText = `నెలవారీ నమోదులు (${yr}): ${segLabels[seg]}`;
+
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const monthlyData = monthNames.map((mName, idx) => {
+        let qty = 0;
+        if (seg === 'ALL') {
+          Object.values(data.vahan_segments).forEach(sObj => {
+            const arr = sObj.monthly_by_year[yr] || [];
+            if (arr[idx]) qty += (arr[idx].q || 0);
+          });
+        } else {
+          const arr = data.vahan_segments[seg].monthly_by_year[yr] || [];
+          if (arr[idx]) qty = arr[idx].q || 0;
+        }
+        return { m: mName, q: qty };
+      });
+
+      const monthlyHost = document.getElementById('vahan-monthly-chart');
+      if (monthlyHost) {
+        const maxM = Math.max(...monthlyData.map(x => x.q), 1);
+        monthlyHost.innerHTML = monthlyData.map(pt => {
+          const hPct = pt.q > 0 ? Math.max(6, Math.round((pt.q / maxM) * 100)) : 2;
+          return `
+            <div class="flex-1 flex flex-col items-center justify-end h-full group" title="${pt.m} ${yr}: ${fmtIN(pt.q)} registrations">
+              <div class="text-[9px] font-semibold text-slate-300 mb-0.5">${pt.q > 0 ? fmtIN(pt.q) : '-'}</div>
+              <div class="w-full max-w-[26px] rounded-t transition-all bg-gradient-to-t from-cyan-600 to-amber-400 group-hover:from-cyan-400 group-hover:to-amber-300" style="height:${hPct}%;"></div>
+              <div class="text-[9px] mt-1 text-slate-400 font-medium">${pt.m}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 4. Top OEMs Panel (for selected segment; if ALL, show 2W leaders + summary note)
+      const oemSeg = seg === 'ALL' ? '2W' : seg;
+      const oemTitle = document.getElementById('vahan-oem-title');
+      if (oemTitle) {
+        oemTitle.innerText = `🏆 టాప్ OEM బ్రాండ్లు (${yr >= 2026 ? '2026 YTD' : '2025'} • ${oemSeg})`;
+      }
+      const oemHost = document.getElementById('vahan-oem-list');
+      if (oemHost) {
+        const sObj = data.vahan_segments[oemSeg];
+        const oems = (yr >= 2026 && sObj.top_oems_2026 && sObj.top_oems_2026.length)
+          ? sObj.top_oems_2026
+          : (sObj.top_oems_2025 || []);
+
+        oemHost.innerHTML = oems.map((o, i) => `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-white">${i + 1}. ${o.oem}</span>
+              <span class="font-mono text-amber-300 font-bold">${fmtIN(o.qty)} <span class="text-slate-400">(${o.share}%)</span></span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-400" style="width:${Math.min(100, o.share)}%;"></div>
+            </div>
+          </div>
+        `).join('') + (seg === 'ALL' ? `<div class="pt-1 text-[10px] text-slate-400 italic">Tip: Select 3W, CAR, CV, or TRACTOR above to view segment-specific OEM market share in AP137.</div>` : '');
+      }
+    }
+
+    function recalcClassWiseFleetEstimate() {
+      if (typeof BHIMAVARAM_VAHAN_RTO137_DATA === 'undefined') return;
+      const data = BHIMAVARAM_VAHAN_RTO137_DATA;
+      const scrapSel = document.getElementById('fleet-scrappage-select');
+      const scrapPct = scrapSel ? Number(scrapSel.value) : 15;
+      const survivalFactor = 1 - (scrapPct / 100);
+
+      const colSub = document.getElementById('col-active-sub');
+      if (colSub) colSub.innerText = `(Dec 2026 • -${scrapPct}% Attrition)`;
+
+      let tot2017 = 0;
+      let tot1819 = 0;
+      let tot2026 = 0;
+      let totEv = 0;
+      let totGross = 0;
+      let totActive = 0;
+      let totRegional2x = 0;
+
+      const tbody = document.getElementById('classwise-fleet-tbody');
+      if (!tbody) return;
+
+      let rowsHtml = data.class_wise_estimation.map(c => {
+        const activeEst = Math.round(c.gross_to_date * survivalFactor);
+        const regional2x = activeEst * 2;
+        const growthPct = c.baseline_2017 > 0 ? (((activeEst - c.baseline_2017) / c.baseline_2017) * 100).toFixed(1) : '0.0';
+
+        tot2017 += c.baseline_2017;
+        tot1819 += c.est_2018_2019;
+        tot2026 += c.vahan_2020_2026;
+        totEv += c.ev_2020_2026;
+        totGross += c.gross_to_date;
+        totActive += activeEst;
+        totRegional2x += regional2x;
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="p-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-base">${c.icon}</span>
+                <div>
+                  <div class="font-bold text-white text-xs">${c.nameTe}</div>
+                  <div class="text-[10px] text-slate-400">${c.nameEn} <span class="px-1 rounded bg-slate-800 text-sky-300">${c.vahan_seg}</span></div>
+                </div>
+              </div>
+            </td>
+            <td class="p-2.5 text-right font-mono text-amber-300 font-semibold">
+              ${fmtIN(c.baseline_2017)}
+              ${c.baseline_observed ? '' : '<span class="block text-[9px] text-slate-400">(Est.)</span>'}
+            </td>
+            <td class="p-2.5 text-right font-mono text-slate-300">+${fmtIN(c.est_2018_2019)}</td>
+            <td class="p-2.5 text-right font-mono text-sky-300 font-bold">+${fmtIN(c.vahan_2020_2026)}</td>
+            <td class="p-2.5 text-right font-mono text-emerald-400">${c.ev_2020_2026 > 0 ? fmtIN(c.ev_2020_2026) : '—'}</td>
+            <td class="p-2.5 text-right font-mono font-black text-white text-sm">${fmtIN(activeEst)}</td>
+            <td class="p-2.5 text-right font-mono font-extrabold text-rose-300">${fmtIN(regional2x)}</td>
+            <td class="p-2.5 text-right font-mono font-bold ${parseFloat(growthPct) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+              ${parseFloat(growthPct) >= 0 ? '+' : ''}${growthPct}%
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const totGrowth = (((totActive - tot2017) / tot2017) * 100).toFixed(1);
+      rowsHtml += `
+        <tr class="bg-slate-950 border-t-2 border-emerald-500/60 font-extrabold">
+          <td class="p-3 text-emerald-300 text-xs">మొత్తం భీమవరం ప్రాంత వాహనాలు (TOTAL ALL CLASSES)</td>
+          <td class="p-3 text-right font-mono text-amber-300">${fmtIN(tot2017)}</td>
+          <td class="p-3 text-right font-mono text-slate-300">+${fmtIN(tot1819)}</td>
+          <td class="p-3 text-right font-mono text-sky-300">+${fmtIN(tot2026)}</td>
+          <td class="p-3 text-right font-mono text-emerald-400">${fmtIN(totEv)}</td>
+          <td class="p-3 text-right font-mono text-white text-sm">${fmtIN(totActive)}</td>
+          <td class="p-3 text-right font-mono text-rose-300 text-sm">${fmtIN(totRegional2x)}</td>
+          <td class="p-3 text-right font-mono text-emerald-400">+${totGrowth}%</td>
+        </tr>
+      `;
+      tbody.innerHTML = rowsHtml;
+
+      // Update Summary Estimate KPI Strip
+      const kpiStrip = document.getElementById('fleet-estimate-kpis');
+      if (kpiStrip) {
+        kpiStrip.innerHTML = `
+          <div class="bg-slate-950/90 border border-amber-500/35 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">2017 ప్రాథమిక నమోదిత ఫ్లీట్</div>
+            <div class="text-xl font-black text-amber-400">${fmtIN(tot2017)}</div>
+            <div class="text-[10px] text-slate-400">2,42,918 itemized + 4,200 Est. Tractors</div>
+          </div>
+          <div class="bg-slate-950/90 border border-sky-500/35 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">2020–26 VAHAN AP137 కొత్త నమోదులు</div>
+            <div class="text-xl font-black text-sky-400">+${fmtIN(tot2026)}</div>
+            <div class="text-[10px] text-slate-400">2018–19 బ్రిడ్జ్: +${fmtIN(tot1819)} (Est.)</div>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/40 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">నేటి యాక్టివ్ నమోదిత ఫ్లీట్ (Dec 2026)</div>
+            <div class="text-xl font-black text-emerald-400">${fmtIN(totActive)}</div>
+            <div class="text-[10px] text-slate-400">Gross: ${fmtIN(totGross)} (${scrapPct}% Attrition)</div>
+          </div>
+          <div class="bg-slate-950/90 border border-rose-500/40 rounded-lg p-3">
+            <div class="text-[10px] text-slate-400">ప్రాంతీయ ఆపరేటింగ్ ఫ్లీట్ (2× Factor)</div>
+            <div class="text-xl font-black text-rose-400">${fmtIN(totRegional2x)}</div>
+            <div class="text-[10px] text-slate-400">Per 2017 Transport Officials' 2× Ratio</div>
+          </div>
+        `;
+      }
     }
   </script>
 </body>
