@@ -11,7 +11,7 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
     "totalAreaHa": 6611.32,
     "totalAreaSqKm": 66.11,
     "sourcePdfUrl": "https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf",
-    "generatedAt": "2026-12-22T23:46:52.147Z"
+    "generatedAt": "2026-12-23T00:22:06.615Z"
   },
   "rasterOverlay": {
     "imagePath": "assets/bhimavaram_master_plan_2041_map.jpg",
@@ -167,7 +167,7 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
       "totalAreaHa": 6611.32,
       "totalAreaSqKm": 66.11,
       "sourcePdfUrl": "https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf",
-      "generatedAt": "2026-12-22T23:46:52.147Z"
+      "generatedAt": "2026-12-23T00:22:06.615Z"
     },
     "features": [
       {
@@ -1682,7 +1682,7 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
           "type": "Point",
           "coordinates": [
             81.5231,
-            16.5395
+            16.53948
           ]
         }
       },
@@ -1697,8 +1697,8 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
         "geometry": {
           "type": "Point",
           "coordinates": [
-            81.5165,
-            16.5458
+            81.51956,
+            16.54722
           ]
         }
       },
@@ -1713,8 +1713,8 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
         "geometry": {
           "type": "Point",
           "coordinates": [
-            81.5342,
-            16.5415
+            81.53764,
+            16.5444
           ]
         }
       },
@@ -1723,14 +1723,14 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
         "properties": {
           "layer": "landmarks",
           "category": "Heritage",
-          "nameEn": "Sri Someswara Janardhana Swamy Temple (Somarama)",
+          "nameEn": "Sri Someswara Swamy Temple (Somarama, Gunupudi)",
           "nameTe": "శ్రీ సోమేశ్వర స్వామి దేవాలయం (సోమారామం)"
         },
         "geometry": {
           "type": "Point",
           "coordinates": [
-            81.5112,
-            16.5488
+            81.53514,
+            16.54139
           ]
         }
       },
@@ -1745,8 +1745,8 @@ window.BHIMAVARAM_MASTER_PLAN_2041 = {
         "geometry": {
           "type": "Point",
           "coordinates": [
-            81.5198,
-            16.5436
+            81.52551,
+            16.54281
           ]
         }
       },
