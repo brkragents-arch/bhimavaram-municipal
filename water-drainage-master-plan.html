@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>భీమవరం నీటి సరఫరా &amp; డ్రైనేజీ మాస్టర్ ప్లాన్ AI ఏజెంట్ — Water &amp; Drainage Management Dashboard</title>
+  <meta name="description" content="Bhimavaram Municipality Climate-Resilient Water Distribution (34 MLD @ 135 LPCD) & Stormwater/Sewerage Drainage Master Plan AI Agent — AMRUT 2.0 ₹420 Cr Water Grid, Google Maps GIS Layers, Yanamadurru Flood Pumping, DEWATS/SBR STPs & ₹96.50 Cr HAM Financial Model.">
+
+  <!-- Tailwind, Leaflet GIS, Chart.js & Universal Theme Engine -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/theme.css?v=20261224-water">
+  <script src="assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Nirmala UI', sans-serif; }
+    .wd-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.38);
+    }
+    .wd-tab-ai.active {
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      color: #022c22;
+      border-color: rgba(110, 231, 183, 0.9);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.38);
+    }
+    #wdGisMap {
+      width: 100%;
+      height: 440px;
+      border-radius: 0.75rem;
+      z-index: 1;
+      background: #0f172a;
+    }
+    .phase-pill.active {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      color: #ffffff;
+      border-color: rgba(125, 211, 252, 0.8);
+    }
+    @media print {
+      header nav, .no-print { display: none !important; }
+      section.hidden { display: block !important; page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-sky-500 selection:text-slate-950">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-sky-500 via-blue-600 to-cyan-400 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-sky-500/30">
+          💧🤖
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              భీమవరం నీటి సరఫరా &amp; డ్రైనేజీ మాస్టర్ ప్లాన్ AI ఏజెంట్
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">
+              34 MLD • AMRUT 2.0 • ₹96.50 Cr
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 telugu-font">
+            Integrated Water Distribution (135 LPCD), Stormwater Flood Pumping &amp; Sewerage Plan • Master Plan 2041 GIS &amp; ₹420 Cr WG Water Grid
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold border border-slate-700 transition">
+          <span>⬅️</span><span>Main Portal</span>
+        </a>
+        <a href="flood-flow-analysis.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold border border-cyan-500/40 transition">
+          <span>🌊</span><span>Flood AI</span>
+        </a>
+        <a href="swm-master-plan.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-emerald-500/40 transition">
+          <span>♻️</span><span>SWM Plan</span>
+        </a>
+        <a href="master-plan-2041.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 font-bold border border-indigo-500/40 transition">
+          <span>🗺️</span><span>Master Plan 2041</span>
+        </a>
+        <button onclick="exportWdCsv()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow transition">
+          <span>⬇️</span><span>Export CSV</span>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold border border-amber-500/40 transition">
+          <span>🖨️</span><span>Print</span>
+        </button>
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-md transition">
+          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Policy & Hydrological Context Strip -->
+  <div class="bg-slate-900/80 border-b border-sky-500/25 px-4 py-2 text-[11px]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2.5 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        <span><strong>AMRUT 2.0 Convergence:</strong> ₹420 Cr West Godavari 6-Town Water Grid (Target: Dec 2027) • Existing 17 MLD WTP + 5 MLD STP</span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span class="text-cyan-300 font-semibold">Spine: Yanamadurru Drain → Gosthani Confluence</span>
+      </div>
+      <span class="text-emerald-400 font-bold">✅ 135 LPCD Pressurized 24x7 • NRW &lt;15% • Zero-Backflow Pumping</span>
+    </div>
+  </div>
+
+  <!-- Executive KPI Summary Strip -->
+  <div class="max-w-7xl mx-auto w-full px-4 pt-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase">2026 / 2031 Pop</div>
+        <div class="text-xl font-black text-cyan-400 mt-1">2.19L <span class="text-xs font-bold text-slate-400">→ 2.51L</span></div>
+        <div class="text-[11px] text-slate-400 mt-0.5">52 Municipal Wards</div>
+      </div>
+      <div class="bg-slate-900 border border-sky-500/40 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase">Water Demand</div>
+        <div class="text-xl font-black text-sky-400 mt-1">34 MLD</div>
+        <div class="text-[11px] text-sky-300 mt-0.5">135 LPCD (Existing: 17 MLD)</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase">STP + FSTP Target</div>
+        <div class="text-xl font-black text-emerald-400 mt-1">23+ MLD</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">5 MLD + 3 DEWATS/SBR + 50 KLD</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase">Target NRW / DMAs</div>
+        <div class="text-xl font-black text-violet-400 mt-1">&lt;15% <span class="text-xs font-bold text-slate-400">/ 12 DMAs</span></div>
+        <div class="text-[11px] text-slate-400 mt-0.5">SCADA Bulk Meters &amp; HDPE/DI</div>
+      </div>
+      <div class="bg-slate-900 border border-amber-500/40 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase">Municipal CAPEX</div>
+        <div class="text-xl font-black text-amber-400 mt-1">₹96.50 Cr</div>
+        <div class="text-[11px] text-emerald-400 font-semibold mt-0.5">Target Band: ₹75–110 Cr</div>
+      </div>
+      <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase">Sponge City PB</div>
+        <div class="text-xl font-black text-teal-400 mt-1">15 Waterbodies</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">9 Tanks + 6 Canals (APSAC)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Sub-Tab Navigation -->
+  <nav class="max-w-7xl mx-auto w-full px-4 pt-4 no-print">
+    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm bg-slate-900/70 border border-slate-800 rounded-xl p-2">
+      <button onclick="switchWdTab('overview')" id="wd-tab-overview" class="wd-tab-btn active px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 transition flex items-center gap-1.5">
+        <span>📊</span><span>Overview &amp; Capacity Gap</span>
+      </button>
+      <button onclick="switchWdTab('gis')" id="wd-tab-gis" class="wd-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>🗺️</span><span>Google Maps GIS Layers</span>
+      </button>
+      <button onclick="switchWdTab('water')" id="wd-tab-water" class="wd-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>💧</span><span>24x7 Water &amp; DMAs</span>
+      </button>
+      <button onclick="switchWdTab('drainage')" id="wd-tab-drainage" class="wd-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>🌊</span><span>Drainage, STP &amp; Sponge City</span>
+      </button>
+      <button onclick="switchWdTab('budget')" id="wd-tab-budget" class="wd-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>💰</span><span>CAPEX, OPEX &amp; HAM</span>
+      </button>
+      <button onclick="switchWdTab('roadmap')" id="wd-tab-roadmap" class="wd-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>🤝</span><span>Governance &amp; 36-Mo Plan</span>
+      </button>
+      <button onclick="switchWdTab('aiagent')" id="wd-tab-aiagent" class="wd-tab-ai px-3.5 py-2 rounded-lg font-black border border-emerald-500/60 bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60 transition flex items-center gap-1.5 ml-auto">
+        <span>🤖</span><span>Hydrologist AI Agent</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Panels -->
+  <main class="max-w-7xl mx-auto w-full p-4 flex-1 space-y-5">
+
+    <!-- ==================== TAB 1: OVERVIEW & CAPACITY GAP ==================== -->
+    <section id="panel-overview" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Water & Sewerage Capacity Gap Chart -->
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">📈 Water Supply &amp; Sewage Treatment Gap Closure (MLD)</h2>
+              <p class="text-xs text-slate-400">Closing the 17 MLD potable gap via AMRUT 2.0 Grid &amp; 18+ MLD sewage gap via Decentralized SBR/DEWATS</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">135 LPCD Norm</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="capacityGapChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Delta Hydrological Stress Profile -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white mb-2">🌊 Godavari Delta Hydrological Context</h2>
+            <p class="text-xs text-slate-400 mb-3">Core physical &amp; environmental constraints shaping Bhimavaram's 2041 water-drainage blueprint:</p>
+            <div class="space-y-2.5 text-xs">
+              <div class="bg-slate-950/90 border border-blue-500/30 rounded-lg p-2.5">
+                <div class="font-bold text-blue-300">1. Primary Outfall Spine — Yanamadurru Drain</div>
+                <p class="text-slate-300 mt-0.5">Prone to monsoon backwater flooding from Gosthani confluence downstream and untreated sewage/aquaculture effluent discharge.</p>
+              </div>
+              <div class="bg-slate-950/90 border border-cyan-500/30 rounded-lg p-2.5">
+                <div class="font-bold text-cyan-300">2. Protected Blue (PB) Surface Water Network</div>
+                <p class="text-slate-300 mt-0.5">Kumudavalli Canal, Karakodu field channels, Balasumudi &amp; Chinamiram bypass canals, plus 9+ urban summer storage tanks/waterbodies.</p>
+              </div>
+              <div class="bg-slate-950/90 border border-amber-500/30 rounded-lg p-2.5">
+                <div class="font-bold text-amber-300">3. Flat Terrain, High Water Table &amp; Salinity</div>
+                <p class="text-slate-300 mt-0.5">Deltaic flat grade (&lt;1:2500), 1.5–2.5m monsoon water table, peripheral saline intrusion risks, and severe waterlogging in low-lying wards.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Need rapid engineering queries?</span>
+            <button onclick="switchWdTab('aiagent')" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-black transition hover:scale-105">
+              🤖 Ask Hydrologist AI ➔
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Integrated Pillars Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="bg-slate-900 border border-sky-500/40 rounded-xl p-4 shadow-lg">
+          <div class="text-sky-400 font-black uppercase text-[11px]">Pillar 1 • Water Grid</div>
+          <div class="text-sm font-extrabold text-white mt-1">17 → 34+ MLD (24x7)</div>
+          <p class="text-slate-300 mt-1.5 leading-relaxed">Integrate ₹420 Cr WG AMRUT 2.0 Grid, augment Summer Storage Tanks, deploy 12 SCADA DMAs &amp; HDPE/DI mains to cut NRW &lt;15%.</p>
+        </div>
+        <div class="bg-slate-900 border border-blue-500/40 rounded-xl p-4 shadow-lg">
+          <div class="text-blue-400 font-black uppercase text-[11px]">Pillar 2 • Flood Defense</div>
+          <div class="text-sm font-extrabold text-white mt-1">Zero-Backflow Drains</div>
+          <p class="text-slate-300 mt-1.5 leading-relaxed">Hierarchical RCC trunk/secondary storm drains with motorized sluice gates, NRVs &amp; 3 high-capacity pumping stations at Yanamadurru outfalls.</p>
+        </div>
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-4 shadow-lg">
+          <div class="text-emerald-400 font-black uppercase text-[11px]">Pillar 3 • Clean Yanamadurru</div>
+          <div class="text-sm font-extrabold text-white mt-1">5 → 23+ MLD STPs + FSTP</div>
+          <p class="text-slate-300 mt-1.5 leading-relaxed">3 Decentralized SBR/DEWATS plants (Chinamiram 7 MLD, Gunupudi 6 MLD, Rayalam 5 MLD) + 50 KLD FSTP for 100% septage treatment.</p>
+        </div>
+        <div class="bg-slate-900 border border-teal-500/40 rounded-xl p-4 shadow-lg">
+          <div class="text-teal-400 font-black uppercase text-[11px]">Pillar 4 • Sponge City</div>
+          <div class="text-sm font-extrabold text-white mt-1">PB Tank Rejuvenation</div>
+          <p class="text-slate-300 mt-1.5 leading-relaxed">Restore 9 mapped urban tanks as detention ponds &amp; RWH recharge hubs; enforce PB no-construction buffers via GIS building approvals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GOOGLE MAPS GIS MASTER PLAN LAYERS ==================== -->
+    <section id="panel-gis" class="hidden space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">🗺️ Google Maps • Bhimavaram Water, Drainage &amp; Master Plan 2041 GIS Overlay</h2>
+            <p class="text-xs text-slate-400">Calibrated to Google Maps Satellite • Toggle hydraulic layers below to inspect ELSRs, DEWATS STPs, Flood Pumping Stations &amp; PB Buffers</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <button onclick="setWdBaseMap('streets')" id="btn-wd-bm-streets" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold shadow-sm transition">🗺️ Google Streets</button>
+            <button onclick="setWdBaseMap('hybrid')" id="btn-wd-bm-hybrid" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold transition">🛰️ Google Satellite</button>
+          </div>
+        </div>
+
+        <!-- Layer Toggle Controls -->
+        <div class="flex flex-wrap items-center gap-3 mb-3 text-xs bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-blue-300 font-semibold">
+            <input type="checkbox" checked onchange="toggleWdLayer('drains', this.checked)" class="accent-blue-500"> 🌊 Yanamadurru &amp; PB Canals
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-sky-300 font-semibold">
+            <input type="checkbox" checked onchange="toggleWdLayer('water', this.checked)" class="accent-sky-500"> 🗼 WTP &amp; Proposed ELSRs (60/80ft Roads)
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-rose-300 font-semibold">
+            <input type="checkbox" checked onchange="toggleWdLayer('pumps', this.checked)" class="accent-rose-500"> ⚙️ Flood Pumping &amp; Sluice/NRVs
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-emerald-300 font-semibold">
+            <input type="checkbox" checked onchange="toggleWdLayer('stps', this.checked)" class="accent-emerald-500"> 🏭 Existing &amp; DEWATS STPs + FSTP
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-teal-300 font-semibold">
+            <input type="checkbox" checked onchange="toggleWdLayer('tanks', this.checked)" class="accent-teal-500"> 🏞️ Sponge-City Urban Tanks (PB)
+          </label>
+        </div>
+
+        <div id="wdGisMap"></div>
+      </div>
+
+      <!-- GIS Master Plan Layer Integration Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <h3 class="text-sm sm:text-base font-extrabold text-white mb-3">📐 Bhimavaram Master Plan 2024 / 2041 GIS Layer Integration Matrix</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Master Plan GIS Layer</th>
+                <th class="py-2.5 px-3">Primary Engineering Application</th>
+                <th class="py-2.5 px-3">Siting &amp; Design Rule</th>
+                <th class="py-2.5 px-3">Owner / Custodian</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-cyan-300">Proposed Land Use 2041 (G.O. Ms. No. 9 MA)</td>
+                <td class="py-2.5 px-3">Forecasting ward-wise 2041 water/sewage load &amp; reserving ELSR/STP land parcels</td>
+                <td class="py-2.5 px-3">Align trunk mains along <strong>proposed 60ft/80ft widened road RoW</strong> to prevent future utility shifting</td>
+                <td class="py-2.5 px-3">DTCP / EUDA &amp; Town Planning</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-sky-300">Digital Elevation Model (DEM) &amp; 0.25m Contours</td>
+                <td class="py-2.5 px-3">Hydraulic gradient modeling, gravity sewer inversion &amp; depression mapping</td>
+                <td class="py-2.5 px-3">Site ELSRs on local high contours; place stormwater pump sumps at delta depressions (&lt;2.5m MSL)</td>
+                <td class="py-2.5 px-3">APSAC / Municipal PHE Wing</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-amber-300">Cadastral / Revenue Survey (RS) Boundaries</td>
+                <td class="py-2.5 px-3">Identifying Government Poramboke / Municipal land for ELSRs, DEWATS &amp; pump houses</td>
+                <td class="py-2.5 px-3">Cross-verify RS numbers to flag drain encroachments &amp; expedite zero-cost land alienation</td>
+                <td class="py-2.5 px-3">Revenue Dept. / ISRO Bhuvan</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-blue-300">Protected Blue Zones (PB) — Drains &amp; Tanks</td>
+                <td class="py-2.5 px-3">Floodplain zoning along Yanamadurru Drain, Kumudavalli Canal, Karakodu &amp; 9 urban tanks</td>
+                <td class="py-2.5 px-3">Enforce <strong>15m–30m urban no-construction buffer</strong> (100m for waste/industrial); preserve detention volume</td>
+                <td class="py-2.5 px-3">Irrigation &amp; CAD / EUDA</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-emerald-300">Water Transmission (Source-to-ELSR) &amp; Drainage Zones</td>
+                <td class="py-2.5 px-3">Hydraulic DMA isolation, SCADA sensor placement &amp; sub-catchment outfall routing</td>
+                <td class="py-2.5 px-3">Overlay water mains (min 1.5m horizontal / 0.5m vertical separation) above sewer lines to stop cross-contamination</td>
+                <td class="py-2.5 px-3">AP PHMED &amp; Municipal Engg.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 24x7 WATER DISTRIBUTION (DMAs & SCADA) ==================== -->
+    <section id="panel-water" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-slate-900 border border-sky-500/40 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-sky-300 font-extrabold text-sm">🚰 1. Gap Closure (17 → 34+ MLD)</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li><strong>AMRUT 2.0 Regional Water Grid:</strong> Tap <strong>+17–19 MLD</strong> bulk treated water from the ₹420 Cr West Godavari 6-town grid (commissioning by Dec 2027).</li>
+            <li><strong>Summer Storage Tank Augmentation:</strong> Desilt, HDPE-line &amp; raise bunds of existing SS tanks to guarantee 30-day canal-closure drought storage.</li>
+            <li><strong>Raw Water Intake Protection:</strong> Dedicated intake screens &amp; salinity-lock sensors on canal off-takes to block deltaic brackish intrusion.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-cyan-500/40 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-cyan-300 font-extrabold text-sm">📡 2. 12 Hydraulic DMAs &amp; SCADA (NRW &lt;15%)</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li><strong>DMA Segmentation:</strong> Partition all 52 wards into <strong>12 isolated District Metered Areas (DMAs)</strong> (~4,000 HSCs per DMA) with electromagnetic bulk flow meters.</li>
+            <li><strong>Pipeline Replacement:</strong> Replace aging AC/PVC lines with <strong>DI (K7/K9) trunk mains</strong> along 60ft/80ft roads and <strong>HDPE (PE-100 PN10)</strong> distribution networks.</li>
+            <li><strong>Active Leak Detection:</strong> SCADA pressure-reducing valves (PRVs) maintaining uniform <strong>12m–17m residual head</strong> (24x7) and flagging night-flow leaks automatically.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-emerald-300 font-extrabold text-sm">🧪 3. Automated Water Quality Assurance</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li><strong>Online SCADA Analyzers:</strong> Real-time Residual Chlorine (0.2–0.5 mg/L), Turbidity (&lt;1 NTU), pH &amp; TDS (&lt;500 mg/L) telemetry at WTP &amp; all ELSRs.</li>
+            <li><strong>Automated Dosing:</strong> Closed-loop gas/hypo chlorinators at booster stations eliminating manual under/over-dosing during monsoons.</li>
+            <li><strong>Citizen Transparency:</strong> Live ward-wise potable water quality index displayed on the Bhimavaram Municipal Portal &amp; Puraseva app.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hydraulic Infrastructure Specs Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <h3 class="text-sm sm:text-base font-extrabold text-white mb-3">🗼 Water Distribution Infrastructure Specifications (2026–2031 Horizon)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Asset / Component</th>
+                <th class="py-2.5 px-3">Baseline (2026)</th>
+                <th class="py-2.5 px-3">Proposed Master Plan Upgrade</th>
+                <th class="py-2.5 px-3">Siting / Corridor Alignment</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Water Treatment &amp; Bulk Supply</td>
+                <td class="py-2.5 px-3">17 MLD Existing WTP</td>
+                <td class="py-2.5 px-3 text-sky-300 font-semibold">+18 MLD Bulk Tap from ₹420 Cr WG AMRUT 2.0 Grid (Total 35 MLD)</td>
+                <td class="py-2.5 px-3">Master Balancing Reservoir (MBR) + NH-165 Feeder Main</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Elevated Service Reservoirs (ELSRs)</td>
+                <td class="py-2.5 px-3">Existing Town ELSRs (Under-capacity)</td>
+                <td class="py-2.5 px-3 text-sky-300 font-semibold">4 New ELSRs (1.5–2.0 ML each, 16m staging) + 2 Booster Stations</td>
+                <td class="py-2.5 px-3">Chinamiram (West), Gunupudi (East), Rayalam (South), Narasimhapuram (North)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Trunk &amp; Distribution Network</td>
+                <td class="py-2.5 px-3">Fragmented AC/PVC (~38% NRW)</td>
+                <td class="py-2.5 px-3 text-sky-300 font-semibold">28 km DI Trunk Mains + 165 km HDPE Distribution + 45,000 AMR Smart Meters</td>
+                <td class="py-2.5 px-3">Dedicated utility ducts along Master Plan 60ft &amp; 80ft proposed roads</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">SCADA &amp; DMA Automation</td>
+                <td class="py-2.5 px-3">Manual valve operation</td>
+                <td class="py-2.5 px-3 text-sky-300 font-semibold">12 DMAs, 36 Electromagnetic Flow/Pressure Nodes, 10 Water Quality Probes</td>
+                <td class="py-2.5 px-3">Centralized Municipal GIS Command &amp; Control Center (ICCC)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STORMWATER DRAINAGE, SEWERAGE & SPONGE CITY ==================== -->
+    <section id="panel-drainage" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-slate-900 border border-blue-500/40 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-blue-300 font-extrabold text-sm">🌊 1. Zero-Backflow Stormwater Network</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li><strong>Hierarchical RCC Drains:</strong> 32 km covered RCC box trunk drains + 110 km secondary drains sized for <strong>65 mm/hr</strong> delta cyclonic rainfall intensity.</li>
+            <li><strong>Sluice Gates &amp; NRVs:</strong> Motorized sluice gates &amp; heavy-duty HDPE flap Non-Return Valves (NRVs) at all 18 municipal outfalls into Yanamadurru Drain.</li>
+            <li><strong>High-Capacity Flood Pumping:</strong> 3 dedicated Stormwater Pumping Stations (Prakasam Chowk South, Balusumudi-Rayalam, Gunupudi-Taderu; <strong>total 180 cusecs</strong>) to pump over high Yanamadurru backwater levels.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-emerald-300 font-extrabold text-sm">🏭 2. Decentralized Sewerage &amp; FSTP (23+ MLD)</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li><strong>Existing Core:</strong> Optimize &amp; connect full catchment to existing <strong>5 MLD AMRUT STP</strong> (interception &amp; diversion of town drains).</li>
+            <li><strong>3 Peripheral SBR/DEWATS STPs:</strong> <strong>Chinamiram (7 MLD)</strong>, <strong>Gunupudi (6 MLD)</strong>, and <strong>Rayalam (5 MLD)</strong> — eliminates deep trunk excavation in high water-table soils.</li>
+            <li><strong>FSTP Integration:</strong> <strong>50 KLD Faecal Sludge Treatment Plant</strong> co-located with Rayalam STP + GPS-tracked desludging tankers (3-year scheduled desludging).</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-teal-500/40 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-teal-300 font-extrabold text-sm">🏞️ 3. Blue-Green Sponge City Infrastructure</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li><strong>Urban Tank Rejuvenation:</strong> Desilt, bund-strengthen &amp; install silt-trap reed beds on <strong>9 APSAC-mapped urban tanks</strong> (Gunupudi North/East, Somavaram, Rayalam, South Periphery) adding <strong>~1.8 Lakh m³</strong> flood detention.</li>
+            <li><strong>Permeable Corridors:</strong> Bioswales &amp; permeable paver shoulders along 60ft/80ft roads and park perimeters.</li>
+            <li><strong>Clean Yanamadurru:</strong> Interception sewers along both banks of Yanamadurru Drain + zero-discharge mandate on aquaculture/seafood units.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Drainage & Sewerage Specifications Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <h3 class="text-sm sm:text-base font-extrabold text-white mb-3">⚙️ Stormwater, Sewerage &amp; Blue-Green Infrastructure Matrix</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Sub-System</th>
+                <th class="py-2.5 px-3">Design Capacity / Spec</th>
+                <th class="py-2.5 px-3">Priority Locations</th>
+                <th class="py-2.5 px-3">Target Outcome (SLB)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Stormwater Pumping Stations (3 Nos.)</td>
+                <td class="py-2.5 px-3 text-blue-300 font-semibold">3 × 60 Cusecs (180 Cusecs) + Diesel Backup</td>
+                <td class="py-2.5 px-3">Prakasam Chowk, Balusumudi-Rayalam, Gunupudi South Outfalls</td>
+                <td class="py-2.5 px-3">Clear waterlogging within <strong>&lt;2 hours</strong> during monsoon backwater</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Outfall Sluice Gates &amp; NRVs</td>
+                <td class="py-2.5 px-3 text-blue-300 font-semibold">18 Automated Sluice/Flap NRV Gates + Trash Screens</td>
+                <td class="py-2.5 px-3">All municipal storm drain outfalls along Yanamadurru &amp; Karakodu</td>
+                <td class="py-2.5 px-3"><strong>100% prevention</strong> of river/drain backflow into town wards</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Decentralized STPs (SBR / DEWATS)</td>
+                <td class="py-2.5 px-3 text-emerald-300 font-semibold">+18 MLD New (Total 23 MLD with 5 MLD AMRUT STP)</td>
+                <td class="py-2.5 px-3">Chinamiram (7 MLD), Gunupudi (6 MLD), Rayalam (5 MLD)</td>
+                <td class="py-2.5 px-3">BOD &lt;10 mg/L; <strong>&gt;40% treated water reuse</strong> (industrial/parks)</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Faecal Sludge Management (FSTP)</td>
+                <td class="py-2.5 px-3 text-emerald-300 font-semibold">50 KLD Co-Treatment FSTP + 4 Vacuum Tankers</td>
+                <td class="py-2.5 px-3">Co-located at Rayalam STP; serves non-sewered peripheral wards</td>
+                <td class="py-2.5 px-3"><strong>Zero raw septage dumping</strong> in Yanamadurru / agricultural channels</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Sponge-City Urban Tank Restoration</td>
+                <td class="py-2.5 px-3 text-teal-300 font-semibold">9 APSAC Tanks (~1.8 Lakh m³ retention + Reed Beds)</td>
+                <td class="py-2.5 px-3">Gunupudi North/East, Somavaram, Rayalam, South Periphery</td>
+                <td class="py-2.5 px-3"><strong>25–30% peak runoff attenuation</strong> + groundwater salinity dilution</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CAPEX, OPEX & HAM FINANCIAL MODEL ==================== -->
+    <section id="panel-budget" class="hidden space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">💰 Municipal CAPEX Estimate (AP SSR &amp; HAM Norms) — Total: ₹96.50 Crore</h2>
+            <p class="text-xs text-slate-400">Aligned with Bhimavaram's proportionate share of the ₹420 Cr WG AMRUT 2.0 Water Grid (Target Band: ₹75–110 Cr)</p>
+          </div>
+          <select id="wdCapexFilter" onchange="renderWdCapexTable()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+            <option value="all">All Sectors (₹96.50 Cr)</option>
+            <option value="Water">A. Water Grid, ELSRs, DMAs &amp; SCADA (₹36.50 Cr)</option>
+            <option value="Drainage">B. Stormwater Drains &amp; Flood Pumping (₹28.00 Cr)</option>
+            <option value="Sewerage">C. Decentralized STPs &amp; FSTP (₹24.00 Cr)</option>
+            <option value="Sponge">D. Tank Rejuvenation &amp; GIS Command (₹8.00 Cr)</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Code</th>
+                <th class="py-2.5 px-3">Infrastructure Component</th>
+                <th class="py-2.5 px-3">Contract Mode</th>
+                <th class="py-2.5 px-3 text-right">Est. CAPEX (₹ Cr)</th>
+                <th class="py-2.5 px-3 text-right">Share</th>
+              </tr>
+            </thead>
+            <tbody id="wdCapexBody" class="divide-y divide-slate-800/80"></tbody>
+            <tfoot>
+              <tr class="border-t-2 border-sky-500/50 bg-slate-950/90 font-black text-sky-300">
+                <td colspan="3" class="py-2.5 px-3">TOTAL FILTERED CAPEX</td>
+                <td class="py-2.5 px-3 text-right font-mono" id="wdCapexTotalCr">₹96.50 Cr</td>
+                <td class="py-2.5 px-3 text-right font-mono" id="wdCapexTotalPct">100.0%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Funding Convergence Bar -->
+        <div class="mt-4 pt-4 border-t border-slate-800">
+          <div class="text-xs font-bold text-slate-300 mb-2">🏛️ Multi-Source Funding Convergence (₹96.50 Crore)</div>
+          <div class="w-full h-5 rounded-full overflow-hidden flex text-[10px] font-black text-slate-950">
+            <div class="bg-sky-400 flex items-center justify-center" style="width:53.9%">AMRUT 2.0 ₹52.0 Cr</div>
+            <div class="bg-emerald-400 flex items-center justify-center" style="width:23.3%">15/16th FC ₹22.5 Cr</div>
+            <div class="bg-amber-400 flex items-center justify-center" style="width:15.0%">HAM Pvt ₹14.5 Cr</div>
+            <div class="bg-violet-400 flex items-center justify-center" style="width:7.8%">ULB ₹7.5 Cr</div>
+          </div>
+          <div class="flex flex-wrap gap-4 mt-2 text-[11px] text-slate-400">
+            <span><strong class="text-sky-400">■</strong> AMRUT 2.0 (Share of ₹420 Cr WG Grid + UWM): ₹52.00 Cr (53.9%)</span>
+            <span><strong class="text-emerald-400">■</strong> 15th/16th FC Tied Water &amp; Sanitation Grants: ₹22.50 Cr (23.3%)</span>
+            <span><strong class="text-amber-400">■</strong> HAM Private Annuity Equity (STPs/SCADA): ₹14.50 Cr (15.0%)</span>
+            <span><strong class="text-violet-400">■</strong> Municipal General Fund / State Plan: ₹7.50 Cr (7.8%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annual OPEX vs Revenue Model + Interactive Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+          <h3 class="text-sm sm:text-base font-extrabold text-white mb-1">⚖️ Annual O&amp;M OPEX vs. Cost Recovery (₹ Crore / Year)</h3>
+          <p class="text-xs text-slate-400 mb-3">Power, chemicals, robotic pre-monsoon desilting &amp; HAM O&amp;M offset by volumetric tariffs, sewerage cess &amp; treated water reuse</p>
+          <div class="relative h-64 w-full">
+            <canvas id="wdOpexChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-slate-900 border border-sky-500/40 rounded-xl p-4 shadow-xl flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-sky-300 mb-1">🎛️ Live Annual OPEX Recovery Simulator</h3>
+            <p class="text-xs text-slate-400 mb-4">Simulate volumetric water billing, treated wastewater reuse &amp; FC grant support against ₹11.40 Cr/yr O&amp;M.</p>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300 font-semibold">Volumetric Water Tariff Collection Efficiency</span>
+                  <span class="font-mono font-bold text-sky-300" id="simWdWaterEffLbl">85%</span>
+                </div>
+                <input type="range" id="simWdWaterEff" min="55" max="100" value="85" oninput="updateWdOpexSim()" class="w-full accent-sky-400 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300 font-semibold">Treated STP Water Reuse (Aqua / Industrial / Parks)</span>
+                  <span class="font-mono font-bold text-emerald-300" id="simWdReuseLbl">40%</span>
+                </div>
+                <input type="range" id="simWdReuse" min="10" max="75" step="5" value="40" oninput="updateWdOpexSim()" class="w-full accent-emerald-400 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300 font-semibold">Sewerage Cess Compliance (% of Property Tax)</span>
+                  <span class="font-mono font-bold text-amber-300" id="simWdCessLbl">80%</span>
+                </div>
+                <input type="range" id="simWdCess" min="50" max="100" step="5" value="80" oninput="updateWdOpexSim()" class="w-full accent-amber-400 cursor-pointer">
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800 space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Annual O&amp;M OPEX (Power, Chem, Desilting, HAM):</span><span class="font-mono font-bold text-rose-300">₹11.40 Cr / yr</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Projected Annual Revenue + FC O&amp;M Grant:</span><span class="font-mono font-bold text-emerald-300" id="simWdAnnualRev">₹12.15 Cr / yr</span></div>
+            <div class="flex justify-between items-center bg-slate-950 border border-slate-800 rounded-lg p-2.5 mt-2">
+              <span class="font-bold text-white">Net Annual O&amp;M Balance:</span>
+              <span class="font-mono font-black text-base text-emerald-400" id="simWdNet">+₹0.75 Cr / yr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: GOVERNANCE & 36-MONTH ROADMAP ==================== -->
+    <section id="panel-roadmap" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-slate-900 border border-cyan-500/30 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-cyan-300 font-extrabold text-sm">🏘️ Citizens &amp; RWAs</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>Mandatory rooftop <strong>Rainwater Harvesting (RWH)</strong> linked to a <strong>5% property tax rebate</strong>.</li>
+            <li>Zero disposal of plastics/solid waste into street storm drains; household greywater separation.</li>
+            <li>Adoption of AMR smart water meters with telescopic volumetric tariffs (lifeline slab free/subsidized).</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-blue-500/30 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-blue-300 font-extrabold text-sm">🏛️ Administrators, Town Planning &amp; Engineering</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>Auto-enforce <strong>Protected Blue (PB) no-construction buffers</strong> inside AP DPMS online building plan approvals.</li>
+            <li>Pre-monsoon robotic/mechanical desilting (completed before May 15 annually) with geotagged before/after photos.</li>
+            <li>Strict APPCB/Municipal penalties &amp; disconnection on illegal commercial/aquaculture outfalls into Yanamadurru Drain.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="text-emerald-300 font-extrabold text-sm">🤝 End-to-End PPP / HAM Governance &amp; SLAs</div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>15-year <strong>Hybrid Annuity Model (HAM)</strong> for DEWATS STPs &amp; SCADA DMAs (40% capex milestone, 60% performance annuity).</li>
+            <li><strong>Service Level Benchmarks (SLBs):</strong> ≥12m water pressure 24x7, NRW &lt;15%, BOD &lt;10 mg/L, &lt;2 hr flood clearance.</li>
+            <li>Centralized <strong>GIS Command &amp; Control Dashboard</strong> integrating flood telemetry, DMA pressure &amp; Puraseva alerts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3-Phase Implementation Roadmap (0-36 Months) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">🗓️ 3-Phase Implementation Roadmap (0–36 Months)</h2>
+            <p class="text-xs text-slate-400">Synchronized with the December 2027 commissioning of the ₹420 Cr West Godavari 6-Town AMRUT 2.0 Water Grid</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="filterWdRoadmap('all')" id="wd-phase-all" class="phase-pill active px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">All Phases</button>
+            <button onclick="filterWdRoadmap('p1')" id="wd-phase-p1" class="phase-pill px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">Phase 1 (M1–12)</button>
+            <button onclick="filterWdRoadmap('p2')" id="wd-phase-p2" class="phase-pill px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">Phase 2 (M13–24)</button>
+            <button onclick="filterWdRoadmap('p3')" id="wd-phase-p3" class="phase-pill px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">Phase 3 (M25–36)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Phase &amp; Horizon</th>
+                <th class="py-2.5 px-3">Key Deliverables &amp; Works</th>
+                <th class="py-2.5 px-3">Lead Agencies</th>
+                <th class="py-2.5 px-3">Verification Gate (SLB)</th>
+              </tr>
+            </thead>
+            <tbody id="wdRoadmapBody" class="divide-y divide-slate-800/80">
+              <tr data-phase="p1" class="hover:bg-slate-800/40">
+                <td class="py-3 px-3 align-top">
+                  <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 font-black">Phase 1</span>
+                  <div class="font-bold text-white mt-1">Months 1–12</div>
+                  <div class="text-[11px] text-slate-400">GIS Audit, Flood Defense &amp; Tenders</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-200 space-y-1">
+                  <div>• Complete LiDAR/DEM contour &amp; PB encroachment survey; lock PB buffers in DPMS building approvals.</div>
+                  <div>• Install <strong>18 outfall Sluice/NRV gates</strong> &amp; commission 3 Yanamadurru Stormwater Pumping Stations (180 cusecs).</div>
+                  <div>• Award HAM/EPC tenders for 4 new ELSRs, 12 SCADA DMAs, 3 DEWATS STPs &amp; 50 KLD FSTP; desilt 9 urban tanks.</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-300">Municipal PHE Wing, EUDA, Irrigation Dept., AP PHMED</td>
+                <td class="py-3 px-3 align-top text-emerald-300 font-semibold">Zero backflow during next monsoon; PB buffers notified; HAM tenders awarded.</td>
+              </tr>
+              <tr data-phase="p2" class="hover:bg-slate-800/40">
+                <td class="py-3 px-3 align-top">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black">Phase 2</span>
+                  <div class="font-bold text-white mt-1">Months 13–24</div>
+                  <div class="text-[11px] text-slate-400">AMRUT 2.0 Grid &amp; Core Buildout</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-200 space-y-1">
+                  <div>• Integrate bulk water tap from <strong>₹420 Cr WG AMRUT 2.0 Water Grid (Dec 2027)</strong> into 4 new ELSRs &amp; 28 km DI mains.</div>
+                  <div>• Commission <strong>Chinamiram (7 MLD)</strong> &amp; <strong>Gunupudi (6 MLD)</strong> SBR/DEWATS STPs + 50 KLD Rayalam FSTP.</div>
+                  <div>• Complete 32 km RCC trunk storm drains; deploy GIS Command &amp; Control Dashboard + 25,000 AMR smart meters.</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-300">AP PHMED, HAM Concessionaire, Municipal Engg. Wing</td>
+                <td class="py-3 px-3 align-top text-emerald-300 font-semibold">34 MLD bulk water live; NRW &lt;20%; 18 MLD sewage treated; zero raw septage dumping.</td>
+              </tr>
+              <tr data-phase="p3" class="hover:bg-slate-800/40">
+                <td class="py-3 px-3 align-top">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black">Phase 3</span>
+                  <div class="font-bold text-white mt-1">Months 25–36</div>
+                  <div class="text-[11px] text-slate-400">24x7 Pressurized &amp; Circular Reuse</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-200 space-y-1">
+                  <div>• Commission <strong>Rayalam (5 MLD) STP</strong> (total 23+ MLD) &amp; achieve <strong>100% 24x7 pressurized supply</strong> across all 12 DMAs.</div>
+                  <div>• Operationalize treated wastewater reuse pipelines to industrial/horticulture/aqua buffer users (&gt;40% reuse).</div>
+                  <div>• Achieve <strong>NRW &lt;15%</strong>, Water+ certification, and full volumetric O&amp;M cost recovery via HAM performance SLAs.</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-300">Bhimavaram Municipality, HAM Operator, Ward Sachivalayams</td>
+                <td class="py-3 px-3 align-top text-emerald-300 font-semibold">24x7 @ 135 LPCD; NRW &lt;15%; Clean Yanamadurru (BOD &lt;10); 100% OPEX recovery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: HYDROLOGIST & PHE AI AGENT CONSOLE ==================== -->
+    <section id="panel-aiagent" class="hidden space-y-5">
+      <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 text-xl font-black">🤖</div>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">Bhimavaram Water &amp; Drainage Master Plan AI Agent</h2>
+              <p class="text-xs text-slate-400">Senior Urban Hydrologist • APMR&amp;UDA/DTCP GIS Planner • Municipal PHE Financial Consultant</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Grounded in 2041 GIS &amp; AMRUT 2.0 Data</span>
+        </div>
+
+        <!-- Quick Expert Prompt Chips -->
+        <div class="flex flex-wrap gap-2 mb-3 text-xs">
+          <button onclick="askWaterAi('How do we stop monsoon backwater flooding along Yanamadurru Drain?')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-semibold transition">🌊 Yanamadurru Backwater Flood Solution</button>
+          <button onclick="askWaterAi('Where should new ELSRs and trunk mains be sited under Master Plan 2041?')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 font-semibold transition">🗼 ELSR Siting &amp; 60/80ft Roads</button>
+          <button onclick="askWaterAi('How do we close the 17 MLD to 34 MLD water gap and reduce NRW below 15%?')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-semibold transition">💧 17 → 34 MLD &amp; NRW &lt;15%</button>
+          <button onclick="askWaterAi('Explain decentralized STPs and FSTP siting in Chinamiram, Gunupudi, and Rayalam.')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold transition">🏭 DEWATS STPs &amp; FSTP Plan</button>
+          <button onclick="askWaterAi('Break down the ₹96.50 Cr CAPEX, HAM funding convergence, and OPEX recovery.')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-violet-300 border border-violet-500/30 font-semibold transition">💰 ₹96.50 Cr CAPEX &amp; HAM Model</button>
+        </div>
+
+        <!-- Chat Transcript -->
+        <div id="aiChatLog" class="bg-slate-950 border border-slate-800 rounded-xl p-4 h-80 overflow-y-auto space-y-3 text-xs">
+          <div class="bg-slate-900 border border-cyan-500/30 rounded-lg p-3 text-slate-200">
+            <div class="font-bold text-cyan-300 mb-1">🤖 Water &amp; Drainage Master Plan AI Agent</div>
+            Welcome! I am grounded in Bhimavaram Municipality's **2026–2031 population baseline (2.19L → 2.51L)**, **135 LPCD (34 MLD)** water target, **₹420 Cr West Godavari AMRUT 2.0 Water Grid**, **Yanamadurru Drain &amp; Protected Blue (PB) GIS layers**, and **₹96.50 Cr HAM/SSR financial model**. Click any quick query above or ask a specific hydrological, GIS, or PHE finance question below.
+          </div>
+        </div>
+
+        <!-- Prompt Input -->
+        <form onsubmit="handleAiSubmit(event)" class="mt-3 flex gap-2">
+          <input type="text" id="aiPromptInput" placeholder="Ask about Yanamadurru pumping, ELSRs, DMAs, DEWATS STPs, PB buffers, or HAM budget..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-black text-xs shadow-lg transition">Ask AI ➔</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-900/80 py-3 px-4 text-center text-[11px] text-slate-400">
+    భీమవరం పురపాలక సంఘం • Integrated Water Distribution &amp; Stormwater/Sewerage Drainage Master Plan AI Agent • Aligned with AMRUT 2.0 (₹420 Cr WG Grid) &amp; Master Plan 2041 (G.O. Ms. No. 9 MA)
+  </footer>
+
+  <script>
+    // ==================== CAPEX DATASET (₹96.50 Cr) ====================
+    const WD_CAPEX_ITEMS = [
+      { code: 'A.1', cat: 'Water', name: '4 New ELSRs (1.5–2.0 ML each), 2 Booster Stations & SS Tank Augmentation', mode: 'EPC / AMRUT 2.0', cr: 14.50 },
+      { code: 'A.2', cat: 'Water', name: '28 km DI Trunk Mains (60ft/80ft Roads) & 165 km HDPE Distribution Network', mode: 'EPC / AMRUT 2.0', cr: 15.50 },
+      { code: 'A.3', cat: 'Water', name: '12 Hydraulic DMAs, SCADA Telemetry, 45,000 AMR Smart Meters & Water Quality Probes', mode: 'HAM (15-Yr O&M)', cr: 6.50 },
+      { code: 'B.1', cat: 'Drainage', name: '32 km Covered RCC Box Trunk Storm Drains & 110 km Secondary Drains (65 mm/hr)', mode: 'EPC (AP SSR)', cr: 17.50 },
+      { code: 'B.2', cat: 'Drainage', name: '3 Yanamadurru Flood Pumping Stations (180 Cusecs total) + 18 Sluice/NRV Outfall Gates', mode: 'DBO (10-Yr O&M)', cr: 10.50 },
+      { code: 'C.1', cat: 'Sewerage', name: '3 Decentralized SBR/DEWATS STPs — Chinamiram (7), Gunupudi (6), Rayalam (5 MLD)', mode: 'HAM (15-Yr O&M)', cr: 19.50 },
+      { code: 'C.2', cat: 'Sewerage', name: '50 KLD Co-Located FSTP, Yanamadurru Bank Interception Sewers & 4 Vacuum Tankers', mode: 'DBO / 15th FC', cr: 4.50 },
+      { code: 'D.1', cat: 'Sponge', name: 'Rejuvenation of 9 APSAC Urban Tanks (PB Detention Ponds, Bunds & Reed Beds)', mode: 'AMRUT 2.0 / FC', cr: 5.50 },
+      { code: 'D.2', cat: 'Sponge', name: 'Centralized GIS Command & Control Dashboard + Mechanical Pre-Monsoon Desilting Fleet', mode: 'Municipal / FC', cr: 2.50 }
+    ];
+
+    function renderWdCapexTable() {
+      const filter = document.getElementById('wdCapexFilter').value;
+      const rows = filter === 'all' ? WD_CAPEX_ITEMS : WD_CAPEX_ITEMS.filter(i => i.cat === filter);
+      const grandTotal = 96.50;
+      let sumCr = 0;
+
+      document.getElementById('wdCapexBody').innerHTML = rows.map(item => {
+        sumCr += item.cr;
+        const pct = ((item.cr / grandTotal) * 100).toFixed(1);
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2.5 px-3 font-mono font-bold text-sky-300">${item.code}</td>
+            <td class="py-2.5 px-3 font-bold text-white">${item.name}</td>
+            <td class="py-2.5 px-3 text-slate-300">${item.mode}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-300">₹${item.cr.toFixed(2)} Cr</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-400">${pct}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('wdCapexTotalCr').textContent = '₹' + sumCr.toFixed(2) + ' Cr';
+      document.getElementById('wdCapexTotalPct').textContent = ((sumCr / grandTotal) * 100).toFixed(1) + '%';
+    }
+
+    // ==================== TAB SWITCHING ====================
+    let wdMapReady = false;
+    let wdMap = null;
+    let wdBaseLayers = {};
+    let wdActiveBase = null;
+    let wdLayerGroups = {};
+
+    function switchWdTab(tabId) {
+      ['overview', 'gis', 'water', 'drainage', 'budget', 'roadmap', 'aiagent'].forEach(id => {
+        document.getElementById('panel-' + id).classList.toggle('hidden', id !== tabId);
+        document.getElementById('wd-tab-' + id).classList.toggle('active', id === tabId);
+      });
+      if (tabId === 'gis') {
+        setTimeout(initWdGisMap, 80);
+      }
+    }
+
+    // ==================== GOOGLE MAPS CALIBRATED GIS MAP ====================
+    function setWdBaseMap(mode) {
+      if (!wdMap || !wdBaseLayers[mode]) return;
+      if (wdActiveBase) wdMap.removeLayer(wdActiveBase);
+      wdActiveBase = wdBaseLayers[mode].addTo(wdMap);
+
+      const sBtn = document.getElementById('btn-wd-bm-streets');
+      const hBtn = document.getElementById('btn-wd-bm-hybrid');
+      if (mode === 'streets') {
+        sBtn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold shadow-sm transition';
+        hBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold transition';
+      } else {
+        hBtn.className = 'px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold shadow-sm transition';
+        sBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold transition';
+      }
+    }
+
+    function toggleWdLayer(key, visible) {
+      if (!wdMap || !wdLayerGroups[key]) return;
+      if (visible) wdLayerGroups[key].addTo(wdMap);
+      else wdMap.removeLayer(wdLayerGroups[key]);
+    }
+
+    function initWdGisMap() {
+      if (wdMapReady) {
+        wdMap.invalidateSize();
+        return;
+      }
+      wdMapReady = true;
+      wdMap = L.map('wdGisMap', { center: [16.5390, 81.5235], zoom: 13 });
+
+      wdBaseLayers = {
+        streets: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '&copy; Google Maps | Bhimavaram Water & Drainage GIS' }),
+        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '&copy; Google Satellite | Bhimavaram Water & Drainage GIS' })
+      };
+      wdActiveBase = wdBaseLayers.streets.addTo(wdMap);
+
+      wdLayerGroups = {
+        drains: L.layerGroup().addTo(wdMap),
+        water: L.layerGroup().addTo(wdMap),
+        pumps: L.layerGroup().addTo(wdMap),
+        stps: L.layerGroup().addTo(wdMap),
+        tanks: L.layerGroup().addTo(wdMap)
+      };
+
+      // 1. Drains & Canals (Calibrated to Google Maps Satellite)
+      L.polyline([
+        [16.5700, 81.5238], [16.5590, 81.5230], [16.5518, 81.5228], [16.5465, 81.5235],
+        [16.5430, 81.5230], [16.5380, 81.5228], [16.5335, 81.5228], [16.5260, 81.5232],
+        [16.5180, 81.5235], [16.5050, 81.5220], [16.4925, 81.5140]
+      ], { color: '#2563eb', weight: 6, opacity: 0.9 }).addTo(wdLayerGroups.drains)
+        .bindPopup('<strong>🌊 Yanamadurru Major Drain (PB Spine)</strong><br>Primary outfall to Gosthani River confluence. 15–30m urban PB no-construction buffer.');
+
+      L.polyline([
+        [16.5200, 81.4980], [16.5195, 81.5040], [16.5188, 81.5100], [16.5182, 81.5160], [16.5175, 81.5200], [16.5170, 81.5232]
+      ], { color: '#0ea5e9', weight: 4, dashArray: '6, 5' }).addTo(wdLayerGroups.drains)
+        .bindPopup('<strong>💧 Karakodu Field Channel (PB)</strong><br>Southern agrarian drainage boundary channel.');
+
+      L.polyline([
+        [16.5405, 81.4953], [16.5385, 81.5030], [16.5365, 81.5110], [16.5350, 81.5150], [16.5340, 81.5228]
+      ], { color: '#06b6d4', weight: 4 }).addTo(wdLayerGroups.drains)
+        .bindPopup('<strong>💧 Chinamiram Road &amp; Bypass Canal (PB)</strong><br>West feeder canal into Yanamadurru Drain.');
+
+      L.polyline([
+        [16.5580, 81.5030], [16.5510, 81.5115], [16.5485, 81.5185], [16.5475, 81.5230]
+      ], { color: '#06b6d4', weight: 4 }).addTo(wdLayerGroups.drains)
+        .bindPopup('<strong>💧 Balasumudi Branch Canal (PB)</strong><br>Undi Road / SH-165 feeder channel.');
+
+      // 2. WTP & Proposed ELSRs (along 60ft/80ft Master Plan Corridors)
+      const waterNodes = [
+        { c: [16.5535, 81.5170], lbl: 'WTP 17 MLD + AMRUT 2.0 MBR', desc: 'Existing 17 MLD WTP integrated with ₹420 Cr WG AMRUT 2.0 bulk water tap (35 MLD total).' },
+        { c: [16.5420, 81.4965], lbl: 'New ELSR 1: Chinamiram (2.0 ML)', desc: 'Serves West DMAs (1–3) along proposed 80ft Chinamiram–Undi corridor.' },
+        { c: [16.5415, 81.5435], lbl: 'New ELSR 2: Gunupudi (2.0 ML)', desc: 'Serves East DMAs (7–9) along proposed 60ft Gunupudi widening corridor.' },
+        { c: [16.5235, 81.5130], lbl: 'New ELSR 3: Rayalam (1.5 ML)', desc: 'Serves South DMAs (10–12) on elevated plinth.' },
+        { c: [16.5595, 81.5050], lbl: 'New ELSR 4: Narasimhapuram (1.5 ML)', desc: 'Serves North DMAs (4–6) along NH-165 feeder main.' }
+      ];
+      waterNodes.forEach(n => {
+        L.circleMarker(n.c, { radius: 8, fillColor: '#38bdf8', color: '#ffffff', weight: 2, fillOpacity: 0.95 })
+          .addTo(wdLayerGroups.water).bindTooltip(n.lbl, { direction: 'top' }).bindPopup(`<strong>🗼 ${n.lbl}</strong><br>${n.desc}`);
+      });
+
+      // 3. Flood Pumping Stations & Sluice/NRV Outfalls
+      const pumpNodes = [
+        { c: [16.5430, 81.5236], lbl: 'Flood Pump 1: Prakasam Chowk (60 Cusecs)', desc: 'Automated Sluice/NRV + 60-cusec diesel-backed pumping station for One Town / Two Town core.' },
+        { c: [16.5335, 81.5222], lbl: 'Flood Pump 2: Balusumudi-Rayalam (60 Cusecs)', desc: 'Prevents Chinamiram & Balusumudi backwater flooding.' },
+        { c: [16.5205, 81.5240], lbl: 'Flood Pump 3: Gunupudi-Taderu South (60 Cusecs)', desc: 'Protects low-lying southern Gunupudi & Rayalam residential pockets.' }
+      ];
+      pumpNodes.forEach(n => {
+        L.circleMarker(n.c, { radius: 8, fillColor: '#f43f5e', color: '#ffffff', weight: 2, fillOpacity: 0.95 })
+          .addTo(wdLayerGroups.pumps).bindTooltip(n.lbl, { direction: 'right' }).bindPopup(`<strong>⚙️ ${n.lbl}</strong><br>${n.desc}`);
+      });
+
+      // 4. Existing 5 MLD STP + 3 Decentralized STPs + FSTP
+      const stpNodes = [
+        { c: [16.5280, 81.5210], lbl: 'Existing 5 MLD AMRUT STP', desc: 'Core town sewage interception & treatment.' },
+        { c: [16.5390, 81.4885], lbl: 'New DEWATS/SBR: Chinamiram (7 MLD)', desc: 'Decentralized treatment for West growth corridor & SRKR/ASR Nagar.' },
+        { c: [16.5345, 81.5490], lbl: 'New DEWATS/SBR: Gunupudi (6 MLD)', desc: 'East Bhimavaram & Gunupudi sewage interception; >40% reuse.' },
+        { c: [16.5125, 81.5260], lbl: 'New Rayalam STP (5 MLD) + 50 KLD FSTP', desc: 'South zone SBR plant + co-located Faecal Sludge Treatment Plant.' }
+      ];
+      stpNodes.forEach(n => {
+        L.circleMarker(n.c, { radius: 8, fillColor: '#10b981', color: '#ffffff', weight: 2, fillOpacity: 0.95 })
+          .addTo(wdLayerGroups.stps).bindTooltip(n.lbl, { direction: 'bottom' }).bindPopup(`<strong>🏭 ${n.lbl}</strong><br>${n.desc}`);
+      });
+
+      // 5. Sponge-City Urban Tanks (APSAC PB Inventory)
+      const tankNodes = [
+        { c: [16.5445, 81.5433], lbl: 'PB Tank: Gunupudi North 1 (3.21 Ac)' },
+        { c: [16.5409, 81.5388], lbl: 'PB Tank: Gunupudi East (1.57 Ac)' },
+        { c: [16.5429, 81.5227], lbl: 'PB Tank: Municipal West Bank Tank' },
+        { c: [16.5265, 81.5291], lbl: 'PB Tank: South Periphery Tank (2.07 Ac)' }
+      ];
+      tankNodes.forEach(t => {
+        L.circleMarker(t.c, { radius: 7, fillColor: '#14b8a6', color: '#ffffff', weight: 2, fillOpacity: 0.9 })
+          .addTo(wdLayerGroups.tanks).bindTooltip(t.lbl, { direction: 'top' }).bindPopup(`<strong>🏞️ ${t.lbl}</strong><br>Rejuvenated as Sponge-City flood detention &amp; RWH recharge pond.`);
+      });
+    }
+
+    // ==================== CHARTS ====================
+    function initWdCharts() {
+      const txt = '#cbd5e1';
+      const grid = 'rgba(148, 163, 184, 0.14)';
+
+      new Chart(document.getElementById('capacityGapChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Potable Water Supply (MLD)', 'Sewage Treatment Capacity (MLD)'],
+          datasets: [
+            { label: 'Existing AMRUT Asset', data: [17, 5], backgroundColor: '#64748b', borderRadius: 4 },
+            { label: 'Proposed Addition (AMRUT 2.0 / DEWATS)', data: [18, 18], backgroundColor: '#0ea5e9', borderRadius: 4 },
+            { label: '2031 Demand Target', data: [34, 23], type: 'line', borderColor: '#10b981', backgroundColor: '#10b981', borderWidth: 3, pointRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: txt, font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true, ticks: { color: txt }, grid: { color: grid } },
+            y: { stacked: true, ticks: { color: txt }, grid: { color: grid }, title: { display: true, text: 'MLD', color: '#38bdf8' } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('wdOpexChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Annual O&M OPEX (₹11.40 Cr)', 'Annual Cost Recovery (₹12.15 Cr)'],
+          datasets: [
+            { label: 'Power & Chemicals / Volumetric Water Tariffs', data: [4.80, 5.45], backgroundColor: '#0284c7' },
+            { label: 'Pre-Monsoon Desilting / Sewerage Cess', data: [2.20, 2.50], backgroundColor: '#10b981' },
+            { label: 'HAM STP & SCADA O&M / Treated Water Reuse', data: [3.40, 1.40], backgroundColor: '#f59e0b' },
+            { label: 'Network Repairs / 15th-16th FC O&M Grant', data: [1.00, 2.80], backgroundColor: '#8b5cf6' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: txt, font: { size: 10 }, boxWidth: 10 } } },
+          scales: {
+            x: { stacked: true, ticks: { color: txt }, grid: { color: grid } },
+            y: { stacked: true, ticks: { color: txt, callback: v => '₹' + v + ' Cr' }, grid: { color: grid } }
+          }
+        }
+      });
+    }
+
+    // ==================== LIVE OPEX SIMULATOR ====================
+    function updateWdOpexSim() {
+      const wEff = Number(document.getElementById('simWdWaterEff').value);
+      const reuse = Number(document.getElementById('simWdReuse').value);
+      const cess = Number(document.getElementById('simWdCess').value);
+
+      document.getElementById('simWdWaterEffLbl').textContent = wEff + '%';
+      document.getElementById('simWdReuseLbl').textContent = reuse + '%';
+      document.getElementById('simWdCessLbl').textContent = cess + '%';
+
+      const waterRev = 6.40 * (wEff / 100);
+      const reuseRev = 3.50 * (reuse / 100);
+      const cessRev = 3.125 * (cess / 100);
+      const fcGrant = 2.80;
+      const totalRev = waterRev + reuseRev + cessRev + fcGrant;
+      const net = totalRev - 11.40;
+
+      document.getElementById('simWdAnnualRev').textContent = '₹' + totalRev.toFixed(2) + ' Cr / yr';
+      const netEl = document.getElementById('simWdNet');
+      netEl.textContent = (net >= 0 ? '+₹' : '-₹') + Math.abs(net).toFixed(2) + ' Cr / yr';
+      netEl.className = 'font-mono font-black text-base ' + (net >= 0 ? 'text-emerald-400' : 'text-rose-400');
+    }
+
+    // ==================== ROADMAP FILTER ====================
+    function filterWdRoadmap(phase) {
+      ['all', 'p1', 'p2', 'p3'].forEach(id => {
+        document.getElementById('wd-phase-' + id).classList.toggle('active', id === phase);
+      });
+      document.querySelectorAll('#wdRoadmapBody tr').forEach(tr => {
+        tr.classList.toggle('hidden', phase !== 'all' && tr.dataset.phase !== phase);
+      });
+    }
+
+    // ==================== HYDROLOGIST AI AGENT ====================
+    const AI_KNOWLEDGE = [
+      {
+        keys: ['yanamadurru', 'flood', 'backwater', 'pump', 'drain', 'waterlogging', 'sluice', 'nrv'],
+        reply: `<strong>🌊 Yanamadurru Backwater Flood Mitigation Strategy:</strong><br>
+        1. <strong>Outfall Isolation:</strong> Install <strong>18 motorized Sluice Gates &amp; heavy-duty HDPE flap NRVs</strong> at every municipal outfall into Yanamadurru Drain and Karakodu Channel to block Gosthani downstream backwater.<br>
+        2. <strong>Forced Pumping (180 Cusecs):</strong> Commission 3 diesel-backed Stormwater Pumping Stations (60 cusecs each) at <em>Prakasam Chowk South</em>, <em>Balusumudi–Rayalam</em>, and <em>Gunupudi–Taderu</em> to evacuate town runoff even when Yanamadurru exceeds 3.8m MSL.<br>
+        3. <strong>Sponge-City Detention:</strong> Rejuvenate 9 APSAC-mapped urban tanks (~1.8 Lakh m³ storage) to shave peak monsoon runoff by 25–30%.`
+      },
+      {
+        keys: ['elsr', '60ft', '80ft', 'gis', 'master plan', 'road', 'siting', 'corridor', 'contour', 'dem'],
+        reply: `<strong>🗺️ Master Plan 2041 GIS Siting &amp; Corridor Rules:</strong><br>
+        • <strong>ELSR Placement:</strong> Site 4 new ELSRs (1.5–2.0 ML, 16m staging) on local DEM high contours in <em>Chinamiram (West)</em>, <em>Gunupudi (East)</em>, <em>Rayalam (South)</em>, and <em>Narasimhapuram (North)</em> using Government Poramboke RS parcels.<br>
+        • <strong>Zero Utility Shifting:</strong> Lay all 28 km DI trunk mains inside dedicated utility ducts along <strong>Master Plan proposed 60ft &amp; 80ft widened road RoW</strong>, keeping ≥1.5m horizontal &amp; 0.5m vertical clearance above sewer lines.<br>
+        • <strong>PB Buffers:</strong> Lock 15m–30m Protected Blue (PB) no-construction buffers along Yanamadurru Drain &amp; 9 urban tanks inside AP DPMS building approvals.`
+      },
+      {
+        keys: ['17', '34', 'gap', 'amrut', 'nrw', 'dma', 'scada', 'water', '135', 'lpcd', 'meter'],
+        reply: `<strong>💧 17 → 34+ MLD Gap Closure &amp; NRW &lt;15% Plan:</strong><br>
+        • <strong>Bulk Water Grid:</strong> Tap <strong>+18 MLD</strong> from the <strong>₹420 Cr West Godavari 6-Town AMRUT 2.0 Water Grid</strong> (commissioning Dec 2027) alongside the existing 17 MLD WTP (35 MLD total for 135 LPCD across 2.19L–2.51L population).<br>
+        • <strong>12 Hydraulic DMAs:</strong> Segment 52 wards into 12 SCADA-monitored DMAs with electromagnetic bulk flow meters, PRVs (12–17m residual head), 165 km HDPE/DI replacement &amp; 45,000 AMR smart meters to slash NRW from ~38% to <strong>&lt;15%</strong>.<br>
+        • <strong>Quality:</strong> Automated chlorination + online TDS/turbidity probes prevent deltaic saline &amp; microbial contamination.`
+      },
+      {
+        keys: ['stp', 'dewats', 'sbr', 'fstp', 'sewage', 'septage', 'chinamiram', 'gunupudi', 'rayalam'],
+        reply: `<strong>🏭 Decentralized Sewerage (23+ MLD) &amp; FSTP Plan:</strong><br>
+        • Because Bhimavaram's flat delta terrain and high water table (1.5–2.5m bgl) make deep central trunk sewers prohibitively expensive, expand beyond the existing <strong>5 MLD AMRUT STP</strong> using 3 decentralized SBR/DEWATS plants:<br>
+        &nbsp;&nbsp;1. <strong>Chinamiram (7 MLD)</strong> — West growth zone, SRKR &amp; ASR Nagar.<br>
+        &nbsp;&nbsp;2. <strong>Gunupudi (6 MLD)</strong> — East residential &amp; railway corridor.<br>
+        &nbsp;&nbsp;3. <strong>Rayalam (5 MLD) + 50 KLD FSTP</strong> — South zone + scheduled 3-year septic tank desludging via 4 GPS tankers.<br>
+        • <strong>Reuse:</strong> Target &gt;40% treated effluent (BOD &lt;10 mg/L) reuse for industrial, horticulture &amp; aqua buffer demands.`
+      },
+      {
+        keys: ['budget', 'capex', 'opex', 'ham', 'cost', 'crore', '96.5', 'finance', 'tariff', 'funding'],
+        reply: `<strong>💰 ₹96.50 Cr CAPEX, HAM Convergence &amp; OPEX Model:</strong><br>
+        • <strong>CAPEX (Within ₹75–110 Cr Band):</strong> Water Grid/ELSRs/SCADA (<strong>₹36.50 Cr</strong>) + Stormwater Drains &amp; 180-Cusec Flood Pumping (<strong>₹28.00 Cr</strong>) + 3 DEWATS STPs &amp; FSTP (<strong>₹24.00 Cr</strong>) + 9 PB Tank Rejuvenation &amp; GIS Command (<strong>₹8.00 Cr</strong>) = <strong>₹96.50 Cr</strong>.<br>
+        • <strong>Funding Convergence:</strong> AMRUT 2.0 Regional Share (₹52.00 Cr), 15th/16th FC Tied Grants (₹22.50 Cr), HAM Private Annuity Equity (₹14.50 Cr), ULB/State Plan (₹7.50 Cr).<br>
+        • <strong>OPEX Viability:</strong> ₹11.40 Cr/yr O&amp;M is fully offset (₹12.15 Cr/yr) by volumetric water tariffs, sewerage cess, &gt;40% treated water reuse sales, and FC O&amp;M grants.`
+      }
+    ];
+
+    function askWaterAi(query) {
+      const log = document.getElementById('aiChatLog');
+      log.innerHTML += `<div class="bg-sky-950/60 border border-sky-500/30 rounded-lg p-3 text-sky-100 ml-8"><div class="font-bold text-sky-300 mb-0.5">👤 Municipal Planner Query</div>${query}</div>`;
+
+      const q = query.toLowerCase();
+      let matched = AI_KNOWLEDGE.find(k => k.keys.some(word => q.includes(word)));
+      const answer = matched ? matched.reply : `<strong>🤖 Hydrologist &amp; PHE Consultant Summary:</strong><br>
+        For Bhimavaram Municipality (2.19L → 2.51L pop), our integrated plan pairs <strong>34+ MLD pressurized 24x7 water supply</strong> (via ₹420 Cr AMRUT 2.0 Grid + 12 SCADA DMAs), <strong>180-cusec Yanamadurru flood pumping + 18 NRV outfall gates</strong>, <strong>23+ MLD decentralized STPs + 50 KLD FSTP</strong>, and <strong>9 PB sponge-city tanks</strong> within a <strong>₹96.50 Cr</strong> HAM/SSR budget. Try asking specifically about <em>Yanamadurru flooding</em>, <em>ELSR siting</em>, <em>NRW &lt;15%</em>, <em>DEWATS STPs</em>, or <em>HAM financing</em>.`;
+
+      log.innerHTML += `<div class="bg-slate-900 border border-emerald-500/30 rounded-lg p-3 text-slate-200 mr-4 leading-relaxed">${answer}</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiPromptInput');
+      const val = input.value.trim();
+      if (!val) return;
+      askWaterAi(val);
+      input.value = '';
+    }
+
+    // ==================== CSV EXPORT ====================
+    function exportWdCsv() {
+      const headers = ['Code', 'Sector', 'Infrastructure Component', 'Contract Mode', 'CAPEX (INR Crore)'];
+      const lines = [headers.join(',')];
+      WD_CAPEX_ITEMS.forEach(i => lines.push([i.code, i.cat, `"${i.name}"`, `"${i.mode}"`, i.cr.toFixed(2)].join(',')));
+      lines.push(['TOTAL', 'ALL', '"Total Municipal Outlay (Within ₹75-110 Cr Band)"', '"AMRUT 2.0 + FC + HAM"', '96.50'].join(','));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Bhimavaram_Water_Drainage_MasterPlan_CAPEX.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderWdCapexTable();
+      initWdCharts();
+      updateWdOpexSim();
+    });
+  </script>
+</body>
+</html>
