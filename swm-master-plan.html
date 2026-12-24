@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="te" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>భీమవరం ఘన వ్యర్థాల నిర్వహణ (SWM) మాస్టర్ ప్లాన్ డ్యాష్‌బోర్డ్ — Bhimavaram ISWM Master Plan</title>
+  <meta name="description" content="Bhimavaram Municipality Integrated Solid Waste Management (ISWM) Master Plan Dashboard — 4-Acre Master Plan Site Selection, 85-95 TPD Technical Architecture, ₹11.20 Cr Capped CAPEX, Self-Sustaining OPEX & 24-Month Roadmap.">
+
+  <!-- Tailwind, Leaflet GIS, Chart.js & Universal Theme Engine -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/theme.css?v=20261224-swm">
+  <script src="assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Nirmala UI', sans-serif; }
+    .swm-tab-btn.active {
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #022c22;
+      border-color: rgba(110, 231, 183, 0.85);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+    #swmSiteMap {
+      width: 100%;
+      height: 410px;
+      border-radius: 0.75rem;
+      z-index: 1;
+      background: #0f172a;
+    }
+    .phase-pill.active {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      border-color: rgba(103, 232, 249, 0.7);
+    }
+    @media print {
+      header nav, .no-print { display: none !important; }
+      section.hidden { display: block !important; page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center text-slate-950 text-xl font-black shadow-lg shadow-emerald-500/25">
+          ♻️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              భీమవరం ఘన వ్యర్థాల నిర్వహణ (ISWM) మాస్టర్ ప్లాన్ డ్యాష్‌బోర్డ్
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              85–95 TPD • ₹11.20 Cr CAPEX
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 telugu-font">
+            Bhimavaram Municipality (Selection/Special Grade ULB) • West Godavari 6-Town ₹37 Cr Cluster • G.O. Ms. No. 9 MA (2041–2044)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs no-print">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold border border-slate-700 transition">
+          <span>⬅️</span><span>Main Portal</span>
+        </a>
+        <a href="revenue-sanitation-dashboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold border border-cyan-500/40 transition">
+          <span>💰🧹</span><span>Revenue &amp; Sanitation</span>
+        </a>
+        <a href="master-plan-2041.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 font-bold border border-indigo-500/40 transition">
+          <span>🗺️</span><span>Master Plan 2041</span>
+        </a>
+        <button onclick="exportSwmCsv()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow transition" title="Export CAPEX & OPEX Tables to CSV">
+          <span>⬇️</span><span>Export CSV</span>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold border border-amber-500/40 transition" title="Print / Save as PDF">
+          <span>🖨️</span><span>Print</span>
+        </button>
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-md transition">
+          <span id="themeToggleIcon" class="theme-toggle-icon text-sm">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Policy Alignment & Baseline Status Strip -->
+  <div class="bg-slate-900/80 border-b border-emerald-500/25 px-4 py-2 text-[11px]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2.5 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span><strong>Policy Alignment:</strong> AP ₹37 Cr West Godavari 6-Town SWM Cluster + SBM-Urban 2.0 + 15th Finance Commission</span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span class="text-cyan-300 font-semibold">Planning Horizon: 2026 (2.19L Pop) → 2031 (2.51L Pop)</span>
+      </div>
+      <span class="text-emerald-400 font-bold">✅ Zero-Landfill Delta Engineering • 116.8% OPEX Recovery</span>
+    </div>
+  </div>
+
+  <!-- Executive KPI Summary Strip -->
+  <div class="max-w-7xl mx-auto w-full px-4 pt-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">2026 Population</div>
+        <div class="text-xl font-black text-cyan-400 mt-1">2,19,000</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">2011: 1.47L → 2031: 2.51L</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">Daily Waste Load</div>
+        <div class="text-xl font-black text-emerald-400 mt-1">90 TPD</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Range: 85–95 TPD (Peak 110)</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">ISWM Site Land</div>
+        <div class="text-xl font-black text-violet-400 mt-1">4.00 Acres</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">IH / DPZ Zone (No PB/PG)</div>
+      </div>
+      <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">Capped CAPEX</div>
+        <div class="text-xl font-black text-amber-400 mt-1">₹11.20 Cr</div>
+        <div class="text-[11px] text-emerald-400 font-semibold mt-0.5">Within ₹8–12 Cr Ceiling</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">Processing OPEX</div>
+        <div class="text-xl font-black text-sky-400 mt-1">₹52,500<span class="text-xs font-semibold">/day</span></div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Benchmark: ₹45k–₹60k/day</div>
+      </div>
+      <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-3.5 shadow-lg">
+        <div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">Revenue Offset</div>
+        <div class="text-xl font-black text-emerald-400 mt-1">₹61,300<span class="text-xs font-semibold">/day</span></div>
+        <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">+₹8,800/day Sinking Fund</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Sub-Tab Navigation -->
+  <nav class="max-w-7xl mx-auto w-full px-4 pt-4 no-print">
+    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm bg-slate-900/70 border border-slate-800 rounded-xl p-2">
+      <button onclick="switchSwmTab('overview')" id="swm-tab-overview" class="swm-tab-btn active px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 transition flex items-center gap-1.5">
+        <span>📊</span><span>Overview &amp; Mass Balance</span>
+      </button>
+      <button onclick="switchSwmTab('site')" id="swm-tab-site" class="swm-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>🗺️</span><span>4-Acre Site &amp; Master Plan</span>
+      </button>
+      <button onclick="switchSwmTab('tech')" id="swm-tab-tech" class="swm-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>⚙️</span><span>85–95 TPD Operations</span>
+      </button>
+      <button onclick="switchSwmTab('budget')" id="swm-tab-budget" class="swm-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>💰</span><span>CAPEX &amp; OPEX Model</span>
+      </button>
+      <button onclick="switchSwmTab('roadmap')" id="swm-tab-roadmap" class="swm-tab-btn px-3.5 py-2 rounded-lg font-extrabold border border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800 transition flex items-center gap-1.5">
+        <span>🤝</span><span>Governance &amp; 24-Mo Roadmap</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard Panels -->
+  <main class="max-w-7xl mx-auto w-full p-4 flex-1 space-y-5">
+
+    <!-- ==================== TAB 1: OVERVIEW & MASS BALANCE ==================== -->
+    <section id="panel-overview" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Mass Balance Chart -->
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">⚖️ 90 TPD Waste Mass Balance</h2>
+              <p class="text-xs text-slate-400">Household + Vegetable Market + Aquaculture/Seafood Load</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">90 TPD Mean</span>
+          </div>
+          <div class="relative h-64 w-full flex items-center justify-center">
+            <canvas id="massBalanceChart"></canvas>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-lg p-2.5">
+              <div class="text-emerald-400 font-bold">🥬 Wet / Organic — 52 TPD (58%)</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">38–40 TPD HH + 12–14 TPD Aqua/Market</div>
+            </div>
+            <div class="bg-slate-950/80 border border-sky-500/30 rounded-lg p-2.5">
+              <div class="text-sky-400 font-bold">📦 Dry Waste — 28 TPD (31%)</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">14 TPD Recyclables, 10 TPD RDF, 4 TPD Rejects</div>
+            </div>
+            <div class="bg-slate-950/80 border border-amber-500/30 rounded-lg p-2.5">
+              <div class="text-amber-400 font-bold">🧹 Street Silt/Inert — 8 TPD (9%)</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Kept separate; road shoulder / C&amp;D fill</div>
+            </div>
+            <div class="bg-slate-950/80 border border-rose-500/30 rounded-lg p-2.5">
+              <div class="text-rose-400 font-bold">☣️ Domestic Hazardous — 2 TPD (2%)</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Lined DHW bay → APPCB TSDF/BMW operator</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Population & Waste Growth Projection -->
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">📈 Population &amp; Waste Generation Trajectory (2011–2031)</h2>
+              <p class="text-xs text-slate-400">Modular plant sizing designed for 95 TPD now and 110+ TPD by 2031</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Census + 2026/31 Proj.</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="growthChart"></canvas>
+          </div>
+          <!-- Key Pain Points & Solutions Banner -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 text-xs">
+            <div class="bg-rose-950/30 border border-rose-500/30 rounded-lg p-2.5">
+              <div class="font-bold text-rose-300">🚫 Legacy Pain Point</div>
+              <p class="text-[11px] text-slate-300 mt-0.5">Open dumping along Yanamadurru drain &amp; Bhimavaram–Gollavanitippa road; no sanitary landfill.</p>
+            </div>
+            <div class="bg-amber-950/30 border border-amber-500/30 rounded-lg p-2.5">
+              <div class="font-bold text-amber-300">🌊 Delta Constraint</div>
+              <p class="text-[11px] text-slate-300 mt-0.5">High water table (1.5–2.5m bgl) &amp; cyclonic floods prohibit unlined pits; requires +1.8m plinths &amp; ZLD LTP.</p>
+            </div>
+            <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-lg p-2.5">
+              <div class="font-bold text-emerald-300">✅ Cluster Solution</div>
+              <p class="text-[11px] text-slate-300 mt-0.5">&lt;6% inert rejects (~4–5 TPD) routed to West Godavari 6-town regional SLF; 94%+ resource recovery.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- End-to-End Material Flow Pipeline -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <h2 class="text-sm sm:text-base font-extrabold text-white mb-3">🔄 End-to-End Circular SWM Value Chain (Bhimavaram ISWM)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="bg-slate-950 border border-cyan-500/40 rounded-xl p-3 relative">
+            <div class="text-cyan-400 font-black text-[11px] uppercase">Stage 1 • Source</div>
+            <div class="font-bold text-white text-sm mt-1">3-Way Segregation</div>
+            <p class="text-slate-400 mt-1 leading-relaxed">45,000+ HHs (Wet/Dry/DHW) + mandatory on-site OWC/sealed bins for Seafood, Aqua &amp; Hotel BWGs.</p>
+          </div>
+          <div class="bg-slate-950 border border-sky-500/40 rounded-xl p-3">
+            <div class="text-sky-400 font-black text-[11px] uppercase">Stage 2 • Transit</div>
+            <div class="font-bold text-white text-sm mt-1">GPS Fleet &amp; Zero-GVP</div>
+            <p class="text-slate-400 mt-1 leading-relaxed">130–140 ward micro-beats, compartmentalized e-autos/tippers, RFID tags &amp; Yanamadurru solar CCTVs.</p>
+          </div>
+          <div class="bg-slate-950 border border-emerald-500/40 rounded-xl p-3">
+            <div class="text-emerald-400 font-black text-[11px] uppercase">Stage 3A • Wet (52 TPD)</div>
+            <div class="font-bold text-white text-sm mt-1">ASP + Biomethanation</div>
+            <p class="text-slate-400 mt-1 leading-relaxed">45 TPD covered ASP compost (~8 TPD manure) + 10 TPD Aqua Biomethanation (~800 kWh/day captive power).</p>
+          </div>
+          <div class="bg-slate-950 border border-amber-500/40 rounded-xl p-3">
+            <div class="text-amber-400 font-black text-[11px] uppercase">Stage 3B • Dry (28 TPD)</div>
+            <div class="font-bold text-white text-sm mt-1">30 TPD MRF + EPS</div>
+            <p class="text-slate-400 mt-1 leading-relaxed">SHG sorting line, balers, Thermocol (EPS) Densifier for seafood boxes &amp; 8–10 TPD Cement-kiln RDF.</p>
+          </div>
+          <div class="bg-slate-950 border border-violet-500/40 rounded-xl p-3">
+            <div class="text-violet-400 font-black text-[11px] uppercase">Stage 4 • Recovery</div>
+            <div class="font-bold text-white text-sm mt-1">ZLD &amp; Regional SLF</div>
+            <p class="text-slate-400 mt-1 leading-relaxed">25 KLD ZLD Leachate Plant, EPR credit monetization &amp; &lt;6% inert rejects to WG Regional SLF.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SITE SELECTION & MASTER PLAN ==================== -->
+    <section id="panel-site" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Interactive Leaflet Map of Candidate Corridors -->
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">🗺️ Google Maps • 4-Acre ISWM Corridors &amp; Protected Blue (PB) Buffers</h2>
+              <p class="text-xs text-slate-400">Calibrated to Google Maps Satellite • Click markers for G.O. Ms. No. 9 MA zoning &amp; flood analysis</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <button onclick="setSwmBaseMap('streets')" id="btn-swm-bm-streets" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold shadow-sm transition">🗺️ Google Streets</button>
+              <button onclick="setSwmBaseMap('hybrid')" id="btn-swm-bm-hybrid" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold transition">🛰️ Satellite</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 mb-2 text-[11px] text-slate-300">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Rank 1 (IH/DPZ)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Rank 1A (Gunupudi Fringe)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Conditional (Chinamiram)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Legacy GVP</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-1 bg-blue-500"></span> Yanamadurru &amp; Karakodu (PB)</span>
+          </div>
+          <div id="swmSiteMap"></div>
+        </div>
+
+        <!-- 4.00-Acre Spatial Breakdown & Delta Engineering -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+            <h3 class="text-sm font-extrabold text-white mb-2.5">📐 4.00-Acre (~16,187 sq.m) Campus Allocation</h3>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-emerald-300 font-semibold">Wet Waste (ASP + Biomethanation)</span><span class="font-mono font-bold">1.40 Ac (35%)</span></div>
+                <div class="w-full bg-slate-800 rounded-full h-2"><div class="bg-emerald-500 h-2 rounded-full" style="width:35%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-sky-300 font-semibold">Dry Waste MRF, Balers &amp; RDF Bay</span><span class="font-mono font-bold">0.85 Ac (21%)</span></div>
+                <div class="w-full bg-slate-800 rounded-full h-2"><div class="bg-sky-500 h-2 rounded-full" style="width:21.25%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-teal-300 font-semibold">10–15m Greenbelt Buffer &amp; DHW Bay</span><span class="font-mono font-bold">0.80 Ac (20%)</span></div>
+                <div class="w-full bg-slate-800 rounded-full h-2"><div class="bg-teal-500 h-2 rounded-full" style="width:20%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-amber-300 font-semibold">Weighbridge, Admin, Roads &amp; Wash Bay</span><span class="font-mono font-bold">0.55 Ac (14%)</span></div>
+                <div class="w-full bg-slate-800 rounded-full h-2"><div class="bg-amber-500 h-2 rounded-full" style="width:13.75%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-violet-300 font-semibold">25 KLD ZLD LTP &amp; Stormwater Sump</span><span class="font-mono font-bold">0.40 Ac (10%)</span></div>
+                <div class="w-full bg-slate-800 rounded-full h-2"><div class="bg-violet-500 h-2 rounded-full" style="width:10%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-cyan-500/30 rounded-xl p-4 shadow-xl space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-cyan-300">🏗️ Godavari Delta-Specific Site Engineering</h3>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
+              <strong class="text-white">1. Flood-Proof Elevated Plinth:</strong> +1.8m to +2.0m above HFL using compacted GSB/murrum; perimeter garland drains with non-return flap valves.
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
+              <strong class="text-white">2. High Water Table Containment (1.5–2.5m bgl):</strong> Impermeable epoxy-coated M30 RCC pads over 1.5mm HDPE geomembrane + GCL; zero unlined pits.
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
+              <strong class="text-white">3. Odor &amp; Vector Control:</strong> Negative-pressure enclosed aqua-offal bay, microbial misting nozzles, and 3-tier Neem/Vetiver/Bamboo greenbelt.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate Peripheral Corridors Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <h3 class="text-sm sm:text-base font-extrabold text-white mb-3">📍 Candidate Peripheral Revenue Village Corridor Matrix</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Peripheral Corridor / Village</th>
+                <th class="py-2.5 px-3">Master Plan Zoning Fit</th>
+                <th class="py-2.5 px-3">Haul Distance</th>
+                <th class="py-2.5 px-3">Flood &amp; Water Table Risk</th>
+                <th class="py-2.5 px-3">Regional Cluster Link</th>
+                <th class="py-2.5 px-3">Recommendation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Gollavanitippa – Rayalam Belt (South/SE)</td>
+                <td class="py-2.5 px-3 text-emerald-300 font-semibold">IH / DPZ pockets (&gt;100m from drain)</td>
+                <td class="py-2.5 px-3 font-mono">4.5–6.5 km</td>
+                <td class="py-2.5 px-3">Moderate (+1.8m plinth required)</td>
+                <td class="py-2.5 px-3">Direct link to Palakollu / Narasapuram</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">Rank 1 (Primary)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Gunupudi Industrial Fringe (East/SE)</td>
+                <td class="py-2.5 px-3 text-emerald-300 font-semibold">IH Zone &amp; Railway/Industrial Buffer</td>
+                <td class="py-2.5 px-3 font-mono">4.0–5.5 km</td>
+                <td class="py-2.5 px-3">Low–Moderate (higher natural contour)</td>
+                <td class="py-2.5 px-3">Direct link to Palakollu / Tanuku corridor</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">Rank 1A (Alternate)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Chinamiram Outskirts (West / Undi Rd)</td>
+                <td class="py-2.5 px-3 text-amber-300">Mixed Residential &amp; PG; limited IH</td>
+                <td class="py-2.5 px-3 font-mono">3.5–5.0 km</td>
+                <td class="py-2.5 px-3">Moderate (Chinamiram bypass canal)</td>
+                <td class="py-2.5 px-3">High land cost &amp; residential NIMBY</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">Rank 2 (Conditional)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Pamarru Corridor (SW Peripheral)</td>
+                <td class="py-2.5 px-3 text-rose-300">Predominantly PG &amp; PB (Karakodu)</td>
+                <td class="py-2.5 px-3 font-mono">6.0–8.0 km</td>
+                <td class="py-2.5 px-3">High (low-lying deltaic depression)</td>
+                <td class="py-2.5 px-3">Longer dead-haul; high fuel OPEX</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">Rank 3 (Avoid)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Master Plan Compliance Checklist Table -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <h3 class="text-sm sm:text-base font-extrabold text-white mb-3">✅ Bhimavaram Master Plan (G.O. Ms. No. 9 MA, 2024 / 2041–2044) Compliance Checklist</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Compliance Parameter</th>
+                <th class="py-2.5 px-3">Regulatory Basis</th>
+                <th class="py-2.5 px-3">Mandatory Standard</th>
+                <th class="py-2.5 px-3">Clearance Authority</th>
+                <th class="py-2.5 px-3">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80">
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Permitted Land Use Zone</td>
+                <td class="py-2.5 px-3">G.O. Ms. No. 9 MA (2024)</td>
+                <td class="py-2.5 px-3">Strictly within <strong>Industrial Use (IH)</strong> or <strong>DPZ</strong></td>
+                <td class="py-2.5 px-3">DTCP / EUDA</td>
+                <td class="py-2.5 px-3"><span class="text-emerald-400 font-bold">✔ Mandatory</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Protected Blue Zone (PB)</td>
+                <td class="py-2.5 px-3">Master Plan PB &amp; SWM Rules 2016</td>
+                <td class="py-2.5 px-3">Zero encroachment on Yanamadurru Drain / Karakodu channels; <strong>100m</strong> major / <strong>50m</strong> minor setback</td>
+                <td class="py-2.5 px-3">Irrigation &amp; CAD Dept.</td>
+                <td class="py-2.5 px-3"><span class="text-emerald-400 font-bold">✔ Strict Exclusion</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Protected Green (PG) &amp; Habitation</td>
+                <td class="py-2.5 px-3">Master Plan PG &amp; APPCB Norms</td>
+                <td class="py-2.5 px-3">Avoid prime double-crop paddy/PG; <strong>200m–500m</strong> residential/school buffer</td>
+                <td class="py-2.5 px-3">Town Planning &amp; APPCB</td>
+                <td class="py-2.5 px-3"><span class="text-emerald-400 font-bold">✔ Enforced</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Environmental Consents</td>
+                <td class="py-2.5 px-3">SWM Rules 2016 / Water &amp; Air Acts</td>
+                <td class="py-2.5 px-3">Consent for Establishment (<strong>CFE</strong>) pre-construction &amp; <strong>CFO</strong> pre-operations</td>
+                <td class="py-2.5 px-3">APPCB</td>
+                <td class="py-2.5 px-3"><span class="text-amber-300 font-bold">⏳ Phase 1–2 Gate</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-2.5 px-3 font-bold text-white">Zero On-Site Landfill Policy</td>
+                <td class="py-2.5 px-3">Delta Hydrogeology &amp; CPCB</td>
+                <td class="py-2.5 px-3">No deep burial/unlined pits; inert rejects (~4–5 TPD) routed to WG Regional SLF</td>
+                <td class="py-2.5 px-3">Swachh Andhra Corp.</td>
+                <td class="py-2.5 px-3"><span class="text-emerald-400 font-bold">✔ Embedded</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TECHNICAL & OPERATIONAL ARCHITECTURE ==================== -->
+    <section id="panel-tech" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Source Segregation & BWGs -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">♻️ 1. Source Segregation &amp; Bulk Waste Generators</h3>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Target: ≥90%</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-lg p-2.5">
+              <div class="text-lg">🟢</div>
+              <div class="font-bold text-emerald-300">Green Bin</div>
+              <div class="text-[11px] text-slate-400">Wet / Kitchen</div>
+            </div>
+            <div class="bg-sky-950/50 border border-sky-500/40 rounded-lg p-2.5">
+              <div class="text-lg">🔵</div>
+              <div class="font-bold text-sky-300">Blue Bin</div>
+              <div class="text-[11px] text-slate-400">Dry / Recyclables</div>
+            </div>
+            <div class="bg-rose-950/50 border border-rose-500/40 rounded-lg p-2.5">
+              <div class="text-lg">🔴</div>
+              <div class="font-bold text-rose-300">Red Bin</div>
+              <div class="text-[11px] text-slate-400">Sanitary / DHW</div>
+            </div>
+          </div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+            <li><strong>Seafood &amp; Aqua Peeling Sheds:</strong> Mandatory sealed, lidded HDPE drums for daily prawn/fish offal pickup (routed straight to biomethanation) + segregated EPS (thermocol) ice-box stacking.</li>
+            <li><strong>Institutional BWGs (&gt;100 kg/day):</strong> Hotels, function halls, supermarkets &amp; college campuses (SRKR/Vishnu) must operate on-site Organic Waste Converters (OWCs) or pay premium BWG processing tariffs.</li>
+          </ul>
+        </div>
+
+        <!-- Collection, Transit & GVP Elimination -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-cyan-300">🚛 2. Ward Collection &amp; Yanamadurru GVP Elimination</h3>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-cyan-500/20 text-cyan-300">130–140 Beats</span>
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
+            <li><strong>Compartmentalized Fleet:</strong> 3-partition e-autos &amp; hydraulic tippers (60% Wet / 35% Dry / 5% DHW), executing 2 synchronized shifts/day (6:00 AM–11:00 AM).</li>
+            <li><strong>GPS + RFID Micro-Planning:</strong> 100% GPS route telemetry integrated with municipal ICCC dashboard; QR/RFID household attendance tags for zero missed pickups.</li>
+            <li><strong>Zero-GVP Enforcement:</strong> Immediate removal of open roadside masonry bins; <strong>25 solar CCTV cameras</strong> along Yanamadurru drain &amp; Bhimavaram–Gollavanitippa road with geofenced alerts and beautification of cleared spots.</li>
+          </ul>
+        </div>
+
+        <!-- Wet Waste Dual-Stream Processing -->
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-white">🌱 3. Wet Waste Processing (~50–55 TPD Dual-Stream)</h3>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300">55 TPD Installed</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+              <div class="font-bold text-emerald-400">A. 45 TPD Covered Aerated Static Pile (ASP) / Windrow Composting</div>
+              <p class="text-slate-300 mt-1">Monsoon-proof truss sheds with forced-aeration blowers &amp; mechanical turner. 28–35 day cycle producing <strong>~7–9 TPD FCO-grade city compost</strong> for West Godavari paddy &amp; horticulture farms.</p>
+            </div>
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+              <div class="font-bold text-cyan-400">B. 8–10 TPD Modular Biomethanation (Aqua &amp; Market Waste)</div>
+              <p class="text-slate-300 mt-1">Dedicated anaerobic digester for high-odor seafood/prawn &amp; vegetable market waste. Generates <strong>~400–500 Nm³/day biogas → ~700–850 kWh/day captive power</strong> to run the MRF &amp; LTP.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dry Waste MRF & Legacy Bio-Mining -->
+        <div class="bg-slate-900 border border-sky-500/30 rounded-xl p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-white">🏭 4. Dry Waste MRF (30 TPD) &amp; Legacy Bio-Mining</h3>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500/20 text-sky-300">SHG + Cement RDF</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+              <div class="font-bold text-sky-400">A. Semi-Automated MRF + EPS (Thermocol) Densifier</div>
+              <p class="text-slate-300 mt-1">Bag opener, 50/100mm trommel, 16-station SHG sorting conveyor, magnetic separator, 2 hydraulic balers, and a <strong>100 kg/hr EPS Densifier</strong> converting bulky seafood ice boxes into ₹35–45/kg ingots.</p>
+            </div>
+            <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3">
+              <div class="font-bold text-amber-400">B. Cement-Kiln RDF &amp; 120-Day Legacy Bio-Mining</div>
+              <p class="text-slate-300 mt-1"><strong>8–10 TPD baled RDF</strong> dispatched to AP cement kilns (Krishna/Guntur/Palnadu belt). Mobile 150 TPD bio-mining trommel clears Yanamadurru &amp; Gollavanitippa legacy dumps within 4 months.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CAPEX & OPEX FINANCIAL MODEL ==================== -->
+    <section id="panel-budget" class="hidden space-y-5">
+      <!-- CAPEX Table + Funding Convergence -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">💰 Capped Capital Expenditure (CAPEX) Breakdown — Total: ₹11.20 Crore</h2>
+            <p class="text-xs text-slate-400">Strictly within the ₹8–12 Crore ceiling for Bhimavaram Municipality</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <select id="capexCategoryFilter" onchange="renderCapexTable()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200">
+              <option value="all">All Categories (₹11.20 Cr)</option>
+              <option value="Civil">A. Civil &amp; Flood-Resilient Works (₹4.00 Cr)</option>
+              <option value="Plant">B. Processing Sheds, MRF &amp; LTP (₹5.60 Cr)</option>
+              <option value="Fleet">C. Fleet, IT/GPS &amp; Legacy GVP (₹1.60 Cr)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Code</th>
+                <th class="py-2.5 px-3">Line Item</th>
+                <th class="py-2.5 px-3">Technical Scope</th>
+                <th class="py-2.5 px-3 text-right">₹ Lakhs</th>
+                <th class="py-2.5 px-3 text-right">₹ Crore</th>
+                <th class="py-2.5 px-3 text-right">Share</th>
+              </tr>
+            </thead>
+            <tbody id="capexTableBody" class="divide-y divide-slate-800/80"></tbody>
+            <tfoot>
+              <tr class="border-t-2 border-emerald-500/50 bg-slate-950/90 font-black text-emerald-300">
+                <td colspan="3" class="py-2.5 px-3">TOTAL FILTERED CAPEX</td>
+                <td class="py-2.5 px-3 text-right font-mono" id="capexTotalLakhs">1,120.00</td>
+                <td class="py-2.5 px-3 text-right font-mono" id="capexTotalCr">₹11.20 Cr</td>
+                <td class="py-2.5 px-3 text-right font-mono" id="capexTotalPct">100%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Funding Convergence Bar -->
+        <div class="mt-4 pt-4 border-t border-slate-800">
+          <div class="text-xs font-bold text-slate-300 mb-2">🏛️ CAPEX Funding Convergence Pattern (₹11.20 Crore)</div>
+          <div class="w-full h-5 rounded-full overflow-hidden flex text-[10px] font-black text-slate-950">
+            <div class="bg-emerald-400 flex items-center justify-center" style="width:44.6%" title="WG 6-Town Cluster Grant: ₹5.00 Cr">Cluster ₹5.00 Cr</div>
+            <div class="bg-cyan-400 flex items-center justify-center" style="width:33.0%" title="SBM-Urban 2.0: ₹3.70 Cr">SBM-U 2.0 ₹3.70 Cr</div>
+            <div class="bg-amber-400 flex items-center justify-center" style="width:17.9%" title="15th FC Grants: ₹2.00 Cr">15th FC ₹2.00 Cr</div>
+            <div class="bg-violet-400 flex items-center justify-center" style="width:4.5%" title="ULB / Aqua CSR: ₹0.50 Cr">CSR</div>
+          </div>
+          <div class="flex flex-wrap gap-4 mt-2 text-[11px] text-slate-400">
+            <span><strong class="text-emerald-400">■</strong> AP ₹37 Cr WG Cluster Share: ₹5.00 Cr (44.6%)</span>
+            <span><strong class="text-cyan-400">■</strong> SBM-Urban 2.0: ₹3.70 Cr (33.0%)</span>
+            <span><strong class="text-amber-400">■</strong> 15th Finance Commission: ₹2.00 Cr (17.9%)</span>
+            <span><strong class="text-violet-400">■</strong> Municipal / Aqua CSR: ₹0.50 Cr (4.5%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPEX vs Revenue Offset + Interactive Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+          <h3 class="text-sm sm:text-base font-extrabold text-white mb-1">⚖️ Daily Processing OPEX vs. Revenue Offset</h3>
+          <p class="text-xs text-slate-400 mb-3">Benchmarked against ₹2.03 Lakh/day 6-town West Godavari cluster estimate (Target: ₹45k–₹60k/day)</p>
+          <div class="relative h-64 w-full">
+            <canvas id="opexRevenueChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Interactive Financial Viability Simulator -->
+        <div class="lg:col-span-5 bg-slate-900 border border-emerald-500/40 rounded-xl p-4 shadow-xl flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-emerald-300 mb-1">🎛️ Live OPEX Sustainability Simulator</h3>
+            <p class="text-xs text-slate-400 mb-4">Adjust household user-fee collection efficiency &amp; EPR/compost realization to stress-test daily self-sustainability.</p>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300 font-semibold">HH User-Fee Collection Efficiency</span>
+                  <span class="font-mono font-bold text-cyan-300" id="simHhEffLabel">80%</span>
+                </div>
+                <input type="range" id="simHhEff" min="50" max="100" value="80" oninput="updateOpexSim()" class="w-full accent-emerald-400 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300 font-semibold">Monthly HH Tariff (₹/month)</span>
+                  <span class="font-mono font-bold text-cyan-300" id="simHhTariffLabel">₹70</span>
+                </div>
+                <input type="range" id="simHhTariff" min="50" max="100" step="5" value="70" oninput="updateOpexSim()" class="w-full accent-cyan-400 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300 font-semibold">Recyclables + Compost + EPR Realization</span>
+                  <span class="font-mono font-bold text-amber-300" id="simResEffLabel">100%</span>
+                </div>
+                <input type="range" id="simResEff" min="60" max="125" step="5" value="100" oninput="updateOpexSim()" class="w-full accent-amber-400 cursor-pointer">
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800 space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-slate-400">Fixed Daily Processing OPEX:</span><span class="font-mono font-bold text-rose-300">₹52,500 / day</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Projected Daily Revenue Offset:</span><span class="font-mono font-bold text-emerald-300" id="simDailyRev">₹61,300 / day</span></div>
+            <div class="flex justify-between items-center bg-slate-950 border border-slate-800 rounded-lg p-2.5 mt-2">
+              <span class="font-bold text-white">Net Daily Balance (Sinking Fund):</span>
+              <span class="font-mono font-black text-base text-emerald-400" id="simNetBalance">+₹8,800 / day</span>
+            </div>
+            <div class="text-[11px] text-slate-400 text-right" id="simAnnualNote">Annual Sinking Fund Surplus: ~₹32.1 Lakhs/yr</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GOVERNANCE & 24-MONTH ROADMAP ==================== -->
+    <section id="panel-roadmap" class="hidden space-y-5">
+      <!-- Stakeholder Governance Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-slate-900 border border-cyan-500/30 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="flex items-center gap-2 text-cyan-300 font-extrabold text-sm"><span>🏘️</span><span>Citizens &amp; RWAs</span></div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>Ward-level IEC via <strong>Ward Sachivalayam</strong> Sanitation Secretaries &amp; MEPMA SHGs.</li>
+            <li>UPI / property-tax integrated user-fee billing with digital receipts.</li>
+            <li><strong>50% subsidy</strong> on home composters &amp; <strong>5% property tax rebate</strong> for zero-waste RWAs.</li>
+            <li>Grievance redressal via <strong>Puraseva</strong> &amp; <strong>Swachhata-MoHUA</strong> apps (24-hr SLA).</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="flex items-center gap-2 text-emerald-300 font-extrabold text-sm"><span>🏛️</span><span>Municipal Admin &amp; Engineering</span></div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>Fast-track 4-acre alienation under G.O. Ms. No. 9 MA via District Collector &amp; EUDA.</li>
+            <li><strong>Hybrid PPP / SHG Model:</strong> 7-yr DBO for ASP/Biomethanation/LTP; <strong>MEPMA Women SHGs</strong> operate MRF (60% recyclable revenue share).</li>
+            <li>Strict SUP plastic ban &amp; Yanamadurru open-dumping spot fines (₹500–₹25,000).</li>
+            <li>Sanitary Inspector KPIs: &gt;85% segregation, zero GVPs, &gt;95% GPS adherence.</li>
+          </ul>
+        </div>
+        <div class="bg-slate-900 border border-amber-500/30 rounded-xl p-4 shadow-xl space-y-2">
+          <div class="flex items-center gap-2 text-amber-300 font-extrabold text-sm"><span>🦐</span><span>Commercial &amp; Aquaculture Sector</span></div>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>Tiered BWG collection tariffs (₹500–₹5,000/mo) for fish/prawn markets, cold storages &amp; hotels.</li>
+            <li>Mandatory sealed HDPE offal bins for direct daily biomethanation routing.</li>
+            <li>MoU with <strong>WG Aqua Processors Association</strong> for 100% EPS thermocol box return &amp; ₹50L CSR co-funding.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phased Execution Roadmap (0-24 Months) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">🗓️ Phased Execution Roadmap (0–24 Months)</h2>
+            <p class="text-xs text-slate-400">From 4-acre land handover to full 90+ TPD operations &amp; West Godavari 6-Town Cluster integration</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="filterRoadmap('all')" id="phase-btn-all" class="phase-pill active px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">All Phases</button>
+            <button onclick="filterRoadmap('p1')" id="phase-btn-p1" class="phase-pill px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">Phase 1 (M1–4)</button>
+            <button onclick="filterRoadmap('p2')" id="phase-btn-p2" class="phase-pill px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">Phase 2 (M5–12)</button>
+            <button onclick="filterRoadmap('p3')" id="phase-btn-p3" class="phase-pill px-3 py-1 rounded-lg border border-slate-700 bg-slate-950 font-bold">Phase 3 (M13–24)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                <th class="py-2.5 px-3">Phase &amp; Window</th>
+                <th class="py-2.5 px-3">Key Milestones &amp; Deliverables</th>
+                <th class="py-2.5 px-3">Lead Agencies</th>
+                <th class="py-2.5 px-3">Exit / Verification Gate</th>
+              </tr>
+            </thead>
+            <tbody id="roadmapTableBody" class="divide-y divide-slate-800/80">
+              <tr data-phase="p1" class="hover:bg-slate-800/40">
+                <td class="py-3 px-3 align-top">
+                  <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-black">Phase 1</span>
+                  <div class="font-bold text-white mt-1">Months 1–4</div>
+                  <div class="text-[11px] text-slate-400">Foundation &amp; Quick Wins</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-200 space-y-1">
+                  <div>• Hand over <strong>4.00 acres</strong> in Gunupudi/Gollavanitippa IH/DPZ zone; obtain EUDA, Irrigation NOC &amp; APPCB CFE.</div>
+                  <div>• Clear legacy GVPs along <strong>Yanamadurru Drain</strong> &amp; Gollavanitippa road via mobile bio-mining; install 25 solar CCTVs.</div>
+                  <div>• Launch 100% ward-level IEC via Ward Sachivalayams; issue BWG notices; award EPC/DBO tenders.</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-300">Municipal Commissioner, District Collector, EUDA, APPCB, Ward Sachivalayams</td>
+                <td class="py-3 px-3 align-top text-emerald-300 font-semibold">4 acres fenced; CFE granted; 100% Yanamadurru GVPs cleared; tenders awarded.</td>
+              </tr>
+              <tr data-phase="p2" class="hover:bg-slate-800/40">
+                <td class="py-3 px-3 align-top">
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black">Phase 2</span>
+                  <div class="font-bold text-white mt-1">Months 5–12</div>
+                  <div class="text-[11px] text-slate-400">Buildout &amp; Fleet GPS</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-200 space-y-1">
+                  <div>• Complete flood-resilient civil works (+1.8m raised plinth, HDPE/GCL pads, compound wall, 30 MT weighbridge).</div>
+                  <div>• Erect sheds &amp; install 30 TPD MRF (with EPS densifier), 45 TPD ASP, 10 TPD Biomethanation &amp; 25 KLD ZLD LTP.</div>
+                  <div>• Induct 15 e-autos + 4 mini-tippers; integrate GPS, RFID &amp; SCADA; train MEPMA SHGs; obtain APPCB CFO.</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-300">Municipal Engineering Wing, Swachh Andhra Corp., EPC/DBO Contractor, MEPMA</td>
+                <td class="py-3 px-3 align-top text-emerald-300 font-semibold">CFO granted; 100% fleet GPS live; 30-day load trials at 50–60 TPD passed.</td>
+              </tr>
+              <tr data-phase="p3" class="hover:bg-slate-800/40">
+                <td class="py-3 px-3 align-top">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black">Phase 3</span>
+                  <div class="font-bold text-white mt-1">Months 13–24</div>
+                  <div class="text-[11px] text-slate-400">90+ TPD &amp; Cluster Scale</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-200 space-y-1">
+                  <div>• Ramp up ISWM plant to full <strong>90–95 TPD</strong> segregated processing; monetize CPCB EPR credits &amp; FCO compost.</div>
+                  <div>• Conduct quarterly <strong>BWG Zero-Waste Audits</strong> across seafood sheds, colleges &amp; hotels.</div>
+                  <div>• Activate <strong>West Godavari 6-Town Regional Cluster</strong> with <strong>Palakollu, Tanuku, Tadepalligudem</strong> (plus Narasapuram &amp; Akividu) for pooled RDF transport &amp; shared regional SLF reject disposal.</div>
+                </td>
+                <td class="py-3 px-3 align-top text-slate-300">Municipal Health Wing, DBO Operator, SHG Federation, WG Cluster SPV</td>
+                <td class="py-3 px-3 align-top text-emerald-300 font-semibold">≥90 TPD processed; &lt;6% inert rejects to regional SLF; 100% OPEX self-sufficiency; GFC 5-Star.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-900/80 py-3 px-4 text-center text-[11px] text-slate-400">
+    భీమవరం పురపాలక సంఘం • Integrated Solid Waste Management (ISWM) Master Plan Dashboard • Aligned with AP ₹37 Cr West Godavari 6-Town SWM Cluster &amp; Bhimavaram Master Plan (G.O. Ms. No. 9 MA)
+  </footer>
+
+  <script>
+    // ==================== CAPEX DATASET ====================
+    const CAPEX_ITEMS = [
+      { code: 'A.1', cat: 'Civil', name: 'Land leveling, +1.8m flood-resilient raised plinth & CC internal roads', scope: 'Compaction, GSB/murrum fill, M30 rigid pavement loop road', lakhs: 165.0 },
+      { code: 'A.2', cat: 'Civil', name: 'RCC compound wall (2.4m), gate, security cabin & 10m greenbelt', scope: '650m perimeter wall, entry gate, native saplings & drip line', lakhs: 75.0 },
+      { code: 'A.3', cat: 'Civil', name: 'Impermeable RCC processing pads, HDPE/GCL liners & garland drains', scope: 'Epoxy-coated M30 slabs, 1.5mm HDPE + GCL, flap-gated drains', lakhs: 115.0 },
+      { code: 'A.4', cat: 'Civil', name: '30 MT Electronic Weighbridge, Admin/SCADA office & worker block', scope: 'IT-linked pitless weighbridge, CCTV control room, showers/toilets', lakhs: 45.0 },
+      { code: 'B.1', cat: 'Plant', name: 'Monsoon-proof steel-truss sheds (Compost, MRF, RDF & DHW bays)', scope: '~3,500 sq.m pre-engineered sheds with ridge vents & skylights', lakhs: 195.0 },
+      { code: 'B.2', cat: 'Plant', name: '30 TPD Semi-Automated MRF Machinery + EPS Thermocol Densifier', scope: 'Bag opener, trommel, 16-station conveyor, magnet, 2 balers, EPS densifier', lakhs: 135.0 },
+      { code: 'B.3', cat: 'Plant', name: 'Wet Waste Plant: 45 TPD ASP Composting + 10 TPD Biomethanation', scope: 'Aeration blowers, windrow turner, screener, modular biodigester + genset', lakhs: 165.0 },
+      { code: 'B.4', cat: 'Plant', name: '25 KLD Leachate Treatment Plant (ZLD) & Odor Misting System', scope: 'Equalization tank, MBBR + UF/RO/solar evaporation, deodorizer nozzles', lakhs: 65.0 },
+      { code: 'C.1', cat: 'Fleet', name: 'Collection Fleet Augmentation (gap-filling CLAP fleet)', scope: '15 compartmentalized e-autos + 4 mini-tippers/hook-loader bins', lakhs: 95.0 },
+      { code: 'C.2', cat: 'Fleet', name: 'IT/GPS Fleet Tracking, RFID Household Tags & GVP Solar CCTVs', scope: 'GPS trackers, 25 solar CCTVs along Yanamadurru drain, ICCC dashboard', lakhs: 25.0 },
+      { code: 'C.3', cat: 'Fleet', name: 'Immediate GVP Clearance & Roadside Legacy Bio-Mining Mobilization', scope: 'Mobile 150 TPD trommel clearance of Yanamadurru & Gollavanitippa dumps', lakhs: 40.0 }
+    ];
+
+    function renderCapexTable() {
+      const filter = document.getElementById('capexCategoryFilter').value;
+      const rows = filter === 'all' ? CAPEX_ITEMS : CAPEX_ITEMS.filter(i => i.cat === filter);
+      const tbody = document.getElementById('capexTableBody');
+      const grandTotal = 1120.0;
+      let sumLakhs = 0;
+
+      tbody.innerHTML = rows.map(item => {
+        sumLakhs += item.lakhs;
+        const cr = (item.lakhs / 100).toFixed(2);
+        const pct = ((item.lakhs / grandTotal) * 100).toFixed(1);
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2.5 px-3 font-mono font-bold text-cyan-300">${item.code}</td>
+            <td class="py-2.5 px-3 font-bold text-white">${item.name}</td>
+            <td class="py-2.5 px-3 text-slate-300">${item.scope}</td>
+            <td class="py-2.5 px-3 text-right font-mono">${item.lakhs.toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-300">₹${cr} Cr</td>
+            <td class="py-2.5 px-3 text-right font-mono text-slate-400">${pct}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('capexTotalLakhs').textContent = sumLakhs.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+      document.getElementById('capexTotalCr').textContent = '₹' + (sumLakhs / 100).toFixed(2) + ' Cr';
+      document.getElementById('capexTotalPct').textContent = ((sumLakhs / grandTotal) * 100).toFixed(1) + '%';
+    }
+
+    // ==================== TAB SWITCHING ====================
+    let swmMapInitialized = false;
+    let swmMap = null;
+
+    function switchSwmTab(tabId) {
+      ['overview', 'site', 'tech', 'budget', 'roadmap'].forEach(id => {
+        document.getElementById('panel-' + id).classList.toggle('hidden', id !== tabId);
+        document.getElementById('swm-tab-' + id).classList.toggle('active', id === tabId);
+      });
+      if (tabId === 'site') {
+        setTimeout(initSwmSiteMap, 80);
+      }
+    }
+
+    // ==================== INTERACTIVE GOOGLE MAPS GIS SITE MAP ====================
+    let swmBaseLayers = {};
+    let activeSwmBase = null;
+
+    function setSwmBaseMap(mode) {
+      if (!swmMap || !swmBaseLayers[mode]) return;
+      if (activeSwmBase) swmMap.removeLayer(activeSwmBase);
+      activeSwmBase = swmBaseLayers[mode].addTo(swmMap);
+
+      const sBtn = document.getElementById('btn-swm-bm-streets');
+      const hBtn = document.getElementById('btn-swm-bm-hybrid');
+      if (mode === 'streets') {
+        sBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold shadow-sm transition';
+        hBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold transition';
+      } else {
+        hBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold shadow-sm transition';
+        sBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold transition';
+      }
+    }
+
+    function initSwmSiteMap() {
+      if (swmMapInitialized) {
+        swmMap.invalidateSize();
+        return;
+      }
+      swmMapInitialized = true;
+      swmMap = L.map('swmSiteMap', { center: [16.5350, 81.5235], zoom: 13 });
+
+      swmBaseLayers = {
+        streets: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          maxZoom: 20,
+          attribution: '&copy; Google Maps | Bhimavaram ISWM Master Plan'
+        }),
+        hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20,
+          attribution: '&copy; Google Satellite | Bhimavaram ISWM Master Plan'
+        })
+      };
+      activeSwmBase = swmBaseLayers.streets.addTo(swmMap);
+
+      // Exact Google Maps Satellite-Calibrated Yanamadurru Drain (North-to-South Central Spine — PB Zone)
+      const yanamadurruCoords = [
+        [16.5700, 81.5238],
+        [16.5590, 81.5230],
+        [16.5518, 81.5228],
+        [16.5465, 81.5235],
+        [16.5430, 81.5230], // Prakasam Chowk & Municipal Office bridge
+        [16.5380, 81.5228],
+        [16.5335, 81.5228],
+        [16.5260, 81.5232],
+        [16.5180, 81.5235],
+        [16.5050, 81.5220],
+        [16.4925, 81.5140]
+      ];
+      L.polyline(yanamadurruCoords, {
+        color: '#2563eb', weight: 6, opacity: 0.9, lineCap: 'round', lineJoin: 'round'
+      }).addTo(swmMap).bindPopup('<strong>🌊 Yanamadurru Major Drain (Protected Blue - PB Zone)</strong><br>Calibrated to Google Maps Satellite. Mandatory 100m no-dumping &amp; no-facility setback under G.O. Ms. No. 9 MA.');
+
+      // Exact Karakodu Field Channel (Southern Agrarian Boundary — PB Zone)
+      const karakoduCoords = [
+        [16.5200, 81.4980],
+        [16.5195, 81.5040],
+        [16.5188, 81.5100],
+        [16.5182, 81.5160],
+        [16.5175, 81.5200],
+        [16.5170, 81.5232]
+      ];
+      L.polyline(karakoduCoords, {
+        color: '#0ea5e9', weight: 4, opacity: 0.85, dashArray: '6, 5'
+      }).addTo(swmMap).bindPopup('<strong>💧 Karakodu Field Channel (Protected Blue - PB Zone)</strong><br>Mandatory 50m setback; avoid SW Pamarru/Komarada agrarian depression.');
+
+      const sites = [
+        {
+          coords: [16.5065, 81.5315], color: '#10b981', radius: 10,
+          label: 'Rank 1: Gollavanitippa–Rayalam (IH/DPZ)',
+          title: '🏆 Rank 1: Gollavanitippa–Rayalam South Corridor (4 Acres)',
+          desc: 'Permitted IH/DPZ pockets strictly >100m east of Yanamadurru Drain. Requires +1.8m flood plinth. Direct Palakollu/Narasapuram cluster access.'
+        },
+        {
+          coords: [16.5335, 81.5510], color: '#06b6d4', radius: 10,
+          label: 'Rank 1A: Gunupudi Fringe (IH)',
+          title: '🏆 Rank 1A: Gunupudi East/SE Industrial Fringe (4 Acres)',
+          desc: 'Aligned with IH Zone east of Gunupudi & railway corridor. Higher natural elevation & easy regional cluster haulage.'
+        },
+        {
+          coords: [16.5415, 81.4910], color: '#f59e0b', radius: 8,
+          label: 'Rank 2: Chinamiram (West)',
+          title: '⚠️ Rank 2 (Conditional): Chinamiram Outskirts (West / Undi Rd)',
+          desc: 'Mixed Residential / PG zone near Chinamiram Bypass Canal with higher land cost & residential NIMBY.'
+        },
+        {
+          coords: [16.5245, 81.5236], color: '#f43f5e', radius: 8,
+          label: 'Legacy GVP (Yanamadurru Bank)',
+          title: '🚫 Legacy GVP Hotspot: Yanamadurru Drain / Gollavanitippa Road',
+          desc: 'Targeted for immediate 120-day mobile bio-mining clearance + 25 solar CCTV surveillance.'
+        }
+      ];
+
+      sites.forEach(s => {
+        L.circleMarker(s.coords, {
+          radius: s.radius, fillColor: s.color, color: '#ffffff', weight: 2.5, fillOpacity: 0.92
+        }).addTo(swmMap)
+          .bindTooltip(s.label, { direction: 'top', offset: [0, -8] })
+          .bindPopup(`<strong>${s.title}</strong><br><span style="font-size:12px;">${s.desc}</span>`);
+      });
+    }
+
+    // ==================== CHARTS ====================
+    function initCharts() {
+      const commonText = '#cbd5e1';
+      const gridColor = 'rgba(148, 163, 184, 0.14)';
+
+      // 1. Mass Balance Donut
+      new Chart(document.getElementById('massBalanceChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Wet / Organic (52 TPD)', 'Dry Waste (28 TPD)', 'Street Silt & Inert (8 TPD)', 'Domestic Hazardous (2 TPD)'],
+          datasets: [{
+            data: [52, 28, 8, 2],
+            backgroundColor: ['#10b981', '#0ea5e9', '#f59e0b', '#f43f5e'],
+            borderColor: '#0f172a',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: commonText, font: { size: 11 }, boxWidth: 12 } }
+          }
+        }
+      });
+
+      // 2. Growth Projection Bar + Line
+      new Chart(document.getElementById('growthChart'), {
+        type: 'bar',
+        data: {
+          labels: ['2011 (Census)', '2026 (Baseline)', '2031 (Projected)'],
+          datasets: [
+            {
+              label: 'Population (in Thousands)',
+              data: [147, 219, 251],
+              backgroundColor: 'rgba(6, 182, 212, 0.7)',
+              borderColor: '#22d3ee',
+              borderWidth: 1.5,
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Daily Waste Load (TPD)',
+              data: [62, 90, 110],
+              type: 'line',
+              borderColor: '#10b981',
+              backgroundColor: '#10b981',
+              borderWidth: 3,
+              pointRadius: 5,
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: commonText, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: commonText }, grid: { color: gridColor } },
+            y: { position: 'left', ticks: { color: '#38bdf8' }, grid: { color: gridColor }, title: { display: true, text: 'Pop (000s)', color: '#38bdf8' } },
+            y1: { position: 'right', ticks: { color: '#34d399' }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Waste (TPD)', color: '#34d399' } }
+          }
+        }
+      });
+
+      // 3. OPEX vs Revenue Stacked Bar
+      new Chart(document.getElementById('opexRevenueChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Daily Processing OPEX (₹52.5k)', 'Daily Revenue Offset (₹61.3k)'],
+          datasets: [
+            { label: 'SHG/Plant Manpower / HH User Fees', data: [22000, 29300], backgroundColor: '#06b6d4' },
+            { label: 'Power & Bio-Culture / Aqua & Commercial Fees', data: [10500, 15000], backgroundColor: '#10b981' },
+            { label: 'LTP & Spares / Recyclables & EPS', data: [7500, 8000], backgroundColor: '#f59e0b' },
+            { label: 'RDF & SLF Tipping / Compost Sales', data: [8500, 4000], backgroundColor: '#8b5cf6' },
+            { label: 'IT/AMC / EPR Credits', data: [4000, 5000], backgroundColor: '#ec4899' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: commonText, font: { size: 10 }, boxWidth: 10 } } },
+          scales: {
+            x: { stacked: true, ticks: { color: commonText }, grid: { color: gridColor } },
+            y: { stacked: true, ticks: { color: commonText, callback: v => '₹' + (v / 1000) + 'k' }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    // ==================== LIVE OPEX SIMULATOR ====================
+    function updateOpexSim() {
+      const hhEff = Number(document.getElementById('simHhEff').value);
+      const hhTariff = Number(document.getElementById('simHhTariff').value);
+      const resEff = Number(document.getElementById('simResEff').value);
+
+      document.getElementById('simHhEffLabel').textContent = hhEff + '%';
+      document.getElementById('simHhTariffLabel').textContent = '₹' + hhTariff;
+      document.getElementById('simResEffLabel').textContent = resEff + '%';
+
+      // 45,000 HHs * tariff * efficiency * 35% allocated to processing / 30 days
+      const dailyHhRev = Math.round((45000 * hhTariff * (hhEff / 100) * 0.35) / 30);
+      const dailyCommercialRev = 15000;
+      const dailyResourceRev = Math.round(17000 * (resEff / 100)); // Recyclables 8k + Compost 4k + EPR 5k
+      const totalDailyRev = dailyHhRev + dailyCommercialRev + dailyResourceRev;
+      const net = totalDailyRev - 52500;
+      const annualLakhs = ((net * 365) / 100000).toFixed(1);
+
+      document.getElementById('simDailyRev').textContent = '₹' + totalDailyRev.toLocaleString('en-IN') + ' / day';
+      const balEl = document.getElementById('simNetBalance');
+      balEl.textContent = (net >= 0 ? '+₹' : '-₹') + Math.abs(net).toLocaleString('en-IN') + ' / day';
+      balEl.className = 'font-mono font-black text-base ' + (net >= 0 ? 'text-emerald-400' : 'text-rose-400');
+      document.getElementById('simAnnualNote').textContent = net >= 0
+        ? `Annual Sinking Fund Surplus: ~₹${annualLakhs} Lakhs/yr`
+        : `Annual Municipal VGF Deficit: ~₹${Math.abs(annualLakhs)} Lakhs/yr`;
+    }
+
+    // ==================== ROADMAP FILTER ====================
+    function filterRoadmap(phase) {
+      ['all', 'p1', 'p2', 'p3'].forEach(id => {
+        document.getElementById('phase-btn-' + id).classList.toggle('active', id === phase);
+      });
+      document.querySelectorAll('#roadmapTableBody tr').forEach(tr => {
+        tr.classList.toggle('hidden', phase !== 'all' && tr.dataset.phase !== phase);
+      });
+    }
+
+    // ==================== CSV EXPORT ====================
+    function exportSwmCsv() {
+      const headers = ['Code', 'Category', 'Line Item', 'Technical Scope', 'Cost (INR Lakhs)', 'Cost (INR Crore)'];
+      const lines = [headers.join(',')];
+      CAPEX_ITEMS.forEach(i => {
+        lines.push([i.code, i.cat, `"${i.name}"`, `"${i.scope}"`, i.lakhs.toFixed(2), (i.lakhs / 100).toFixed(2)].join(','));
+      });
+      lines.push(['TOTAL', 'ALL', '"Grand Total CAPEX (Within ₹8-12 Cr Cap)"', '""', '1120.00', '11.20'].join(','));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Bhimavaram_SWM_MasterPlan_CAPEX_2026.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCapexTable();
+      initCharts();
+      updateOpexSim();
+    });
+  </script>
+</body>
+</html>
