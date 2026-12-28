@@ -732,9 +732,25 @@ html.light .from-amber-950\/80.via-slate-900.to-orange-950\/80 {
 }
 
 html.light .from-cyan-950.via-slate-900.to-indigo-950,
-html.light .from-sky-950\/80.via-slate-900.to-indigo-950\/80 {
-  background: linear-gradient(to right, #f0f9ff, #f8fafc, #f0f9ff) !important;
+html.light .from-sky-950\/80.via-slate-900.to-indigo-950\/80,
+html.light [class*="bg-gradient-to-r"][class*="from-sky-950"],
+html.light [class*="bg-gradient-to-r"][class*="from-blue-950"],
+html.light [class*="bg-gradient-to-r"][class*="from-cyan-950"],
+html.light [class*="bg-gradient-to-r"][class*="from-indigo-950"] {
+  background: linear-gradient(to right, #f0f9ff, #f8fafc, #eff6ff) !important;
   border-color: #bae6fd !important;
+}
+
+html.light [class*="bg-gradient-to-r"][class*="from-emerald-950"],
+html.light [class*="bg-gradient-to-r"][class*="from-teal-950"] {
+  background: linear-gradient(to right, #f0fdf4, #f8fafc, #f0fdfa) !important;
+  border-color: #bbf7d0 !important;
+}
+
+html.light [class*="bg-gradient-to-r"][class*="from-purple-950"],
+html.light [class*="bg-gradient-to-r"][class*="from-fuchsia-950"] {
+  background: linear-gradient(to right, #faf5ff, #f8fafc, #fdf4ff) !important;
+  border-color: #e9d5ff !important;
 }
 
 /* Zone Filter Buttons on Index.html */
