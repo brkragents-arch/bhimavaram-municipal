@@ -5,6 +5,73 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const SYNC_STATUS_PATH = path.join(__dirname, 'assets', 'site_sync_status.json');
+const GOV_DB_PATH = path.join(__dirname, 'assets', 'civic_governance_db.json');
+const CivicAgentsEngine = require('./assets/civic_agents_engine.js');
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > 5 * 1024 * 1024) {
+        reject(new Error('Payload too large'));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on('end', () => {
+      if (chunks.length === 0) return resolve({});
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch (e) {
+        reject(new Error('Invalid JSON payload'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sendJson(res, statusCode, payload) {
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Actor-Role, X-Actor-Name',
+    'Cache-Control': 'no-cache, no-store, must-revalidate'
+  });
+  res.end(JSON.stringify(payload));
+}
+
+function loadGovDb() {
+  try {
+    if (fs.existsSync(GOV_DB_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(GOV_DB_PATH, 'utf8'));
+      if (parsed && Array.isArray(parsed.tickets)) return parsed;
+    }
+  } catch (e) {}
+  const seeded = CivicAgentsEngine.createSeedState();
+  saveGovDb(seeded);
+  return seeded;
+}
+
+function saveGovDb(state) {
+  try {
+    fs.writeFileSync(GOV_DB_PATH, JSON.stringify(state, null, 2), 'utf8');
+  } catch (e) {
+    console.warn('Could not persist governance DB:', e.message);
+  }
+}
+
+function appendAudit(state, entry) {
+  state.auditLogs = state.auditLogs || [];
+  state.auditLogs.unshift({
+    id: 'AUD-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100),
+    timestamp: new Date().toISOString(),
+    ...entry
+  });
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -849,6 +916,256 @@ const server = http.createServer(async (req, res) => {
         'Cache-Control': 'no-cache, no-store, must-revalidate'
       });
       res.end(JSON.stringify(initial));
+    }
+    return;
+  }
+
+  // ==========================================================================
+  // MULTI-AGENT MUNICIPAL WARD GOVERNANCE & CIVIC ISSUE PORTAL REST API
+  // ==========================================================================
+  if (cleanPath.startsWith('/api/governance')) {
+    if (req.method === 'OPTIONS') {
+      sendJson(res, 204, {});
+      return;
+    }
+
+    try {
+      const db = loadGovDb();
+
+      // GET /api/governance/state
+      if (cleanPath === '/api/governance/state' && req.method === 'GET') {
+        CivicAgentsEngine.reprioritizeAllTickets(db.tickets);
+        const budget = CivicAgentsEngine.reconcileBudget(db.tickets, db.yoyBudgets);
+        sendJson(res, 200, { ok: true, state: db, budget });
+        return;
+      }
+
+      // POST /api/governance/tickets (Stage 1: Citizen Submission -> Full 4-Agent Pipeline)
+      if (cleanPath === '/api/governance/tickets' && req.method === 'POST') {
+        const body = await readJsonBody(req);
+        const result = CivicAgentsEngine.runFullIntakePipeline(body, db.tickets, [], db.yoyBudgets);
+        if (!result.ok) {
+          sendJson(res, 400, { ok: false, errors: result.errors });
+          return;
+        }
+        db.tickets.unshift(result.ticket);
+        CivicAgentsEngine.reprioritizeAllTickets(db.tickets);
+        appendAudit(db, {
+          ticketCode: result.ticket.ticketCode,
+          actorRole: 'CITIZEN',
+          actorName: result.ticket.citizen.name + ' (via AI Intake Agent)',
+          action: 'TICKET_SUBMITTED_AI_TRIAGED',
+          fromStage: null,
+          toStage: 'SUBMITTED',
+          budgetDelta: 0,
+          note: `Ward ${result.ticket.wardNo} | Dept: ${result.ticket.department} | AI SSR Cost: ₹${result.ticket.aiEstimatedCost.toLocaleString('en-IN')} | Priority: ${result.ticket.priorityScore}/100`
+        });
+        saveGovDb(db);
+        const budget = CivicAgentsEngine.reconcileBudget(db.tickets, db.yoyBudgets);
+        sendJson(res, 201, { ok: true, ticket: result.ticket, agentTrace: result.agentTrace, budget, state: db });
+        return;
+      }
+
+      // PATCH /api/governance/tickets/:code/verify (Stage 1 -> Stage 2: Section Head BOQ Verification)
+      const verifyMatch = cleanPath.match(/^\/api\/governance\/tickets\/([^/]+)\/verify$/);
+      if (verifyMatch && req.method === 'PATCH') {
+        const code = decodeURIComponent(verifyMatch[1]);
+        const ticket = db.tickets.find((t) => t.ticketCode === code || t.id === code);
+        if (!ticket) return sendJson(res, 404, { ok: false, error: 'Ticket not found' });
+        if (ticket.stage !== 'SUBMITTED') {
+          return sendJson(res, 409, { ok: false, error: `Invalid transition from ${ticket.stage} to TECH_VERIFIED` });
+        }
+        const body = await readJsonBody(req);
+        const recalc = CivicAgentsEngine.recalculateBoqTotal(body.boqItems || ticket.boqItems);
+        ticket.boqItems = recalc.boqItems;
+        ticket.boqSummary = { baseCost: recalc.baseCost, gst: recalc.gst, contingency: recalc.contingency };
+        ticket.verifiedCost = recalc.totalCost;
+        ticket.technicalNotes = body.technicalNotes || 'Technically feasible as per AP SSR 2026-27.';
+        ticket.stage = 'TECH_VERIFIED';
+        ticket.updatedAt = new Date().toISOString();
+        CivicAgentsEngine.reprioritizeAllTickets(db.tickets);
+        appendAudit(db, {
+          ticketCode: ticket.ticketCode,
+          actorRole: 'SECTION_HEAD',
+          actorName: body.actorName || ticket.assignedSectionHead,
+          action: 'BOQ_VERIFIED_FORWARDED',
+          fromStage: 'SUBMITTED',
+          toStage: 'TECH_VERIFIED',
+          budgetDelta: ticket.verifiedCost - ticket.aiEstimatedCost,
+          note: `Verified Cost ₹${ticket.verifiedCost.toLocaleString('en-IN')} (${ticket.boqItems.length} BOQ items). ${ticket.technicalNotes}`
+        });
+        saveGovDb(db);
+        sendJson(res, 200, { ok: true, ticket, budget: CivicAgentsEngine.reconcileBudget(db.tickets, db.yoyBudgets), state: db });
+        return;
+      }
+
+      // PATCH /api/governance/tickets/:code/approve (Stage 2 -> Stage 3: Council Approval)
+      const approveMatch = cleanPath.match(/^\/api\/governance\/tickets\/([^/]+)\/approve$/);
+      if (approveMatch && req.method === 'PATCH') {
+        const code = decodeURIComponent(approveMatch[1]);
+        const ticket = db.tickets.find((t) => t.ticketCode === code || t.id === code);
+        if (!ticket) return sendJson(res, 404, { ok: false, error: 'Ticket not found' });
+        if (ticket.stage !== 'TECH_VERIFIED') {
+          return sendJson(res, 409, { ok: false, error: `Ticket must be TECH_VERIFIED before Council Approval (current: ${ticket.stage})` });
+        }
+        const body = await readJsonBody(req);
+        const finalCost = ticket.verifiedCost != null ? ticket.verifiedCost : ticket.aiEstimatedCost;
+        ticket.stage = 'COUNCIL_APPROVED';
+        ticket.councilResolutionNo = body.resolutionNo || ('CR-2026/' + Math.floor(100 + Math.random() * 899));
+        ticket.updatedAt = new Date().toISOString();
+        appendAudit(db, {
+          ticketCode: ticket.ticketCode,
+          actorRole: 'COUNCIL_COMMISSIONER',
+          actorName: body.actorName || 'Municipal Council & Commissioner',
+          action: 'COUNCIL_BUDGET_APPROVED',
+          fromStage: 'TECH_VERIFIED',
+          toStage: 'COUNCIL_APPROVED',
+          budgetDelta: finalCost,
+          note: `Resolution ${ticket.councilResolutionNo} approved. ₹${finalCost.toLocaleString('en-IN')} committed from FY 2026-27 ${ticket.department} head.`
+        });
+        saveGovDb(db);
+        sendJson(res, 200, { ok: true, ticket, budget: CivicAgentsEngine.reconcileBudget(db.tickets, db.yoyBudgets), state: db });
+        return;
+      }
+
+      // POST /api/governance/tickets/:code/work-order (Stage 3 -> Stage 4: Work Order Issued)
+      const woMatch = cleanPath.match(/^\/api\/governance\/tickets\/([^/]+)\/work-order$/);
+      if (woMatch && req.method === 'POST') {
+        const code = decodeURIComponent(woMatch[1]);
+        const ticket = db.tickets.find((t) => t.ticketCode === code || t.id === code);
+        if (!ticket) return sendJson(res, 404, { ok: false, error: 'Ticket not found' });
+        if (ticket.stage !== 'COUNCIL_APPROVED') {
+          return sendJson(res, 409, { ok: false, error: `Ticket must be COUNCIL_APPROVED before issuing Work Order (current: ${ticket.stage})` });
+        }
+        const body = await readJsonBody(req);
+        const deptMeta = CivicAgentsEngine.DEPARTMENTS[ticket.department] || CivicAgentsEngine.DEPARTMENTS.ROADS;
+        ticket.stage = 'WORK_ORDER_ISSUED';
+        ticket.workOrderNo = 'WO/BVRM/2026-27/' + String(Math.floor(1000 + Math.random() * 8999));
+        ticket.contractorName = body.contractorName || deptMeta.contractors[0];
+        ticket.workOrderIssuedAt = new Date().toISOString();
+        ticket.updatedAt = new Date().toISOString();
+        appendAudit(db, {
+          ticketCode: ticket.ticketCode,
+          actorRole: 'COUNCIL_COMMISSIONER',
+          actorName: body.actorName || 'Municipal Commissioner, Bhimavaram',
+          action: 'WORK_ORDER_ISSUED',
+          fromStage: 'COUNCIL_APPROVED',
+          toStage: 'WORK_ORDER_ISSUED',
+          budgetDelta: 0,
+          note: `Work Order ${ticket.workOrderNo} assigned to ${ticket.contractorName}.`
+        });
+        saveGovDb(db);
+        sendJson(res, 200, { ok: true, ticket, budget: CivicAgentsEngine.reconcileBudget(db.tickets, db.yoyBudgets), state: db });
+        return;
+      }
+
+      // PATCH /api/governance/tickets/:code/inspect (Stage 4 -> Stage 5: RI/Field Inspection & Closure)
+      const inspMatch = cleanPath.match(/^\/api\/governance\/tickets\/([^/]+)\/inspect$/);
+      if (inspMatch && req.method === 'PATCH') {
+        const code = decodeURIComponent(inspMatch[1]);
+        const ticket = db.tickets.find((t) => t.ticketCode === code || t.id === code);
+        if (!ticket) return sendJson(res, 404, { ok: false, error: 'Ticket not found' });
+        if (ticket.stage !== 'WORK_ORDER_ISSUED') {
+          return sendJson(res, 409, { ok: false, error: `Field execution tracking requires WORK_ORDER_ISSUED stage (current: ${ticket.stage})` });
+        }
+        const body = await readJsonBody(req);
+        const pct = Math.max(0, Math.min(100, Number(body.completionPct) || 0));
+        const phase = body.phase || (pct >= 100 ? 'AFTER' : pct > 0 ? 'DURING' : 'BEFORE');
+        ticket.inspections = ticket.inspections || [];
+        ticket.inspections.push({
+          id: 'INSP-' + Date.now(),
+          phase,
+          completionPct: pct,
+          inspectorName: body.inspectorName || 'Revenue Inspector (Ward Field Team)',
+          inspectorRole: body.inspectorRole || 'REVENUE_INSPECTOR',
+          lat: Number(body.lat) || ticket.lat,
+          lng: Number(body.lng) || ticket.lng,
+          photoDataUrl: body.photoDataUrl || null,
+          remarks: body.remarks || `Field verification logged (${phase} - ${pct}%).`,
+          inspectedAt: new Date().toISOString()
+        });
+        ticket.completionPct = pct;
+        const prevStage = ticket.stage;
+        if (pct >= 100) {
+          ticket.stage = 'EXECUTION_CLOSED';
+          ticket.paymentReleased = true;
+        }
+        ticket.updatedAt = new Date().toISOString();
+        CivicAgentsEngine.reprioritizeAllTickets(db.tickets);
+        appendAudit(db, {
+          ticketCode: ticket.ticketCode,
+          actorRole: body.inspectorRole || 'REVENUE_INSPECTOR',
+          actorName: body.inspectorName || 'Revenue Inspector',
+          action: pct >= 100 ? 'EXECUTION_SIGNED_OFF_CLOSED' : 'FIELD_INSPECTION_LOGGED',
+          fromStage: prevStage,
+          toStage: ticket.stage,
+          budgetDelta: 0,
+          note: `${phase} inspection logged (${pct}%). ${body.remarks || ''}${pct >= 100 ? ' Final payment released.' : ''}`
+        });
+        saveGovDb(db);
+        sendJson(res, 200, { ok: true, ticket, budget: CivicAgentsEngine.reconcileBudget(db.tickets, db.yoyBudgets), state: db });
+        return;
+      }
+
+      // PATCH /api/governance/tickets/:code/priority-override (Ward Councillor Priority Recommendation)
+      const prioMatch = cleanPath.match(/^\/api\/governance\/tickets\/([^/]+)\/priority-override$/);
+      if (prioMatch && req.method === 'PATCH') {
+        const code = decodeURIComponent(prioMatch[1]);
+        const ticket = db.tickets.find((t) => t.ticketCode === code || t.id === code);
+        if (!ticket) return sendJson(res, 404, { ok: false, error: 'Ticket not found' });
+        const body = await readJsonBody(req);
+        const boost = Math.max(-10, Math.min(15, Number(body.boost) || 0));
+        ticket.councillorOverrideBoost = boost;
+        ticket.councillorNote = body.note || '';
+        ticket.updatedAt = new Date().toISOString();
+        CivicAgentsEngine.reprioritizeAllTickets(db.tickets);
+        appendAudit(db, {
+          ticketCode: ticket.ticketCode,
+          actorRole: 'WARD_COUNCILLOR',
+          actorName: body.actorName || `Ward ${ticket.wardNo} Councillor`,
+          action: 'COUNCILLOR_PRIORITY_OVERRIDE',
+          fromStage: ticket.stage,
+          toStage: ticket.stage,
+          budgetDelta: 0,
+          note: `Priority boost ${boost >= 0 ? '+' : ''}${boost} -> New Score ${ticket.priorityScore}/100. Reason: ${ticket.councillorNote}`
+        });
+        saveGovDb(db);
+        sendJson(res, 200, { ok: true, ticket, state: db });
+        return;
+      }
+
+      // POST /api/governance/sla-nudge (Agent 3: Automated SLA Nudge Scan)
+      if (cleanPath === '/api/governance/sla-nudge' && req.method === 'POST') {
+        const newNudges = CivicAgentsEngine.scanAndGenerateSlaNudges(db.tickets);
+        if (newNudges.length > 0) {
+          db.slaNudges = [...newNudges, ...(db.slaNudges || [])].slice(0, 50);
+          appendAudit(db, {
+            ticketCode: newNudges[0].ticketCode,
+            actorRole: 'SECTION_HEAD',
+            actorName: 'Routing & Verification AI Agent',
+            action: 'SLA_NUDGES_DISPATCHED',
+            fromStage: null,
+            toStage: null,
+            budgetDelta: 0,
+            note: `Dispatched ${newNudges.length} automated SLA escalation nudge(s).`
+          });
+          saveGovDb(db);
+        }
+        sendJson(res, 200, { ok: true, dispatched: newNudges.length, nudges: newNudges, state: db });
+        return;
+      }
+
+      // POST /api/governance/reset (Reset demo seed state)
+      if (cleanPath === '/api/governance/reset' && req.method === 'POST') {
+        const fresh = CivicAgentsEngine.createSeedState();
+        saveGovDb(fresh);
+        sendJson(res, 200, { ok: true, state: fresh, budget: CivicAgentsEngine.reconcileBudget(fresh.tickets, fresh.yoyBudgets) });
+        return;
+      }
+
+      sendJson(res, 404, { ok: false, error: 'Unknown governance endpoint' });
+    } catch (err) {
+      sendJson(res, 500, { ok: false, error: err.message });
     }
     return;
   }

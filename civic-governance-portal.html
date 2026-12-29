@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhimavaram Multi-Agent Ward Governance & Civic Issue Portal (52 Wards • RBAC • Budget AI)</title>
+  <meta name="description" content="Multi-Agent AI Municipal Ward Governance & Civic Issue Management Portal for Bhimavaram Municipality (52 Wards): Voice/Text Intake, AP SSR Costing, Dynamic Priority Scoring, 5-Stage RBAC Approval Pipeline, Leaflet GIS & Multi-Year Budget Reconciliation." />
+
+  <!-- Tailwind CSS & Theme Engine -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/theme.css?v=20261229-gov" />
+  <script src="assets/theme.js"></script>
+
+  <!-- Local Leaflet GIS Engine -->
+  <link rel="stylesheet" href="leaflet.css" />
+  <script src="leaflet.js"></script>
+
+  <!-- Chart.js for Live Budget Matcher & YoY Financial Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tiro+Telugu&display=swap" rel="stylesheet" />
+
+  <!-- Real Bhimavaram Municipal Datasets -->
+  <script src="assets/bhimavaram_52_wards_boundaries.js"></script>
+  <script src="assets/bhimavaram_election_candidates.js"></script>
+  <script src="assets/bhimavaram_revenue_sanitation_data.js"></script>
+  <script src="assets/civic_agents_engine.js?v=20261229"></script>
+  <script src="assets/civic_governance_i18n.js?v=20261229"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; }
+    .telugu-font { font-family: 'Tiro Telugu', 'Nirmala UI', sans-serif; }
+    .gov-map { width: 100%; height: 390px; border-radius: 0.75rem; z-index: 1; background: #0f172a; }
+    .role-tab-active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff !important;
+      border-color: rgba(125, 211, 252, 0.7) !important;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+    }
+    .pulse-mic { animation: micPulse 1.2s infinite; }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+    }
+    html.light .gov-card { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    html.light .gov-subcard { background: #f8fafc !important; border-color: #e2e8f0 !important; color: #0f172a !important; }
+    html.light .gov-input { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    html.light .gov-muted { color: #475569 !important; }
+    html.light .gov-heading { color: #0f172a !important; }
+    html.light .gov-banner { background: linear-gradient(90deg, #eff6ff, #ecfeff) !important; border-color: #bae6fd !important; color: #0f172a !important; }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      #workOrderModal { position: static !important; background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col">
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-lg">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-emerald-500 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-cyan-500/25">
+          🏛️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 data-i18n="appTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-white gov-heading">
+              భీమవరం మల్టీ-ఏజెంట్ వార్డు గవర్నెన్స్ &amp; పౌర ఫిర్యాదుల AI పోర్టల్
+            </h1>
+            <span data-i18n="wardsBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+              52 వార్డులు • ULB 88
+            </span>
+            <span id="apiModeBadge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              ● Live API
+            </span>
+          </div>
+          <p data-i18n="appSubtitle" class="text-xs text-slate-300 gov-muted telugu-font">
+            భీమవరం పురపాలక సంఘం — 4-ఏజెంట్ AI ఫిర్యాదుల నిర్వహణ, AP SSR అంచనా, 5-దశల ఆమోద ప్రక్రియ &amp; బడ్జెట్ సమన్వయ వేదిక (FY 2026–27)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="CivicI18n.toggleLang()" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black shadow-md transition">
+          <span>🌐</span><span data-i18n="langToggleBtn">Switch to English</span>
+        </button>
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold border border-slate-700 transition">
+          <span>⬅️</span><span data-i18n="mainPortal">ప్రధాన పోర్టల్</span>
+        </a>
+        <button onclick="openArchModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 font-bold border border-indigo-400/40 transition">
+          <span>🧠</span><span data-i18n="archSqlBtn">AI ఆర్కిటెక్చర్ &amp; SQL</span>
+        </button>
+        <button onclick="triggerSlaNudgeScan()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 font-bold border border-amber-400/40 transition" title="Run Routing Agent SLA Nudge Scan">
+          <span>🔔</span><span data-i18n="slaNudgeBtn">SLA రిమైండర్ స్కాన్</span>
+        </button>
+        <button onclick="resetDemoState()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold border border-slate-700 transition" title="Reset Demo Data">
+          <span>🔄</span><span data-i18n="resetBtn">రీసెట్</span>
+        </button>
+        <button onclick="toggleTheme()" id="themeToggleBtn" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow transition">
+          <span id="themeToggleIcon" class="theme-toggle-icon">☀️</span>
+          <span id="themeToggleText" class="theme-toggle-text">లైట్ మోడ్</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4-AGENT ORCHESTRATION TELEMETRY STRIP -->
+  <div class="bg-slate-900/80 border-b border-slate-800 px-4 py-2 gov-banner">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-cyan-500/30 gov-subcard">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+        <div class="truncate">
+          <span data-i18n="agent1Title" class="font-bold text-cyan-300">Agent 1: Intake &amp; Triage</span>
+          <span class="block text-slate-400 gov-muted truncate" id="tel-agent1">Voice/Text • 52-Ward PIP • 250m Dedup</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-violet-500/30 gov-subcard">
+        <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse shrink-0"></span>
+        <div class="truncate">
+          <span data-i18n="agent2Title" class="font-bold text-violet-300">Agent 2: Cost &amp; Priority</span>
+          <span class="block text-slate-400 gov-muted truncate" id="tel-agent2">AP SSR 2026-27 BOQ • Dynamic 1–100 Rank</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-amber-500/30 gov-subcard">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+        <div class="truncate">
+          <span data-i18n="agent3Title" class="font-bold text-amber-300">Agent 3: Routing &amp; SLA</span>
+          <span class="block text-slate-400 gov-muted truncate" id="tel-agent3">5 Section Heads • Auto SLA Nudges</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-emerald-500/30 gov-subcard">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <div class="truncate">
+          <span data-i18n="agent4Title" class="font-bold text-emerald-300">Agent 4: Budget Reconciler</span>
+          <span class="block text-slate-400 gov-muted truncate" id="tel-agent4">FY 2026-27 Live Matcher • YoY Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-TIER RBAC ROLE SWITCHER BAR -->
+  <nav class="bg-slate-900/60 border-b border-slate-800 px-4 py-2.5 sticky top-[68px] z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5" id="rbacRoleTabs">
+        <button data-role="CITIZEN" data-i18n="tabCitizen" onclick="switchRole('CITIZEN')" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+          👤 Citizen Portal
+        </button>
+        <button data-role="REVENUE_INSPECTOR" data-i18n="tabRi" onclick="switchRole('REVENUE_INSPECTOR')" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+          📋 Revenue Inspector (RI)
+        </button>
+        <button data-role="WARD_COUNCILLOR" data-i18n="tabCouncillor" onclick="switchRole('WARD_COUNCILLOR')" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+          🏛️ Ward Councillor (52 Wards)
+        </button>
+        <button data-role="SECTION_HEAD" data-i18n="tabSectionHead" onclick="switchRole('SECTION_HEAD')" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+          🛠️ Section Heads (BOQ &amp; Tech)
+        </button>
+        <button data-role="COUNCIL_COMMISSIONER" data-i18n="tabCouncil" onclick="switchRole('COUNCIL_COMMISSIONER')" class="role-tab px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+          ⚖️ Council &amp; Commissioner
+        </button>
+      </div>
+      <div class="text-[11px] text-slate-400 gov-muted flex items-center gap-2">
+        <span data-i18n="activeTierLabel">Active RBAC Tier:</span>
+        <span id="activeRoleBadge" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-400/40">CITIZEN</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="max-w-7xl mx-auto w-full p-4 flex-1 space-y-5">
+
+    <!-- GLOBAL 5-STAGE PIPELINE COUNTER BAR -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="pipelineStrip">
+      <div class="bg-slate-900 border border-sky-500/30 rounded-xl p-3 gov-card">
+        <div data-i18n="s1Title" class="text-[11px] text-sky-400 font-bold">Stage 1 • Submitted</div>
+        <div class="text-2xl font-black text-white gov-heading mt-0.5" id="cnt-stage1">0</div>
+        <div data-i18n="s1Sub" class="text-[10px] text-slate-400 gov-muted">AI Triaged &amp; Priced</div>
+      </div>
+      <div class="bg-slate-900 border border-violet-500/30 rounded-xl p-3 gov-card">
+        <div data-i18n="s2Title" class="text-[11px] text-violet-400 font-bold">Stage 2 • Tech Verified</div>
+        <div class="text-2xl font-black text-white gov-heading mt-0.5" id="cnt-stage2">0</div>
+        <div data-i18n="s2Sub" class="text-[10px] text-slate-400 gov-muted">Section Head BOQ Signed</div>
+      </div>
+      <div class="bg-slate-900 border border-amber-500/30 rounded-xl p-3 gov-card">
+        <div data-i18n="s3Title" class="text-[11px] text-amber-400 font-bold">Stage 3 • Council Approved</div>
+        <div class="text-2xl font-black text-white gov-heading mt-0.5" id="cnt-stage3">0</div>
+        <div data-i18n="s3Sub" class="text-[10px] text-slate-400 gov-muted">Budget Earmarked</div>
+      </div>
+      <div class="bg-slate-900 border border-emerald-500/30 rounded-xl p-3 gov-card">
+        <div data-i18n="s4Title" class="text-[11px] text-emerald-400 font-bold">Stage 4 • Work Order</div>
+        <div class="text-2xl font-black text-white gov-heading mt-0.5" id="cnt-stage4">0</div>
+        <div data-i18n="s4Sub" class="text-[10px] text-slate-400 gov-muted">Contractor Executing</div>
+      </div>
+      <div class="bg-slate-900 border border-green-500/30 rounded-xl p-3 gov-card col-span-2 sm:col-span-1">
+        <div data-i18n="s5Title" class="text-[11px] text-green-400 font-bold">Stage 5 • Closed &amp; Paid</div>
+        <div class="text-2xl font-black text-white gov-heading mt-0.5" id="cnt-stage5">0</div>
+        <div data-i18n="s5Sub" class="text-[10px] text-slate-400 gov-muted">RI Verified 100%</div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PANEL 1: CITIZEN PORTAL                                              -->
+    <!-- ==================================================================== -->
+    <section id="panel-CITIZEN" class="role-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left: Multimodal Voice + Text Intake Form -->
+        <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 gov-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-white gov-heading flex items-center gap-2">
+                <span>🎙️</span><span data-i18n="intakeHeading">Multimodal Civic Issue Intake (AI Agent 1)</span>
+              </h2>
+              <p data-i18n="intakeSub" class="text-xs text-slate-400 gov-muted telugu-font">తెలుగు లేదా ఇంగ్లీషులో వాయిస్ / టెక్స్ట్ ద్వారా ఫిర్యాదు నమోదు చేయండి</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <select id="voiceLangSelect" class="gov-input bg-slate-800 border border-slate-700 text-xs rounded-lg px-2 py-1.5 text-slate-100 font-semibold">
+                <option value="te-IN">తెలుగు (te-IN)</option>
+                <option value="en-IN" selected>English (en-IN)</option>
+              </select>
+              <button type="button" id="voiceRecordBtn" onclick="toggleVoiceRecording()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition">
+                <span>🎤</span><span id="voiceBtnText" data-i18n="speakIssue">Speak Issue</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Demo Presets for Testing Voice/Text AI -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span data-i18n="quickAiTest" class="text-slate-400 gov-muted font-semibold">Quick AI Test:</span>
+            <button type="button" data-i18n="demoDrainTe" onclick="fillDemoComplaint('drainage_te')" class="px-2 py-1 rounded-md bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-400/30">🌊 Telugu Drain Flood</button>
+            <button type="button" data-i18n="demoRoadEn" onclick="fillDemoComplaint('road_en')" class="px-2 py-1 rounded-md bg-orange-500/20 hover:bg-orange-500/35 text-orange-300 border border-orange-400/30">🛣️ Pothole Accident Risk</button>
+            <button type="button" data-i18n="demoWaterEn" onclick="fillDemoComplaint('water_en')" class="px-2 py-1 rounded-md bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/30">💧 Water Pipe Burst</button>
+          </div>
+
+          <form id="citizenIntakeForm" onsubmit="submitCitizenIssue(event)" class="space-y-3">
+            <!-- Citizen Identity Verification -->
+            <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2.5 gov-subcard">
+              <div class="flex items-center justify-between">
+                <span data-i18n="idVerifyTitle" class="text-xs font-bold text-cyan-300">🔐 Citizen Identity Verification</span>
+                <span id="idVerifyBadge" data-i18n="idPending" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Pending Input</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="citName" type="text" required placeholder="Full Name (e.g. R. Venkateswara Rao)" value="Smt. K. Annapurna" class="gov-input bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+                <input id="citPhone" type="tel" required placeholder="10-Digit Mobile (e.g. 9848123456)" value="9848554321" class="gov-input bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <select id="citIdType" class="gov-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                  <option value="AADHAAR">Aadhaar (12 Digits)</option>
+                  <option value="VOTER_ID">Voter ID (EPIC)</option>
+                </select>
+                <input id="citIdNumber" type="text" required placeholder="421890347125 or APW1234567" value="421890347125" class="sm:col-span-2 gov-input bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono" />
+              </div>
+            </div>
+
+            <!-- Issue Details & Voice Transcript -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label data-i18n="lblIssueTitle" class="text-[11px] font-semibold text-slate-300 gov-muted">Issue Title</label>
+                <input id="citTitle" type="text" required data-i18n-placeholder="phIssueTitle" placeholder="Short summary of civic issue" class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label data-i18n="lblCategory" class="text-[11px] font-semibold text-slate-300 gov-muted">Category (Auto-Detect by AI or Select)</label>
+                <select id="citDept" class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                  <option value="" data-i18n="optAutoDept">🤖 Auto-Categorize via AI Agent 1</option>
+                  <option value="ROADS">🛣️ Roads &amp; Buildings / రోడ్లు</option>
+                  <option value="WATER_SUPPLY">💧 Water Supply / మంచినీరు</option>
+                  <option value="SANITATION">🧹 Sanitation / పారిశుధ్యం</option>
+                  <option value="STREETLIGHTS">💡 Streetlights / వీధి దీపాలు</option>
+                  <option value="DRAINAGE">🌊 Drainage / డ్రైనేజీ</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-semibold text-slate-300 gov-muted flex justify-between">
+                <span data-i18n="lblDesc">Detailed Description / Live Voice Transcript</span>
+                <span id="voiceStatusLabel" class="text-cyan-400"></span>
+              </label>
+              <textarea id="citDesc" rows="3" required data-i18n-placeholder="phDesc" placeholder="Describe severity, safety hazard, landmarks... or click 'Speak Issue' for live Telugu/English voice transcription." class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label data-i18n="lblAddress" class="text-[11px] font-semibold text-slate-300 gov-muted">Street Address / Landmark</label>
+                <input id="citAddress" type="text" data-i18n-placeholder="phAddress" placeholder="Auto-filled from map pin or enter street" class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label data-i18n="lblPhoto" class="text-[11px] font-semibold text-slate-300 gov-muted">Attach Field Photo (Optional)</label>
+                <input id="citPhoto" type="file" accept="image/*" onchange="handleCitizenPhoto(event)" class="mt-1 w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-800 file:text-cyan-300 file:font-semibold" />
+              </div>
+            </div>
+
+            <!-- Selected Geolocation Summary -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-xs gov-subcard">
+              <div>
+                <span data-i18n="pinLocation" class="font-bold text-cyan-300">📍 Pin Location:</span>
+                <span id="citWardDetected" class="font-semibold text-white gov-heading ml-1">Ward 14 — Mavullamma Temple &amp; Main Market</span>
+                <span id="citCoordsDisplay" class="block text-[10px] font-mono text-slate-400 gov-muted">16.5432, 81.5228 (Click map to relocate)</span>
+              </div>
+              <button type="button" data-i18n="autoGps" onclick="useBrowserGps()" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-300 font-bold text-[11px] border border-cyan-400/40">
+                🛰️ Auto-GPS
+              </button>
+            </div>
+
+            <div id="duplicateWarningBanner" class="hidden p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-xs text-amber-200"></div>
+
+            <button type="submit" id="submitCitizenBtn" data-i18n="submitBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-black text-sm shadow-lg shadow-cyan-500/25 transition">
+              🚀 Submit Complaint &amp; Run 4-Agent AI Pipeline
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Interactive 52-Ward Map Pin-Dropper + Live 4-Agent Execution Trace -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 gov-card">
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <h3 data-i18n="mapHeading" class="text-sm font-extrabold text-white gov-heading">🗺️ Interactive 52-Ward Pin-Dropper &amp; 250m Duplicate Radar</h3>
+                <p data-i18n="mapSub" class="text-[11px] text-slate-400 gov-muted">Click anywhere inside Bhimavaram to auto-detect Ward boundary &amp; nearby open tickets</p>
+              </div>
+              <span class="text-[10px] px-2 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">PostGIS PIP Active</span>
+            </div>
+            <div id="citizenMap" class="gov-map"></div>
+          </div>
+
+          <!-- 4-Agent Real-Time Execution Trace Output -->
+          <div id="agentTraceCard" class="bg-slate-900 border border-indigo-500/40 rounded-2xl p-4 space-y-2.5 gov-card">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-indigo-300 flex items-center gap-2">
+                <span>🤖</span><span data-i18n="traceHeading">Latest Multi-Agent Pipeline Execution Trace (JSON)</span>
+              </h3>
+              <span id="traceTicketBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300">Ready</span>
+            </div>
+            <div id="agentTraceBody" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-300 gov-muted">
+              <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 gov-subcard">
+                <div class="font-bold text-cyan-400">1. Intake &amp; Triage Agent</div>
+                <div>Submit a complaint on the left to watch real-time NLP classification, Aadhaar/EPIC verification, and 250m spatial duplicate scan.</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 gov-subcard">
+                <div class="font-bold text-violet-400">2. Cost &amp; Priority Agent</div>
+                <div>Generates itemized AP SSR 2026–27 BOQ + dynamic 1–100 priority score ranked across all pending municipal works.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Transparency Board & Live Ticket Status Tracker -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 data-i18n="trackerHeading" class="text-base font-extrabold text-white gov-heading">📢 Public Transparency Board &amp; Live Ticket Tracker</h3>
+            <p data-i18n="trackerSub" class="text-xs text-slate-400 gov-muted">Track every ward grievance from submission through BOQ verification, Council approval, Work Order, and completion</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="publicSearchInput" oninput="renderCitizenTracker()" type="text" data-i18n-placeholder="phSearch" placeholder="Search ticket ID, ward, street..." class="gov-input bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white w-52" />
+            <select id="publicStageFilter" onchange="renderCitizenTracker()" class="gov-input bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <option value="ALL" data-i18n="allStages">All Stages</option>
+              <option value="SUBMITTED">Stage 1 / దశ 1</option>
+              <option value="TECH_VERIFIED">Stage 2 / దశ 2</option>
+              <option value="COUNCIL_APPROVED">Stage 3 / దశ 3</option>
+              <option value="WORK_ORDER_ISSUED">Stage 4 / దశ 4</option>
+              <option value="EXECUTION_CLOSED">Stage 5 / దశ 5</option>
+            </select>
+          </div>
+        </div>
+        <div id="citizenTrackerList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PANEL 2: REVENUE INSPECTOR (RI) DASHBOARD                            -->
+    <!-- ==================================================================== -->
+    <section id="panel-REVENUE_INSPECTOR" class="role-panel hidden space-y-5">
+      <!-- Real Bhimavaram RI & Ward Revenue Context -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 gov-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 data-i18n="riHeading" class="text-base font-extrabold text-white gov-heading">📋 Revenue Inspector (RI) Ground Verification &amp; Ward Revenue Context</h2>
+            <p data-i18n="riSub" class="text-xs text-slate-400 gov-muted">Live AP CDMA Property Tax &amp; Revenue Ward context paired with geo-tagged Before/During/After field inspections</p>
+          </div>
+          <select id="riWardSelect" onchange="renderRiDashboard()" class="gov-input bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-cyan-300"></select>
+        </div>
+        <div id="riRevenueContextGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Active Work Orders for Field Inspection & Sign-off -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+          <h3 data-i18n="riQueueHeading" class="text-sm font-extrabold text-emerald-300">🚧 Active Work Orders Requiring Ground Inspection (Stage 4 → 5)</h3>
+          <div id="riWorkOrderQueue" class="space-y-3"></div>
+        </div>
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+          <h3 data-i18n="riFormHeading" class="text-sm font-extrabold text-cyan-300">📸 Log Geo-Tagged Field Inspection</h3>
+          <form id="riInspectionForm" onsubmit="submitRiInspection(event)" class="space-y-3">
+            <div>
+              <label data-i18n="lblSelectWo" class="text-[11px] font-semibold text-slate-300 gov-muted">Select Active Work Order Ticket</label>
+              <select id="riTicketSelect" required class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label data-i18n="lblPhase" class="text-[11px] font-semibold text-slate-300 gov-muted">Inspection Phase</label>
+                <select id="riPhaseSelect" class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                  <option value="BEFORE">BEFORE / పనికి ముందు</option>
+                  <option value="DURING" selected>DURING / పని మధ్యలో</option>
+                  <option value="AFTER">AFTER / పూర్తి తనిఖీ</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-slate-300 gov-muted"><span data-i18n="lblCompletion">Completion %</span> (<span id="riPctVal" class="text-emerald-400 font-bold">75%</span>)</label>
+                <input id="riPctRange" type="range" min="0" max="100" step="5" value="75" oninput="document.getElementById('riPctVal').textContent=this.value+'%'" class="mt-2 w-full accent-emerald-500" />
+              </div>
+            </div>
+            <div>
+              <label data-i18n="lblGeoPhoto" class="text-[11px] font-semibold text-slate-300 gov-muted">Geo-Tagged Evidence Photo</label>
+              <input id="riPhotoInput" type="file" accept="image/*" onchange="handleRiPhoto(event)" class="mt-1 w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-800 file:text-emerald-300 file:font-semibold" />
+            </div>
+            <div>
+              <label data-i18n="lblRemarks" class="text-[11px] font-semibold text-slate-300 gov-muted">Field Verification Remarks</label>
+              <textarea id="riRemarks" rows="3" required data-i18n-placeholder="phRemarks" placeholder="Verify measurement book (MB), material quality, and site progress. Setting 100% closes ticket and releases contractor payment." class="mt-1 w-full gov-input bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
+            </div>
+            <button type="submit" data-i18n="btnSubmitInsp" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs shadow-lg transition">
+              ✅ Submit Geo-Tagged Inspection &amp; Update Progress
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PANEL 3: WARD COUNCILLOR DASHBOARD                                   -->
+    <!-- ==================================================================== -->
+    <section id="panel-WARD_COUNCILLOR" class="role-panel hidden space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 gov-card">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5" id="councillorProfileCard">
+            <!-- Populated dynamically with elected Bhimavaram councillor -->
+          </div>
+          <div class="flex items-center gap-2">
+            <label data-i18n="lblSelectWard" class="text-xs font-bold text-slate-300 gov-muted">Select Ward (1–52):</label>
+            <select id="councillorWardSelect" onchange="renderCouncillorDashboard()" class="gov-input bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-300"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-4 gov-card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 data-i18n="councillorMapHeading" class="text-sm font-extrabold text-white gov-heading">🔥 Ward Grievance Heatmap &amp; Gazette Boundary</h3>
+            <span class="text-[11px] text-amber-300 font-semibold" id="councillorMapBadge">Ward 14</span>
+          </div>
+          <div id="councillorMap" class="gov-map"></div>
+        </div>
+        <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 gov-card">
+          <div class="flex items-center justify-between">
+            <h3 data-i18n="councillorQueueHeading" class="text-sm font-extrabold text-white gov-heading">📑 Ward Grievance Queue &amp; Priority Overrides</h3>
+            <span data-i18n="councillorAuditHint" class="text-[11px] text-slate-400 gov-muted">Overrides logged to Audit Trail</span>
+          </div>
+          <div id="councillorTicketQueue" class="space-y-3 max-h-[390px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PANEL 4: SECTION HEADS DASHBOARD (BOQ & TECHNICAL VERIFICATION)      -->
+    <!-- ==================================================================== -->
+    <section id="panel-SECTION_HEAD" class="role-panel hidden space-y-5">
+      <!-- Department Filter & SLA Alerts -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-i18n="shHeading" class="text-base font-extrabold text-white gov-heading">🛠️ Section Heads Technical Verification &amp; AP SSR BOQ Workbench</h2>
+            <p data-i18n="shSub" class="text-xs text-slate-400 gov-muted">Review AI cost estimates, edit Bill of Quantities (BOQ), verify technical feasibility, and forward to Municipal Council</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="deptFilterPills"></div>
+        </div>
+
+        <!-- Routing Agent SLA Nudge Banner -->
+        <div id="slaNudgesPanel" class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/35 space-y-1.5 text-xs gov-subcard"></div>
+      </div>
+
+      <!-- Department Queue & Interactive BOQ Editor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 gov-card">
+          <h3 data-i18n="shQueueHeading" class="text-sm font-extrabold text-violet-300">📥 Department Ticket Queue (Ranked by AI Priority)</h3>
+          <div id="sectionHeadQueue" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-900 border border-violet-500/40 rounded-2xl p-4 sm:p-5 space-y-4 gov-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 data-i18n="boqHeading" class="text-sm font-extrabold text-white gov-heading">📐 Interactive AP SSR 2026–27 BOQ &amp; Feasibility Editor</h3>
+              <p data-i18n="boqHint" class="text-[11px] text-slate-400 gov-muted" id="boqEditorSubtitle">Select any Stage 1 (Submitted) ticket from the queue to review or edit BOQ</p>
+            </div>
+            <button type="button" id="addBoqRowBtn" data-i18n="addBoqRow" onclick="addBoqRow()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-cyan-500/40">
+              + Add SSR Item
+            </button>
+          </div>
+          <div id="boqEditorContainer" class="text-xs text-slate-400 gov-muted">
+            Select a ticket from the left queue to inspect its AI-generated BOQ, edit quantities/rates, and sign off technical verification.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- PANEL 5: MUNICIPAL COUNCIL & COMMISSIONER DASHBOARD                  -->
+    <!-- ==================================================================== -->
+    <section id="panel-COUNCIL_COMMISSIONER" class="role-panel hidden space-y-5">
+      <!-- Executive Budget KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3" id="councilKpiStrip"></div>
+
+      <!-- Live Budget Matcher + Reallocation Advisor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+          <h3 data-i18n="budgetMatcherHeading" class="text-sm font-extrabold text-white gov-heading">⚖️ Live Budget Matcher (FY 2026–27)</h3>
+          <p data-i18n="budgetMatcherSub" class="text-[11px] text-slate-400 gov-muted">Real-time gauge comparing Base Spent + Committed + Proposed Works vs. ₹68.50 Cr Allocation</p>
+          <div class="h-56 relative">
+            <canvas id="budgetGaugeChart"></canvas>
+          </div>
+          <div id="budgetAdvisorBox" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 data-i18n="yoyHeading" class="text-sm font-extrabold text-white gov-heading">📊 Year-over-Year (YoY) Budget vs. Actual Spending Analytics</h3>
+              <p data-i18n="yoySub" class="text-[11px] text-slate-400 gov-muted">Multi-year municipal fiscal discipline (FY 2022–23 to FY 2026–27, in ₹ Crores)</p>
+            </div>
+            <select id="yoyDeptSelector" onchange="renderCouncilCharts()" class="gov-input bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-cyan-300 font-bold">
+              <option value="ALL" data-i18n="allDeptsCombined">All Departments Combined</option>
+              <option value="ROADS">🛣️ Roads / రోడ్లు</option>
+              <option value="WATER_SUPPLY">💧 Water / మంచినీరు</option>
+              <option value="SANITATION">🧹 Sanitation / పారిశుధ్యం</option>
+              <option value="STREETLIGHTS">💡 Streetlights / దీపాలు</option>
+              <option value="DRAINAGE">🌊 Drainage / డ్రైనేజీ</option>
+            </select>
+          </div>
+          <div class="h-64 relative">
+            <canvas id="yoyBudgetChart"></canvas>
+          </div>
+          <div id="deptBudgetBars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Council Approval Queue (Stage 2 -> 3) & One-Click Work Order Queue (Stage 3 -> 4) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-slate-900 border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+          <div class="flex items-center justify-between">
+            <h3 data-i18n="approvalQueueHeading" class="text-sm font-extrabold text-amber-300">🏛️ Council Approval Queue (Stage 2 → 3)</h3>
+            <span data-i18n="approvalQueueSub" class="text-[11px] text-slate-400 gov-muted">Verified BOQ + Live Budget Check</span>
+          </div>
+          <div id="councilApprovalQueue" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-slate-900 border border-emerald-500/35 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+          <div class="flex items-center justify-between">
+            <h3 data-i18n="woQueueHeading" class="text-sm font-extrabold text-emerald-300">📜 One-Click Work Order Issuance (Stage 3 → 4)</h3>
+            <span data-i18n="woQueueSub" class="text-[11px] text-slate-400 gov-muted">Auto-Generates Official WO ID</span>
+          </div>
+          <div id="workOrderIssueQueue" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Immutable Audit Log -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 gov-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 data-i18n="auditHeading" class="text-sm font-extrabold text-white gov-heading">🧾 Immutable Governance &amp; Budget Audit Log</h3>
+            <p data-i18n="auditSub" class="text-[11px] text-slate-400 gov-muted">Every state transition, BOQ edit, priority override, and budget commitment recorded chronologically</p>
+          </div>
+          <span class="text-[11px] font-mono text-cyan-300" id="auditCountBadge">0 entries</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-[11px]">
+                <th class="py-2 pr-3">Timestamp</th>
+                <th class="py-2 pr-3">Ticket</th>
+                <th class="py-2 pr-3">Actor &amp; Role</th>
+                <th class="py-2 pr-3">Action / Transition</th>
+                <th class="py-2 pr-3">Budget Delta</th>
+                <th class="py-2">Audit Note</th>
+              </tr>
+            </thead>
+            <tbody id="auditLogTableBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- OFFICIAL DIGITAL WORK ORDER CERTIFICATE MODAL -->
+  <div id="workOrderModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between border-b-2 border-slate-900 pb-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Government of Andhra Pradesh • Municipal Administration &amp; Urban Development</div>
+          <h2 class="text-lg font-black text-slate-900">BHIMAVARAM MUNICIPALITY — OFFICIAL DIGITAL WORK ORDER</h2>
+          <div class="text-xs text-slate-600">ULB Code: 88 | ERP: 1074 | West Godavari District | FY 2026–27</div>
+        </div>
+        <button onclick="closeWorkOrderModal()" class="no-print px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-xs">✕</button>
+      </div>
+      <div id="workOrderCertBody" class="space-y-3 text-xs"></div>
+      <div class="no-print flex justify-end gap-2 pt-3 border-t border-slate-200">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">🖨️ Print / Save PDF</button>
+        <button onclick="closeWorkOrderModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-AGENT ARCHITECTURE & POSTGIS SQL SCHEMA MODAL -->
+  <div id="archModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto gov-card">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h2 class="text-base font-extrabold text-white gov-heading">🧠 Multi-Agent AI Architecture &amp; PostgreSQL/PostGIS Schema</h2>
+          <p class="text-xs text-slate-400 gov-muted">LangGraph-style 4-Agent Orchestration + Strict 5-Stage RBAC State Machine + Spatial SQL DDL</p>
+        </div>
+        <button onclick="closeArchModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-slate-950 border border-cyan-500/30 gov-subcard">
+          <div class="font-bold text-cyan-400">Agent 1: Intake &amp; Triage</div>
+          <p class="text-slate-300 gov-muted mt-1">Web Speech API (Telugu `te-IN` / English `en-IN`) + Text NLP classifier, Citizen Aadhaar/EPIC validation, PostGIS Point-in-Polygon across 52 Bhimavaram wards, and 250m Haversine duplicate detection.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-violet-500/30 gov-subcard">
+          <div class="font-bold text-violet-400">Agent 2: Cost &amp; Prioritization</div>
+          <p class="text-slate-300 gov-muted mt-1">Maps issue scope to AP SSR 2026–27 catalog to produce itemized BOQ JSON (+12% GST &amp; 5% contingency) and dynamically recalculates 1–100 relative Priority Score across all pending works.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-amber-500/30 gov-subcard">
+          <div class="font-bold text-amber-400">Agent 3: Routing &amp; Verification</div>
+          <p class="text-slate-300 gov-muted mt-1">Routes ticket to Department Section Head (EE Roads, AE Water, MHO Sanitation, AE Electrical, Dy.EE Drainage), enforces 24–48h SLA deadlines, and triggers automated escalation nudges.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950 border border-emerald-500/30 gov-subcard">
+          <div class="font-bold text-emerald-400">Agent 4: Budget &amp; Financial Reconciler</div>
+          <p class="text-slate-300 gov-muted mt-1">Matches proposed + committed pipeline costs against FY 2026–27 ₹68.50 Cr budget, flags deficit risks with reappropriation advice, and renders 5-year YoY Budget vs. Actual analytics.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-xs font-bold text-slate-300 gov-heading">Production PostgreSQL + PostGIS Schema (`assets/civic_governance_schema.sql`)</span>
+        <a href="assets/civic_governance_schema.sql" download class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-300 text-xs font-bold border border-cyan-400/40">⬇️ Download SQL Schema</a>
+      </div>
+      <pre id="sqlSchemaPreview" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-64">Loading PostgreSQL + PostGIS schema...</pre>
+    </div>
+  </div>
+
+  <!-- Application Controller -->
+  <script src="assets/civic_governance_app.js?v=20261229"></script>
+</body>
+</html>
