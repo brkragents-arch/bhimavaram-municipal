@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhimavaram Municipal Electricity Demand, Supply & Green Energy Intelligence Platform</title>
+  <meta name="description" content="Autonomous Agentic AI Energy Management System for Bhimavaram Municipality (APEPDCL): Executive KPIs, 4-Sector Consumption, 10-Year Comparative Analytics, 14-Layer GIS Energy Map, 10 AI Agents, Green Energy Audit, Solar Potential & Reports." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="leaflet.css" />
+  <script src="leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tiro+Telugu&display=swap" rel="stylesheet" />
+
+  <!-- Official Bhimavaram 52 Wards GIS & Energy AI Engine -->
+  <script src="assets/bhimavaram_52_wards_boundaries.js"></script>
+  <script src="assets/bhimavaram_energy_data.js?v=20261229"></script>
+
+  <style>
+    body { font-family: 'Inter', 'Tiro Telugu', sans-serif; background: #f2faf5; color: #0f172a; }
+    .sidebar-dark-green { background: linear-gradient(180deg, #064e3b 0%, #022c22 100%); }
+    .nav-item-active {
+      background: linear-gradient(90deg, #16a34a, #059669);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+    .energy-card { background: #ffffff; border: 1px solid #d1fae5; box-shadow: 0 2px 10px rgba(6, 78, 59, 0.05); }
+    .energy-map { width: 100%; height: 520px; border-radius: 0.85rem; z-index: 1; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #a7f3d0; border-radius: 999px; }
+    @media print {
+      aside, header, #aiChatDrawer, #aiChatFab, .no-print { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex text-slate-900">
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/50 z-40 lg:hidden"></div>
+
+  <!-- DARK GREEN 15-SECTION LEFT NAVIGATION SIDEBAR -->
+  <aside id="energySidebar" class="sidebar-dark-green text-emerald-50 w-64 shrink-0 flex flex-col fixed lg:sticky top-0 h-screen z-50 -translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-2xl">
+    <div class="p-4 border-b border-emerald-800/70 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-400 via-green-500 to-sky-400 flex items-center justify-center text-emerald-950 text-xl font-black shadow">
+          ⚡
+        </div>
+        <div>
+          <div class="text-sm font-black tracking-tight text-white leading-tight">Bhimavaram Energy AI</div>
+          <div class="text-[10px] text-emerald-300 font-semibold">APEPDCL • Green Municipality</div>
+        </div>
+      </div>
+      <button onclick="toggleMobileSidebar()" class="lg:hidden text-emerald-200 hover:text-white text-lg font-bold">✕</button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-2.5 space-y-1 text-xs font-semibold" id="energyNavList">
+      <button data-sec="executive" onclick="navigateSection('executive')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>📊</span><span>1. Executive Dashboard</span></button>
+      <button data-sec="supply" onclick="navigateSection('supply')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🔌</span><span>2. Electricity Supply</span></button>
+      <button data-sec="consumption" onclick="navigateSection('consumption')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>📈</span><span>3. Consumption Analytics</span></button>
+      <button data-sec="municipal" onclick="navigateSection('municipal')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🏛️</span><span>4. Municipal Properties</span></button>
+      <button data-sec="domestic" onclick="navigateSection('domestic')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🏠</span><span>5. Domestic Consumers</span></button>
+      <button data-sec="industrial" onclick="navigateSection('industrial')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🏭</span><span>6. Industries</span></button>
+      <button data-sec="commercial" onclick="navigateSection('commercial')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🏢</span><span>7. Commercial &amp; Institutions</span></button>
+      <button data-sec="gismap" onclick="navigateSection('gismap')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🗺️</span><span>8. GIS Energy Map (14 Layers)</span></button>
+      <button data-sec="forecast" onclick="navigateSection('forecast')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🔮</span><span>9. Demand Forecasting</span></button>
+      <button data-sec="audit" onclick="navigateSection('audit')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🌿</span><span>10. Green Energy Audit</span></button>
+      <button data-sec="solar" onclick="navigateSection('solar')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>☀️</span><span>11. Solar Potential</span></button>
+      <button data-sec="financial" onclick="navigateSection('financial')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>💰</span><span>12. Financial Analysis</span></button>
+      <button data-sec="recommendations" onclick="navigateSection('recommendations')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🤖</span><span>13. AI Recommendations (10 Agents)</span></button>
+      <button data-sec="reports" onclick="navigateSection('reports')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>📄</span><span>14. Reports &amp; Downloads</span></button>
+      <button data-sec="datamanagement" onclick="navigateSection('datamanagement')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-emerald-100 hover:bg-emerald-800/60 transition text-left"><span>🗄️</span><span>15. Data Management</span></button>
+    </nav>
+
+    <div class="p-3 border-t border-emerald-800/70 space-y-2 text-[11px]">
+      <div class="p-2 rounded-lg bg-emerald-900/70 border border-emerald-700/60">
+        <div class="font-bold text-emerald-200 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> 10 AI Agents Online</div>
+        <div class="text-emerald-300/80 text-[10px]">CEA v20: 0.716 tCO₂e/MWh</div>
+      </div>
+      <a href="index.html" class="block text-center py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-bold transition">⬅️ Bhimavaram Main Portal</a>
+    </div>
+  </aside>
+
+  <!-- RIGHT WORKSPACE COLUMN -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- TOP EXECUTIVE CONTROL HEADER -->
+    <header class="bg-white/95 backdrop-blur border-b border-emerald-200 sticky top-0 z-30 px-4 py-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-emerald-900 text-white font-bold text-sm">☰</button>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-sm sm:text-base font-black text-emerald-950 tracking-tight">
+                Bhimavaram Municipal Electricity Demand, Supply &amp; Green Energy Intelligence Platform
+              </h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800 border border-sky-300">APEPDCL • Eluru Circle</span>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">ULB 88 • 52 Wards</span>
+            </div>
+            <p class="text-[11px] text-slate-600">
+              భీమవరం పురపాలక సంఘం — విద్యుత్ డిమాండ్, APEPDCL సరఫరా &amp; హరిత శక్తి (Green Energy) AI నిర్ణయ వేదిక
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select id="fySelector" onchange="onFyChange()" class="bg-emerald-50 border border-emerald-300 text-emerald-950 font-bold rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="2025-26" selected>FY 2025–26 (Latest)</option>
+            <option value="2024-25">FY 2024–25</option>
+            <option value="2023-24">FY 2023–24</option>
+            <option value="2022-23">FY 2022–23</option>
+            <option value="2021-22">FY 2021–22</option>
+            <option value="2020-21">FY 2020–21</option>
+            <option value="2019-20">FY 2019–20</option>
+            <option value="2018-19">FY 2018–19</option>
+          </select>
+          <select id="adminRoleSelect" onchange="onAdminRoleChange()" class="bg-white border border-slate-300 text-slate-800 font-semibold rounded-lg px-2.5 py-1.5 text-xs">
+            <option value="COMMISSIONER">Role: Municipal Commissioner</option>
+            <option value="CHAIRMAN">Role: Municipal Chairman</option>
+            <option value="ELECTRICAL">Role: Electrical Dept (AE)</option>
+            <option value="ENGINEERING">Role: Engineering Dept (EE)</option>
+            <option value="TOWN_PLANNING">Role: Town Planning &amp; Auditor</option>
+          </select>
+          <button onclick="toggleAiChat()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-700 to-green-600 hover:from-emerald-600 hover:to-green-500 text-white font-bold shadow transition">
+            <span>🤖</span><span>AI Energy Assistant</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DATA GOVERNANCE & PROVENANCE TRANSPARENCY RIBBON -->
+      <div class="mt-2 pt-2 border-t border-emerald-100 flex flex-wrap items-center justify-between gap-2 text-[10px]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold text-slate-600">Data Provenance Legend:</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">● Verified Official (AP CDMA / CEA / APERC)</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 font-bold">● Imported Historical (CSV/Bill Upload)</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold">● Engineering Estimate (Calibrated Model)</span>
+          <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-300 font-bold">● AI Projection (1–10 Yr)</span>
+        </div>
+        <div class="text-slate-500 font-medium">
+          APEPDCL Live API: <span class="text-orange-700 font-bold">Unavailable (Manual/CSV Sync Active)</span> • Updated: <span class="font-mono font-bold text-emerald-800">2026-12-29</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN DYNAMIC VIEWPORT (15 SECTIONS) -->
+    <main class="p-4 sm:p-5 space-y-5 flex-1 max-w-[1600px] w-full mx-auto">
+
+      <!-- 1. EXECUTIVE DASHBOARD -->
+      <section id="sec-executive" class="energy-section space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">Executive Energy Overview — Bhimavaram Municipality</h2>
+            <p class="text-xs text-slate-600">Clear separation of Area-Wide APEPDCL Electricity Supply vs. Municipal Department Electricity Consumption</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 font-bold">Blue = APEPDCL Supply</span>
+            <span class="px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 text-orange-800 font-bold">Orange = Demand Alert</span>
+            <span class="px-2.5 py-1 rounded-lg bg-green-50 border border-green-200 text-green-800 font-bold">Green = Solar/Savings</span>
+          </div>
+        </div>
+
+        <!-- 14 Executive KPI Cards -->
+        <div id="execKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3"></div>
+
+        <!-- Main Executive Charts Row 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 energy-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-emerald-950">📊 8-Year Electricity Supply &amp; Sectoral Consumption Trend (MU)</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold">Engineering Estimate</span>
+            </div>
+            <div class="h-64"><canvas id="execTrendChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-5 energy-card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-emerald-950">⚡ 24-Hour Daily Load Curve (Summer Peak vs. Winter Normal, MW)</h3>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-300 font-bold">Peak 48.2 MW @ 20:00</span>
+            </div>
+            <div class="h-64"><canvas id="execDailyLoadChart"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Main Executive Charts Row 2: Monthly & Seasonal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 energy-card rounded-2xl p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-emerald-950">🌦️ Monthly Demand &amp; Seasonal Variation (Summer Apr–Jun vs. Monsoon vs. Winter)</h3>
+            <div class="h-60"><canvas id="execMonthlyChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-4 energy-card rounded-2xl p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-emerald-950">🥧 Sectoral Consumption Mix (Billed MU)</h3>
+            <div class="h-60"><canvas id="execSectorMixChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ELECTRICITY SUPPLY (APEPDCL) -->
+      <section id="sec-supply" class="energy-section hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">🔌 APEPDCL Electricity Supply &amp; Distribution Infrastructure Intelligence</h2>
+            <p class="text-xs text-slate-600">Distinguishes actual bulk power shortages from local 33/11 kV substation &amp; DTR distribution constraints</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-sky-300 text-xs font-bold">Source: APEPDCL Eluru Circle / Modeled Feeder Loading</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 energy-card rounded-2xl p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-sky-900">⚖️ Supply-Demand Balance &amp; Distribution Loss Waterfall (FY 2018–26)</h3>
+            <div class="h-64"><canvas id="supplyBalanceChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-5 energy-card rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-red-800">🚨 Critical Overloaded Distribution Transformers (DTR Hotspots)</h3>
+            <div id="dtrHotspotList" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="energy-card rounded-2xl p-4 space-y-2 overflow-x-auto">
+            <h3 class="text-sm font-extrabold text-emerald-950">⚡ Substation-Wise Capacity &amp; Peak Loading (132/33 kV &amp; 33/11 kV)</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead><tr class="border-b border-emerald-200 text-slate-500"><th class="py-2">Substation</th><th class="py-2">Capacity</th><th class="py-2">Peak Load</th><th class="py-2">Loading %</th><th class="py-2">Status</th></tr></thead>
+              <tbody id="substationTableBody" class="divide-y divide-emerald-100"></tbody>
+            </table>
+          </div>
+          <div class="energy-card rounded-2xl p-4 space-y-2 overflow-x-auto">
+            <h3 class="text-sm font-extrabold text-emerald-950">📡 11 kV Feeder Health, Outages &amp; Power Quality</h3>
+            <table class="w-full text-left text-xs border-collapse">
+              <thead><tr class="border-b border-emerald-200 text-slate-500"><th class="py-2">Feeder</th><th class="py-2">Load %</th><th class="py-2">Outages/Yr</th><th class="py-2">Voltage Quality</th><th class="py-2">Root Cause</th></tr></thead>
+              <tbody id="feederTableBody" class="divide-y divide-emerald-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. YEAR-WISE COMPARATIVE ANALYTICS (ALL 10 CHARTS + COMPARE ANY 2 FYs) -->
+      <section id="sec-consumption" class="energy-section hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 energy-card rounded-2xl p-4">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">📈 8-Year Comparative Analytics &amp; Financial Year Comparator</h2>
+            <p class="text-xs text-slate-600">All 10 statutory comparative charts with YoY %, CAGR, per-household, and per-property metrics</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-emerald-900">Compare Any 2 FYs:</span>
+            <select id="cmpFyA" onchange="renderFyComparison()" class="bg-emerald-50 border border-emerald-300 rounded-lg px-2 py-1 font-bold"></select>
+            <span class="font-bold text-slate-400">vs.</span>
+            <select id="cmpFyB" onchange="renderFyComparison()" class="bg-emerald-50 border border-emerald-300 rounded-lg px-2 py-1 font-bold"></select>
+          </div>
+        </div>
+
+        <div id="fyCompareStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+        <!-- 10 Dedicated Year-Wise Charts Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="tenYearChartsGrid">
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-emerald-950 mb-2">1. Municipal Properties Annual Consumption (MU)</h4><div class="h-52"><canvas id="yrChart1"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-emerald-950 mb-2">2. Domestic Annual Consumption (MU)</h4><div class="h-52"><canvas id="yrChart2"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-emerald-950 mb-2">3. Industrial Annual Consumption (MU)</h4><div class="h-52"><canvas id="yrChart3"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-emerald-950 mb-2">4. Commercial &amp; Institutional Consumption (MU)</h4><div class="h-52"><canvas id="yrChart4"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-sky-900 mb-2">5. Total Annual Electricity Supplied by APEPDCL (MU)</h4><div class="h-52"><canvas id="yrChart5"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-orange-800 mb-2">6. Annual Peak Demand (MW)</h4><div class="h-52"><canvas id="yrChart6"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-emerald-950 mb-2">7. Annual Municipal Electricity Expenditure (₹ Cr)</h4><div class="h-52"><canvas id="yrChart7"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-green-800 mb-2">8. Renewable &amp; Solar Energy Generation (MU)</h4><div class="h-52"><canvas id="yrChart8"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-red-800 mb-2">9. Estimated Distribution Losses (%)</h4><div class="h-52"><canvas id="yrChart9"></canvas></div></div>
+          <div class="energy-card rounded-2xl p-4"><h4 class="text-xs font-extrabold text-slate-800 mb-2">10. Annual Carbon Emissions (Tonnes CO₂e)</h4><div class="h-52"><canvas id="yrChart10"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- 4. MUNICIPAL PROPERTIES & INFRASTRUCTURE -->
+      <section id="sec-municipal" class="energy-section hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">🏛️ Municipal Properties &amp; Infrastructure Energy Audit (12 Categories)</h2>
+            <p class="text-xs text-slate-600">Ranked by annual electricity expenditure — click any property for detailed load, PF, solar &amp; audit drill-down</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="propSearchInput" oninput="renderMunicipalProperties()" type="text" placeholder="Filter property or service no..." class="bg-white border border-emerald-300 rounded-lg px-3 py-1.5 text-xs" />
+            <button onclick="exportPropertiesCsv()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold">⬇️ Export Excel/CSV</button>
+          </div>
+        </div>
+
+        <div id="municipalPropSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div class="energy-card rounded-2xl p-4 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-emerald-200 text-slate-500 text-[11px]">
+                <th class="py-2 pr-2">Rank</th>
+                <th class="py-2 pr-2">Property &amp; Category</th>
+                <th class="py-2 pr-2">Service No.</th>
+                <th class="py-2 pr-2 text-right">Load (kW/kVA)</th>
+                <th class="py-2 pr-2 text-right">Annual kWh</th>
+                <th class="py-2 pr-2 text-right">Annual Bill (₹)</th>
+                <th class="py-2 pr-2 text-right">Unit ₹</th>
+                <th class="py-2 pr-2 text-center">PF / Rating</th>
+                <th class="py-2 pr-2 text-right">Solar kWp</th>
+                <th class="py-2">Action</th>
+              </tr>
+            </thead>
+            <tbody id="municipalPropsTableBody" class="divide-y divide-emerald-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. DOMESTIC CONSUMERS (ANONYMIZED 52-WARD ANALYSIS) -->
+      <section id="sec-domestic" class="energy-section hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">🏠 Domestic Electricity Consumption (Anonymized Across 52 Wards)</h2>
+            <p class="text-xs text-slate-600">Aggregated across 45,667 verified Bhimavaram households — zero individual consumer identities or billing PII exposed</p>
+          </div>
+          <select id="domIntensityFilter" onchange="renderDomesticSection()" class="bg-white border border-emerald-300 rounded-lg px-3 py-1.5 text-xs font-bold">
+            <option value="ALL">All 52 Wards</option>
+            <option value="HIGH">High Intensity Wards (≥245 kWh/mo)</option>
+            <option value="MEDIUM">Medium Intensity Wards</option>
+            <option value="LOW">Low Intensity Wards</option>
+          </select>
+        </div>
+
+        <div id="domesticKpis" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 energy-card rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-emerald-950 mb-2">📊 Top 15 Wards by Annual Domestic Consumption (MWh)</h3>
+            <div class="h-64"><canvas id="domWardBarChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-5 energy-card rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-emerald-950 mb-2">🎚️ Household Consumption Slab Distribution</h3>
+            <div class="h-64"><canvas id="domSlabChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="energy-card rounded-2xl p-4 overflow-x-auto max-h-96 overflow-y-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="sticky top-0 bg-emerald-50"><tr class="border-b border-emerald-200 text-slate-600"><th class="py-2 px-2">Ward</th><th class="py-2 px-2">Ward Name</th><th class="py-2 px-2 text-right">Households</th><th class="py-2 px-2 text-right">Avg kWh/HH/Mo</th><th class="py-2 px-2 text-right">Annual MWh</th><th class="py-2 px-2 text-right">Rooftop Solar Units</th><th class="py-2 px-2 text-right">Solar Potential (kWp)</th><th class="py-2 px-2 text-center">Intensity</th></tr></thead>
+            <tbody id="domWardTableBody" class="divide-y divide-emerald-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. INDUSTRIAL CONSUMPTION -->
+      <section id="sec-industrial" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">🏭 Industrial Electricity Consumption &amp; Demand-Side Management (HT &amp; LT)</h2>
+          <p class="text-xs text-slate-600">Aqua-processing, modern rice mills, ice plants, cold storage &amp; MSME clusters in Bhimavaram</p>
+        </div>
+        <div id="industrialCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="energy-card rounded-2xl p-4">
+          <h3 class="text-sm font-extrabold text-emerald-950 mb-2">⚡ Industrial Consumption vs. Solar Potential by Sector</h3>
+          <div class="h-64"><canvas id="industrialChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 7. COMMERCIAL & INSTITUTIONAL CONSUMPTION -->
+      <section id="sec-commercial" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">🏢 Commercial &amp; Institutional Electricity Analysis</h2>
+          <p class="text-xs text-slate-600">Educational campuses (SRKR/DNR/Vishnu), hospitals, retail complexes, hotels &amp; banks</p>
+        </div>
+        <div id="commercialCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="energy-card rounded-2xl p-4">
+          <h3 class="text-sm font-extrabold text-emerald-950 mb-2">🏢 Commercial &amp; Institutional Annual Expenditure (₹ Cr) vs. Consumption (MU)</h3>
+          <div class="h-64"><canvas id="commercialChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 8. BHIMAVARAM GIS ENERGY MAP (ALL 14 LAYERS) -->
+      <section id="sec-gismap" class="energy-section hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">🗺️ Bhimavaram Municipality Interactive 14-Layer GIS Energy Map</h2>
+            <p class="text-xs text-slate-600">Official 52-ward Gazette boundaries, substations, feeders, overloaded DTRs, WTP/STP, solar potential &amp; domestic heatmap</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold">Click any Ward or Asset for Energy Drill-Down</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-3 energy-card rounded-2xl p-3.5 space-y-2 max-h-[540px] overflow-y-auto">
+            <div class="text-xs font-black text-emerald-950 border-b border-emerald-100 pb-1.5">Toggle 14 GIS Energy Layers</div>
+            <div id="gisLayerToggles" class="space-y-1.5 text-xs"></div>
+          </div>
+          <div class="lg:col-span-9 energy-card rounded-2xl p-3">
+            <div id="energyGisMap" class="energy-map"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. DEMAND FORECASTING (AGENT 5: 1, 3, 5, 10 YEARS) -->
+      <section id="sec-forecast" class="energy-section hidden space-y-5">
+        <div class="energy-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-black text-emerald-950">🔮 Electricity Demand Forecasting Engine (Agent 5: 1, 3, 5 &amp; 10 Years)</h2>
+            <p class="text-xs text-slate-600">Models Master Plan 2041 urbanization, cooling load growth, and accelerated solar adoption through FY 2035–36</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <select id="forecastScenario" onchange="renderForecastSection()" class="bg-emerald-50 border border-emerald-300 rounded-lg px-3 py-1.5 font-bold text-emerald-950">
+              <option value="baseline">Scenario: Baseline Urban Growth (5.1% CAGR)</option>
+              <option value="high_growth">Scenario: High Industrial &amp; Cooling Growth (+6.7%)</option>
+              <option value="green_efficiency">Scenario: Green Efficiency &amp; LED/Solar Push (+3.6%)</option>
+            </select>
+            <label class="flex items-center gap-1.5 font-bold text-green-800">
+              <span>Solar Boost:</span>
+              <input id="solarBoostSlider" type="range" min="0" max="15" value="5" oninput="document.getElementById('solarBoostVal').textContent='+'+this.value+'%';renderForecastSection()" class="accent-green-600 w-24" />
+              <span id="solarBoostVal">+5%</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="forecastHorizonCards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div class="energy-card rounded-2xl p-4">
+          <h3 class="text-sm font-extrabold text-emerald-950 mb-2">📈 10-Year Projected Supply (MU), Peak Demand (MW) &amp; Solar Offset (FY 2026–36)</h3>
+          <div class="h-72"><canvas id="forecastChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 10. GREEN ENERGY AUDIT -->
+      <section id="sec-audit" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">🌿 Municipal Green Energy Audit &amp; Financial Feasibility Ranking (Agent 10)</h2>
+          <p class="text-xs text-slate-600">Comprehensive NPV (8% discount rate), IRR, Simple Payback, Annual Savings &amp; CO₂e Reduction across all municipal energy conservation measures</p>
+        </div>
+
+        <div id="auditSummaryKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div class="energy-card rounded-2xl p-4 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-emerald-200 text-slate-500 text-[11px]">
+                <th class="py-2 pr-2">Rank</th>
+                <th class="py-2 pr-2">Green Energy Project &amp; Category</th>
+                <th class="py-2 pr-2 text-right">CapEx (₹)</th>
+                <th class="py-2 pr-2 text-right">Annual kWh Saved</th>
+                <th class="py-2 pr-2 text-right">Net Savings/Yr</th>
+                <th class="py-2 pr-2 text-right">Payback</th>
+                <th class="py-2 pr-2 text-right">NPV (₹)</th>
+                <th class="py-2 pr-2 text-right">IRR %</th>
+                <th class="py-2 text-right">CO₂ Abated/Yr</th>
+              </tr>
+            </thead>
+            <tbody id="greenAuditTableBody" class="divide-y divide-emerald-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 11. SOLAR POTENTIAL & INTERACTIVE CALCULATOR -->
+      <section id="sec-solar" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">☀️ Rooftop Solar, Solar Carports &amp; Renewable Potential Planner (Agent 7)</h2>
+          <p class="text-xs text-slate-600">Coastal Andhra Pradesh solar irradiance benchmark: 1,550 kWh/kWp/year • MNRE CapEx benchmark: ₹48,000/kWp</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 energy-card rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-green-800">🧮 Interactive Municipal Solar ROI Simulator</h3>
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <label class="font-bold text-slate-700">Proposed Solar Capacity (kWp): <span id="simKwpVal" class="text-green-700 font-black">500 kWp</span></label>
+                <input id="simKwp" type="range" min="25" max="2500" step="25" value="500" oninput="runSolarSimulator()" class="w-full accent-green-600 mt-1" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-700">Applicable Municipal Tariff (₹/kWh): <span id="simTariffVal" class="text-green-700 font-black">₹8.15</span></label>
+                <input id="simTariff" type="range" min="6.0" max="10.5" step="0.05" value="8.15" oninput="runSolarSimulator()" class="w-full accent-green-600 mt-1" />
+              </div>
+              <div id="solarSimOutput" class="grid grid-cols-2 gap-2.5 pt-2"></div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 energy-card rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-emerald-950 mb-2">☀️ Property-Wise Feasible Solar Capacity (kWp)</h3>
+            <div class="h-64"><canvas id="solarPropertyChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. FINANCIAL & BUDGET PLANNING -->
+      <section id="sec-financial" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">💰 Municipal Electricity Expenditure &amp; 5-Year Green Energy Budget</h2>
+          <p class="text-xs text-slate-600">Departmental electricity spend, 5-year expenditure projection (Business-as-Usual vs. Green Action Plan), and recurring savings</p>
+        </div>
+        <div id="financialKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 energy-card rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-emerald-950 mb-2">📉 5-Year Municipal Electricity Bill Projection: BAU vs. Green Energy Plan (₹ Cr)</h3>
+            <div class="h-64"><canvas id="financialProjectionChart"></canvas></div>
+          </div>
+          <div class="lg:col-span-5 energy-card rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-emerald-950 mb-2">🏛️ Annual Electricity Spend by Municipal Category (₹ Lakhs)</h3>
+            <div class="h-64"><canvas id="deptSpendChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. AI RECOMMENDATIONS & 10 SPECIALIZED AGENTS -->
+      <section id="sec-recommendations" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">🤖 10 Autonomous AI Agents &amp; Prioritized Municipal Action Roadmap</h2>
+          <p class="text-xs text-slate-600">Actionable decisions across Immediate (0–3m), Short-Term (3–12m), Medium-Term (1–3y), and Long-Term (3–10y) horizons</p>
+        </div>
+
+        <div id="tenAgentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+
+        <div id="recommendationsList" class="space-y-3"></div>
+      </section>
+
+      <!-- 14. REPORTS & DOWNLOADS (ALL 10 REPORTS) -->
+      <section id="sec-reports" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">📄 Automated Municipal Energy Reports (PDF, Excel/CSV &amp; Slide Deck)</h2>
+          <p class="text-xs text-slate-600">Generate board-ready reports with executive summaries, provenance tags, financial projections, and implementation roadmaps</p>
+        </div>
+        <div id="reportsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 15. DATA MANAGEMENT, IMPORTER & AUDIT LOG -->
+      <section id="sec-datamanagement" class="energy-section hidden space-y-5">
+        <div>
+          <h2 class="text-lg font-black text-emerald-950">🗄️ Data Acquisition, CSV/Bill Importer &amp; Governance Audit Log</h2>
+          <p class="text-xs text-slate-600">Upload official APEPDCL CSV/JSON billing records or enter monthly municipal bills manually — all changes are logged with provenance tags</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Manual Municipal Bill Entry -->
+          <div class="lg:col-span-6 energy-card rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-emerald-950">✍️ Manual Municipal Electricity Bill Ingestion (Updates Live KPIs)</h3>
+            <form onsubmit="submitManualBill(event)" class="space-y-2.5 text-xs">
+              <div>
+                <label class="font-bold text-slate-700">Select Municipal Property</label>
+                <select id="manualPropSelect" class="mt-1 w-full bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-2 font-semibold"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="font-bold text-slate-700">Verified Monthly kWh</label>
+                  <input id="manualKwh" type="number" min="100" required placeholder="e.g. 275000" class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-bold text-slate-700">Verified Monthly Bill (₹)</label>
+                  <input id="manualBill" type="number" min="500" required placeholder="e.g. 2210000" class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="font-bold text-slate-700">Measured Power Factor</label>
+                  <input id="manualPf" type="number" step="0.01" min="0.5" max="1.0" value="0.95" class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-bold text-slate-700">APEPDCL Bill Period</label>
+                  <input id="manualPeriod" type="text" value="Nov 2026 Official Bill" class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black shadow">✅ Ingest Verified Bill &amp; Mark as Imported Historical</button>
+            </form>
+          </div>
+
+          <!-- Bulk CSV / JSON Importer -->
+          <div class="lg:col-span-6 energy-card rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-sky-900">📥 Bulk CSV / JSON Import (APEPDCL / Smart Meter Data)</h3>
+            <p class="text-xs text-slate-600">Download the standardized municipal electricity CSV template, fill with APEPDCL billing exports, and import to upgrade estimates to <b>Imported Historical</b>.</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="downloadCsvTemplate()" class="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold">⬇️ Download Official CSV Template</button>
+              <label class="px-3 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 text-xs font-bold cursor-pointer">
+                📤 Upload CSV / JSON File
+                <input type="file" accept=".csv,.json" onchange="handleBulkImport(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="importStatusBox" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+              Ready to ingest APEPDCL billing CSVs, Excel-exported CSVs, or smart-meter JSON payloads.
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Log Table -->
+        <div class="energy-card rounded-2xl p-4 space-y-2 overflow-x-auto">
+          <h3 class="text-sm font-extrabold text-emerald-950">🧾 Data Governance &amp; Change Audit Log</h3>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead><tr class="border-b border-emerald-200 text-slate-500"><th class="py-2">Timestamp</th><th class="py-2">Role</th><th class="py-2">Action</th><th class="py-2">Provenance</th><th class="py-2">Details</th></tr></thead>
+            <tbody id="energyAuditTableBody" class="divide-y divide-emerald-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING AI ENERGY ASSISTANT DRAWER -->
+  <div id="aiChatDrawer" class="hidden fixed bottom-4 right-4 z-50 w-[94vw] sm:w-[430px] max-h-[82vh] bg-white border-2 border-emerald-600 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div class="sidebar-dark-green text-white px-4 py-3 flex items-center justify-between">
+      <div>
+        <div class="text-sm font-black">🤖 Municipal AI Energy Assistant</div>
+        <div class="text-[10px] text-emerald-200">Backed by 10 Autonomous Energy Agents</div>
+      </div>
+      <button onclick="toggleAiChat()" class="text-emerald-200 hover:text-white font-bold text-sm">✕</button>
+    </div>
+    <div id="aiChatMessages" class="p-3 space-y-2.5 overflow-y-auto flex-1 bg-emerald-50/40 text-xs max-h-[380px]"></div>
+    <div class="p-2 bg-white border-t border-emerald-100 flex flex-wrap gap-1 text-[10px]">
+      <button onclick="askQuickPrompt('How much electricity did Bhimavaram consume in the previous financial year?')" class="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold">FY 25-26 Total?</button>
+      <button onclick="askQuickPrompt('Which municipal property consumes the highest electricity?')" class="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold">Top Property?</button>
+      <button onclick="askQuickPrompt('What will be the electricity demand in 2030 and 2035?')" class="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold">2030 &amp; 2035 Forecast?</button>
+      <button onclick="askQuickPrompt('How much money can be saved by converting all streetlights to LED?')" class="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold">LED Savings?</button>
+      <button onclick="askQuickPrompt('Prepare a Green Energy Action Plan for Bhimavaram Municipality.')" class="px-2 py-1 rounded bg-green-600 text-white font-bold">Green Action Plan</button>
+    </div>
+    <form onsubmit="submitAiChat(event)" class="p-2.5 bg-white border-t border-emerald-200 flex gap-2">
+      <input id="aiChatInput" type="text" placeholder="Ask about tariffs, solar, wards, DTRs, 2035 forecast..." class="flex-1 bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2 text-xs focus:outline-none" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs">Send</button>
+    </form>
+  </div>
+
+  <!-- PROPERTY DRILL-DOWN MODAL -->
+  <div id="propModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-emerald-200 space-y-3">
+      <div class="flex items-start justify-between border-b border-emerald-100 pb-2">
+        <h3 id="propModalTitle" class="text-base font-black text-emerald-950">Property Energy Profile</h3>
+        <button onclick="document.getElementById('propModal').classList.add('hidden')" class="px-2 py-0.5 rounded bg-slate-100 font-bold text-xs">✕</button>
+      </div>
+      <div id="propModalBody" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Application Controller -->
+  <script src="assets/bhimavaram_energy_app.js?v=20261229"></script>
+</body>
+</html>
