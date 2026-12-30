@@ -1,5 +1,5 @@
 // Bhimavaram Municipality - 52 Elected Ward Councillors (Municipal Elections Nov, 2026)
-// Source: Official Election Results Chart (Eenadu, 01/12/2026)
+// Source: Election Results Chart (Eenadu, 01/12/2026)
 // Seat Tally (52 Wards): JSP: 20 | TDP: 17 | IND: 7 | BJP: 5 | YSRCP: 3
 
 var BHIMAVARAM_PARTY_META = {

@@ -109,7 +109,7 @@
     </div>
   </header>
 
-  <!-- Official Gazette & KPI Strip -->
+  <!-- Gazette & KPI Strip -->
   <section class="bg-slate-900/70 border-b border-slate-800 px-4 py-3">
     <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
@@ -150,11 +150,11 @@
 
     <!-- Left Sidebar: GIS Layer Controls & Raster Overlay Calibration -->
     <aside class="lg:col-span-4 flex flex-col gap-3">
-      <!-- Georeferenced Official DTCP Raster Overlay Control -->
+      <!-- Georeferenced DTCP Raster Overlay Control -->
       <div class="bg-slate-900 border border-indigo-500/40 rounded-xl p-3.5 shadow-lg">
         <div class="flex items-center justify-between gap-2 mb-2">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
-            <span>🛰️</span> DTCP 2041 Official Map Overlay
+            <span>🛰️</span> DTCP 2041 Map Overlay
           </h2>
           <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
             <input type="checkbox" id="toggleRasterOverlay" checked onchange="updateRasterOverlay()" class="accent-indigo-500 w-4 h-4">
@@ -167,7 +167,7 @@
           <span id="rasterOpacityVal" class="font-mono font-bold text-cyan-300 w-9 text-right">58%</span>
         </div>
         <p class="text-[11px] text-slate-400 mt-1.5">
-          Georeferenced from official DTCP A0 PDF (<code class="text-cyan-300">HZtDmykL.pdf</code>) using graticule ticks (81°27'E–81°35'30"E, 16°28'40"N–16°35'40"N).
+          Georeferenced from DTCP A0 PDF (<code class="text-cyan-300">HZtDmykL.pdf</code>) using graticule ticks (81°27'E–81°35'30"E, 16°28'40"N–16°35'40"N).
         </p>
       </div>
 
@@ -220,15 +220,15 @@
       </div>
     </section>
 
-    <!-- Full-Width Official Proposed Land Use Breakdown Table & Visual Bars -->
+    <!-- Full-Width Proposed Land Use Breakdown Table & Visual Bars -->
     <section class="lg:col-span-12 bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-xl">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-            <span>📊</span> అధికారిక ప్రతిపాదిత భూ వినియోగ వివరాలు — భీమవరం మాస్టర్ ప్లాన్ 2041 (Official Proposed Land Use Table)
+            <span>📊</span> అధికారిక ప్రతిపాదిత భూ వినియోగ వివరాలు — భీమవరం మాస్టర్ ప్లాన్ 2041 (Proposed Land Use Table)
           </h2>
           <p class="text-xs text-slate-400">
-            Extracted verbatim from DTCP AP Official Map (<a href="https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf" target="_blank" class="text-cyan-400 underline">HZtDmykL.pdf</a>) • Approved in G.O.Ms.No. 09 MA&amp;UD Dept. dt. 17-01-2024 • Click any row to focus that GIS layer on the map.
+            Extracted verbatim from DTCP AP Map (<a href="https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf" target="_blank" class="text-cyan-400 underline">HZtDmykL.pdf</a>) • Approved in G.O.Ms.No. 09 MA&amp;UD Dept. dt. 17-01-2024 • Click any row to focus that GIS layer on the map.
           </p>
         </div>
         <button onclick="downloadFullGeoJSON()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow">
@@ -267,7 +267,11 @@
   </main>
 
   <footer class="border-t border-slate-800 bg-slate-900/80 py-3 px-4 text-center text-xs text-slate-400">
-    Bhimavaram Municipality Urban Intelligence Suite • Official Source: DTCP AP &amp; Eluru Urban Development Authority (EUDA) — G.O.Ms.No. 09 MA&amp;UD (17-01-2024)
+    Bhimavaram Municipality Urban Intelligence Suite • Data Source: DTCP AP &amp; Eluru Urban Development Authority (EUDA) — G.O.Ms.No. 09 MA&amp;UD (17-01-2024)
+    <div class="max-w-7xl mx-auto mt-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed text-center">
+      <span class="inline-flex items-center gap-1 font-bold text-amber-400"><span>⚠️</span><span>నిరాకరణ ప్రకటన / Disclaimer:</span></span>
+      <span>ఈ వెబ్‌సైట్, డ్యాష్‌బోర్డ్ మరియు GIS పటాలలోని సమాచారం కేవలం అవగాహన, విశ్లేషణ &amp; పరిశీలన అవసరాల కోసం మాత్రమే రూపొందించబడింది. ఇది అధికారిక ప్రభుత్వ పత్రం లేదా పోర్టల్ కాదు (Not an official government portal or document — For informational &amp; analytical reference only).</span>
+    </div>
   </footer>
 
   <script>
@@ -301,7 +305,7 @@
       basemaps.osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' });
       basemaps.dark.addTo(map);
 
-      // Georeferenced Official DTCP Master Plan 2041 Raster Overlay
+      // Georeferenced DTCP Master Plan 2041 Raster Overlay
       rasterOverlayLayer = L.imageOverlay(MP.rasterOverlay.imagePath, MP.rasterOverlay.bounds, {
         opacity: 0.58,
         interactive: false
@@ -388,7 +392,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="text-sm font-black text-white">${p.nameEn} <span class="text-amber-300 telugu-font font-normal">(${p.nameTe || ''})</span></div>
-            <p class="text-slate-300 mt-0.5">${p.description || 'Official DTCP Bhimavaram Master Plan 2041 GIS Feature.'}</p>
+            <p class="text-slate-300 mt-0.5">${p.description || 'DTCP Bhimavaram Master Plan 2041 GIS Feature.'}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             ${p.areaHa ? `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono font-bold">${p.areaHa} Ha</span>` : ''}

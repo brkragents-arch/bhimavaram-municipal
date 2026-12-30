@@ -1,7 +1,7 @@
 /**
  * భీమవరం పురపాలక సంఘం - పోలింగ్ కేంద్రాల సమగ్ర డేటాబేస్ (122 పోలింగ్ బూతులు & 37 ప్రధాన కేంద్రాలు)
- * Official Polling Stations Registry for Bhimavaram Municipal Elections
- * Extracted from official municipal election dataset (Booths 17 - 153).
+ * Polling Stations Registry for Bhimavaram Municipal Elections
+ * Extracted from municipal election dataset (Booths 17 - 153).
  */
 
 var BHIMAVARAM_POLLING_STATIONS = [

@@ -401,7 +401,7 @@
         </div>
       </div>
 
-      <!-- Dedicated 52 Wards Official Boundaries (Source Gazette) & Google Streets GIS Banner Card -->
+      <!-- Dedicated 52 Wards Boundaries (Source Gazette) & Google Streets GIS Banner Card -->
       <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border border-emerald-500/50 rounded-xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl shadow-inner text-emerald-300">
@@ -676,7 +676,7 @@
         <!-- Scrollable Demographics & Boundaries Body -->
         <div class="flex-1 overflow-y-auto pr-1 space-y-2.5 min-h-0">
           
-          <!-- Official Gazette Boundaries (North, East, South, West) -->
+          <!-- Gazette Boundaries (North, East, South, West) -->
           <div class="bg-slate-950/70 rounded-lg p-2.5 border border-emerald-500/30 shadow-sm">
             <div class="text-[11px] font-bold text-emerald-400 mb-1.5 flex items-center justify-between">
               <span class="flex items-center gap-1">
@@ -1000,7 +1000,7 @@
 
   <!-- Ward Data Script & Interactive Engine -->
   <script>
-    // Project all 52 Wards from official boundaries into SVG viewBox="0 0 1000 750"
+    // Project all 52 Wards from boundaries into SVG viewBox="0 0 1000 750"
     const SVG_CONFIG = {
       viewW: 1000,
       viewH: 750,
@@ -1191,7 +1191,7 @@
       }).join('');
     }
 
-    // Combine official 52 wards boundaries data with demographic estimation & candidates
+    // Combine 52 wards boundaries data with demographic estimation & candidates
     const wardsData = (typeof BHIMAVARAM_52_WARDS_DATA !== 'undefined' ? BHIMAVARAM_52_WARDS_DATA : []).map(w => {
       const cand = (typeof BHIMAVARAM_ELECTION_CANDIDATES !== 'undefined') ? BHIMAVARAM_ELECTION_CANDIDATES[w.ward] : null;
       
@@ -1210,7 +1210,7 @@
 
       const centerSvg = projectToSvg(w.center[0], w.center[1]);
 
-      // Official Ward Demographic & Voter Statistics (Total Pop: 1,68,940 | Total Voters: 1,45,737)
+      // Ward Demographic & Voter Statistics (Total Pop: 1,68,940 | Total Voters: 1,45,737)
       const popBase = w.pop || (2800 + ((w.ward * 113) % 1200));
       const male = w.male || Math.round(popBase * 0.493);
       const female = w.female || (popBase - male);
@@ -1852,7 +1852,7 @@
         }
       });
 
-      // Filter wards strictly by official number range
+      // Filter wards strictly by number range
       wardsData.forEach(w => {
         const elem = document.getElementById(`ward-elem-${w.id}`);
         const pill = document.getElementById(`pill-ward-${w.id}`);

@@ -854,7 +854,7 @@
     w.document.write(`<html><head><title>${esc(TEN_REPORTS[idx])}</title><style>body{font-family:Inter,sans-serif;padding:28px;color:#0f172a}h1{color:#064e3b;border-bottom:2px solid #064e3b;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px;text-align:left}th{background:#ecfdf5}</style></head><body>
       <h1>${esc(TEN_REPORTS[idx])}</h1>
       <p><b>ULB:</b> Bhimavaram Municipality (ULB 88) • <b>DISCOM:</b> APEPDCL • <b>Reporting Period:</b> FY ${fy.fy} • <b>Generated:</b> ${new Date().toLocaleDateString('en-IN')}</p>
-      <p><b>Data Governance Notice:</b> Combines Verified Official AP CDMA/CEA/APERC benchmarks with calibrated Engineering Estimates and AI Projections. No APEPDCL billing figures are fabricated.</p>
+      <p><b>Data Governance Notice:</b> Combines Verified Source AP CDMA/CEA/APERC benchmarks with calibrated Engineering Estimates and AI Projections. No APEPDCL billing figures are fabricated.</p>
       <h3>Executive Summary</h3>
       <ul>
         <li>APEPDCL Area Supply: <b>${fy.suppliedMU} MU</b> | Billed Total: <b>${fy.billedTotalMU} MU</b> | Distribution Losses: <b>${fy.distLossPct}%</b></li>

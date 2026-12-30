@@ -1,7 +1,7 @@
-// Bhimavaram Municipality - Complete 52 Wards Official Gazette & AP CDMA GIS Aligned Boundary Dataset
+// Bhimavaram Municipality - Complete 52 Wards Gazette & AP CDMA GIS Aligned Boundary Dataset
 // Planar Non-Overlapping High-Precision Polygon Partition (49.16 sq km)
 // Sources:
-//   1. Official AP CDMA GIS Portal: https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map (46 Sachivalayam Polygons)
+//   1. AP CDMA GIS Portal: https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map (46 Sachivalayam Polygons)
 //   2. Bhimavaram Municipality 52-Ward Delimitation Order & Gazette Notification (Pages 1 to 17)
 
 var BHIMAVARAM_52_WARDS_DATA = [
@@ -308,7 +308,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "WEDNESDAYMARKET-01",
     "cdmaSachivalayamNameTe": "వెడ్నెస్‌డే మార్కెట్-01",
     "cdmaRelation": "North half of WEDNESDAYMARKET-01",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 2,
@@ -499,7 +499,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "WEDNESDAYMARKET-01",
     "cdmaSachivalayamNameTe": "వెడ్నెస్‌డే మార్కెట్-01",
     "cdmaRelation": "South half of WEDNESDAYMARKET-01",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 3,
@@ -648,7 +648,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "NARASAIYYAAGRAHARAM-01",
     "cdmaSachivalayamNameTe": "నరసయ్య అగ్రహారం-01",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 4,
@@ -857,7 +857,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "NARASAIYYAAGRAHARAM-02",
     "cdmaSachivalayamNameTe": "నరసయ్య అగ్రహారం-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 5,
@@ -1013,7 +1013,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "KURMAIAHPETA",
     "cdmaSachivalayamNameTe": "కుర్మయ్యపేట (పశ్చిమ)",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 6,
@@ -1547,7 +1547,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "MARUTHINAGAR",
     "cdmaSachivalayamNameTe": "మారుతీ నగర్",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 7,
@@ -1819,7 +1819,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "LEPRASSYCOLONY",
     "cdmaSachivalayamNameTe": "లెప్రసీ కాలనీ (గాంధీనగర్)",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 8,
@@ -1929,7 +1929,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "KURMAIPETA",
     "cdmaSachivalayamNameTe": "కుర్మయ్యపేట (తూర్పు)",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 9,
@@ -2193,7 +2193,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SCAVENGERSCOLONY-01",
     "cdmaSachivalayamNameTe": "స్కావెంజర్స్ కాలనీ-01",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 10,
@@ -2390,7 +2390,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "GARUVPETA",
     "cdmaSachivalayamNameTe": "గరువుపేట",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 11,
@@ -2551,7 +2551,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "YSRCOLONY",
     "cdmaSachivalayamNameTe": "వై.ఎస్.ఆర్. కాలనీ",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 12,
@@ -3042,7 +3042,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "MUGGUPETE",
     "cdmaSachivalayamNameTe": "ముగ్గుపేట (బ్రిడ్జిపేట)",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 13,
@@ -4101,7 +4101,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "TADERU",
     "cdmaSachivalayamNameTe": "తాడేరు (గ్రామ సచివాలయం)",
     "cdmaRelation": "Exact CDMA boundary (Taderu)",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 14,
@@ -4512,7 +4512,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHIGIDILAPETA-01",
     "cdmaSachivalayamNameTe": "చిగిడిలపేట-01",
     "cdmaRelation": "South section of CHIGIDILAPETA-01",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 15,
@@ -4684,7 +4684,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHIGIDILAPETA-01",
     "cdmaSachivalayamNameTe": "చిగిడిలపేట-01",
     "cdmaRelation": "North section of CHIGIDILAPETA-01",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 16,
@@ -4770,7 +4770,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHIGIDILAPETA-02",
     "cdmaSachivalayamNameTe": "చిగిడిలపేట-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 17,
@@ -4926,7 +4926,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "GANGANAMMAGUNTA",
     "cdmaSachivalayamNameTe": "గంగనమ్మ గుంట",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 18,
@@ -5071,7 +5071,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "GANDHAMVENKAIAHNAIDUSTREET",
     "cdmaSachivalayamNameTe": "గంధం వెంకయ్యనాయుడు వీధి",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 19,
@@ -5275,7 +5275,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "YAMIJALAVARISTREET",
     "cdmaSachivalayamNameTe": "యామిజాలవారి వీధి",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 20,
@@ -5419,7 +5419,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHIGIDILAPETA-03",
     "cdmaSachivalayamNameTe": "చిగిడిలపేట-03",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 21,
@@ -5549,7 +5549,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SCAVENGERSCOLONY-02",
     "cdmaSachivalayamNameTe": "స్కావెంజర్స్ కాలనీ-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 22,
@@ -5684,7 +5684,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "WEDNESDAYMARKET-03",
     "cdmaSachivalayamNameTe": "వెడ్నెస్‌డే మార్కెట్-03",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 23,
@@ -5874,7 +5874,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "WEDNESDAYMARKET-02",
     "cdmaSachivalayamNameTe": "వెడ్నెస్‌డే మార్కెట్-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 24,
@@ -6059,7 +6059,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "VEERAMMAPARK + GANNABATHULA",
     "cdmaSachivalayamNameTe": "వీరమ్మ పార్క్ + గన్నబాతుల వీధి",
     "cdmaRelation": "Union of VEERAMMAPARK & GANNABATHULA",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 25,
@@ -6212,7 +6212,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SARAJJUVARISTREET",
     "cdmaSachivalayamNameTe": "సరాజువారి వీధి",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 26,
@@ -6390,7 +6390,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "EDWARDTANK",
     "cdmaSachivalayamNameTe": "ఎడ్వర్డ్ ట్యాంక్",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 27,
@@ -6557,7 +6557,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "LECTURERSTREET-02",
     "cdmaSachivalayamNameTe": "లెక్చరర్స్ స్ట్రీట్-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 28,
@@ -6658,7 +6658,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SUNKARAPADDIAHSTREET",
     "cdmaSachivalayamNameTe": "సుంకర పెద్దయ్య వీధి",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 29,
@@ -6787,7 +6787,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SPSTREET",
     "cdmaSachivalayamNameTe": "ఎస్.పి. స్ట్రీట్",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 30,
@@ -6934,7 +6934,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "BANKCOLONY-01",
     "cdmaSachivalayamNameTe": "బ్యాంక్ కాలనీ-01",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 31,
@@ -7079,7 +7079,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHINNAPETA",
     "cdmaSachivalayamNameTe": "చిన్నపేట",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 32,
@@ -7266,7 +7266,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "BANKCOLONY-02",
     "cdmaSachivalayamNameTe": "బ్యాంక్ కాలనీ-02",
     "cdmaRelation": "North section of BANKCOLONY-02",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 33,
@@ -7658,7 +7658,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "BANKCOLONY-02",
     "cdmaSachivalayamNameTe": "బ్యాంక్ కాలనీ-02",
     "cdmaRelation": "South section of BANKCOLONY-02",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 34,
@@ -7982,7 +7982,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "LECTURERSTREET-01",
     "cdmaSachivalayamNameTe": "లెక్చరర్స్ స్ట్రీట్-01",
     "cdmaRelation": "South section of LECTURERSTREET-01",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 35,
@@ -8190,7 +8190,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "LECTURERSTREET-01",
     "cdmaSachivalayamNameTe": "లెక్చరర్స్ స్ట్రీట్-01",
     "cdmaRelation": "North section of LECTURERSTREET-01",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 36,
@@ -8302,7 +8302,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "BALUSUMUDI",
     "cdmaSachivalayamNameTe": "బాలుసుమూడి",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 37,
@@ -8481,7 +8481,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SRIRAMPURAM",
     "cdmaSachivalayamNameTe": "శ్రీరాంపురం-01",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 38,
@@ -8707,7 +8707,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "GANDHI BOMMA CENTER,RAYALAM-2",
     "cdmaSachivalayamNameTe": "గాంధీ బొమ్మ సెంటర్, రాయలం-2",
     "cdmaRelation": "North section of RAYALAM-2",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 39,
@@ -9014,7 +9014,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "GANDHI BOMMA CENTER,RAYALAM-2",
     "cdmaSachivalayamNameTe": "గాంధీ బొమ్మ సెంటర్, రాయలం-2",
     "cdmaRelation": "South section of RAYALAM-2",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 40,
@@ -9308,7 +9308,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "RAYALAM-1",
     "cdmaSachivalayamNameTe": "రాయలం-1 (గ్రామ సచివాలయం)",
     "cdmaRelation": "North section of RAYALAM-1",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 41,
@@ -9585,7 +9585,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "RAYALAM-1",
     "cdmaSachivalayamNameTe": "రాయలం-1 (గ్రామ సచివాలయం)",
     "cdmaRelation": "South section of RAYALAM-1",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 42,
@@ -9975,7 +9975,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHINAMIRAM-1",
     "cdmaSachivalayamNameTe": "చినమిరం-1 (గ్రామ సచివాలయం)",
     "cdmaRelation": "South section of CHINAMIRAM-1",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 43,
@@ -10396,7 +10396,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "CHINAMIRAM-1",
     "cdmaSachivalayamNameTe": "చినమిరం-1 (గ్రామ సచివాలయం)",
     "cdmaRelation": "North section of CHINAMIRAM-1",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 44,
@@ -10824,7 +10824,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "VENKATRAJU NAGARA, CHINAMIRAM-2",
     "cdmaSachivalayamNameTe": "వెంకట్రాజు నగర్, చినమిరం-2",
     "cdmaRelation": "Exact CDMA boundary (Chinamiram-2)",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 45,
@@ -11040,7 +11040,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "TVTOWERASRNAGAR",
     "cdmaSachivalayamNameTe": "టీవీ టవర్ ASR నగర్",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 46,
@@ -11356,7 +11356,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SURYANARAYANAPURAM",
     "cdmaSachivalayamNameTe": "సూర్యనారాయణ పురం",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 47,
@@ -11498,7 +11498,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SRIRAMPURAM",
     "cdmaSachivalayamNameTe": "శ్రీరాంపురం-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 48,
@@ -11623,7 +11623,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SIVARAOPETA-02",
     "cdmaSachivalayamNameTe": "శివరావుపేట-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 49,
@@ -11738,7 +11738,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "DURGAPURAM-01",
     "cdmaSachivalayamNameTe": "దుర్గాపురం-01",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 50,
@@ -12019,7 +12019,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "SIVARAOPETA-01",
     "cdmaSachivalayamNameTe": "శివరావుపేట-01",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 51,
@@ -12877,7 +12877,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "K ANNAVARAM",
     "cdmaSachivalayamNameTe": "కె. అన్నవరం (గ్రామ సచివాలయం)",
     "cdmaRelation": "Exact CDMA boundary (K Annavaram)",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   },
   {
     "ward": 52,
@@ -13065,7 +13065,7 @@ var BHIMAVARAM_52_WARDS_DATA = [
     "cdmaSachivalayamName": "DURGAPURAM-02",
     "cdmaSachivalayamNameTe": "దుర్గాపురం-02",
     "cdmaRelation": "Exact CDMA boundary",
-    "boundarySource": "AP CDMA Official GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
+    "boundarySource": "AP CDMA GIS (bhimavaram.cdma.ap.gov.in) + Gazette Delimitation"
   }
 ];
 

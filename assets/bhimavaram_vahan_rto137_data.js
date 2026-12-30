@@ -1,5 +1,5 @@
 /**
- * Bhimavaram RTO (AP137) Official VAHAN Vehicle Registrations (2020 - Dec 2026)
+ * Bhimavaram RTO (AP137) VAHAN Vehicle Registrations (2020 - Dec 2026)
  * & 2017 Transport Department Baseline -> To-Date Class-Wise Fleet Estimation
  *
  * Sources:

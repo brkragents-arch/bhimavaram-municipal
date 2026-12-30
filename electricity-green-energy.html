@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tiro+Telugu&display=swap" rel="stylesheet" />
 
-  <!-- Official Bhimavaram 52 Wards GIS & Energy AI Engine -->
+  <!-- Bhimavaram 52 Wards GIS & Energy AI Engine -->
   <script src="assets/bhimavaram_52_wards_boundaries.js"></script>
   <script src="assets/bhimavaram_energy_data.js?v=20261229"></script>
 
@@ -137,7 +137,7 @@
       <div class="mt-2 pt-2 border-t border-emerald-100 flex flex-wrap items-center justify-between gap-2 text-[10px]">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="font-bold text-slate-600">Data Provenance Legend:</span>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">● Verified Official (AP CDMA / CEA / APERC)</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">● Verified Source (AP CDMA / CEA / APERC)</span>
           <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 font-bold">● Imported Historical (CSV/Bill Upload)</span>
           <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold">● Engineering Estimate (Calibrated Model)</span>
           <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-300 font-bold">● AI Projection (1–10 Yr)</span>
@@ -373,7 +373,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-black text-emerald-950">🗺️ Bhimavaram Municipality Interactive 14-Layer GIS Energy Map</h2>
-            <p class="text-xs text-slate-600">Official 52-ward Gazette boundaries, substations, feeders, overloaded DTRs, WTP/STP, solar potential &amp; domestic heatmap</p>
+            <p class="text-xs text-slate-600">52-ward Gazette boundaries, substations, feeders, overloaded DTRs, WTP/STP, solar potential &amp; domestic heatmap</p>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold">Click any Ward or Asset for Energy Drill-Down</span>
         </div>
@@ -520,7 +520,7 @@
       <section id="sec-datamanagement" class="energy-section hidden space-y-5">
         <div>
           <h2 class="text-lg font-black text-emerald-950">🗄️ Data Acquisition, CSV/Bill Importer &amp; Governance Audit Log</h2>
-          <p class="text-xs text-slate-600">Upload official APEPDCL CSV/JSON billing records or enter monthly municipal bills manually — all changes are logged with provenance tags</p>
+          <p class="text-xs text-slate-600">Upload APEPDCL CSV/JSON billing records or enter monthly municipal bills manually — all changes are logged with provenance tags</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -549,7 +549,7 @@
                 </div>
                 <div>
                   <label class="font-bold text-slate-700">APEPDCL Bill Period</label>
-                  <input id="manualPeriod" type="text" value="Nov 2026 Official Bill" class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+                  <input id="manualPeriod" type="text" value="Nov 2026 Bill" class="mt-1 w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
                 </div>
               </div>
               <button type="submit" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black shadow">✅ Ingest Verified Bill &amp; Mark as Imported Historical</button>
@@ -561,7 +561,7 @@
             <h3 class="text-sm font-extrabold text-sky-900">📥 Bulk CSV / JSON Import (APEPDCL / Smart Meter Data)</h3>
             <p class="text-xs text-slate-600">Download the standardized municipal electricity CSV template, fill with APEPDCL billing exports, and import to upgrade estimates to <b>Imported Historical</b>.</p>
             <div class="flex flex-wrap gap-2">
-              <button onclick="downloadCsvTemplate()" class="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold">⬇️ Download Official CSV Template</button>
+              <button onclick="downloadCsvTemplate()" class="px-3 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold">⬇️ Download CSV Template</button>
               <label class="px-3 py-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 text-xs font-bold cursor-pointer">
                 📤 Upload CSV / JSON File
                 <input type="file" accept=".csv,.json" onchange="handleBulkImport(event)" class="hidden" />
@@ -583,6 +583,16 @@
         </div>
       </section>
     </main>
+    <!-- Bottom Disclaimer Statement -->
+    <footer class="mt-auto border-t border-emerald-200 bg-emerald-50/90 px-5 py-3 text-center text-xs text-slate-600 no-print">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 leading-relaxed">
+        <span class="inline-flex items-center gap-1 font-bold text-amber-700 shrink-0">
+          <span>⚠️</span>
+          <span>నిరాకరణ ప్రకటన / Disclaimer:</span>
+        </span>
+        <span>ఈ వెబ్‌సైట్, డ్యాష్‌బోర్డ్ మరియు GIS పటాలలోని సమాచారం కేవలం అవగాహన, విశ్లేషణ &amp; పరిశీలన అవసరాల కోసం మాత్రమే రూపొందించబడింది. ఇది అధికారిక ప్రభుత్వ పత్రం లేదా పోర్టల్ కాదు (Not an official government portal or document — For informational &amp; analytical reference only).</span>
+      </div>
+    </footer>
   </div>
 
   <!-- FLOATING AI ENERGY ASSISTANT DRAWER -->

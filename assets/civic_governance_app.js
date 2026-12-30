@@ -258,7 +258,7 @@
       attribution: '&copy; OpenStreetMap | Bhimavaram 52 Wards GIS'
     }).addTo(citizenMap);
 
-    // Draw all 52 official Bhimavaram ward boundaries
+    // Draw all 52 Bhimavaram ward boundaries
     WARDS.forEach((w) => {
       if (!w.polygon) return;
       const poly = L.polygon(w.polygon, {
@@ -833,7 +833,7 @@
     const wardNo = Number(document.getElementById('councillorWardSelect')?.value || 14);
     const c = COUNCILLORS[wardNo];
     const actorName = c ? `${c.councillorEn} (Ward ${wardNo} Councillor)` : `Ward ${wardNo} Councillor`;
-    const note = prompt(`Enter official recommendation / justification for +${boost} priority boost on ${code}:`, 'High citizen footfall and urgent safety priority in ward.');
+    const note = prompt(`Enter recommendation / justification for +${boost} priority boost on ${code}:`, 'High citizen footfall and urgent safety priority in ward.');
     if (note === null) return;
 
     try {
@@ -1313,7 +1313,7 @@
       }
       recomputeAndRenderAll();
       viewWorkOrderCert(code);
-      showToast(`Official Work Order generated for ${code}!`, 'success');
+      showToast(`Work Order generated for ${code}!`, 'success');
     } catch (err) {
       showToast('Work Order failed: ' + err.message, 'error');
     }
@@ -1325,7 +1325,7 @@
     const cost = t.verifiedCost || t.aiEstimatedCost;
     document.getElementById('workOrderCertBody').innerHTML = `
       <div class="grid grid-cols-2 gap-3 p-3 bg-slate-100 rounded-xl">
-        <div><span class="text-slate-500 block">Official Work Order ID</span><strong class="font-mono text-sm">${esc(t.workOrderNo)}</strong></div>
+        <div><span class="text-slate-500 block">Work Order ID</span><strong class="font-mono text-sm">${esc(t.workOrderNo)}</strong></div>
         <div><span class="text-slate-500 block">Issue Date</span><strong>${new Date(t.workOrderIssuedAt || t.updatedAt).toLocaleDateString('en-IN')}</strong></div>
         <div><span class="text-slate-500 block">Civic Ticket &amp; Ward</span><strong>${esc(t.ticketCode)} • Ward ${t.wardNo} (${esc(t.wardNameEn)})</strong></div>
         <div><span class="text-slate-500 block">Sanctioned Amount (AP SSR)</span><strong class="text-emerald-700 text-sm">${fmtINR(cost)}</strong></div>

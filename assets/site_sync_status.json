@@ -1133,7 +1133,7 @@
     {
       "id": "westgodavari_portal",
       "nameTe": "పశ్చిమ గోదావరి జిల్లా అధికారిక పోర్టల్",
-      "nameEn": "West Godavari District Official Portal",
+      "nameEn": "West Godavari District Portal",
       "url": "https://westgodavari.ap.gov.in/map-of-district/",
       "status": "synced",
       "httpCode": 200,
@@ -1195,7 +1195,7 @@
     {
       "id": "cdmaGis",
       "labelTe": "AP CDMA GIS పాలిగాన్లు",
-      "labelEn": "AP CDMA Official GIS GeoJSON",
+      "labelEn": "AP CDMA GIS GeoJSON",
       "rel": "assets/bhimavaram_cdma_gis.geojson",
       "ok": true,
       "sizeKb": 229.7,

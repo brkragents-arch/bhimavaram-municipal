@@ -11,7 +11,7 @@
 
   const ALL_PORTAL_DATASETS = [
     { id: 'wards52', labelTe: '52 వార్డుల సరిహద్దులు & జనాభా', labelEn: '52 Wards Boundaries & Demographics', rel: 'assets/bhimavaram_52_wards_boundaries.js' },
-    { id: 'cdmaGis', labelTe: 'AP CDMA GIS పాలిగాన్లు', labelEn: 'AP CDMA Official GIS GeoJSON', rel: 'assets/bhimavaram_cdma_gis.geojson' },
+    { id: 'cdmaGis', labelTe: 'AP CDMA GIS పాలిగాన్లు', labelEn: 'AP CDMA GIS GeoJSON', rel: 'assets/bhimavaram_cdma_gis.geojson' },
     { id: 'elections', labelTe: 'మున్సిపల్ ఎన్నికల అభ్యర్థులు', labelEn: 'Municipal Election Candidates', rel: 'assets/bhimavaram_election_candidates.js' },
     { id: 'polling', labelTe: 'పోలింగ్ కేంద్రాలు (బూతులు)', labelEn: 'Polling Stations Registry', rel: 'assets/bhimavaram_polling_stations.js' },
     { id: 'waterbodies', labelTe: 'APSAC చెరువులు & కాలువలు', labelEn: 'APSAC Waterbodies & Canals', rel: 'assets/bhimavaram_waterbodies_data.js' },
@@ -175,7 +175,7 @@
       {
         id: 'westgodavari_portal',
         nameTe: 'పశ్చిమ గోదావరి జిల్లా అధికారిక పోర్టల్',
-        nameEn: 'West Godavari District Official Portal',
+        nameEn: 'West Godavari District Portal',
         url: 'https://westgodavari.ap.gov.in/map-of-district/',
         status: 'synced',
         httpCode: 200,

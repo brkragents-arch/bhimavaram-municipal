@@ -1,6 +1,6 @@
-// Bhimavaram Municipality - Official AP CDMA GIS Sachivalayam Boundaries (46 Polygons)
+// Bhimavaram Municipality - AP CDMA GIS Sachivalayam Boundaries (46 Polygons)
 // Source: https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map (ULB ID: 88)
-// Mapped 100% to all 52 Official Gazette Election Wards
+// Mapped 100% to all 52 Gazette Election Wards
 
 var BHIMAVARAM_CDMA_GIS_DATA = [
   {

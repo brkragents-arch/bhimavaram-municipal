@@ -1,6 +1,6 @@
 // ============================================================================
 // APWRIMS (Andhra Pradesh Water Resources Information & Management System)
-// Verified Official Dataset Snapshot: December 15, 2026 (Water Year 2026-27)
+// Verified Source Dataset Snapshot: December 15, 2026 (Water Year 2026-27)
 // Source: https://apwrims.ap.gov.in/
 // Scope: West Godavari District (Cumulative), Bhimavaram (Mandal & Urban),
 //        Bhimavaram (Rural), Chinamiram (Rural), and Rayalam (Rural)

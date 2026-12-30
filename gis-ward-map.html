@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- 52 Wards Official Gazette & AP CDMA GIS Aligned Boundaries + Elections Data -->
+  <!-- 52 Wards Gazette & AP CDMA GIS Aligned Boundaries + Elections Data -->
   <script src="assets/bhimavaram_52_wards_boundaries.js?v=20261203-cdma"></script>
   <script src="assets/bhimavaram_election_candidates.js?v=20261203-cdma"></script>
   
@@ -499,7 +499,7 @@
             </div>
           </div>
 
-          <!-- Official AP CDMA GIS Sachivalayam Mapping Box -->
+          <!-- AP CDMA GIS Sachivalayam Mapping Box -->
           <div id="sideWardCdmaContainer" class="bg-slate-950/80 rounded-lg p-2.5 border border-rose-500/40 shadow-sm">
             <div class="text-[11px] font-bold text-rose-400 mb-1.5 flex items-center justify-between">
               <span class="flex items-center gap-1">
@@ -534,7 +534,7 @@
             </div>
           </div>
 
-          <!-- Official Gazette Boundaries (North, East, South, West) -->
+          <!-- Gazette Boundaries (North, East, South, West) -->
           <div id="sideWardGazetteBoundaries" class="bg-slate-950/70 rounded-lg p-2.5 border border-emerald-500/30">
             <div class="text-[11px] font-bold text-emerald-400 mb-1.5 flex items-center justify-between">
               <span class="flex items-center gap-1">
@@ -654,7 +654,7 @@
     </div>
   </footer>
 
-  <!-- Waterbodies & Temporal Changes Modal (APSAC Official Survey) -->
+  <!-- Waterbodies & Temporal Changes Modal (APSAC Survey) -->
   <div id="waterbodiesModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] flex flex-col my-auto">
       
@@ -820,7 +820,7 @@
           </div>
         </div>
 
-        <!-- Tab 3: Official APSAC Map Image & Overlay -->
+        <!-- Tab 3: APSAC Map Image & Overlay -->
         <div id="tabContent_mapview" class="hidden space-y-3">
           <div class="flex items-center justify-between bg-slate-950 p-2.5 rounded-xl border border-slate-800">
             <div>
@@ -912,9 +912,9 @@
   <!-- Application Logic JavaScript -->
   <script>
     // ====================================================
-    // Bhimavaram Municipality Official AP CDMA GIS Portal
+    // Bhimavaram Municipality AP CDMA GIS Portal
     // Supports:
-    //   1. 52 Wards (AP CDMA GIS Aligned + Official Gazette) [Default]
+    //   1. 52 Wards (AP CDMA GIS Aligned + Gazette) [Default]
     //   2. 46 Sachivalayams (Exact AP CDMA GIS Polygons)
     //   3. 39 Wards (Legacy Town Master Plan)
     // ====================================================
@@ -1043,7 +1043,7 @@
       // Default Basemap: Google Streets
       baseLayers.google_streets.addTo(map);
 
-      // Scanned Official Map Plan Overlay (optional in 52/CDMA modes, active in 39 mode)
+      // Scanned Map Plan Overlay (optional in 52/CDMA modes, active in 39 mode)
       scannedOverlay = L.imageOverlay('assets/bhimavaram_39_wards_official_map.jpg', scannedBounds, {
         opacity: 0.70,
         interactive: false,
@@ -1189,7 +1189,7 @@
     }
 
     // ----------------------------------------------------
-    // Render Ward Polygons (52 CDMA-Aligned / 46 CDMA Official / 39 Legacy)
+    // Render Ward Polygons (52 CDMA-Aligned / 46 CDMA / 39 Legacy)
     // ----------------------------------------------------
     function renderWardPolygons() {
       wardPolygonLayers.forEach(l => map.removeLayer(l));
@@ -1257,7 +1257,7 @@
           wardPolygonLayers.push(polygon);
         });
       } else if (activeWardMode === 'cdma') {
-        // 46 Official AP CDMA Sachivalayam Polygons (bhimavaram.cdma.ap.gov.in)
+        // 46 AP CDMA Sachivalayam Polygons (bhimavaram.cdma.ap.gov.in)
         (typeof BHIMAVARAM_CDMA_GIS_DATA !== 'undefined' ? BHIMAVARAM_CDMA_GIS_DATA : []).forEach(sach => {
           if (!sach.polygon) return;
           const color = getWardColor(sach);
@@ -1500,7 +1500,7 @@
     }
 
     // ----------------------------------------------------
-    // Select Official AP CDMA Sachivalayam (46 Mode)
+    // Select AP CDMA Sachivalayam (46 Mode)
     // ----------------------------------------------------
     function selectCdmaSachivalayam(cdmaCode, fly = true) {
       activeSelectedCdmaCode = cdmaCode;
@@ -1666,7 +1666,7 @@
         if (votersEl) votersEl.innerText = votersVal.toLocaleString('en-IN');
         document.getElementById('sideWardHouseholds').innerText = housesVal.toLocaleString('en-IN');
 
-        // Populate Official AP CDMA GIS Mapping Box
+        // Populate AP CDMA GIS Mapping Box
         const cdmaBox = document.getElementById('sideWardCdmaContainer');
         if (cdmaBox) cdmaBox.classList.remove('hidden');
         const mappedBox = document.getElementById('sideWardCdmaMappedWardsBox');

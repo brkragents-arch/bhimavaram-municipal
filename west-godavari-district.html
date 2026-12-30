@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- West Godavari District Official Profile & 20-Mandal GIS Dataset -->
+  <!-- West Godavari District Profile & 20-Mandal GIS Dataset -->
   <script src="assets/west_godavari_gis_data.js"></script>
   <!-- DSR-2018 (APSAC / GSI / NRSC) Extracted 25 Thematic GIS Maps & Interactive Vector Layers -->
   <script src="assets/west_godavari_dsr_gis_layers.js"></script>
@@ -145,7 +145,7 @@
             </span>
           </div>
           <p class="text-[11px] text-slate-400 telugu-font hidden sm:block">
-            West Godavari District Official Profile, 20-Mandal Interactive GIS Map & Analytics Dashboard (Formation: 04.04.2022)
+            West Godavari District Profile, 20-Mandal Interactive GIS Map & Analytics Dashboard (Formation: 04.04.2022)
           </p>
         </div>
       </div>
@@ -171,7 +171,7 @@
 
   <main class="max-w-[1600px] w-full mx-auto px-3 sm:px-5 py-4 space-y-6 flex-1">
 
-    <!-- Executive KPI Snapshot Strip (6 Cards from Official District Profile) -->
+    <!-- Executive KPI Snapshot Strip (6 Cards from District Profile) -->
     <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 shadow-lg">
         <div class="text-[11px] text-slate-400 flex items-center justify-between">
@@ -266,7 +266,7 @@
             <button onclick="filterDivision('Tadepalligudem')" id="divBtn_Tadepalligudem" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🟠 తాడేపల్లిగూడెం (5)</button>
           </div>
 
-          <!-- Map Basemap & Official Overlay Presets -->
+          <!-- Map Basemap & Overlay Presets -->
           <div class="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1 rounded-lg border border-slate-800">
             <button onclick="setWgViewMode('streets')" id="modeBtn_streets" class="px-2.5 py-1 rounded-md font-bold bg-emerald-600 text-white transition">🗺️ గూగుల్ రోడ్లు GIS</button>
             <button onclick="setWgViewMode('satellite')" id="modeBtn_satellite" class="px-2.5 py-1 rounded-md text-slate-300 hover:bg-slate-800 transition">🛰️ శాటిలైట్ GIS</button>
@@ -465,6 +465,9 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
+          <a href="#nh165-alignment-embed" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 text-white font-black shadow transition">
+            🛣️ NH-165 S.O. 5883(E) Map
+          </a>
           <button onclick="syncSmartMapsLive()" id="btnSmartMapsSync" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black shadow transition">
             🔄 Sync SmartMaps.in
           </button>
@@ -480,6 +483,49 @@
       <div class="p-4 space-y-5">
         <!-- Highway & SmartMaps KPI Strip -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs" id="wgHighwayKpis"></div>
+
+        <!-- Embedded NH-165 Alignment, Land Acquisition (S.O. 5883(E)) & Option-3 Bypass 4-Lane GIS App -->
+        <div id="nh165-alignment-embed" class="bg-slate-950/85 border border-orange-500/45 rounded-2xl overflow-hidden shadow-xl">
+          <div class="border-b border-slate-800 px-4 py-3 bg-gradient-to-r from-slate-900 via-orange-950/35 to-slate-900 flex flex-wrap items-center justify-between gap-2.5">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-white flex flex-wrap items-center gap-2">
+                <span>🗺️ NH-165 4-లేన్ అలైన్‌మెంట్, భూసేకరణ (S.O. 5883(E)) &amp; భీమవరం ఆప్షన్-3 బైపాస్ GIS పటం</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40">S.O. 5883(E) • 28 Oct 2026</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">20 Villages • 432 Plots • 172.9145 Ha</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">Option-3 Bypass 26.45 km • IRC:SP:84</span>
+              </h3>
+              <p class="text-[11px] text-slate-300 mt-0.5">
+                F. No. RW/NH-12014/17/2016-AP (P-7)/3A (Km 61.740 – 107.660) • పాలకోడేరు, భీమవరం &amp; కాళ్ల మండలాల సర్వే నంబర్లు, ఆప్షన్-3 బైపాస్ (15 MNBs, 2 VUPs, 230m Viaduct), 45m ROW &amp; KML/GeoJSON ఎగుమతి.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" onclick="toggleNh165MapHeight()" id="btnNh165Expand" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold transition">
+                ⛶ Expand Map
+              </button>
+              <button type="button" onclick="reloadNh165Map()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition" title="Reload NH-165 Alignment Map">
+                🔄 Reload
+              </button>
+              <a href="nh165-alignment/index.html" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black shadow transition">
+                ↗ Open Full Page
+              </a>
+            </div>
+          </div>
+          <div class="px-4 py-2 bg-slate-900 border-b border-amber-500/40 text-[11px] leading-relaxed text-slate-300">
+            <strong class="text-amber-300 font-extrabold">⚠️ నిరాకరణ (Disclaimer):</strong>
+            ఈ పటం కేవలం సమాచార మరియు అవగాహన ప్రయోజనాల కోసం మాత్రమే. దీనిలో చూపిన NH-165 అలైన్‌మెంట్, భీమవరం ఆప్షన్-3 బైపాస్, 45 మీ. ROW మరియు సర్వే నంబర్ల సరిహద్దులు సూచనాత్మక (indicative) మాత్రమే — చట్టపరమైన/అధికారిక భూసేకరణ, ఖచ్చితమైన సరిహద్దులు మరియు పరిహార వివరాల కోసం MoRTH/NHAI అధికారిక భారత గెజిట్ నోటిఫికేషన్ <strong>S.O. 5883(E)</strong>, AP Meebhoomi మరియు సంబంధిత రెవెన్యూ / CALA అధికారుల రికార్డులను మాత్రమే ప్రామాణికంగా పరిగణించాలి.
+            <span class="block text-slate-400 mt-0.5"><em>For informational and reference purposes only. Displayed highway alignments, Option-3 bypass geometry, 45 m ROW, and cadastral/survey plot boundaries are indicative and not legally binding; always verify with Gazette of India (S.O. 5883(E)), NHAI/MoRTH, AP Meebhoomi, and CALA/Revenue records.</em></span>
+          </div>
+          <div id="nh165IframeWrap" class="w-full h-[760px] bg-slate-950 transition-all duration-300">
+            <iframe
+              id="nh165AlignmentFrame"
+              src="nh165-alignment/index.html"
+              title="NH-165 Alignment Map — S.O. 5883(E) | West Godavari"
+              class="w-full h-full border-0 block"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
 
         <!-- Highway Corridor & Work Progress Cards -->
         <div>
@@ -513,7 +559,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
             <div>
               <h3 class="text-xs sm:text-sm font-extrabold text-white">📍 గ్రామాల వారీ భూసేకరణ ట్రాకర్ (Village-Wise Gazette Notices — SmartMaps.in)</h3>
-              <p class="text-[11px] text-slate-400">41 Villages • 55 Gazette Notifications with direct official <code class="text-cyan-300">egazette.gov.in</code> PDFs</p>
+              <p class="text-[11px] text-slate-400">41 Villages • 55 Gazette Notifications with direct <code class="text-cyan-300">egazette.gov.in</code> PDFs</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <input type="text" id="smVillageSearch" oninput="renderSmartMapsNoticesTable()" placeholder="Search village (e.g. Bheemavaram, Akividu)..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-cyan-400">
@@ -535,7 +581,7 @@
                   <th class="py-2 px-2.5">Project</th>
                   <th class="py-2 px-2.5">Acquisition Stage</th>
                   <th class="py-2 px-2.5">Since</th>
-                  <th class="py-2 px-2.5 text-right">Official Gazette PDF</th>
+                  <th class="py-2 px-2.5 text-right">Gazette PDF</th>
                 </tr>
               </thead>
               <tbody id="wgSmartMapsNoticesBody" class="divide-y divide-slate-800/70"></tbody>
@@ -547,7 +593,7 @@
 
     <!-- ========================================================= -->
     <!-- SECTION 1C: BHIMA UDA (BHIMAVARAM URBAN DEVELOPMENT       -->
-    <!-- AUTHORITY) — OFFICIAL G.O.Ms.No. 181 (dt. 17-08-2026)     -->
+    <!-- AUTHORITY) — G.O.Ms.No. 181 (dt. 17-08-2026)     -->
     <!-- Source: https://dtcp.ap.gov.in/UDAs/                      -->
     <!-- ========================================================= -->
     <section id="bhima-uda-section" class="bg-slate-900 border border-violet-500/40 rounded-2xl shadow-2xl overflow-hidden">
@@ -593,7 +639,7 @@
           <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3">
             <div class="text-slate-400 text-[11px]">మొత్తం గ్రామాలు</div>
             <div class="text-lg font-black text-amber-300 mono-font">282 Villages</div>
-            <div class="text-[10px] text-slate-400">Schedule-B Official Count</div>
+            <div class="text-[10px] text-slate-400">Schedule-B Count</div>
           </div>
           <div class="bg-slate-950/75 border border-violet-500/40 rounded-xl p-3 col-span-2 md:col-span-1">
             <div class="text-violet-300 text-[11px] font-semibold">ప్రధాన కేంద్రం &amp; గెజిట్</div>
@@ -624,7 +670,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 class="text-xs sm:text-sm font-extrabold text-white">🗺️ Schedule B — BHIMA UDA 19 మండలాలు, 282 గ్రామాలు &amp; విస్తీర్ణం (2,174.675 Sq.Km)</h3>
-              <p class="text-[11px] text-slate-400">Official Schedule from G.O.Ms.No. 181 MA&amp;UD (I) Dept., dated 17-08-2026 • Click any mandal to highlight on the GIS map</p>
+              <p class="text-[11px] text-slate-400">Schedule from G.O.Ms.No. 181 MA&amp;UD (I) Dept., dated 17-08-2026 • Click any mandal to highlight on the GIS map</p>
             </div>
             <input type="text" id="bhimaUdaMandalSearch" oninput="renderBhimaUdaMandals()" placeholder="Search 19 mandals..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-violet-400">
           </div>
@@ -702,7 +748,7 @@
             <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
               <span>📜 పశ్చిమ గోదావరి జిల్లా చరిత్ర & భౌగోళిక విశేషాలు</span>
             </h2>
-            <p class="text-xs text-slate-400">Brief History, Formation (04.04.2022) & Geographic Overview (Official Source PDF & westgodavari.ap.gov.in)</p>
+            <p class="text-xs text-slate-400">Brief History, Formation (04.04.2022) & Geographic Overview (Source PDF & westgodavari.ap.gov.in)</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
             ఆవిర్భావం: 04 ఏప్రిల్ 2022
@@ -1011,18 +1057,18 @@
 
   </main>
 
-  <!-- Official District Map Fullscreen Lightbox Modal -->
+  <!-- District Map Fullscreen Lightbox Modal -->
   <div id="officialMapModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-white text-sm sm:text-base">🗺️ పశ్చిమ గోదావరి జిల్లా అధికారిక పటం (Official District Map)</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">🗺️ పశ్చిమ గోదావరి జిల్లా అధికారిక పటం (District Map)</h3>
           <p class="text-[11px] text-slate-400">మూలం: https://westgodavari.ap.gov.in/map-of-district/ (3 రెవెన్యూ డివిజన్లు • 20 మండలాలు • 318 గ్రామాలు)</p>
         </div>
         <button onclick="closeOfficialMapModal()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-800 font-bold text-lg">✕</button>
       </div>
       <div class="flex-1 overflow-auto bg-slate-950 p-3 flex items-start justify-center">
-        <img src="assets/west_godavari_official_map.jpg" alt="West Godavari Official District Map" class="max-w-full h-auto rounded-lg shadow-xl border border-slate-800">
+        <img src="assets/west_godavari_official_map.jpg" alt="West Godavari District Map" class="max-w-full h-auto rounded-lg shadow-xl border border-slate-800">
       </div>
     </div>
   </div>
@@ -1051,8 +1097,8 @@
       <div class="flex-1 overflow-auto bg-slate-950 p-4 flex flex-col items-center gap-4">
         <img id="dsrLbImage" src="" alt="DSR Thematic Map" class="max-w-full h-auto rounded-lg shadow-2xl border border-slate-800 bg-white">
         <div id="dsrLbLegendWrap" class="hidden w-full max-w-4xl space-y-2 border-t border-slate-800 pt-4">
-          <div class="text-xs font-bold text-amber-300 text-center">📋 అధికారిక GSI భూగర్భశాస్త్ర లెజెండ్ (Official Geology &amp; Mineral Legend — Page 69)</div>
-          <img id="dsrLbLegendImg" src="" alt="Official Geology Legend" class="w-full h-auto rounded-lg shadow-xl border border-slate-800 bg-white">
+          <div class="text-xs font-bold text-amber-300 text-center">📋 అధికారిక GSI భూగర్భశాస్త్ర లెజెండ్ (Geology &amp; Mineral Legend — Page 69)</div>
+          <img id="dsrLbLegendImg" src="" alt="Geology Legend" class="w-full h-auto rounded-lg shadow-xl border border-slate-800 bg-white">
         </div>
       </div>
     </div>
@@ -1063,6 +1109,10 @@
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <span>మూలం: పశ్చిమ గోదావరి జిల్లా అధికారిక ప్రొఫైల్, DSR-2018 (APSAC/GSI/NRSC) &amp; <a href="https://westgodavari.ap.gov.in/map-of-district/" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">westgodavari.ap.gov.in</a></span>
       <a href="index.html" class="text-amber-400 hover:underline font-semibold">⬅️ భీమవరం పురపాలక సంఘం 52 వార్డుల పోర్టల్‌కు తిరిగి వెళ్లండి</a>
+    </div>
+    <div class="max-w-[1600px] mx-auto mt-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed text-center">
+      <span class="inline-flex items-center gap-1 font-bold text-amber-400"><span>⚠️</span><span>నిరాకరణ ప్రకటన / Disclaimer:</span></span>
+      <span>ఈ వెబ్‌సైట్, డ్యాష్‌బోర్డ్ మరియు GIS పటాలలోని సమాచారం కేవలం అవగాహన, విశ్లేషణ &amp; పరిశీలన అవసరాల కోసం మాత్రమే రూపొందించబడింది. ఇది అధికారిక ప్రభుత్వ పత్రం లేదా పోర్టల్ కాదు (Not an official government portal or document — For informational &amp; analytical reference only).</span>
     </div>
   </footer>
 
@@ -1126,7 +1176,7 @@
 
       wgBaseLayers.streets.addTo(wgMap);
 
-      // Calibrated Official West Godavari District Map Overlay
+      // Calibrated West Godavari District Map Overlay
       const mapBounds = WEST_GODAVARI_DISTRICT_PROFILE.meta.officialMapImageBounds;
       officialMapOverlay = L.imageOverlay('assets/west_godavari_official_map.jpg', mapBounds, {
         opacity: 0,
@@ -1470,7 +1520,7 @@
       }
 
       activeDsrMapId = mapId;
-      // Clear official map overlay so both don't clash
+      // Clear map overlay so both don't clash
       updateOfficialOverlayOpacity(0);
 
       const opacitySlider = document.getElementById('dsrOverlayOpacity');
@@ -2167,7 +2217,10 @@
             </div>
             <div class="flex items-center justify-between gap-2 pt-1">
               <span class="text-[10px] text-amber-300 font-bold truncate">${h.statusBadge}</span>
-              <button onclick="focusHighwayOnMap('${h.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0">🎯 Show on Map</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${/165/.test(h.code) ? `<a href="#nh165-alignment-embed" class="px-2 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/35 text-orange-300 border border-orange-500/40 text-[11px] font-bold">🗺️ Plots Map</a>` : ''}
+                <button onclick="focusHighwayOnMap('${h.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0">🎯 Show on Map</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2263,6 +2316,32 @@
         wgMap.setView(m.getLatLng(), 12);
         m.openPopup();
         document.getElementById('gis-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleNh165MapHeight() {
+      const wrap = document.getElementById('nh165IframeWrap');
+      const btn = document.getElementById('btnNh165Expand');
+      if (!wrap || !btn) return;
+      const expanded = wrap.dataset.expanded === '1';
+      if (expanded) {
+        wrap.classList.remove('h-[92vh]');
+        wrap.classList.add('h-[760px]');
+        wrap.dataset.expanded = '0';
+        btn.textContent = '⛶ Expand Map';
+      } else {
+        wrap.classList.remove('h-[760px]');
+        wrap.classList.add('h-[92vh]');
+        wrap.dataset.expanded = '1';
+        btn.textContent = '🗗 Compact Height';
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function reloadNh165Map() {
+      const frame = document.getElementById('nh165AlignmentFrame');
+      if (frame) {
+        frame.src = 'nh165-alignment/index.html';
       }
     }
 

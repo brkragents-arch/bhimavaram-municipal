@@ -401,7 +401,7 @@
           <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-purple-400 rounded"></span> NH-216 Palakollu–KKD</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-teal-400 rounded"></span> NH-216 Machilipatnam</span>
         </div>
-        <span class="text-[10px] text-slate-500">Live corridor positions interpolated from APSRTC IST schedule • Click any bus for official GPS tracker</span>
+        <span class="text-[10px] text-slate-500">Live corridor positions interpolated from APSRTC IST schedule • Click any bus for GPS tracker</span>
       </div>
     </section>
 
@@ -464,13 +464,13 @@
         </div>
       </div>
 
-      <!-- Instant Official APSRTC Service Tracker -->
+      <!-- Instant APSRTC Service Tracker -->
       <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-4 shadow-lg">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h4 class="text-sm font-extrabold text-white flex items-center gap-2">
               <span>📡</span>
-              <span>అధికారిక APSRTC లైవ్ బస్ ట్రాకింగ్ &amp; ఆన్‌లైన్ టికెట్ బుకింగ్ (Official APSRTC Track &amp; OPRS)</span>
+              <span>అధికారిక APSRTC లైవ్ బస్ ట్రాకింగ్ &amp; ఆన్‌లైన్ టికెట్ బుకింగ్ (APSRTC Track &amp; OPRS)</span>
             </h4>
             <p class="text-[11px] text-slate-400 mt-0.5">
               4 అంకెల APSRTC సర్వీస్ నంబర్ నమోదు చేసి అధికారిక APSRTC Live Track లేదా OPRS పోర్టల్‌లో GPS లోకేషన్ &amp; సీట్ల లభ్యత చూడండి.
@@ -629,7 +629,7 @@
           📍 Locate on Live Map
         </button>
         <a href="https://apsrtclivetrack.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
-          📡 Official APSRTC Live Track ↗
+          📡 APSRTC Live Track ↗
         </a>
         <a href="https://www.apsrtconline.in/oprs-web/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">
           🎫 Book Ticket (OPRS) ↗
@@ -643,6 +643,10 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <span>🏛️ భీమవరం పురపాలక సంఘం అర్బన్ ఇంటెలిజెన్స్ వేదిక • Road Transport &amp; APSRTC BVM Depot Module</span>
       <span>Data Reference: APSRTC West Godavari Region • Helpline: 149 • <a href="https://apsrtclivetrack.com/" target="_blank" class="text-emerald-400 hover:underline">apsrtclivetrack.com</a></span>
+    </div>
+    <div class="max-w-7xl mx-auto mt-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed text-center">
+      <span class="inline-flex items-center gap-1 font-bold text-amber-400"><span>⚠️</span><span>నిరాకరణ ప్రకటన / Disclaimer:</span></span>
+      <span>ఈ వెబ్‌సైట్, డ్యాష్‌బోర్డ్ మరియు GIS పటాలలోని సమాచారం కేవలం అవగాహన, విశ్లేషణ &amp; పరిశీలన అవసరాల కోసం మాత్రమే రూపొందించబడింది. ఇది అధికారిక ప్రభుత్వ పత్రం లేదా పోర్టల్ కాదు (Not an official government portal or document — For informational &amp; analytical reference only).</span>
     </div>
   </footer>
 
@@ -1377,7 +1381,7 @@
       modal.classList.remove('flex');
     }
 
-    // --- OFFICIAL TRACKER HELPERS ---
+    // --- TRACKER HELPERS ---
     function quickSelectService(no) {
       document.getElementById('liveServiceNoInput').value = no;
       openServiceModal(no);

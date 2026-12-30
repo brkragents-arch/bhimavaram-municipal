@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "name": "Bhimavaram_52_Wards_CDMA_GIS_Aligned",
-  "source": "https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map + Official Gazette",
+  "source": "https://bhimavaram.cdma.ap.gov.in/ulbprofile/bhimavaram/gis-map + Gazette",
   "features": [
     {
       "type": "Feature",

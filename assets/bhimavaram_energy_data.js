@@ -25,7 +25,7 @@
   const PROVENANCE = {
     VERIFIED_OFFICIAL: {
       code: 'VERIFIED_OFFICIAL',
-      label: 'Verified Official',
+      label: 'Verified Source',
       badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
       desc: 'Published government / statutory benchmark (AP CDMA, CEA, APERC, MNRE).'
     },
@@ -49,7 +49,7 @@
     }
   };
 
-  // Statutory & Engineering Constants (Verified Official Benchmarks)
+  // Statutory & Engineering Constants (Verified Source Benchmarks)
   const CONSTANTS = {
     ulbName: 'Bhimavaram Municipality',
     ulbId: 88,
@@ -687,7 +687,7 @@
         title: 'Top 5 Highest Electricity-Consuming Wards (Anonymized)',
         provenance: 'ESTIMATED_MODEL',
         summary: `Ward-level aggregated domestic energy intensity (no individual consumer PII exposed):\n${wStr}\n\nThese central commercial-residential wards also show peak summer DTR loading >92%.`,
-        assumptions: 'Aggregated across Bhimavaram 52 official Gazette wards.'
+        assumptions: 'Aggregated across Bhimavaram 52 Gazette wards.'
       };
     }
     if (/2030|2035|forecast|demand in/.test(q)) {

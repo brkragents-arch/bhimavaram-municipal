@@ -204,7 +204,7 @@ const BHIMAVARAM_WATERBODIES_DATA = [
     lon: 81.53040,
     wards: [20, 21],
     descriptionTe: "⚠️ అధికారిక APSAC సర్వేలో 2011 నాటికి ఈ 1.42 ఎకరాల చెరువు పూర్తిగా పట్టణ నిర్మాణాలు / ఆక్రమణల వల్ల కనుమరుగైనట్లు (0.00 ఎకరాలు మిగిలింది) నమోదు చేయబడింది. పటంలో పింక్ రంగుతో చూపబడింది.",
-    descriptionEn: "CRITICAL FINDING: Recorded by APSAC satellite survey as 100% loss (1.42 acres converted to urban built-up area between 2001 and 2011). Highlighted in pink on official maps.",
+    descriptionEn: "CRITICAL FINDING: Recorded by APSAC satellite survey as 100% loss (1.42 acres converted to urban built-up area between 2001 and 2011). Highlighted in pink on survey maps.",
     polygon: [
       [16.5471, 81.5294],
       [16.5472, 81.5314],

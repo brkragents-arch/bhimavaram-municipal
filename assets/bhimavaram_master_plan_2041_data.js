@@ -1,4 +1,4 @@
-// Bhimavaram Master Plan 2041 GIS Layers & Official DTCP Land Use Data
+// Bhimavaram Master Plan 2041 GIS Layers & DTCP Land Use Data
 // Source: https://dtcp.ap.gov.in/admin/upload_files/uda/Nov2024/11Nov2024/HZtDmykL.pdf
 // Approved via G.O.Ms.No. 09 MA&UD Dept., dt. 17-01-2024 (Gazette No. 3109)
 window.BHIMAVARAM_MASTER_PLAN_2041 = {

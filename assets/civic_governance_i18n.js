@@ -123,7 +123,7 @@
       approvalQueueHeading: '🏛️ Council Approval Queue (Stage 2 → 3)',
       approvalQueueSub: 'Verified BOQ + Live Budget Check',
       woQueueHeading: '📜 One-Click Work Order Issuance (Stage 3 → 4)',
-      woQueueSub: 'Auto-Generates Official WO ID',
+      woQueueSub: 'Auto-Generates WO ID',
       auditHeading: '🧾 Immutable Governance & Budget Audit Log',
       auditSub: 'Every state transition, BOQ edit, priority override, and budget commitment recorded chronologically',
       btnCouncilApprove: '🏛️ Grant Municipal Council Approval & Earmark Funds (Stage 2 → 3)',

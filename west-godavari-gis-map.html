@@ -244,7 +244,7 @@
   <!-- Main 3-Pane GIS Studio Layout -->
   <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 relative">
 
-    <!-- LEFT DRAWER: Layer Controls, Basemaps & Official Source Map Legend (3 cols) -->
+    <!-- LEFT DRAWER: Layer Controls, Basemaps & Source Map Legend (3 cols) -->
     <aside id="leftControlDrawer" class="lg:col-span-3 xl:col-span-2 bg-slate-900 border-r border-slate-800 flex flex-col h-full min-h-0 overflow-y-auto p-3 space-y-3.5 text-xs">
 
       <!-- Basemap Switcher -->
@@ -260,7 +260,7 @@
           <button onclick="setBasemap('osm')" id="bm_osm" class="px-2 py-1.5 rounded-lg font-semibold bg-slate-950 text-slate-300 border border-slate-800 hover:bg-slate-800 text-[11px] transition">🌍 OSM టోపో</button>
         </div>
 
-        <!-- Official Source Map Overlay Slider -->
+        <!-- Source Map Overlay Slider -->
         <div class="bg-slate-950/80 border border-amber-500/30 rounded-lg p-2 space-y-1">
           <div class="flex items-center justify-between text-[10px]">
             <span class="text-amber-300 font-bold">📜 అధికారిక సోర్స్ పటం ఓవర్‌లే</span>
@@ -281,7 +281,7 @@
         </div>
       </div>
 
-      <!-- Minute GIS Layers & Official Legend -->
+      <!-- Minute GIS Layers & Legend -->
       <div class="space-y-1.5 border-t border-slate-800 pt-2.5">
         <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">🗂️ సూక్ష్మ GIS లేయర్లు (LEGEND)</div>
 
@@ -382,7 +382,7 @@
         </div>
       </div>
 
-      <!-- Official Source Map Reference Table -->
+      <!-- Source Map Reference Table -->
       <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-2 text-[10px]">
         <div class="font-bold text-amber-300 mb-1.5 text-center">అధికారిక పట్టిక (Source Map)</div>
         <table class="w-full text-left border-collapse">
@@ -405,7 +405,7 @@
 
     <!-- CENTER: FULL INTERACTIVE LEAFLET GIS CANVAS (6 / 7 cols) -->
     <main class="lg:col-span-6 xl:col-span-7 relative flex flex-col h-full min-h-0">
-      <!-- Floating Compass Rose (matching Official Source Map) -->
+      <!-- Floating Compass Rose (matching Source Map) -->
       <div class="pointer-events-none absolute top-3 right-3 z-[450] bg-slate-900/85 backdrop-blur border border-slate-700/80 rounded-full w-12 h-12 flex flex-col items-center justify-center shadow-lg">
         <span class="text-[10px] font-black text-cyan-400 leading-none">N</span>
         <svg viewBox="0 0 24 24" class="w-7 h-7 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -502,24 +502,35 @@
     </aside>
   </div>
 
-  <!-- Official Source Map Lightbox Modal -->
+  <!-- Bottom Disclaimer Statement -->
+  <footer id="appDisclaimerFooter" class="border-t border-slate-800 bg-slate-900/95 px-3 py-1.5 text-center text-[11px] text-slate-400 flex-shrink-0 z-30 no-print">
+    <div class="max-w-[1920px] mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 leading-snug">
+      <span class="inline-flex items-center gap-1 font-bold text-amber-400">
+        <span>⚠️</span>
+        <span>నిరాకరణ ప్రకటన / Disclaimer:</span>
+      </span>
+      <span>ఈ వెబ్‌సైట్, డ్యాష్‌బోర్డ్ మరియు GIS పటాలలోని సమాచారం కేవలం అవగాహన, విశ్లేషణ &amp; పరిశీలన అవసరాల కోసం మాత్రమే రూపొందించబడింది. ఇది అధికారిక ప్రభుత్వ పత్రం లేదా పోర్టల్ కాదు (Not an official government portal or document — For informational &amp; analytical reference only).</span>
+    </div>
+  </footer>
+
+  <!-- Source Map Lightbox Modal -->
   <div id="sourceMapModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-white text-sm sm:text-base">🗺️ పశ్చిమ గోదావరి జిల్లా అధికారిక సోర్స్ పటం (Official Source Map)</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">🗺️ పశ్చిమ గోదావరి జిల్లా అధికారిక సోర్స్ పటం (Source Map)</h3>
           <p class="text-[11px] text-slate-400">మూలం: westgodavari.ap.gov.in • 3 రెవెన్యూ డివిజన్లు • 20 మండలాలు • 318 రెవెన్యూ గ్రామాలు</p>
         </div>
         <button onclick="closeSourceMapModal()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-slate-800 font-bold text-lg">✕</button>
       </div>
       <div class="flex-1 overflow-auto bg-slate-950 p-3 flex items-start justify-center">
-        <img src="assets/west_godavari_official_map.jpg" alt="West Godavari Official District Map" class="max-w-full h-auto rounded-lg shadow-xl border border-slate-800">
+        <img src="assets/west_godavari_official_map.jpg" alt="West Godavari District Map" class="max-w-full h-auto rounded-lg shadow-xl border border-slate-800">
       </div>
     </div>
   </div>
 
   <script>
-    // Distinct cartographic palette per mandal (inspired by the official West Godavari District source map!)
+    // Distinct cartographic palette per mandal (inspired by the West Godavari District source map!)
     const MANDAL_PALETTE = {
       1: '#f59e0b',  // Bhimavaram - Amber/Gold
       2: '#ec4899',  // Akiveedu - Rose/Pink
@@ -634,7 +645,7 @@
       // Scale control
       L.control.scale({ position: 'bottomleft', imperial: false, maxWidth: 160 }).addTo(map);
 
-      // Calibrated Official Source Map Overlay
+      // Calibrated Source Map Overlay
       const mapBounds = WEST_GODAVARI_DISTRICT_PROFILE.meta.officialMapImageBounds;
       officialOverlay = L.imageOverlay('assets/west_godavari_official_map.jpg', mapBounds, {
         opacity: 0,
@@ -759,7 +770,7 @@
         lblMarker.addTo(LG.mandalLabels);
       });
 
-      // 4. Headquarters Markers (Official Map Legend Symbology: District HQ ☸️, Division HQ ▲, Mandal HQ ●)
+      // 4. Headquarters Markers (Map Legend Symbology: District HQ ☸️, Division HQ ▲, Mandal HQ ●)
       // Mandal HQs (20 black/cyan circles)
       WEST_GODAVARI_20_MANDALS.forEach(m => {
         L.circleMarker(m.center, {

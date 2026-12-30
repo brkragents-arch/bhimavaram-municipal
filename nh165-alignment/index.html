@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NH-165 Alignment Map — S.O. 5883(E) | West Godavari</title>
+  <link
+    rel="stylesheet"
+    href="../leaflet.css"
+    onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script
+    src="../leaflet.js"
+    onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"
+  ></script>
+  <style>
+    .portal-back-btn {
+      text-decoration: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0f172a;
+      font-weight: 700;
+      border: 1px solid rgba(251, 191, 36, 0.6);
+    }
+    .portal-back-btn:hover {
+      filter: brightness(1.08);
+    }
+    body.in-iframe .portal-back-btn,
+    body.in-iframe .nh165-standalone-disclaimer {
+      display: none !important;
+    }
+    .nh165-standalone-disclaimer {
+      background: #fffbeb;
+      color: #78350f;
+      border-bottom: 1px solid #fcd34d;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+    .nh165-standalone-disclaimer strong {
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+  </script>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-badge">NH-165 • S.O. 5883(E)</span>
+        <div class="topbar-title">
+          <h1>NH-165 Alignment Map — West Godavari, Andhra Pradesh</h1>
+          <p>F. No. RW/NH-12014/17/2016-AP (P-7)/3A • Dated 28 Oct 2026 • Km. 61.740 to 107.660</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="exportKmlBtn" class="btn btn-primary" title="Export highlighted plots for Google Earth / My Maps">Export KML</button>
+        <button id="exportGeoJsonBtn" class="btn btn-secondary" title="Export highlighted plots as GeoJSON">Export GeoJSON</button>
+        <button id="printBtn" class="btn btn-secondary" title="Print map and legend">Print</button>
+        <a href="../west-godavari-district.html#highways-smartmaps-section" class="btn portal-back-btn" title="Return to West Godavari District Portal">⬅️ West Godavari Portal</a>
+      </div>
+    </header>
+
+    <div class="nh165-standalone-disclaimer" role="note">
+      <strong>⚠️ Disclaimer (నిరాకరణ):</strong> For informational &amp; reference purposes only. Displayed NH-165 alignment, Bhimavaram Option-3 bypass, 45 m ROW, and cadastral/survey plot boundaries are indicative and not legally binding. Verify exact parcel extents and boundaries against MoRTH/NHAI Gazette Notification <strong>S.O. 5883(E)</strong>, AP Meebhoomi, and CALA / Revenue records.
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" data-tab="tab-filters">Filters &amp; GO</button>
+          <button class="tab-btn" data-tab="tab-bhuvan">Bhuvan &amp; Data</button>
+        </div>
+
+        <!-- Tab 1: Filters & Schedule -->
+        <div id="tab-filters" class="tab-content active">
+          <div class="panel-card">
+            <h3>Administrative Hierarchy</h3>
+            <div class="form-group">
+              <label for="scopeFilter">Corridor Scope</label>
+              <select id="scopeFilter" class="form-control">
+                <option value="requested">Palakoderu, Bhimavaram &amp; Kalla (15 Villages)</option>
+                <option value="all">All Taluks in GO (6 Taluks, 20 Villages)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="talukFilter">Taluk / Mandal</label>
+              <select id="talukFilter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="villageFilter">Village</label>
+              <select id="villageFilter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="landTypeFilter">Land Type</label>
+              <select id="landTypeFilter" class="form-control">
+                <option value="ALL">All (Private &amp; Government)</option>
+                <option value="Private">Private</option>
+                <option value="Government">Government</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="surveySearch">Search RS / Survey No.</label>
+              <input id="surveySearch" type="text" class="form-control" placeholder="e.g. 521, 548, 306..." />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Display Options</h3>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleLabels" checked />
+              <span>Show Permanent RS / Survey Labels</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleNonAcquired" checked />
+              <span>Show Non-Acquired Cadastral Plots</span>
+            </label>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">Filtered Plots</div>
+                <div class="stat-value" id="statPlotCount">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Acquired Extent</div>
+                <div class="stat-value" id="statTotalHa">0.0000 Ha</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card option3-layer-card">
+            <h3>Bvrm Option-3 Bypass RHS (KML)</h3>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleOption3Layer" checked />
+              <span><strong>Show Option-3 Bypass RHS Layer</strong></span>
+            </label>
+            <div id="option3SubControls" class="road-subcontrols">
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleOption3Align" checked />
+                <span>Bypass Alignment Path (26.45 km)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleOption3Structures" checked />
+                <span>Bridges, VUPs &amp; Viaduct (18)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleOption3Landmarks" checked />
+                <span>Site &amp; Landmark Pins (6)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleOption3Labels" checked />
+                <span>Show KML Placemark Labels</span>
+              </label>
+              <div class="form-group" style="margin-top:6px;">
+                <label for="option3PlacemarkSelect">Locate KML Feature (25)</label>
+                <select id="option3PlacemarkSelect" class="form-control">
+                  <option value="">— Jump to KML placemark —</option>
+                </select>
+              </div>
+            </div>
+            <div class="road-layer-meta">
+              15 MNBs • 2 VUPs • 1 Viaduct (230m) • 6 Pins • 26.45 km
+            </div>
+            <div class="road-layer-actions">
+              <button id="zoomOption3Btn" class="btn btn-outline btn-sm" title="Zoom to Bvrm Option-3 Bypass RHS">Zoom</button>
+              <button id="exportOption3GeoJsonBtn" class="btn btn-outline btn-sm" title="Export Option-3 Bypass layer as GeoJSON">GeoJSON</button>
+              <a id="downloadOption3KmlBtn" href="data/bvrm_option3_bypass_rhs.kml" download="Bvrm Option-3_Bypass_RHS.kml" class="btn btn-outline btn-sm" style="text-decoration:none;" title="Download original KML file">KML</a>
+            </div>
+          </div>
+
+          <div class="panel-card highway-layer-card">
+            <h3>4-Lane Bypass Highway (IRC:SP:84)</h3>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleBypassHighway" checked />
+              <span><strong>Show 4-Lane Highway along Bypass</strong></span>
+            </label>
+            <div id="bypassHighwaySubControls" class="road-subcontrols">
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleHwRow" checked />
+                <span>45.0 m Proposed ROW Corridor</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleHwCrossSection" checked />
+                <span>Carriageways (4×3.5m), Shoulders &amp; 4.5m Median</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleHwMarkings" checked />
+                <span>IRC:35 White Edge &amp; Lane Divider Markings</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="toggleHwChainage" checked />
+                <span>1 km Chainage Milestones (CH 0+000..26+447)</span>
+              </label>
+              <div class="form-group" style="margin-top:6px;">
+                <label for="hwLayerOpacity">Highway Layer Opacity</label>
+                <input id="hwLayerOpacity" type="range" min="0.2" max="1" step="0.05" value="0.9" />
+              </div>
+            </div>
+            <div class="road-layer-meta">
+              IRC:SP:84-2019 • 26.45 km • 26m Formation / 45m ROW (119 Ha)
+            </div>
+            <div class="road-layer-actions">
+              <button id="zoomHwBtn" class="btn btn-outline btn-sm" title="Zoom to 4-lane bypass highway">Zoom</button>
+              <button id="exportHwGeoJsonBtn" class="btn btn-outline btn-sm" title="Download standalone 4-lane bypass GeoJSON">GeoJSON</button>
+              <button id="exportHwKmlBtn" class="btn btn-outline btn-sm" title="Download standalone 4-lane bypass KML">KML</button>
+            </div>
+          </div>
+
+          <div class="panel-card" style="flex:1; display:flex; flex-direction:column; min-height:220px;">
+            <h3>GO Schedule Plots (Click to Locate)</h3>
+            <div id="scheduleList" class="schedule-list" style="overflow-y:auto; flex:1;"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Bhuvan WMS/WFS & GeoJSON/KML Loader -->
+        <div id="tab-bhuvan" class="tab-content">
+          <div class="panel-card">
+            <h3>ISRO Bhuvan WMS Overlay</h3>
+            <label class="checkbox-row">
+              <input type="checkbox" id="toggleBhuvanWms" />
+              <span>Enable Bhuvan Cadastral / Village WMS</span>
+            </label>
+            <div class="form-group">
+              <label for="bhuvanWmsUrl">Bhuvan WMS Endpoint</label>
+              <input id="bhuvanWmsUrl" type="text" class="form-control" value="https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms" />
+            </div>
+            <div class="form-group">
+              <label for="bhuvanWmsLayers">WMS Layer Names (Cadastral / Village)</label>
+              <input id="bhuvanWmsLayers" type="text" class="form-control" value="cadastral:ap_cadastral,vector:village_boundary" />
+            </div>
+            <div class="form-group">
+              <label for="bhuvanOpacity">Overlay Opacity</label>
+              <input id="bhuvanOpacity" type="range" min="0.1" max="1" step="0.05" value="0.65" />
+            </div>
+            <div class="form-group">
+              <label for="bhuvanProxyUrl">Optional CORS Proxy Prefix</label>
+              <input id="bhuvanProxyUrl" type="text" class="form-control" placeholder="e.g. http://localhost:8085/?url=" />
+            </div>
+            <button id="applyBhuvanBtn" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Apply Bhuvan WMS Layer</button>
+          </div>
+
+          <div class="panel-card">
+            <h3>Bhuvan WFS Vector Fetch</h3>
+            <div class="form-group">
+              <label for="bhuvanWfsUrl">WFS Endpoint</label>
+              <input id="bhuvanWfsUrl" type="text" class="form-control" value="https://bhuvan-vec1.nrsc.gov.in/bhuvan/wfs" />
+            </div>
+            <div class="form-group">
+              <label for="bhuvanWfsType">WFS TypeName</label>
+              <input id="bhuvanWfsType" type="text" class="form-control" value="cadastral:ap_cadastral" />
+            </div>
+            <button id="fetchWfsBtn" class="btn btn-outline btn-sm" style="width:100%; justify-content:center;">Fetch Parcels in Current View</button>
+          </div>
+
+          <div class="panel-card">
+            <h3>Local GeoJSON / KML Overlay</h3>
+            <div id="dropzone" class="dropzone">
+              Drop <strong>.geojson</strong>, <strong>.json</strong>, or <strong>.kml</strong> here<br/>
+              <small>or click to browse exported Bhuvan / QGIS shapefile</small>
+            </div>
+            <input id="cadastralFileInput" type="file" accept=".geojson,.json,.kml" style="display:none;" />
+            <div style="margin-top:8px; display:flex; gap:6px;">
+              <button id="loadDemoBtn" class="btn btn-danger-outline btn-sm" style="flex:1; justify-content:center;">Reset to Demo Parcels</button>
+            </div>
+            <p id="overlayStatus" style="font-size:11px; color:#475569; margin-top:8px;">Demo cadastral parcels active (matching all GO Survey Nos).</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Map Canvas -->
+      <main class="map-container">
+        <button id="sidebarToggle" class="sidebar-toggle-btn">☰ Panel</button>
+
+        <div class="maptype-bar">
+          <button class="maptype-btn" data-maptype="roadmap">Roadmap</button>
+          <button class="maptype-btn" data-maptype="satellite">Satellite</button>
+          <button class="maptype-btn active" data-maptype="hybrid">Hybrid</button>
+        </div>
+
+        <div id="map"></div>
+
+        <!-- Floating Legend -->
+        <div class="map-legend">
+          <div class="legend-header">
+            <h4>NH-165 Land Acquisition — S.O. 5883(E)</h4>
+            <p>GO: F. No. RW/NH-12014/17/2016-AP (P-7)/3A</p>
+          </div>
+          <div class="legend-totals">
+            <div>
+              <div style="color:#64748b;">Scope</div>
+              <strong id="legendScope">Palakoderu, Bhimavaram &amp; Kalla</strong>
+            </div>
+            <div style="text-align:right;">
+              <div style="color:#64748b;">Acquired Area (<span id="legendCount">0</span>)</div>
+              <strong id="legendArea">0 Ha</strong>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-acquired"></span>
+            <span>Acquired Plot (GO Schedule — #FF0000)</span>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-nonacquired"></span>
+            <span>Non-Acquired Cadastral Plot</span>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-option3"></span>
+            <span>Bvrm Option-3 Bypass RHS Alignment (KML)</span>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-option3-pin"></span>
+            <span>Option-3 MNBs, VUPs, Viaduct &amp; Site Pins</span>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-highway"></span>
+            <span>4-Lane Highway (IRC:SP:84 — 26m Formation)</span>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-hw-row"></span>
+            <span>45.0 m Proposed ROW Corridor</span>
+          </div>
+          <div class="legend-row">
+            <span class="swatch swatch-bhuvan"></span>
+            <span>ISRO Bhuvan WMS Boundary Overlay</span>
+          </div>
+          <div style="margin-top:6px; padding-top:6px; border-top:1px solid #e2e8f0; font-size:10px; color:#64748b;">
+            Full GO Gazette Total: <strong>172.9145 Ha</strong> (432 plots across 20 villages)
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="data/go_schedule.js"></script>
+  <script src="data/srungavruksham_cadastral.js"></script>
+  <script src="data/goraganamudi_cadastral.js"></script>
+  <script src="data/vissakoderu_cadastral.js"></script>
+  <script src="data/china_amiram_cadastral.js"></script>
+  <script src="data/peda_amiram_cadastral.js"></script>
+  <script src="data/vempadu_cadastral.js"></script>
+  <script src="data/jakkaram_cadastral.js"></script>
+  <script src="data/kopalle_cadastral.js"></script>
+  <script src="data/kolanapalli_cadastral.js"></script>
+  <script src="data/taderu_cadastral.js"></script>
+  <script src="data/rayalam_cadastral.js"></script>
+  <script src="data/gunupudi_cadastral.js"></script>
+  <script src="data/veeravasaram_cadastral.js"></script>
+  <script src="data/ajjamuru_cadastral.js"></script>
+  <script src="data/pedapuleru_cadastral.js"></script>
+  <script src="data/chinapulleru_cadastral.js"></script>
+  <script src="data/seesali_cadastral.js"></script>
+  <script src="data/pennada_agraharam_cadastral.js"></script>
+  <script src="data/bhimavaram_cadastral.js"></script>
+  <script src="data/cherukawada_cadastral.js"></script>
+  <script src="data/bvrm_option3_bypass_rhs.js"></script>
+  <script src="data/option3_4lane_highway.js"></script>
+  <script src="js/bhuvan.js"></script>
+  <script src="js/demo_cadastral.js"></script>
+  <script src="js/bypass_option3_layer.js"></script>
+  <script src="js/option3_4lane_layer.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

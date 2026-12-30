@@ -4,7 +4,7 @@
  * 
  * Study Area: Bhimavaram Municipality, West Godavari District, Andhra Pradesh, India
  * Geographic Coordinates: 16.5449° N, 81.5212° E
- * Administrative Coverage: 52 Officially Notified Wards / 39 Core Master Wards
+ * Administrative Coverage: 52 Notified Wards / 39 Core Master Wards
  * Standard Codebase: IRC:106-1990 (Urban Roads Capacity), IRC:SP:41 (Traffic Signals Webster Method)
  */
 
