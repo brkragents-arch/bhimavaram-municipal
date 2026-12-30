@@ -136,7 +136,7 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased flex flex-col selection:bg-cyan-500 selection:text-white">
 
   <!-- Top Navigation & Header -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40 px-4 py-3 shadow-md">
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur relative z-40 px-4 py-3 shadow-md">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center justify-between w-full lg:w-auto gap-4">
         <div class="flex items-center space-x-3">
@@ -176,44 +176,8 @@
         </div>
       </div>
 
-      <!-- Prominent Buttons to all Integrated Modules & System Overview -->
+      <!-- Prominent Buttons to all Integrated Modules (Ordered by Day-to-Day Governance Priority) -->
       <div class="flex items-center flex-wrap gap-2 text-xs">
-        <button onclick="toggleSystemOverviewModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white font-bold text-xs shadow-md border border-cyan-500/40 transition-all hover:scale-105 active:scale-95" title="మొత్తం వేదిక సమగ్ర కార్యాచరణ వివరణ">
-          <span class="text-sm">ℹ️</span>
-          <span>ప్లాట్‌ఫారమ్ వివరణ</span>
-        </button>
-        <a href="ward-boundaries.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/25 border border-emerald-300/60 transition-all hover:scale-105 active:scale-95" title="52 వార్డుల అధికారిక గెజిట్ సరిహద్దులు & Google Streets GIS మ్యాప్ (Source List)">
-          <span class="text-sm">📜</span>
-          <span>52 వార్డుల సరిహద్దులు & Google Streets ➔</span>
-        </a>
-        <a href="gis-ward-map.html" onclick="navigateToGisMap(event)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 border border-amber-300/50 transition-all hover:scale-105 active:scale-95" title="భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS డిజిటల్ పటం">
-          <span class="text-sm">🗺️</span>
-          <span>GIS వార్డు పటం ➔</span>
-        </a>
-        <button onclick="toggleWaterbodiesModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white font-bold text-xs shadow-md shadow-sky-600/30 border border-sky-400/50 transition-all hover:scale-105 active:scale-95" title="చెరువులు, కాలువలు & కాలానుగుణ మార్పుల ఉపగ్రహ లేయర్ (APSAC సర్వే)">
-          <span class="text-sm">🌊</span>
-          <span>చెరువులు & కాలువలు (15)</span>
-        </button>
-        <a href="flood-flow-analysis.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-cyan-500/30 border border-cyan-300/60 transition-all hover:scale-105 active:scale-95" title="భీమవరం వరద ప్రవాహ విశ్లేషణ, డ్రైనేజీ నెట్‌వర్క్ మోడలింగ్ & AI ఏజెంట్ ఫలితాలు">
-          <span class="text-base">🌊</span>
-          <span>వరద AI విశ్లేషణ ➔</span>
-        </a>
-        <a href="traffic-mobility-system.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/30 border border-amber-300/70 transition-all hover:scale-105 active:scale-95 animate-pulse" title="భీమవరం స్మార్ట్ ట్రాఫిక్ & సస్టైనబుల్ మొబిలిటీ ప్లానింగ్ సిస్టమ్ ఫలితాలు">
-          <span class="text-base">🚦🤖</span>
-          <span>స్మార్ట్ ట్రాఫిక్ AI ఫలితాలు ➔</span>
-        </a>
-        <a href="bhimavaram-transport-network.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-teal-600 to-emerald-600 hover:from-sky-400 hover:to-emerald-500 text-white font-black text-xs shadow-lg shadow-teal-500/30 border border-teal-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్ – రైల్వే (BVRT / BVRM) & రోడ్డు రవాణా (APSRTC లైవ్ బస్ మ్యాప్ & అన్ని తరగతుల బస్సులు)">
-          <span class="text-base">🚆🚌</span>
-          <span>Transport Network ➔</span>
-        </a>
-        <a href="master-plan-2041.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black text-xs shadow-lg shadow-indigo-500/30 border border-indigo-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం మాస్టర్ ప్లాన్ – 2041 (DTCP & EUDA G.O.Ms.No. 09) GIS లేయర్లు & GeoJSON">
-          <span class="text-base">🗺️</span>
-          <span>మాస్టర్ ప్లాన్ 2041 GIS ➔</span>
-        </a>
-        <a href="electricity-green-energy.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-black text-xs shadow-lg shadow-green-500/30 border border-green-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం పురపాలక సంఘం విద్యుత్ డిమాండ్, APEPDCL సరఫరా & హరిత శక్తి (Green Energy) 10-ఏజెంట్ AI వేదిక">
-          <span class="text-base">⚡🌿</span>
-          <span>Electricity &amp; Green Energy AI ➔</span>
-        </a>
         <a href="civic-governance-portal.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 hover:from-indigo-400 hover:to-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/30 border border-cyan-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం మల్టీ-ఏజెంట్ వార్డు గవర్నెన్స్ & పౌర ఫిర్యాదుల AI పోర్టల్ — వాయిస్/టెక్స్ట్ ఇన్‌టేక్, AP SSR అంచనా, 5-దశల ఆమోదం & బడ్జెట్ మ్యాచర్">
           <span class="text-base">🏛️🤖</span>
           <span>Ward Governance AI Portal ➔</span>
@@ -226,37 +190,77 @@
           <span class="text-base">💰🧹</span>
           <span>Revenue &amp; Sanitation ➔</span>
         </a>
+        <a href="water-drainage-master-plan.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-black text-xs shadow-lg shadow-sky-500/30 border border-sky-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం నీటి సరఫరా & డ్రైనేజీ మాస్టర్ ప్లాన్ AI ఏజెంట్ — 34 MLD (135 LPCD), AMRUT 2.0, 12 DMAs, 180-Cusec Flood Pumping & ₹96.50 Cr HAM">
+          <span class="text-base">💧🤖</span>
+          <span>Water &amp; Drainage AI ➔</span>
+        </a>
         <a href="swm-master-plan.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-green-600 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-xs shadow-lg shadow-emerald-500/30 border border-emerald-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం ఘన వ్యర్థాల నిర్వహణ (ISWM) మాస్టర్ ప్లాన్ డ్యాష్‌బోర్డ్ — 4 ఎకరాల సైట్, 90 TPD, ₹11.20 Cr CAPEX & 24 నెలల రోడ్‌మ్యాప్">
           <span class="text-base">♻️</span>
           <span>SWM Master Plan (ISWM) ➔</span>
         </a>
-        <a href="water-drainage-master-plan.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-white font-black text-xs shadow-lg shadow-sky-500/30 border border-sky-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం నీటి సరఫరా & డ్రైనేజీ మాస్టర్ ప్లాన్ AI ఏజెంట్ — 34 MLD (135 LPCD), AMRUT 2.0, 12 DMAs, 180-Cusec Flood Pumping & ₹96.50 Cr HAM">
-          <span class="text-base">💧🤖</span>
-          <span>Water &amp; Drainage AI ➔</span>
+        <a href="electricity-green-energy.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-black text-xs shadow-lg shadow-green-500/30 border border-green-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం పురపాలక సంఘం విద్యుత్ డిమాండ్, APEPDCL సరఫరా & హరిత శక్తి (Green Energy) 10-ఏజెంట్ AI వేదిక">
+          <span class="text-base">⚡🌿</span>
+          <span>Electricity &amp; Green Energy AI ➔</span>
+        </a>
+        <a href="traffic-mobility-system.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/30 border border-amber-300/70 transition-all hover:scale-105 active:scale-95 animate-pulse" title="భీమవరం స్మార్ట్ ట్రాఫిక్ & సస్టైనబుల్ మొబిలిటీ ప్లానింగ్ సిస్టమ్ ఫలితాలు">
+          <span class="text-base">🚦🤖</span>
+          <span>స్మార్ట్ ట్రాఫిక్ AI ఫలితాలు ➔</span>
+        </a>
+        <a href="bhimavaram-transport-network.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 via-teal-600 to-emerald-600 hover:from-sky-400 hover:to-emerald-500 text-white font-black text-xs shadow-lg shadow-teal-500/30 border border-teal-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం ట్రాన్స్‌పోర్ట్ నెట్‌వర్క్ – రైల్వే (BVRT / BVRM) & రోడ్డు రవాణా (APSRTC లైవ్ బస్ మ్యాప్ & అన్ని తరగతుల బస్సులు)">
+          <span class="text-base">🚆🚌</span>
+          <span>Transport Network ➔</span>
+        </a>
+        <a href="ward-boundaries.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/25 border border-emerald-300/60 transition-all hover:scale-105 active:scale-95" title="52 వార్డుల అధికారిక గెజిట్ సరిహద్దులు & Google Streets GIS మ్యాప్ (Source List)">
+          <span class="text-sm">📜</span>
+          <span>52 వార్డుల సరిహద్దులు & Google Streets ➔</span>
+        </a>
+        <a href="gis-ward-map.html" onclick="navigateToGisMap(event)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-xs shadow-md shadow-amber-500/25 border border-amber-300/50 transition-all hover:scale-105 active:scale-95" title="భీమవరం పురపాలక సంఘం – 39 వార్డుల GIS డిజిటల్ పటం">
+          <span class="text-sm">🗺️</span>
+          <span>GIS వార్డు పటం ➔</span>
+        </a>
+        <a href="flood-flow-analysis.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-cyan-500/30 border border-cyan-300/60 transition-all hover:scale-105 active:scale-95" title="భీమవరం వరద ప్రవాహ విశ్లేషణ, డ్రైనేజీ నెట్‌వర్క్ మోడలింగ్ & AI ఏజెంట్ ఫలితాలు">
+          <span class="text-base">🌊</span>
+          <span>వరద AI విశ్లేషణ ➔</span>
+        </a>
+        <button onclick="toggleWaterbodiesModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white font-bold text-xs shadow-md shadow-sky-600/30 border border-sky-400/50 transition-all hover:scale-105 active:scale-95" title="చెరువులు, కాలువలు & కాలానుగుణ మార్పుల ఉపగ్రహ లేయర్ (APSAC సర్వే)">
+          <span class="text-sm">🌊</span>
+          <span>చెరువులు & కాలువలు (15)</span>
+        </button>
+        <a href="master-plan-2041.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-black text-xs shadow-lg shadow-indigo-500/30 border border-indigo-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం మాస్టర్ ప్లాన్ – 2041 (DTCP & EUDA G.O.Ms.No. 09) GIS లేయర్లు & GeoJSON">
+          <span class="text-base">🗺️</span>
+          <span>మాస్టర్ ప్లాన్ 2041 GIS ➔</span>
         </a>
         <a href="west-godavari-district.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-cyan-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-black text-xs shadow-lg shadow-emerald-500/30 border border-emerald-300/70 transition-all hover:scale-105 active:scale-95" title="పశ్చిమ గోదావరి జిల్లా పోర్టల్ – 20 మండలాల GIS పటం, NH-216/NH-165 హైవేలు & SmartMaps భూసేకరణ ట్రాకర్">
           <span class="text-base">🌍🛣️</span>
           <span>West Godavari Portal ➔</span>
         </a>
+        <button onclick="toggleSystemOverviewModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 hover:text-white font-bold text-xs shadow-md border border-cyan-500/40 transition-all hover:scale-105 active:scale-95" title="మొత్తం వేదిక సమగ్ర కార్యాచరణ వివరణ">
+          <span class="text-sm">ℹ️</span>
+          <span>ప్లాట్‌ఫారమ్ వివరణ</span>
+        </button>
         <a href="bhimavaram-history.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white font-black text-xs shadow-lg shadow-amber-500/30 border border-amber-300/70 transition-all hover:scale-105 active:scale-95" title="భీమవరం సమగ్ర చరిత్ర (890 CE – 2026) — తెలుగు వికీపీడియా (te.wikipedia.org) & పబ్లిక్ వారసత్వం">
           <span class="text-base">📜</span>
           <span>భీమవరం చరిత్ర (History) ➔</span>
         </a>
-        <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg px-3 py-1.5 text-center hidden md:block">
-          <div class="text-slate-400">మొత్తం జనాభా</div>
+      </div>
+
+      <!-- Summary Stat Windows (Single Row, Centered) -->
+      <div class="w-full flex items-stretch justify-center gap-2.5 flex-nowrap overflow-x-auto text-xs">
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg px-3.5 py-1.5 text-center shrink-0 flex flex-col justify-center">
+          <div class="text-slate-400 text-[11px]">మొత్తం జనాభా</div>
           <div class="font-bold text-cyan-400 text-sm" id="header-total-pop">1,68,940</div>
         </div>
-        <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg px-3 py-1 text-center hidden sm:block">
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg px-3.5 py-1.5 text-center shrink-0 flex flex-col justify-center">
           <div class="text-slate-400 text-[11px]">మొత్తం ఓటర్లు</div>
           <div class="font-bold text-emerald-400 text-sm" id="header-total-voters">1,45,737</div>
-          <div class="text-[10px] text-slate-300 flex items-center justify-center gap-1.5 mt-0.5 font-medium">
+          <div class="text-[10px] text-slate-300 flex items-center justify-center gap-1.5 mt-0.5 font-medium whitespace-nowrap">
             <span>👨 69,896</span>
             <span class="text-slate-500">|</span>
             <span>👩 75,841</span>
           </div>
         </div>
-        <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg px-3 py-1.5 text-center hidden lg:block">
-          <div class="text-slate-400">సగటు వార్డు ఓటర్లు</div>
+        <div class="bg-slate-800/80 border border-slate-700/60 rounded-lg px-3.5 py-1.5 text-center shrink-0 flex flex-col justify-center">
+          <div class="text-slate-400 text-[11px]">సగటు వార్డు ఓటర్లు</div>
           <div class="font-bold text-amber-400 text-sm">~2,803</div>
         </div>
       </div>

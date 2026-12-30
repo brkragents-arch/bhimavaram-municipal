@@ -124,6 +124,9 @@
             <option value="ENGINEERING">Role: Engineering Dept (EE)</option>
             <option value="TOWN_PLANNING">Role: Town Planning &amp; Auditor</option>
           </select>
+          <button onclick="refreshCompleteSiteData()" id="siteRefreshBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black shadow transition" title="అన్ని పేజీలు & AI ఏజెంట్ల డేటాను అప్‌డేట్ చేయండి">
+            <span id="siteRefreshIcon" class="inline-block">🔄</span><span id="siteRefreshText">డేటా రిఫ్రెష్</span>
+          </button>
           <button onclick="toggleAiChat()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-700 to-green-600 hover:from-emerald-600 hover:to-green-500 text-white font-bold shadow transition">
             <span>🤖</span><span>AI Energy Assistant</span>
           </button>
@@ -140,7 +143,7 @@
           <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-300 font-bold">● AI Projection (1–10 Yr)</span>
         </div>
         <div class="text-slate-500 font-medium">
-          APEPDCL Live API: <span class="text-orange-700 font-bold">Unavailable (Manual/CSV Sync Active)</span> • Updated: <span class="font-mono font-bold text-emerald-800">2026-12-29</span>
+          APEPDCL Live API: <span class="text-orange-700 font-bold">Unavailable (Manual/CSV Sync Active)</span> • Updated: <span data-global-sync-ts class="font-mono font-bold text-emerald-800">2026-12-29</span>
         </div>
       </div>
     </header>
@@ -616,7 +619,8 @@
     </div>
   </div>
 
-  <!-- Application Controller -->
-  <script src="assets/bhimavaram_energy_app.js?v=20261229"></script>
+  <!-- Application Controller & Global Sync Engine -->
+  <script src="assets/site_sync_engine.js?v=20261230"></script>
+  <script src="assets/bhimavaram_energy_app.js?v=20261230"></script>
 </body>
 </html>

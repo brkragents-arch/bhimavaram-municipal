@@ -3,8 +3,32 @@
 
 (function () {
   const STORAGE_KEY = 'bhimavaram_portal_sync_v1';
+  const LIVE_CACHE_KEY = 'bhimavaram_portal_live_cache_v1';
+  const GLOBAL_BROADCAST_KEY = 'bhimavaram_global_sync_event_v2';
+  const syncChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('bhimavaram_global_sync') : null;
   let isRefreshing = false;
   let lastSyncData = null;
+
+  const ALL_PORTAL_DATASETS = [
+    { id: 'wards52', labelTe: '52 వార్డుల సరిహద్దులు & జనాభా', labelEn: '52 Wards Boundaries & Demographics', rel: 'assets/bhimavaram_52_wards_boundaries.js' },
+    { id: 'cdmaGis', labelTe: 'AP CDMA GIS పాలిగాన్లు', labelEn: 'AP CDMA Official GIS GeoJSON', rel: 'assets/bhimavaram_cdma_gis.geojson' },
+    { id: 'elections', labelTe: 'మున్సిపల్ ఎన్నికల అభ్యర్థులు', labelEn: 'Municipal Election Candidates', rel: 'assets/bhimavaram_election_candidates.js' },
+    { id: 'polling', labelTe: 'పోలింగ్ కేంద్రాలు (బూతులు)', labelEn: 'Polling Stations Registry', rel: 'assets/bhimavaram_polling_stations.js' },
+    { id: 'waterbodies', labelTe: 'APSAC చెరువులు & కాలువలు', labelEn: 'APSAC Waterbodies & Canals', rel: 'assets/bhimavaram_waterbodies_data.js' },
+    { id: 'flood', labelTe: 'వరద ప్రవాహ AI ఇంటెలిజెన్స్', labelEn: 'Flood Flow AI Dataset', rel: 'assets/bhimavaram_flood_intelligence.js' },
+    { id: 'traffic', labelTe: 'స్మార్ట్ ట్రాఫిక్ & మొబిలిటీ AI', labelEn: 'Smart Traffic & Mobility AI', rel: 'assets/bhimavaram_traffic_data.js' },
+    { id: 'transportBus', labelTe: 'APSRTC బస్సు & రవాణా డేటా', labelEn: 'APSRTC Bus & Transport Network', rel: 'assets/bhimavaram_bus_data.js' },
+    { id: 'vahanRto137', labelTe: 'వాహన్ RTO-137 వాహన నమోదు', labelEn: 'Vahan RTO-137 Registry', rel: 'assets/bhimavaram_vahan_rto137_data.js' },
+    { id: 'district', labelTe: 'పశ్చిమ గోదావరి 20 మండలాల GIS', labelEn: 'West Godavari District GIS', rel: 'assets/west_godavari_gis_data.js' },
+    { id: 'dsrAtlas', labelTe: 'DSR-2018 25 థీమాటిక్ GIS పటాలు', labelEn: 'DSR-2018 25 Thematic Maps', rel: 'assets/west_godavari_dsr_gis_layers.js' },
+    { id: 'apwrims', labelTe: 'APWRIMS జలవనరుల డేటా', labelEn: 'APWRIMS Water Resources', rel: 'assets/west_godavari_apwrims_data.js' },
+    { id: 'masterPlan2041', labelTe: 'మాస్టర్ ప్లాన్ 2041 GIS లేయర్లు', labelEn: 'Bhimavaram Master Plan 2041 GIS (DTCP)', rel: 'assets/bhimavaram_master_plan_2041.geojson' },
+    { id: 'cdmaOpenData', labelTe: 'AP CDMA అడ్మినిస్ట్రేటివ్ ఓపెన్ డేటా', labelEn: 'AP CDMA Administrative Open Data', rel: 'assets/bhimavaram_cdma_open_data.js' },
+    { id: 'revenueSanitation', labelTe: 'ఆస్తి పన్ను, నీటి ఛార్జీలు & పారిశుధ్యం', labelEn: 'Revenue (PT/WC/OR) & City Sanitation Data', rel: 'assets/bhimavaram_revenue_sanitation_data.js' },
+    { id: 'wgHighways', labelTe: 'పశ్చిమ గోదావరి హైవేలు & SmartMaps', labelEn: 'West Godavari Highways & SmartMaps', rel: 'assets/west_godavari_highways_smartmaps_data.js' },
+    { id: 'civicGovernanceAi', labelTe: '4-ఏజెంట్ వార్డు గవర్నెన్స్ & పౌర AI', labelEn: '4-Agent Ward Governance & Civic AI', rel: 'assets/civic_agents_engine.js' },
+    { id: 'electricityGreenAi', labelTe: '10-ఏజెంట్ విద్యుత్ & హరిత శక్తి (APEPDCL) AI', labelEn: '10-Agent Electricity & Green Energy AI', rel: 'assets/bhimavaram_energy_data.js' }
+  ];
 
   function formatIstNow(dateObj) {
     try {
@@ -160,18 +184,7 @@
       }
     );
 
-    const datasetSpecs = [
-      { id: 'wards52', labelTe: '52 వార్డుల సరిహద్దులు & జనాభా', labelEn: '52 Wards Boundaries & Demographics', rel: 'assets/bhimavaram_52_wards_boundaries.js' },
-      { id: 'cdmaGis', labelTe: 'AP CDMA GIS పాలిగాన్లు', labelEn: 'AP CDMA Official GIS GeoJSON', rel: 'assets/bhimavaram_cdma_gis.geojson' },
-      { id: 'elections', labelTe: 'మున్సిపల్ ఎన్నికల అభ్యర్థులు', labelEn: 'Municipal Election Candidates', rel: 'assets/bhimavaram_election_candidates.js' },
-      { id: 'polling', labelTe: 'పోలింగ్ కేంద్రాలు (బూతులు)', labelEn: 'Polling Stations Registry', rel: 'assets/bhimavaram_polling_stations.js' },
-      { id: 'waterbodies', labelTe: 'APSAC చెరువులు & కాలువలు', labelEn: 'APSAC Waterbodies & Canals', rel: 'assets/bhimavaram_waterbodies_data.js' },
-      { id: 'district', labelTe: 'పశ్చిమ గోదావరి 20 మండలాల GIS', labelEn: 'West Godavari District GIS', rel: 'assets/west_godavari_gis_data.js' },
-      { id: 'dsrAtlas', labelTe: 'DSR-2018 25 థీమాటిక్ GIS పటాలు', labelEn: 'DSR-2018 25 Thematic Maps', rel: 'assets/west_godavari_dsr_gis_layers.js' },
-      { id: 'masterPlan2041', labelTe: 'మాస్టర్ ప్లాన్ 2041 GIS లేయర్లు', labelEn: 'Bhimavaram Master Plan 2041 GIS (DTCP)', rel: 'assets/bhimavaram_master_plan_2041.geojson' },
-      { id: 'cdmaOpenData', labelTe: 'AP CDMA అడ్మినిస్ట్రేటివ్ ఓపెన్ డేటా', labelEn: 'AP CDMA Administrative Open Data', rel: 'assets/bhimavaram_cdma_open_data.js' },
-      { id: 'revenueSanitation', labelTe: 'ఆస్తి పన్ను, నీటి ఛార్జీలు & పారిశుధ్యం', labelEn: 'Revenue (PT/WC/OR) & City Sanitation Data', rel: 'assets/bhimavaram_revenue_sanitation_data.js' }
-    ];
+    const datasetSpecs = ALL_PORTAL_DATASETS;
 
     const datasets = await Promise.all(
       datasetSpecs.map(async (ds) => {
@@ -214,6 +227,13 @@
 
     const elBarTs = document.getElementById('syncBarTimestamp');
     if (elBarTs) elBarTs.textContent = tsText;
+
+    const elSyncTs = document.getElementById('syncTimestamp');
+    if (elSyncTs) elSyncTs.textContent = tsText;
+
+    document.querySelectorAll('[data-global-sync-ts]').forEach((el) => {
+      el.textContent = tsText;
+    });
 
     const elWeather = document.getElementById('liveWeatherPill');
     if (elWeather) {
@@ -344,44 +364,43 @@
         result = await runDirectBrowserSync();
       }
 
-      // 2. Fetch fresh copies of core + Master Plan + CDMA + Sanitation datasets with cache-busting
+      // 2. Fetch fresh copies of ALL 18 portal + AI agent datasets with cache-busting
       const ver = result.cacheVersion || String(Date.now());
-      await Promise.all([
-        refreshDatasetAsset('assets/bhimavaram_52_wards_boundaries.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_election_candidates.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_waterbodies_data.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_polling_stations.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_master_plan_2041.geojson', ver),
-        refreshDatasetAsset('assets/bhimavaram_master_plan_2041_data.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_cdma_open_data.js', ver),
-        refreshDatasetAsset('assets/bhimavaram_revenue_sanitation_data.js', ver)
-      ]);
+      await Promise.all(ALL_PORTAL_DATASETS.map((ds) => refreshDatasetAsset(ds.rel, ver)));
 
-      // 3. Broadcast fresh Master Plan, CDMA, Revenue & Sanitation payloads to all sub-pages via localStorage
+      // 3. Broadcast fresh payloads to ALL sub-pages & open tabs (localStorage + BroadcastChannel + CustomEvent)
+      const broadcastPayload = {
+        updatedAtIso: result.updatedAtIso,
+        updatedAtIst: result.updatedAtIst,
+        cacheVersion: ver,
+        weather: result.weather || null,
+        airQuality: result.airQuality || null,
+        masterPlanSync: result.masterPlanSync || null,
+        cdmaOpenData: result.cdmaOpenData || null,
+        revenueSanitationData: result.revenueSanitationData || null,
+        governanceSync: result.governanceSync || null,
+        agentsRefreshed: result.agentsRefreshed || [
+          'Ward Governance AI (4 Agents)',
+          'Electricity & Green Energy AI (10 Agents)',
+          'Flood Flow AI', 'Smart Traffic AI', 'Water & Drainage AI', 'SWM AI'
+        ],
+        summary: result.summary || null
+      };
       try {
-        localStorage.setItem('bhimavaram_portal_live_cache_v1', JSON.stringify({
-          updatedAtIso: result.updatedAtIso,
-          updatedAtIst: result.updatedAtIst,
-          masterPlanSync: result.masterPlanSync || null,
-          cdmaOpenData: result.cdmaOpenData || null,
-          revenueSanitationData: result.revenueSanitationData || null
-        }));
-      } catch (e) {}
-
-      // 4. Re-render main page visualizations & selected ward with refreshed datasets
-      if (typeof window.renderMap === 'function') window.renderMap();
-      if (typeof window.renderQuickPills === 'function') window.renderQuickPills();
-      if (typeof window.selectWard === 'function') {
-        window.selectWard(typeof window.selectedWardId !== 'undefined' ? window.selectedWardId : 1);
-      }
-
-      // 5. Persist & display exact Date and Time of update
-      try {
+        localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(broadcastPayload));
+        localStorage.setItem(GLOBAL_BROADCAST_KEY, JSON.stringify({ ...broadcastPayload, nonce: Date.now() }));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
       } catch (e) {}
+      try {
+        if (syncChannel) syncChannel.postMessage({ type: 'GLOBAL_SITE_SYNC', payload: result });
+      } catch (e) {}
+
+      // 4. Re-render current page visualizations & invoke all registered page/agent hooks
+      await notifyCurrentPageHooks(result, false);
       applySyncDataToUI(result);
 
-      showSyncToast(`<span>✅</span><span>మొత్తం పోర్టల్ (Master Plan, CDMA, Revenue &amp; Sanitation సహా) తాజా డేటాతో అప్‌డేట్ అయింది! <span class="font-mono text-amber-300 ml-1">(${result.updatedAtIst})</span></span>`);
+      const dsCount = result.summary ? `${result.summary.verifiedDatasets}/${result.summary.totalDatasets}` : `${ALL_PORTAL_DATASETS.length}`;
+      showSyncToast(`<span>✅</span><span>మొత్తం పోర్టల్ లోని అన్ని పేజీలు &amp; 18 AI ఏజెంట్లు (${dsCount} డేటాసెట్లు) తాజా డేటాతో అప్‌డేట్ అయ్యాయి! <span class="font-mono text-amber-300 ml-1">(${result.updatedAtIst})</span></span>`);
     } catch (err) {
       console.error('Site refresh failed:', err);
       showSyncToast(`<span>⚠️</span><span>రిఫ్రెష్ లోపం: ${err.message || 'Unknown error'}</span>`, true);
@@ -402,7 +421,51 @@
     }
   };
 
+  function ensureGlobalSyncBadge() {
+    // Remove legacy floating pill if present
+    const legacy = document.getElementById('globalSyncFloatingBadge');
+    if (legacy) legacy.remove();
+
+    if (document.getElementById('globalSyncTitleLine')) return;
+
+    const line = document.createElement('div');
+    line.id = 'globalSyncTitleLine';
+    line.className = 'no-print mt-0.5 flex items-center flex-wrap gap-x-2 gap-y-0.5 text-[11px] font-medium text-slate-400';
+    line.style.cssText = 'background:transparent;border:none;box-shadow:none;padding:0;font-family:Inter,Tiro Telugu,sans-serif;';
+    line.innerHTML = `
+      <span style="display:inline-flex;align-items:center;gap:5px;">
+        <span style="width:6px;height:6px;border-radius:9999px;background:#10b981;display:inline-block;flex-shrink:0;"></span>
+        <span>డేటా అప్‌డేట్ (Updated):</span>
+        <span data-global-sync-ts style="font-family:monospace;font-weight:700;">--</span>
+      </span>
+      <button type="button" onclick="refreshCompleteSiteData()" style="background:transparent;border:none;padding:0;margin:0;color:#10b981;font-weight:700;font-size:11px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;" title="అన్ని పేజీలు & AI ఏజెంట్ల డేటా రిఫ్రెష్ చేయండి">🔄 రిఫ్రెష్</button>
+    `;
+
+    // Place at the bottom of the page title block in every page
+    const h1 = document.querySelector('header h1') || document.querySelector('h1');
+    if (h1) {
+      const parent = h1.parentElement;
+      const parentDisplay = parent ? window.getComputedStyle(parent).display : '';
+      const parentDir = parent ? window.getComputedStyle(parent).flexDirection : '';
+      if (parent && parentDisplay.includes('flex') && !parentDir.startsWith('column') && parent.parentElement) {
+        parent.parentElement.appendChild(line);
+      } else if (parent) {
+        parent.appendChild(line);
+      } else {
+        h1.insertAdjacentElement('afterend', line);
+      }
+    } else {
+      const header = document.querySelector('header');
+      if (header) {
+        header.appendChild(line);
+      } else {
+        document.body.prepend(line);
+      }
+    }
+  }
+
   async function initSiteSyncStatus() {
+    ensureGlobalSyncBadge();
     // 1. Fast hydrate from localStorage first
     let cached = null;
     try {
@@ -436,6 +499,54 @@
       });
     }
   }
+
+  async function notifyCurrentPageHooks(data, fromExternalTab) {
+    try {
+      window.dispatchEvent(new CustomEvent('bhimavaram:global-sync', { detail: { data, fromExternalTab } }));
+    } catch (e) {}
+
+    // Main page hooks
+    if (typeof window.renderMap === 'function') try { window.renderMap(); } catch (e) {}
+    if (typeof window.renderQuickPills === 'function') try { window.renderQuickPills(); } catch (e) {}
+    if (typeof window.selectWard === 'function') {
+      try { window.selectWard(typeof window.selectedWardId !== 'undefined' ? window.selectedWardId : 1); } catch (e) {}
+    }
+
+    // Registered custom page/agent sync hook (Governance AI, Electricity Green Energy AI, etc.)
+    if (typeof window.onGlobalSiteSync === 'function') {
+      try { await window.onGlobalSiteSync(data, fromExternalTab); } catch (e) {}
+    }
+
+    // Sub-page specific live sync functions (CDMA Admin, Revenue & Sanitation, etc.)
+    if (fromExternalTab) {
+      if (typeof window.liveSyncCdma === 'function') try { window.liveSyncCdma(); } catch (e) {}
+      if (typeof window.liveSyncRevenueSanitation === 'function') try { window.liveSyncRevenueSanitation(); } catch (e) {}
+      showSyncToast(`<span>🔄</span><span>గ్లోబల్ డేటా రిఫ్రెష్ అందింది — ఈ పేజీ &amp; AI ఏజెంట్లు అప్‌డేట్ అయ్యాయి! <span class="font-mono text-amber-300 ml-1">(${data.updatedAtIst || ''})</span></span>`);
+    }
+  }
+
+  // Listen for live sync broadcasts from OTHER open tabs/pages
+  if (syncChannel) {
+    syncChannel.onmessage = (ev) => {
+      if (ev && ev.data && ev.data.type === 'GLOBAL_SITE_SYNC' && ev.data.payload) {
+        applySyncDataToUI(ev.data.payload);
+        notifyCurrentPageHooks(ev.data.payload, true);
+      }
+    };
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === GLOBAL_BROADCAST_KEY && ev.newValue) {
+      try {
+        const parsed = JSON.parse(ev.newValue);
+        applySyncDataToUI(parsed);
+        notifyCurrentPageHooks(parsed, true);
+      } catch (e) {}
+    }
+  });
+
+  window.getLatestGlobalSync = function () {
+    return lastSyncData;
+  };
 
   document.addEventListener('DOMContentLoaded', initSiteSyncStatus);
 })();

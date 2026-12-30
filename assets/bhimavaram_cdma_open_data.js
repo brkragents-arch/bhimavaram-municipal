@@ -1,6 +1,6 @@
 // Live Open-Source Municipal Administration Dataset collected from AP CDMA (https://cdma.ap.gov.in/)
 window.BHIMAVARAM_CDMA_OPEN_DATA = {
-  "fetchedAt": "2026-12-22T09:56:24.519Z",
+  "fetchedAt": "2026-12-30T00:08:22.352Z",
   "sourcePortal": "https://cdma.ap.gov.in/",
   "ulbPortal": "https://bhimavaram.cdma.ap.gov.in/",
   "openApiBase": "https://apcmms.ap.gov.in/apiv1/",
@@ -248,6 +248,195 @@ window.BHIMAVARAM_CDMA_OPEN_DATA = {
   "fieldVisitsCount15Days": 57,
   "recentFieldVisits": [
     {
+      "id": 4195880,
+      "timestamp": "2026-12-29 07:15:05",
+      "comment": "Good",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798508661710.jpeg"
+    },
+    {
+      "id": 4195449,
+      "timestamp": "2026-12-29 06:10:30",
+      "comment": "Wednesday market",
+      "photoCount": 5,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798504775645.jpeg"
+    },
+    {
+      "id": 4195401,
+      "timestamp": "2026-12-29 06:02:01",
+      "comment": "Bombay sweets centre",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798504274039.jpeg"
+    },
+    {
+      "id": 4195394,
+      "timestamp": "2026-12-29 05:59:49",
+      "comment": "Near bombay sweets",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798504161487.jpeg"
+    },
+    {
+      "id": 4195384,
+      "timestamp": "2026-12-29 05:55:47",
+      "comment": "Jp road",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798503932295.jpeg"
+    },
+    {
+      "id": 4194932,
+      "timestamp": "2026-12-28 07:21:01",
+      "comment": "Good",
+      "photoCount": 5,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798422638668.jpeg"
+    },
+    {
+      "id": 4194531,
+      "timestamp": "2026-12-28 06:12:53",
+      "comment": "Veeramma park centre",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798418549369.jpeg"
+    },
+    {
+      "id": 4194510,
+      "timestamp": "2026-12-28 06:09:28",
+      "comment": "Daily market",
+      "photoCount": 5,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798418350794.jpeg"
+    },
+    {
+      "id": 4194484,
+      "timestamp": "2026-12-28 06:03:37",
+      "comment": "St marys church",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798417998124.jpeg"
+    },
+    {
+      "id": 4194481,
+      "timestamp": "2026-12-28 06:02:14",
+      "comment": "Near st marys church",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798417908371.jpeg"
+    },
+    {
+      "id": 4194464,
+      "timestamp": "2026-12-28 05:54:35",
+      "comment": "Bombay sweets",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798417376276.jpeg"
+    },
+    {
+      "id": 4194204,
+      "timestamp": "2026-12-26 07:45:27",
+      "comment": "Good",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798251309558.jpeg"
+    },
+    {
+      "id": 4194166,
+      "timestamp": "2026-12-26 07:29:57",
+      "comment": "అన్నా canteen inspection ",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798250380025.jpeg"
+    },
+    {
+      "id": 4193967,
+      "timestamp": "2026-12-26 06:42:26",
+      "comment": "Near vishnu college",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798247506859.jpeg"
+    },
+    {
+      "id": 4193818,
+      "timestamp": "2026-12-26 06:09:05",
+      "comment": "Jp road",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798245507450.jpeg"
+    },
+    {
+      "id": 4193809,
+      "timestamp": "2026-12-26 06:04:27",
+      "comment": "DNR road lifting of garbage ",
+      "photoCount": 2,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798245244679.jpeg"
+    },
+    {
+      "id": 4193778,
+      "timestamp": "2026-12-26 05:47:42",
+      "comment": "Road inspection for marathon",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798244217643.jpeg"
+    },
+    {
+      "id": 4193338,
+      "timestamp": "2026-12-24 07:11:45",
+      "comment": "Good",
+      "photoCount": 5,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798076434814.jpeg"
+    },
+    {
+      "id": 4192936,
+      "timestamp": "2026-12-24 06:04:17",
+      "comment": "Near church, bethany pet",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798072415798.jpeg"
+    },
+    {
+      "id": 4192921,
+      "timestamp": "2026-12-24 05:57:02",
+      "comment": "Near masjid",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798071991662.jpeg"
+    },
+    {
+      "id": 4192909,
+      "timestamp": "2026-12-24 05:46:50",
+      "comment": "Near bombay sweets",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1798071357830.jpeg"
+    },
+    {
+      "id": 4192571,
+      "timestamp": "2026-12-23 07:33:35",
+      "comment": "Good",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797991388629.jpeg"
+    },
+    {
+      "id": 4192097,
+      "timestamp": "2026-12-23 06:06:00",
+      "comment": "Wednesday market",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797986100010.jpeg"
+    },
+    {
+      "id": 4192083,
+      "timestamp": "2026-12-23 06:03:42",
+      "comment": "Wednesday market",
+      "photoCount": 5,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797985984536.jpeg"
+    },
+    {
+      "id": 4192070,
+      "timestamp": "2026-12-23 05:58:20",
+      "comment": "Pp road",
+      "photoCount": 4,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797985680791.jpeg"
+    },
+    {
+      "id": 4192053,
+      "timestamp": "2026-12-23 05:53:24",
+      "comment": "Near bombay sweets",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797985382778.jpeg"
+    },
+    {
+      "id": 4192032,
+      "timestamp": "2026-12-23 05:46:43",
+      "comment": "Jp road",
+      "photoCount": 3,
+      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797984987816.jpeg"
+    },
+    {
       "id": 4191834,
       "timestamp": "2026-12-22 08:33:18",
       "comment": "No issues",
@@ -267,195 +456,6 @@ window.BHIMAVARAM_CDMA_OPEN_DATA = {
       "comment": "Rayalam",
       "photoCount": 4,
       "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797899943146.jpeg"
-    },
-    {
-      "id": 4191188,
-      "timestamp": "2026-12-22 05:59:16",
-      "comment": "Rayalam, merged village",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797899314925.jpeg"
-    },
-    {
-      "id": 4190724,
-      "timestamp": "2026-12-21 07:14:26",
-      "comment": "No issues",
-      "photoCount": 4,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797817440662.jpeg"
-    },
-    {
-      "id": 4190279,
-      "timestamp": "2026-12-21 06:02:56",
-      "comment": "Near veeramma park",
-      "photoCount": 5,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797813106212.jpeg"
-    },
-    {
-      "id": 4190267,
-      "timestamp": "2026-12-21 05:54:13",
-      "comment": "Near wednesday market",
-      "photoCount": 5,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797812625284.jpeg"
-    },
-    {
-      "id": 4190262,
-      "timestamp": "2026-12-21 05:47:29",
-      "comment": "Near bombay sweets",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797812215981.jpeg"
-    },
-    {
-      "id": 4189765,
-      "timestamp": "2026-12-19 07:18:37",
-      "comment": "No issue",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797644814228.jpeg"
-    },
-    {
-      "id": 4189334,
-      "timestamp": "2026-12-19 05:58:55",
-      "comment": "Near veeramma park",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797640110826.jpeg"
-    },
-    {
-      "id": 4189324,
-      "timestamp": "2026-12-19 05:53:03",
-      "comment": "Pp road",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797639762017.jpeg"
-    },
-    {
-      "id": 4189319,
-      "timestamp": "2026-12-19 05:46:31",
-      "comment": "Near bombay sweets",
-      "photoCount": 4,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797639364827.jpeg"
-    },
-    {
-      "id": 4188874,
-      "timestamp": "2026-12-18 07:17:29",
-      "comment": "Good",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797558419898.jpeg"
-    },
-    {
-      "id": 4188415,
-      "timestamp": "2026-12-18 06:06:25",
-      "comment": "Near market",
-      "photoCount": 5,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797554158769.jpeg"
-    },
-    {
-      "id": 4188386,
-      "timestamp": "2026-12-18 05:58:15",
-      "comment": "Near bombay sweets",
-      "photoCount": 4,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797553670763.jpeg"
-    },
-    {
-      "id": 4188380,
-      "timestamp": "2026-12-18 05:53:53",
-      "comment": "Near ramu sweets jp road",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797553400945.jpeg"
-    },
-    {
-      "id": 4187925,
-      "timestamp": "2026-12-17 07:10:56",
-      "comment": "No issues",
-      "photoCount": 5,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797471633912.jpeg"
-    },
-    {
-      "id": 4187579,
-      "timestamp": "2026-12-17 06:23:22",
-      "comment": "Near wednesday market",
-      "photoCount": 4,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797468682608.jpeg"
-    },
-    {
-      "id": 4187496,
-      "timestamp": "2026-12-17 06:12:13",
-      "comment": "Flyover bridge",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797468104427.jpeg"
-    },
-    {
-      "id": 4187487,
-      "timestamp": "2026-12-17 06:10:17",
-      "comment": "Flyover bridge",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797467987905.jpeg"
-    },
-    {
-      "id": 4187465,
-      "timestamp": "2026-12-17 06:03:07",
-      "comment": "Near ambedkar centre",
-      "photoCount": 4,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797467551188.jpeg"
-    },
-    {
-      "id": 4187453,
-      "timestamp": "2026-12-17 05:57:53",
-      "comment": "Near petrol bunk, jp road",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797467242070.jpeg"
-    },
-    {
-      "id": 4187444,
-      "timestamp": "2026-12-17 05:54:32",
-      "comment": "Jp roadv",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797467055861.jpeg"
-    },
-    {
-      "id": 4187149,
-      "timestamp": "2026-12-16 07:48:26",
-      "comment": "Anna canteen inspection ",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797387484392.jpeg"
-    },
-    {
-      "id": 4186617,
-      "timestamp": "2026-12-16 06:21:24",
-      "comment": "Betanipet Chairperson visit ",
-      "photoCount": 2,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797382246252.jpeg"
-    },
-    {
-      "id": 4186580,
-      "timestamp": "2026-12-16 06:15:45",
-      "comment": "Mavullamma temple area lifting of garbage",
-      "photoCount": 1,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797381917406.jpeg"
-    },
-    {
-      "id": 4186524,
-      "timestamp": "2026-12-16 06:00:06",
-      "comment": "Hospitals road",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797380912039.jpeg"
-    },
-    {
-      "id": 4185630,
-      "timestamp": "2026-12-15 04:49:31",
-      "comment": "Near ambedkar circle",
-      "photoCount": 4,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797290344613.jpeg"
-    },
-    {
-      "id": 4185629,
-      "timestamp": "2026-12-15 04:43:40",
-      "comment": "Bridge",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797289998179.jpeg"
-    },
-    {
-      "id": 4185628,
-      "timestamp": "2026-12-15 04:41:55",
-      "comment": "Pedda bridge",
-      "photoCount": 3,
-      "thumbUrl": "https://apcmms.ap.gov.in/docs/APCMS/commisionerfldvst/img_1797289887537.jpeg"
     }
   ],
   "events": [

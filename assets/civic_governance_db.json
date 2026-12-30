@@ -1,0 +1,1098 @@
+{
+  "version": "2026.12.29",
+  "ulb": {
+    "name": "Bhimavaram Municipality",
+    "ulbId": 88,
+    "erpCode": 1074,
+    "wardsCount": 52,
+    "fiscalYear": "2026-27"
+  },
+  "tickets": [
+    {
+      "id": "seed-1",
+      "ticketCode": "BVRM-2026-0001",
+      "citizen": {
+        "name": "కె. వెంకట సుబ్బారావు",
+        "phone": "9848123456",
+        "idType": "AADHAAR",
+        "maskedId": "XXXX-XXXX-4821"
+      },
+      "wardNo": 14,
+      "wardNameEn": "Mavullamma Temple & Main Market",
+      "wardNameTe": "మావుళ్ళమ్మ ఆలయం & మెయిన్ మార్కెట్",
+      "wardPopulation": 4280,
+      "department": "DRAINAGE",
+      "title": "మావుళ్ళమ్మ ఆలయం సమీపంలో తీవ్రమైన డ్రైనేజీ అడ్డుపడటం & మురుగు పొంగిపొర్లడం",
+      "description": "ఆలయ ప్రవేశ ద్వారం మరియు మెయిన్ మార్కెట్ రోడ్డు వద్ద డ్రైనేజీ పొంగి 1.2 మీటర్ల వరకు నీరు నిలిచిపోతోంది. ప్రజారోగ్య ప్రమాదాన్ని నివారించడానికి వెంటనే సిల్ట్ తొలగింపు మరియు RCC స్లాబుల మార్పిడి అవసరం.",
+      "inputMode": "VOICE",
+      "language": "te-IN",
+      "voiceTranscript": "మావుళ్ళమ్మ ఆలయం దగ్గర డ్రైనేజీ పొంగి రోడ్డుపై నీరు నిలిచిపోతోంది, వెంటనే సిల్ట్ తీసి స్లాబులు వేయాలి.",
+      "streetAddress": "మావుళ్ళమ్మ ఆలయం మెయిన్ రోడ్డు, వార్డు 14, భీమవరం",
+      "lat": 16.5432,
+      "lng": 81.5228,
+      "photoDataUrl": null,
+      "stage": "SUBMITTED",
+      "duplicateCluster": null,
+      "duplicateCount": 4,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 468234,
+      "verifiedCost": null,
+      "boqItems": [
+        {
+          "code": "SSR-DR-501",
+          "desc": "Mechanized silt & sludge desilting (Super Sucker / Excavator)",
+          "unit": "Rmt",
+          "qty": 120,
+          "rate": 980,
+          "amount": 117600
+        },
+        {
+          "code": "SSR-DR-507",
+          "desc": "Precast RCC Drain Cover Slabs (M30 Heavy Duty) supply & laying",
+          "unit": "Nos",
+          "qty": 24,
+          "rate": 6400,
+          "amount": 153600
+        },
+        {
+          "code": "SSR-DR-514",
+          "desc": "Side-wall RCC M25 retaining masonry & box culvert repair",
+          "unit": "Cu.m",
+          "qty": 15,
+          "rate": 8600,
+          "amount": 129000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 400200,
+        "gst": 48024,
+        "contingency": 20010
+      },
+      "priorityScore": 86,
+      "priorityRank": 3,
+      "priorityBreakdown": {
+        "safety": 17,
+        "popImpact": 21,
+        "urgency": 20,
+        "volume": 20,
+        "override": 8,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 8,
+      "councillorNote": "భక్తుల రద్దీ ఎక్కువగా ఉండే ఆలయ కారిడార్ — వర్షాలకు ముందే అత్యవసరంగా ప్రాధాన్యత ఇవ్వండి.",
+      "assignedSectionHead": "Sri B. Nageswara Rao, Dy. Executive Engineer (Drainage & TP)",
+      "slaHours": 36,
+      "slaDeadline": "2026-12-28T20:42:24.275Z",
+      "slaNudgeCount": 1,
+      "workOrderNo": null,
+      "contractorName": null,
+      "completionPct": 0,
+      "paymentReleased": false,
+      "inspections": [],
+      "createdAt": "2026-12-27T08:42:24.275Z",
+      "updatedAt": "2026-12-29T01:42:24.284Z"
+    },
+    {
+      "id": "seed-2",
+      "ticketCode": "BVRM-2026-0002",
+      "citizen": {
+        "name": "ఎస్. పద్మావతి",
+        "phone": "9440234567",
+        "idType": "VOTER_ID",
+        "maskedId": "APW****891"
+      },
+      "wardNo": 22,
+      "wardNameEn": "Prakasam Chowk & Bus Stand Area",
+      "wardNameTe": "ప్రకాశం చౌక్ & బస్టాండ్ ప్రాంతం",
+      "wardPopulation": 4610,
+      "department": "ROADS",
+      "title": "ప్రకాశం చౌక్ కూడలి వద్ద లోతైన గుంతలు & BT రోడ్డు తీవ్రంగా దెబ్బతినడం",
+      "description": "ప్రకాశం చౌక్ జంక్షన్ వద్ద రోడ్డు తీవ్రంగా దెబ్బతిని పెద్ద గుంతలు ఏర్పడటంతో ప్రతిరోజూ ద్విచక్ర వాహన ప్రమాదాలు జరుగుతున్నాయి. వెంటనే WMM సబ్-బేస్ మరియు 40mm SDBC తారు రోడ్డు పునరుద్ధరణ అవసరం.",
+      "inputMode": "MULTIMODAL",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "ప్రకాశం చౌక్ సర్కిల్, వార్డు 22, భీమవరం",
+      "lat": 16.5449,
+      "lng": 81.5212,
+      "photoDataUrl": null,
+      "stage": "TECH_VERIFIED",
+      "duplicateCluster": null,
+      "duplicateCount": 5,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 715631,
+      "verifiedCost": 715631,
+      "boqItems": [
+        {
+          "code": "SSR-RD-101",
+          "desc": "Pothole patching & WMM sub-base compaction (200mm)",
+          "unit": "Sq.m",
+          "qty": 74,
+          "rate": 1450,
+          "amount": 107300
+        },
+        {
+          "code": "SSR-RD-104",
+          "desc": "Bituminous Macadam & Semi-Dense Bituminous Concrete (SDBC 40mm)",
+          "unit": "Sq.m",
+          "qty": 99,
+          "rate": 2150,
+          "amount": 212850
+        },
+        {
+          "code": "SSR-RD-109",
+          "desc": "M30 Grade CC Road relaying with expansion joints",
+          "unit": "Cu.m",
+          "qty": 30,
+          "rate": 7850,
+          "amount": 235500
+        },
+        {
+          "code": "SSR-RD-115",
+          "desc": "Thermoplastic road markings & safety barricading",
+          "unit": "LS",
+          "qty": 2,
+          "rate": 28000,
+          "amount": 56000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 611650,
+        "gst": 73398,
+        "contingency": 30583
+      },
+      "priorityScore": 94,
+      "priorityRank": 1,
+      "priorityBreakdown": {
+        "safety": 24,
+        "popImpact": 25,
+        "urgency": 20,
+        "volume": 20,
+        "override": 5,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 5,
+      "councillorNote": "నగర ప్రధాన కూడలి — వార్డు సచివాలయంతో క్షేత్రస్థాయి పరిశీలన పూర్తయింది.",
+      "assignedSectionHead": "Sri K. Srinivasa Rao, Executive Engineer (Roads)",
+      "slaHours": 48,
+      "slaDeadline": "2026-12-29T12:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": null,
+      "contractorName": null,
+      "completionPct": 0,
+      "paymentReleased": false,
+      "inspections": [],
+      "createdAt": "2026-12-27T12:42:24.283Z",
+      "updatedAt": "2026-12-29T00:42:24.284Z"
+    },
+    {
+      "id": "seed-3",
+      "ticketCode": "BVRM-2026-0003",
+      "citizen": {
+        "name": "ఎం. రమేష్ బాబు",
+        "phone": "9989345678",
+        "idType": "AADHAAR",
+        "maskedId": "XXXX-XXXX-9102"
+      },
+      "wardNo": 8,
+      "wardNameEn": "Railway Underpass & Gunupudi East",
+      "wardNameTe": "రైల్వే అండర్‌పాస్ & గుణుపూడి ఈస్ట్",
+      "wardPopulation": 3890,
+      "department": "WATER_SUPPLY",
+      "title": "గుణుపూడి సమీపంలో 150mm DI మంచినీటి ప్రధాన పైప్‌లైన్ పగిలిపోవడం",
+      "description": "గుణుపూడి ఈస్ట్ ప్రాంతంలో ప్రధాన మంచినీటి పైప్‌లైన్ పగిలి తాగునీరు వృథా అవుతోంది మరియు సుమారు 400 గృహాలకు కుళాయి నీటి పీడనం తగ్గిపోయింది. అత్యవసర మరమ్మతు అవసరం.",
+      "inputMode": "VOICE",
+      "language": "te-IN",
+      "voiceTranscript": "గుణుపూడి మెయిన్ రోడ్డులో మంచినీటి పైపు పగిలి నీరు వృథా అవుతోంది.",
+      "streetAddress": "గుణుపూడి మెయిన్ కెనాల్ రోడ్డు, వార్డు 8, భీమవరం",
+      "lat": 16.5498,
+      "lng": 81.5165,
+      "photoDataUrl": null,
+      "stage": "TECH_VERIFIED",
+      "duplicateCluster": null,
+      "duplicateCount": 3,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 111384,
+      "verifiedCost": 111384,
+      "boqItems": [
+        {
+          "code": "SSR-WS-201",
+          "desc": "DI / HDPE 150mm potable water main leak excavation & collar repair",
+          "unit": "Joint",
+          "qty": 2,
+          "rate": 18500,
+          "amount": 37000
+        },
+        {
+          "code": "SSR-WS-206",
+          "desc": "Replacement of 150mm CI Sluice Valve with chamber",
+          "unit": "Nos",
+          "qty": 1,
+          "rate": 34200,
+          "amount": 34200
+        },
+        {
+          "code": "SSR-WS-212",
+          "desc": "Chlorination, pressure testing & road restoration",
+          "unit": "LS",
+          "qty": 1,
+          "rate": 24000,
+          "amount": 24000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 95200,
+        "gst": 11424,
+        "contingency": 4760
+      },
+      "priorityScore": 70,
+      "priorityRank": 4,
+      "priorityBreakdown": {
+        "safety": 17,
+        "popImpact": 19,
+        "urgency": 18,
+        "volume": 16,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Smt. P. Lakshmi Narayana, Asst. Engineer (Water Supply)",
+      "slaHours": 24,
+      "slaDeadline": "2026-12-29T00:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": null,
+      "contractorName": null,
+      "completionPct": 0,
+      "paymentReleased": false,
+      "inspections": [],
+      "createdAt": "2026-12-28T00:42:24.283Z",
+      "updatedAt": "2026-12-28T22:42:24.284Z"
+    },
+    {
+      "id": "seed-4",
+      "ticketCode": "BVRM-2026-0004",
+      "citizen": {
+        "name": "డి. సాయి కిరణ్",
+        "phone": "9010456789",
+        "idType": "VOTER_ID",
+        "maskedId": "APW****342"
+      },
+      "wardNo": 31,
+      "wardNameEn": "Juvvalapalem Road & SRKR Colony",
+      "wardNameTe": "జువ్వలపాలెం రోడ్డు & SRKR కాలనీ",
+      "wardPopulation": 4120,
+      "department": "STREETLIGHTS",
+      "title": "SRKR కాలేజీ కారిడార్‌లో 14 LED వీధి దీపాలు పనిచేయకపోవడం",
+      "description": "జువ్వలపాలెం రోడ్డులోని SRKR ఇంజనీరింగ్ కాలేజీ పరిసరాల్లో వీధి దీపాలు వెలగక పూర్తి చీకటిగా మారింది. సాయంత్రం ప్రయాణికులు మరియు విద్యార్థుల భద్రతకు తీవ్ర ప్రమాదంగా ఉంది.",
+      "inputMode": "TEXT",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "జువ్వలపాలెం రోడ్డు, వార్డు 31, భీమవరం",
+      "lat": 16.5418,
+      "lng": 81.5094,
+      "photoDataUrl": null,
+      "stage": "COUNCIL_APPROVED",
+      "duplicateCluster": null,
+      "duplicateCount": 3,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 376904,
+      "verifiedCost": 376904,
+      "boqItems": [
+        {
+          "code": "SSR-EL-401",
+          "desc": "90W Smart IP66 LED Streetlight fixture with surge protection",
+          "unit": "Nos",
+          "qty": 17,
+          "rate": 8400,
+          "amount": 142800
+        },
+        {
+          "code": "SSR-EL-406",
+          "desc": "9m Galvanized Octagonal Pole erection with foundation",
+          "unit": "Nos",
+          "qty": 5,
+          "rate": 19500,
+          "amount": 97500
+        },
+        {
+          "code": "SSR-EL-410",
+          "desc": "4-Core 16 sq.mm Armoured UG Cable & CCMS timer box",
+          "unit": "Mtr",
+          "qty": 132,
+          "rate": 620,
+          "amount": 81840
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 322140,
+        "gst": 38657,
+        "contingency": 16107
+      },
+      "priorityScore": 89,
+      "priorityRank": 2,
+      "priorityBreakdown": {
+        "safety": 33,
+        "popImpact": 20,
+        "urgency": 20,
+        "volume": 16,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Sri R. Satyanarayana, Asst. Engineer (Electrical)",
+      "slaHours": 24,
+      "slaDeadline": "2026-12-27T10:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": null,
+      "contractorName": null,
+      "completionPct": 0,
+      "paymentReleased": false,
+      "inspections": [],
+      "createdAt": "2026-12-26T10:42:24.283Z",
+      "updatedAt": "2026-12-28T20:42:24.284Z"
+    },
+    {
+      "id": "seed-5",
+      "ticketCode": "BVRM-2026-0005",
+      "citizen": {
+        "name": "జి. లక్ష్మీదేవి",
+        "phone": "9701567890",
+        "idType": "AADHAAR",
+        "maskedId": "XXXX-XXXX-3319"
+      },
+      "wardNo": 19,
+      "wardNameEn": "Sompeta & Yanamadurru Bank",
+      "wardNameTe": "సోంపేట & యలమదుర్రు గట్టు",
+      "wardPopulation": 3740,
+      "department": "SANITATION",
+      "title": "సోంపేట కాలువ గట్టు వద్ద పేరుకుపోయిన చెత్త తొలగింపు & ఫాగింగ్",
+      "description": "సోంపేట కాలువ గట్టు వద్ద చెత్త భారీగా పేరుకుపోయి దుర్వాసన మరియు దోమల బెడద పెరుగుతోంది. జేసీబీ/టిప్పర్లతో శుభ్రం చేసి, రెండు కమ్యూనిటీ చెత్తబుట్టలు ఏర్పాటు చేయాలి.",
+      "inputMode": "VOICE",
+      "language": "te-IN",
+      "voiceTranscript": "సోంపేట కాలువ గట్టు దగ్గర చెత్త పేరుకుపోయి దోమలు పెరుగుతున్నాయి.",
+      "streetAddress": "సోంపేట కాలువ గట్టు, వార్డు 19, భీమవరం",
+      "lat": 16.5364,
+      "lng": 81.5256,
+      "photoDataUrl": null,
+      "stage": "WORK_ORDER_ISSUED",
+      "duplicateCluster": null,
+      "duplicateCount": 2,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 165672,
+      "verifiedCost": 165672,
+      "boqItems": [
+        {
+          "code": "SSR-SN-301",
+          "desc": "Mechanized JCB/Tipper legacy garbage hotspot clearance & transport",
+          "unit": "Trips",
+          "qty": 12,
+          "rate": 4800,
+          "amount": 57600
+        },
+        {
+          "code": "SSR-SN-305",
+          "desc": "Anti-larval fogging, bleaching powder & bio-sanitization spray",
+          "unit": "Ward-Unit",
+          "qty": 2,
+          "rate": 12500,
+          "amount": 25000
+        },
+        {
+          "code": "SSR-SN-311",
+          "desc": "Installation of 1100L twin segregated smart community bins",
+          "unit": "Pairs",
+          "qty": 2,
+          "rate": 29500,
+          "amount": 59000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 141600,
+        "gst": 16992,
+        "contingency": 7080
+      },
+      "priorityScore": 63,
+      "priorityRank": 6,
+      "priorityBreakdown": {
+        "safety": 14,
+        "popImpact": 18,
+        "urgency": 20,
+        "volume": 11,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Dr. M. Venkata Ramana, Municipal Health Officer (MHO)",
+      "slaHours": 24,
+      "slaDeadline": "2026-12-26T06:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": "WO/BVRM/2026-27/0105",
+      "contractorName": "Swachh Bhimavaram Green Fleet Services",
+      "completionPct": 65,
+      "paymentReleased": false,
+      "inspections": [
+        {
+          "id": "INSP-101",
+          "phase": "BEFORE",
+          "completionPct": 0,
+          "inspectorName": "ఎం. రవి (రెవెన్యూ ఇన్‌స్పెక్టర్)",
+          "inspectorRole": "REVENUE_INSPECTOR",
+          "lat": 16.5364,
+          "lng": 81.5256,
+          "remarks": "జియో-ట్యాగ్‌తో క్షేత్రస్థాయి తనిఖీ పూర్తి. 60 మీటర్ల గట్టు వెంబడి సుమారు 38 టన్నుల చెత్త గుర్తించబడింది.",
+          "inspectedAt": "2026-12-27T02:42:24.283Z"
+        },
+        {
+          "id": "INSP-102",
+          "phase": "DURING",
+          "completionPct": 65,
+          "inspectorName": "ఎం. రవి (రెవెన్యూ ఇన్‌స్పెక్టర్)",
+          "inspectorRole": "REVENUE_INSPECTOR",
+          "lat": 16.5364,
+          "lng": 81.5256,
+          "remarks": "8 టిప్పర్ల చెత్త తొలగించి బ్లీచింగ్ పౌడర్ చల్లడం జరిగింది. 1100L జంట చెత్తబుట్టల ఏర్పాటు మిగిలి ఉంది.",
+          "inspectedAt": "2026-12-28T14:42:24.283Z"
+        }
+      ],
+      "createdAt": "2026-12-25T06:42:24.283Z",
+      "updatedAt": "2026-12-28T18:42:24.284Z"
+    },
+    {
+      "id": "seed-6",
+      "ticketCode": "BVRM-2026-0006",
+      "citizen": {
+        "name": "పి. సతీష్ కుమార్",
+        "phone": "9866678901",
+        "idType": "AADHAAR",
+        "maskedId": "XXXX-XXXX-7740"
+      },
+      "wardNo": 1,
+      "wardNameEn": "Govindarao Nagar & Yanamadurru Drain North",
+      "wardNameTe": "గోవిందరావు నగర్ & యలమదుర్రు డ్రెయిన్ నార్త్",
+      "wardPopulation": 3650,
+      "department": "ROADS",
+      "title": "సీపీఎం ఆఫీస్ వెనుక వీధిలో సిమెంట్ (CC) రోడ్డు పునరుద్ధరణ",
+      "description": "డోర్ నం. 5-8-34 సమీపంలోని అంతర్గత సిమెంట్ రోడ్డు పూర్తిగా పగిలి ఇనుప కడ్డీలు బయటకు వచ్చి నీరు నిలిచిపోతోంది. కొత్త M30 గ్రేడ్ CC రోడ్డు వేయాలి.",
+      "inputMode": "TEXT",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "సీపీఎం ఆఫీస్ వెనుక రోడ్డు, వార్డు 1, భీమవరం",
+      "lat": 16.5621,
+      "lng": 81.5284,
+      "photoDataUrl": null,
+      "stage": "WORK_ORDER_ISSUED",
+      "duplicateCluster": null,
+      "duplicateCount": 2,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 715631,
+      "verifiedCost": 715631,
+      "boqItems": [
+        {
+          "code": "SSR-RD-101",
+          "desc": "Pothole patching & WMM sub-base compaction (200mm)",
+          "unit": "Sq.m",
+          "qty": 74,
+          "rate": 1450,
+          "amount": 107300
+        },
+        {
+          "code": "SSR-RD-104",
+          "desc": "Bituminous Macadam & Semi-Dense Bituminous Concrete (SDBC 40mm)",
+          "unit": "Sq.m",
+          "qty": 99,
+          "rate": 2150,
+          "amount": 212850
+        },
+        {
+          "code": "SSR-RD-109",
+          "desc": "M30 Grade CC Road relaying with expansion joints",
+          "unit": "Cu.m",
+          "qty": 30,
+          "rate": 7850,
+          "amount": 235500
+        },
+        {
+          "code": "SSR-RD-115",
+          "desc": "Thermoplastic road markings & safety barricading",
+          "unit": "LS",
+          "qty": 2,
+          "rate": 28000,
+          "amount": 56000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 611650,
+        "gst": 73398,
+        "contingency": 30583
+      },
+      "priorityScore": 63,
+      "priorityRank": 7,
+      "priorityBreakdown": {
+        "safety": 14,
+        "popImpact": 18,
+        "urgency": 20,
+        "volume": 11,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Sri K. Srinivasa Rao, Executive Engineer (Roads)",
+      "slaHours": 48,
+      "slaDeadline": "2026-12-26T02:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": "WO/BVRM/2026-27/0106",
+      "contractorName": "Sri Sai Infra & BT Works (Class-I)",
+      "completionPct": 40,
+      "paymentReleased": false,
+      "inspections": [
+        {
+          "id": "INSP-103",
+          "phase": "BEFORE",
+          "completionPct": 0,
+          "inspectorName": "ఎం. రవి (రెవెన్యూ ఇన్‌స్పెక్టర్)",
+          "inspectorRole": "REVENUE_INSPECTOR",
+          "lat": 16.5621,
+          "lng": 81.5284,
+          "remarks": "180 మీటర్ల పొడవు గల రోడ్డుకు పనికి ముందు మెజర్‌మెంట్ బుక్ (MB) ధృవీకరించబడింది.",
+          "inspectedAt": "2026-12-26T14:42:24.283Z"
+        }
+      ],
+      "createdAt": "2026-12-24T02:42:24.283Z",
+      "updatedAt": "2026-12-28T16:42:24.284Z"
+    },
+    {
+      "id": "seed-7",
+      "ticketCode": "BVRM-2026-0007",
+      "citizen": {
+        "name": "ఎన్. శ్రీనివాస్",
+        "phone": "9490789012",
+        "idType": "VOTER_ID",
+        "maskedId": "APW****619"
+      },
+      "wardNo": 42,
+      "wardNameEn": "China Amiram & DNR College South",
+      "wardNameTe": "చిన అమిరం & DNR కాలేజ్ సౌత్",
+      "wardPopulation": 3980,
+      "department": "DRAINAGE",
+      "title": "చిన అమిరం వద్ద బాక్స్ కల్వర్ట్ & సైడ్-వాల్ RCC పునరుద్ధరణ",
+      "description": "DNR కాలేజీ సౌత్ గేట్ సమీపంలో వర్షపు నీటి బాక్స్ కల్వర్ట్ స్లాబ్ కూలిపోయి డ్రైనేజీ ప్రవాహానికి అడ్డంకిగా మారింది.",
+      "inputMode": "MULTIMODAL",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "DNR కాలేజీ సౌత్ రోడ్డు, వార్డు 42, భీమవరం",
+      "lat": 16.5335,
+      "lng": 81.5182,
+      "photoDataUrl": null,
+      "stage": "COUNCIL_APPROVED",
+      "duplicateCluster": null,
+      "duplicateCount": 2,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 468234,
+      "verifiedCost": 468234,
+      "boqItems": [
+        {
+          "code": "SSR-DR-501",
+          "desc": "Mechanized silt & sludge desilting (Super Sucker / Excavator)",
+          "unit": "Rmt",
+          "qty": 120,
+          "rate": 980,
+          "amount": 117600
+        },
+        {
+          "code": "SSR-DR-507",
+          "desc": "Precast RCC Drain Cover Slabs (M30 Heavy Duty) supply & laying",
+          "unit": "Nos",
+          "qty": 24,
+          "rate": 6400,
+          "amount": 153600
+        },
+        {
+          "code": "SSR-DR-514",
+          "desc": "Side-wall RCC M25 retaining masonry & box culvert repair",
+          "unit": "Cu.m",
+          "qty": 15,
+          "rate": 8600,
+          "amount": 129000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 400200,
+        "gst": 48024,
+        "contingency": 20010
+      },
+      "priorityScore": 67,
+      "priorityRank": 5,
+      "priorityBreakdown": {
+        "safety": 17,
+        "popImpact": 19,
+        "urgency": 20,
+        "volume": 11,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Sri B. Nageswara Rao, Dy. Executive Engineer (Drainage & TP)",
+      "slaHours": 36,
+      "slaDeadline": "2026-12-28T10:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": null,
+      "contractorName": null,
+      "completionPct": 0,
+      "paymentReleased": false,
+      "inspections": [],
+      "createdAt": "2026-12-26T22:42:24.283Z",
+      "updatedAt": "2026-12-28T14:42:24.284Z"
+    },
+    {
+      "id": "seed-8",
+      "ticketCode": "BVRM-2026-0008",
+      "citizen": {
+        "name": "వి. నరసింహారావు",
+        "phone": "9849890123",
+        "idType": "AADHAAR",
+        "maskedId": "XXXX-XXXX-2285"
+      },
+      "wardNo": 12,
+      "wardNameEn": "Two Town & Vegetable Market",
+      "wardNameTe": "టూ టౌన్ & కూరగాయల మార్కెట్",
+      "wardPopulation": 4450,
+      "department": "SANITATION",
+      "title": "టూ టౌన్ కూరగాయల మార్కెట్ తడి చెత్త నిర్వహణ & డ్రెయిన్ శుభ్రత",
+      "description": "కూరగాయల మార్కెట్‌లో చెత్త డబ్బాలు నిండిపోయి బయటకు పడుతున్నాయి. వెంటనే కొత్త డబ్బాలు ఏర్పాటు చేసి ప్రతిరోజూ సాయంత్రం ఫాగింగ్ నిర్వహించాలి.",
+      "inputMode": "TEXT",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "టూ టౌన్ కూరగాయల మార్కెట్, వార్డు 12, భీమవరం",
+      "lat": 16.5471,
+      "lng": 81.5262,
+      "photoDataUrl": null,
+      "stage": "SUBMITTED",
+      "duplicateCluster": null,
+      "duplicateCount": 2,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 165672,
+      "verifiedCost": null,
+      "boqItems": [
+        {
+          "code": "SSR-SN-301",
+          "desc": "Mechanized JCB/Tipper legacy garbage hotspot clearance & transport",
+          "unit": "Trips",
+          "qty": 12,
+          "rate": 4800,
+          "amount": 57600
+        },
+        {
+          "code": "SSR-SN-305",
+          "desc": "Anti-larval fogging, bleaching powder & bio-sanitization spray",
+          "unit": "Ward-Unit",
+          "qty": 2,
+          "rate": 12500,
+          "amount": 25000
+        },
+        {
+          "code": "SSR-SN-311",
+          "desc": "Installation of 1100L twin segregated smart community bins",
+          "unit": "Pairs",
+          "qty": 2,
+          "rate": 29500,
+          "amount": 59000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 141600,
+        "gst": 16992,
+        "contingency": 7080
+      },
+      "priorityScore": 63,
+      "priorityRank": 8,
+      "priorityBreakdown": {
+        "safety": 14,
+        "popImpact": 21,
+        "urgency": 17,
+        "volume": 11,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Dr. M. Venkata Ramana, Municipal Health Officer (MHO)",
+      "slaHours": 24,
+      "slaDeadline": "2026-12-29T04:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": null,
+      "contractorName": null,
+      "completionPct": 0,
+      "paymentReleased": false,
+      "inspections": [],
+      "createdAt": "2026-12-28T04:42:24.283Z",
+      "updatedAt": "2026-12-28T12:42:24.284Z"
+    },
+    {
+      "id": "seed-9",
+      "ticketCode": "BVRM-2026-0009",
+      "citizen": {
+        "name": "ఆర్. అనిత",
+        "phone": "9652901234",
+        "idType": "AADHAAR",
+        "maskedId": "XXXX-XXXX-6651"
+      },
+      "wardNo": 27,
+      "wardNameEn": "Bhimavaram One Town & Hospital Road",
+      "wardNameTe": "వన్ టౌన్ & హాస్పిటల్ రోడ్డు",
+      "wardPopulation": 4190,
+      "department": "WATER_SUPPLY",
+      "title": "హాస్పిటల్ రోడ్డులో తక్కువ నీటి పీడనం & స్లూయిస్ వాల్వ్ మార్పిడి",
+      "description": "ఏరియా హాస్పిటల్ రోడ్డు వద్ద 150mm CI స్లూయిస్ వాల్వ్ తుప్పుపట్టి పోవడంతో మంచినీటి సరఫరా తక్కువ పీడనంతో వస్తోంది.",
+      "inputMode": "TEXT",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "ఏరియా హాస్పిటల్ రోడ్డు, వార్డు 27, భీమవరం",
+      "lat": 16.5458,
+      "lng": 81.5311,
+      "photoDataUrl": null,
+      "stage": "EXECUTION_CLOSED",
+      "duplicateCluster": null,
+      "duplicateCount": 2,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 111384,
+      "verifiedCost": 111384,
+      "boqItems": [
+        {
+          "code": "SSR-WS-201",
+          "desc": "DI / HDPE 150mm potable water main leak excavation & collar repair",
+          "unit": "Joint",
+          "qty": 2,
+          "rate": 18500,
+          "amount": 37000
+        },
+        {
+          "code": "SSR-WS-206",
+          "desc": "Replacement of 150mm CI Sluice Valve with chamber",
+          "unit": "Nos",
+          "qty": 1,
+          "rate": 34200,
+          "amount": 34200
+        },
+        {
+          "code": "SSR-WS-212",
+          "desc": "Chlorination, pressure testing & road restoration",
+          "unit": "LS",
+          "qty": 1,
+          "rate": 24000,
+          "amount": 24000
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 95200,
+        "gst": 11424,
+        "contingency": 4760
+      },
+      "priorityScore": 68,
+      "priorityRank": null,
+      "priorityBreakdown": {
+        "safety": 17,
+        "popImpact": 20,
+        "urgency": 20,
+        "volume": 11,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Smt. P. Lakshmi Narayana, Asst. Engineer (Water Supply)",
+      "slaHours": 24,
+      "slaDeadline": "2026-12-22T14:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": "WO/BVRM/2026-27/0094",
+      "contractorName": "Delta Hydro Pipeline Engineers",
+      "completionPct": 100,
+      "paymentReleased": true,
+      "inspections": [
+        {
+          "id": "INSP-094A",
+          "phase": "BEFORE",
+          "completionPct": 0,
+          "inspectorName": "కె. సురేష్ (రెవెన్యూ ఇన్‌స్పెక్టర్)",
+          "inspectorRole": "REVENUE_INSPECTOR",
+          "lat": 16.5458,
+          "lng": 81.5311,
+          "remarks": "వాల్వ్ ఛాంబర్ నీటితో నిండిపోయింది; వాల్వ్ స్పిండిల్ విరిగిపోయినట్లు నిర్ధారించబడింది.",
+          "inspectedAt": "2026-12-23T06:42:24.283Z"
+        },
+        {
+          "id": "INSP-094B",
+          "phase": "AFTER",
+          "completionPct": 100,
+          "inspectorName": "కె. సురేష్ (రెవెన్యూ ఇన్‌స్పెక్టర్)",
+          "inspectorRole": "REVENUE_INSPECTOR",
+          "lat": 16.5458,
+          "lng": 81.5311,
+          "remarks": "కొత్త 150mm CI వాల్వ్ అమర్చి 2.4 బార్ పీడనంతో పరీక్షించబడింది. పూర్తి స్థాయి నీటి సరఫరా పునరుద్ధరించబడింది. తుది బిల్లు ఆమోదించబడింది.",
+          "inspectedAt": "2026-12-27T20:42:24.283Z"
+        }
+      ],
+      "createdAt": "2026-12-21T14:42:24.283Z",
+      "updatedAt": "2026-12-28T10:42:24.284Z"
+    },
+    {
+      "id": "seed-10",
+      "ticketCode": "BVRM-2026-0010",
+      "citizen": {
+        "name": "టి. భాస్కర్",
+        "phone": "9391012345",
+        "idType": "VOTER_ID",
+        "maskedId": "APW****118"
+      },
+      "wardNo": 36,
+      "wardNameEn": "Rayalam & Bypass Road West",
+      "wardNameTe": "రాయలం & బైపాస్ రోడ్డు వెస్ట్",
+      "wardPopulation": 3510,
+      "department": "STREETLIGHTS",
+      "title": "రాయలం బైపాస్ జంక్షన్ వద్ద హై-మాస్ట్ LED పోల్స్ ఏర్పాటు",
+      "description": "ప్రమాదకరంగా ఉన్న రాయలం బైపాస్ చీకటి కూడలి వద్ద 3 గాల్వనైజ్డ్ స్తంభాలు మరియు 90W LED వీధి దీపాల ఏర్పాటు అవసరం.",
+      "inputMode": "TEXT",
+      "language": "te-IN",
+      "voiceTranscript": null,
+      "streetAddress": "రాయలం బైపాస్ జంక్షన్, వార్డు 36, భీమవరం",
+      "lat": 16.5542,
+      "lng": 81.5088,
+      "photoDataUrl": null,
+      "stage": "EXECUTION_CLOSED",
+      "duplicateCluster": null,
+      "duplicateCount": 1,
+      "nearbyDuplicates": [],
+      "aiEstimatedCost": 224757,
+      "verifiedCost": 224757,
+      "boqItems": [
+        {
+          "code": "SSR-EL-401",
+          "desc": "90W Smart IP66 LED Streetlight fixture with surge protection",
+          "unit": "Nos",
+          "qty": 10,
+          "rate": 8400,
+          "amount": 84000
+        },
+        {
+          "code": "SSR-EL-406",
+          "desc": "9m Galvanized Octagonal Pole erection with foundation",
+          "unit": "Nos",
+          "qty": 3,
+          "rate": 19500,
+          "amount": 58500
+        },
+        {
+          "code": "SSR-EL-410",
+          "desc": "4-Core 16 sq.mm Armoured UG Cable & CCMS timer box",
+          "unit": "Mtr",
+          "qty": 80,
+          "rate": 620,
+          "amount": 49600
+        }
+      ],
+      "boqSummary": {
+        "baseCost": 192100,
+        "gst": 23052,
+        "contingency": 9605
+      },
+      "priorityScore": 67,
+      "priorityRank": null,
+      "priorityBreakdown": {
+        "safety": 24,
+        "popImpact": 17,
+        "urgency": 20,
+        "volume": 6,
+        "override": 0,
+        "activePoolSize": 8
+      },
+      "councillorOverrideBoost": 0,
+      "councillorNote": "",
+      "assignedSectionHead": "Sri R. Satyanarayana, Asst. Engineer (Electrical)",
+      "slaHours": 24,
+      "slaDeadline": "2026-12-21T08:42:24.283Z",
+      "slaNudgeCount": 0,
+      "workOrderNo": "WO/BVRM/2026-27/0091",
+      "contractorName": "EESL Authorized LED Maintenance Partner",
+      "completionPct": 100,
+      "paymentReleased": true,
+      "inspections": [
+        {
+          "id": "INSP-091",
+          "phase": "AFTER",
+          "completionPct": 100,
+          "inspectorName": "ఎస్. ప్రసాద్ (రెవెన్యూ ఇన్‌స్పెక్టర్)",
+          "inspectorRole": "REVENUE_INSPECTOR",
+          "lat": 16.5542,
+          "lng": 81.5088,
+          "remarks": "అన్ని 3 పోల్స్ మరియు 10 LED దీపాలు CCMS టైమర్‌తో రాత్రి 8:00 గంటలకు సరిగ్గా వెలుగుతున్నట్లు ధృవీకరించబడింది.",
+          "inspectedAt": "2026-12-27T10:42:24.283Z"
+        }
+      ],
+      "createdAt": "2026-12-20T08:42:24.283Z",
+      "updatedAt": "2026-12-28T08:42:24.284Z"
+    }
+  ],
+  "yoyBudgets": [
+    {
+      "fy": "2022-23",
+      "allocated": {
+        "ROADS": 185000000,
+        "WATER_SUPPLY": 95000000,
+        "SANITATION": 72000000,
+        "STREETLIGHTS": 41000000,
+        "DRAINAGE": 112000000
+      },
+      "actual": {
+        "ROADS": 171000000,
+        "WATER_SUPPLY": 88000000,
+        "SANITATION": 69500000,
+        "STREETLIGHTS": 38500000,
+        "DRAINAGE": 104000000
+      }
+    },
+    {
+      "fy": "2023-24",
+      "allocated": {
+        "ROADS": 205000000,
+        "WATER_SUPPLY": 108000000,
+        "SANITATION": 78000000,
+        "STREETLIGHTS": 46000000,
+        "DRAINAGE": 128000000
+      },
+      "actual": {
+        "ROADS": 194000000,
+        "WATER_SUPPLY": 101000000,
+        "SANITATION": 75200000,
+        "STREETLIGHTS": 44100000,
+        "DRAINAGE": 121500000
+      }
+    },
+    {
+      "fy": "2024-25",
+      "allocated": {
+        "ROADS": 225000000,
+        "WATER_SUPPLY": 118000000,
+        "SANITATION": 84000000,
+        "STREETLIGHTS": 52000000,
+        "DRAINAGE": 142000000
+      },
+      "actual": {
+        "ROADS": 218000000,
+        "WATER_SUPPLY": 112500000,
+        "SANITATION": 81800000,
+        "STREETLIGHTS": 49800000,
+        "DRAINAGE": 136000000
+      }
+    },
+    {
+      "fy": "2025-26",
+      "allocated": {
+        "ROADS": 242000000,
+        "WATER_SUPPLY": 128000000,
+        "SANITATION": 91000000,
+        "STREETLIGHTS": 56000000,
+        "DRAINAGE": 155000000
+      },
+      "actual": {
+        "ROADS": 231000000,
+        "WATER_SUPPLY": 121000000,
+        "SANITATION": 87400000,
+        "STREETLIGHTS": 53200000,
+        "DRAINAGE": 147000000
+      }
+    },
+    {
+      "fy": "2026-27",
+      "allocated": {
+        "ROADS": 250000000,
+        "WATER_SUPPLY": 135000000,
+        "SANITATION": 95000000,
+        "STREETLIGHTS": 60000000,
+        "DRAINAGE": 145000000
+      },
+      "actual": {
+        "ROADS": 158000000,
+        "WATER_SUPPLY": 84000000,
+        "SANITATION": 61000000,
+        "STREETLIGHTS": 37500000,
+        "DRAINAGE": 96000000
+      }
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "AUD-1001",
+      "ticketCode": "BVRM-2026-0001",
+      "actorRole": "CITIZEN",
+      "actorName": "K. Venkata Subba Rao (AI Intake Agent)",
+      "action": "TICKET_SUBMITTED_AI_TRIAGED",
+      "fromStage": null,
+      "toStage": "SUBMITTED",
+      "budgetDelta": 0,
+      "note": "Multimodal Telugu voice intake -> Classified DRAINAGE, AP SSR Estimate generated, routed to Dy. EE Drainage.",
+      "timestamp": "2026-12-27T08:42:24.285Z"
+    },
+    {
+      "id": "AUD-1002",
+      "ticketCode": "BVRM-2026-0002",
+      "actorRole": "SECTION_HEAD",
+      "actorName": "Sri K. Srinivasa Rao, EE (Roads)",
+      "action": "BOQ_VERIFIED_FORWARDED",
+      "fromStage": "SUBMITTED",
+      "toStage": "TECH_VERIFIED",
+      "budgetDelta": 0,
+      "note": "AP SSR 2026-27 BOQ verified on site. Forwarded to Municipal Council.",
+      "timestamp": "2026-12-28T06:42:24.285Z"
+    },
+    {
+      "id": "AUD-1003",
+      "ticketCode": "BVRM-2026-0004",
+      "actorRole": "COUNCIL_COMMISSIONER",
+      "actorName": "Municipal Council & Commissioner",
+      "action": "COUNCIL_BUDGET_APPROVED",
+      "fromStage": "TECH_VERIFIED",
+      "toStage": "COUNCIL_APPROVED",
+      "budgetDelta": 376904,
+      "note": "Council Resolution #CR-2026/44 passed. Funds earmarked from FY 2026-27 Streetlights Head.",
+      "timestamp": "2026-12-28T08:42:24.285Z"
+    },
+    {
+      "id": "AUD-1004",
+      "ticketCode": "BVRM-2026-0005",
+      "actorRole": "COUNCIL_COMMISSIONER",
+      "actorName": "Municipal Commissioner, Bhimavaram",
+      "action": "WORK_ORDER_ISSUED",
+      "fromStage": "COUNCIL_APPROVED",
+      "toStage": "WORK_ORDER_ISSUED",
+      "budgetDelta": 0,
+      "note": "Digital Work Order WO/BVRM/2026-27/0105 issued to Swachh Bhimavaram Green Fleet Services.",
+      "timestamp": "2026-12-27T00:42:24.285Z"
+    },
+    {
+      "id": "AUD-1005",
+      "ticketCode": "BVRM-2026-0009",
+      "actorRole": "REVENUE_INSPECTOR",
+      "actorName": "K. Suresh (Revenue Inspector)",
+      "action": "EXECUTION_SIGNED_OFF_CLOSED",
+      "fromStage": "WORK_ORDER_ISSUED",
+      "toStage": "EXECUTION_CLOSED",
+      "budgetDelta": 0,
+      "note": "100% completion verified with geo-tagged AFTER photo. Final payment released.",
+      "timestamp": "2026-12-27T20:42:24.285Z"
+    }
+  ],
+  "slaNudges": [
+    {
+      "id": "NUDGE-SEED-1",
+      "ticketCode": "BVRM-2026-0001",
+      "department": "DRAINAGE",
+      "recipient": "Sri B. Nageswara Rao, Dy. Executive Engineer (Drainage & TP)",
+      "severity": "BREACHED",
+      "message": "SLA BREACHED by 6h on BVRM-2026-0001 (Ward 14, Priority 94/100). Automated escalation sent to Dy. EE Drainage.",
+      "timestamp": "2026-12-29T00:42:24.285Z"
+    }
+  ]
+}

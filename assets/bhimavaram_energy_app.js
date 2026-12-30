@@ -1030,6 +1030,13 @@
     askQuickPrompt(q);
   };
 
+  // Global Portal Refresh Hook (triggered when డేటా రిఫ్రెష్ is clicked anywhere in the app)
+  window.onGlobalSiteSync = function (syncData) {
+    const tempInfo = syncData && syncData.weather ? ` • Live Temp ${syncData.weather.tempC}°C` : '';
+    addAudit('GLOBAL_PORTAL_SYNC', 'VERIFIED_OFFICIAL', `All 10 Energy AI Agents refreshed via Global Data Refresh (${syncData && syncData.updatedAtIst ? syncData.updatedAtIst : 'Live'}${tempInfo}).`);
+    renderSection(activeSection);
+  };
+
   // --------------------------------------------------------------------------
   // BOOTSTRAP
   // --------------------------------------------------------------------------

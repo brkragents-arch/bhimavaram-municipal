@@ -1419,6 +1419,12 @@
     requestAnimationFrame(() => recomputeAndRenderAll());
   });
 
+  // Global Portal Refresh Hook (triggered when డేటా రిఫ్రెష్ is clicked anywhere in the app)
+  window.onGlobalSiteSync = async function () {
+    await initState();
+    recomputeAndRenderAll();
+  };
+
   // --------------------------------------------------------------------------
   // BOOTSTRAP
   // --------------------------------------------------------------------------

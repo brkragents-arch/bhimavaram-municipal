@@ -1,6 +1,6 @@
 // Live Revenue (Property Tax, Water Charges, Other Charges) & City Sanitation Data for Bhimavaram ULB (1074 / 88)
 window.BHIMAVARAM_REVENUE_SANITATION = {
-  "fetchedAt": "2026-12-22T09:56:24.519Z",
+  "fetchedAt": "2026-12-30T00:08:22.352Z",
   "sources": {
     "propertyTax": "https://propertytaxdashboard.allvy.com/#/revenue/collections/ULB/Bhimavaram",
     "waterCharges": "https://propertytaxdashboard.allvy.com/wc/",
@@ -9,15 +9,15 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
   },
   "propertyTax": {
     "summary": {
-      "todayCollLakhs": 3.95857,
-      "lastYearTodayLakhs": 9.87054,
+      "todayCollLakhs": 0,
+      "lastYearTodayLakhs": 8.46596,
       "totalDemandLakhs": 3942.19806,
-      "cumulativeCollLakhs": 1647.59497,
-      "achievementPct": 41.793815,
-      "yoyVariationPct": 8.2,
-      "lastYearCumLakhs": 1522.40235,
-      "fromDate": "2026-04-01T09:56:25.829+0000",
-      "toDate": "2026-12-22T09:56:25.829+0000"
+      "cumulativeCollLakhs": 1693.84754,
+      "achievementPct": 42.967084,
+      "yoyVariationPct": 7.5,
+      "lastYearCumLakhs": 1575.97601,
+      "fromDate": "2026-04-01T00:08:34.829+0000",
+      "toDate": "2026-12-30T00:08:34.829+0000"
     },
     "wards": [
       {
@@ -26,12 +26,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "G.B.S.Rajesh (9492605677)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.03718,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 32.78707,
-        "cumulativeCollLakhs": 16.14338,
-        "achievementPct": 49.237032,
-        "lastYearCollLakhs": 15.33065,
-        "yoyVariationPct": 6.4
+        "cumulativeCollLakhs": 16.54392,
+        "achievementPct": 50.458672,
+        "lastYearCollLakhs": 15.50771,
+        "yoyVariationPct": 7.8
       },
       {
         "sno": 2,
@@ -41,10 +41,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 34.92883,
-        "cumulativeCollLakhs": 16.21519,
-        "achievementPct": 46.423513,
-        "lastYearCollLakhs": 14.54011,
-        "yoyVariationPct": 12.3
+        "cumulativeCollLakhs": 16.47445,
+        "achievementPct": 47.165765,
+        "lastYearCollLakhs": 14.70858,
+        "yoyVariationPct": 12.9
       },
       {
         "sno": 3,
@@ -54,10 +54,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 42.48468,
-        "cumulativeCollLakhs": 18.11746,
-        "achievementPct": 42.64469,
-        "lastYearCollLakhs": 16.30805,
-        "yoyVariationPct": 9.9
+        "cumulativeCollLakhs": 18.13395,
+        "achievementPct": 42.683504,
+        "lastYearCollLakhs": 16.83252,
+        "yoyVariationPct": 6.6
       },
       {
         "sno": 4,
@@ -67,10 +67,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 73.26768,
-        "cumulativeCollLakhs": 15.57012,
-        "achievementPct": 21.251007,
-        "lastYearCollLakhs": 17.33954,
-        "yoyVariationPct": -12
+        "cumulativeCollLakhs": 15.8204,
+        "achievementPct": 21.592604,
+        "lastYearCollLakhs": 18.27533,
+        "yoyVariationPct": -15
       },
       {
         "sno": 5,
@@ -78,12 +78,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "T.Nageswar Rao (Incharge) (9154565473)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.00604,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 33.66941,
-        "cumulativeCollLakhs": 13.2484,
-        "achievementPct": 39.348477,
-        "lastYearCollLakhs": 8.75989,
-        "yoyVariationPct": 58
+        "cumulativeCollLakhs": 13.30844,
+        "achievementPct": 39.526799,
+        "lastYearCollLakhs": 8.79341,
+        "yoyVariationPct": 58.2
       },
       {
         "sno": 6,
@@ -93,10 +93,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 85.88446,
-        "cumulativeCollLakhs": 38.55856,
-        "achievementPct": 44.895852,
-        "lastYearCollLakhs": 37.71795,
-        "yoyVariationPct": 2.2
+        "cumulativeCollLakhs": 39.06916,
+        "achievementPct": 45.490372,
+        "lastYearCollLakhs": 38.95175,
+        "yoyVariationPct": 0.3
       },
       {
         "sno": 7,
@@ -106,10 +106,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 44.02881,
-        "cumulativeCollLakhs": 24.59634,
-        "achievementPct": 55.864194,
-        "lastYearCollLakhs": 16.89372,
-        "yoyVariationPct": 45.5
+        "cumulativeCollLakhs": 25.60299,
+        "achievementPct": 58.150538,
+        "lastYearCollLakhs": 17.20183,
+        "yoyVariationPct": 48.9
       },
       {
         "sno": 8,
@@ -117,12 +117,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "R.Manikyam (9441248705)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.05116,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 135.90726,
-        "cumulativeCollLakhs": 69.98258,
-        "achievementPct": 51.492893,
-        "lastYearCollLakhs": 64.79156,
-        "yoyVariationPct": 14
+        "cumulativeCollLakhs": 70.57351,
+        "achievementPct": 51.927697,
+        "lastYearCollLakhs": 65.49815,
+        "yoyVariationPct": 13.8
       },
       {
         "sno": 9,
@@ -132,10 +132,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 112.3277,
-        "cumulativeCollLakhs": 45.99076,
-        "achievementPct": 40.943383,
-        "lastYearCollLakhs": 31.76418,
-        "yoyVariationPct": 49.7
+        "cumulativeCollLakhs": 46.19607,
+        "achievementPct": 41.12616,
+        "lastYearCollLakhs": 33.09777,
+        "yoyVariationPct": 44.3
       },
       {
         "sno": 10,
@@ -145,10 +145,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 30.44892,
-        "cumulativeCollLakhs": 28.79405,
-        "achievementPct": 94.565095,
-        "lastYearCollLakhs": 8.5787,
-        "yoyVariationPct": 240.8
+        "cumulativeCollLakhs": 29.15057,
+        "achievementPct": 95.735974,
+        "lastYearCollLakhs": 8.98265,
+        "yoyVariationPct": 229.9
       },
       {
         "sno": 11,
@@ -156,12 +156,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "B.Pydaiah (7732082269)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.00465,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 86.23426,
-        "cumulativeCollLakhs": 40.09637,
-        "achievementPct": 46.49703,
-        "lastYearCollLakhs": 36.6336,
-        "yoyVariationPct": 11.8
+        "cumulativeCollLakhs": 40.31427,
+        "achievementPct": 46.749714,
+        "lastYearCollLakhs": 36.82939,
+        "yoyVariationPct": 11.9
       },
       {
         "sno": 12,
@@ -171,10 +171,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 156.9004,
-        "cumulativeCollLakhs": 55.6647,
-        "achievementPct": 35.47773,
-        "lastYearCollLakhs": 49.92554,
-        "yoyVariationPct": 13.1
+        "cumulativeCollLakhs": 55.93488,
+        "achievementPct": 35.649928,
+        "lastYearCollLakhs": 51.47839,
+        "yoyVariationPct": 10.3
       },
       {
         "sno": 13,
@@ -184,10 +184,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 34.89171,
-        "cumulativeCollLakhs": 28.17822,
-        "achievementPct": 80.759069,
-        "lastYearCollLakhs": 14.7924,
-        "yoyVariationPct": 100
+        "cumulativeCollLakhs": 28.30767,
+        "achievementPct": 81.130074,
+        "lastYearCollLakhs": 15.14709,
+        "yoyVariationPct": 96.2
       },
       {
         "sno": 14,
@@ -195,12 +195,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "T.Krishna Murthy (9912493699)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.11968,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 24.09589,
-        "cumulativeCollLakhs": 12.08423,
-        "achievementPct": 50.150586,
-        "lastYearCollLakhs": 11.63135,
-        "yoyVariationPct": 3
+        "cumulativeCollLakhs": 12.52673,
+        "achievementPct": 51.986999,
+        "lastYearCollLakhs": 11.94217,
+        "yoyVariationPct": 4.2
       },
       {
         "sno": 15,
@@ -208,12 +208,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "Y.V.RAO (9490999171)",
         "revenueInspector": "M.Rama Krishna  (Incharge) (9849907045)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.159,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 236.47486,
-        "cumulativeCollLakhs": 146.765,
-        "achievementPct": 62.06368,
-        "lastYearCollLakhs": 137.21842,
-        "yoyVariationPct": 4.9
+        "cumulativeCollLakhs": 147.56775,
+        "achievementPct": 62.403145,
+        "lastYearCollLakhs": 139.57178,
+        "yoyVariationPct": 3.7
       },
       {
         "sno": 16,
@@ -223,10 +223,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 58.54317,
-        "cumulativeCollLakhs": 32.61344,
-        "achievementPct": 55.70836,
-        "lastYearCollLakhs": 32.31302,
-        "yoyVariationPct": -0.5
+        "cumulativeCollLakhs": 32.80656,
+        "achievementPct": 56.038236,
+        "lastYearCollLakhs": 33.05012,
+        "yoyVariationPct": -2.1
       },
       {
         "sno": 17,
@@ -234,12 +234,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "Ch.Varalakshmi (8886818919)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.4026,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 83.10908,
-        "cumulativeCollLakhs": 34.72226,
-        "achievementPct": 41.779141,
-        "lastYearCollLakhs": 48.15046,
-        "yoyVariationPct": -27.8
+        "cumulativeCollLakhs": 35.14032,
+        "achievementPct": 42.282167,
+        "lastYearCollLakhs": 49.15088,
+        "yoyVariationPct": -28.4
       },
       {
         "sno": 18,
@@ -249,10 +249,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 69.20477,
-        "cumulativeCollLakhs": 37.91183,
-        "achievementPct": 54.782105,
-        "lastYearCollLakhs": 31.33349,
-        "yoyVariationPct": 22.1
+        "cumulativeCollLakhs": 38.01404,
+        "achievementPct": 54.929797,
+        "lastYearCollLakhs": 31.59583,
+        "yoyVariationPct": 21.4
       },
       {
         "sno": 19,
@@ -260,12 +260,12 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "wardSecretary": "A.Srinivas (9701284403)",
         "revenueInspector": "M.Ravi (Incharge) (9849907053)",
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
-        "todayCollLakhs": 0.04429,
+        "todayCollLakhs": 0,
         "totalDemandLakhs": 26.44849,
-        "cumulativeCollLakhs": 13.09106,
-        "achievementPct": 49.496436,
-        "lastYearCollLakhs": 14.04377,
-        "yoyVariationPct": -7.6
+        "cumulativeCollLakhs": 13.3073,
+        "achievementPct": 50.314025,
+        "lastYearCollLakhs": 14.11826,
+        "yoyVariationPct": -6.5
       },
       {
         "sno": 20,
@@ -275,10 +275,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 28.64915,
-        "cumulativeCollLakhs": 16.99375,
-        "achievementPct": 59.316769,
-        "lastYearCollLakhs": 15.74198,
-        "yoyVariationPct": 7.1
+        "cumulativeCollLakhs": 17.02377,
+        "achievementPct": 59.421554,
+        "lastYearCollLakhs": 16.22121,
+        "yoyVariationPct": 4.2
       },
       {
         "sno": 21,
@@ -288,10 +288,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "revenueOfficer": "P.V.Ranga Rao (9849908143)",
         "todayCollLakhs": 0,
         "totalDemandLakhs": 29.78942,
-        "cumulativeCollLakhs": 14.66343,
-        "achievementPct": 49.223617,
-        "lastYearCollLakhs": 12.99537,
-        "yoyVariationPct": 14.9
+        "cumulativeCollLakhs": 14.73597,
+        "achievementPct": 49.467126,
+        "lastYearCollLakhs": 14.21204,
+        "yoyVariationPct": 5.7
       }
     ],
     "trends": [
@@ -306,7 +306,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
           1473.10766,
           1515.97466,
           1588.79075,
-          1647.59497,
+          1693.84754,
           null,
           null,
           null
@@ -350,14 +350,14 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
   },
   "waterCharges": {
     "summary": {
-      "todayColl": 14400,
-      "lastYearTodayColl": 65215,
-      "totalDemand": 301435891,
-      "cytdDemand": 226076922,
-      "cytdColl": 13752833,
-      "lastYearColl": 14374999,
-      "performancePct": 6.1,
-      "yoyVariationPct": -4.3
+      "todayColl": 0,
+      "lastYearTodayColl": 73900,
+      "totalDemand": 301573891,
+      "cytdDemand": 226180422,
+      "cytdColl": 13994423,
+      "lastYearColl": 14796484,
+      "performancePct": 6.2,
+      "yoyVariationPct": -5.4
     },
     "revenueWards": [
       {
@@ -366,21 +366,21 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 23271871,
         "cytdDemand": 17453907,
-        "cytdColl": 1226864,
-        "lastYearColl": 1266907,
-        "performancePct": 7,
+        "cytdColl": 1239104,
+        "lastYearColl": 1279867,
+        "performancePct": 7.1,
         "yoyVariationPct": -3.2
       },
       {
         "wardNo": 2,
         "wardName": "Revenue Ward No 2",
-        "todayColl": 1440,
-        "totalDemand": 18314560,
-        "cytdDemand": 13735917,
-        "cytdColl": 956120,
-        "lastYearColl": 981210,
-        "performancePct": 7,
-        "yoyVariationPct": -2.6
+        "todayColl": 0,
+        "totalDemand": 18331120,
+        "cytdDemand": 13748337,
+        "cytdColl": 971240,
+        "lastYearColl": 1008570,
+        "performancePct": 7.1,
+        "yoyVariationPct": -3.7
       },
       {
         "wardNo": 3,
@@ -388,10 +388,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 5870610,
         "cytdDemand": 4402962,
-        "cytdColl": 281880,
-        "lastYearColl": 275580,
-        "performancePct": 6.4,
-        "yoyVariationPct": 2.3
+        "cytdColl": 297720,
+        "lastYearColl": 278460,
+        "performancePct": 6.8,
+        "yoyVariationPct": 6.9
       },
       {
         "wardNo": 4,
@@ -399,10 +399,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 18817900,
         "cytdDemand": 14113422,
-        "cytdColl": 666499,
-        "lastYearColl": 734705,
-        "performancePct": 4.7,
-        "yoyVariationPct": -9.3
+        "cytdColl": 674419,
+        "lastYearColl": 753545,
+        "performancePct": 4.8,
+        "yoyVariationPct": -10.5
       },
       {
         "wardNo": 5,
@@ -410,10 +410,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 4802420,
         "cytdDemand": 3601818,
-        "cytdColl": 187200,
-        "lastYearColl": 252000,
-        "performancePct": 5.2,
-        "yoyVariationPct": -25.7
+        "cytdColl": 190080,
+        "lastYearColl": 256320,
+        "performancePct": 5.3,
+        "yoyVariationPct": -25.8
       },
       {
         "wardNo": 6,
@@ -421,21 +421,21 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 7122820,
         "cytdDemand": 5342112,
-        "cytdColl": 383160,
-        "lastYearColl": 302680,
+        "cytdColl": 384600,
+        "lastYearColl": 313120,
         "performancePct": 7.2,
-        "yoyVariationPct": 26.6
+        "yoyVariationPct": 22.8
       },
       {
         "wardNo": 7,
         "wardName": "Revenue Ward No 7",
-        "todayColl": 1440,
-        "totalDemand": 16930500,
-        "cytdDemand": 12697875,
-        "cytdColl": 685277,
-        "lastYearColl": 769602,
-        "performancePct": 5.4,
-        "yoyVariationPct": -11
+        "todayColl": 0,
+        "totalDemand": 16947780,
+        "cytdDemand": 12710835,
+        "cytdColl": 702587,
+        "lastYearColl": 799302,
+        "performancePct": 5.5,
+        "yoyVariationPct": -12.1
       },
       {
         "wardNo": 8,
@@ -443,32 +443,32 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 6082440,
         "cytdDemand": 4561830,
-        "cytdColl": 266405,
-        "lastYearColl": 323755,
-        "performancePct": 5.8,
-        "yoyVariationPct": -17.7
+        "cytdColl": 285485,
+        "lastYearColl": 349295,
+        "performancePct": 6.3,
+        "yoyVariationPct": -18.3
       },
       {
         "wardNo": 9,
         "wardName": "Revenue Ward No 9",
-        "todayColl": 1440,
-        "totalDemand": 6041280,
-        "cytdDemand": 4530960,
+        "todayColl": 0,
+        "totalDemand": 6057840,
+        "cytdDemand": 4543380,
         "cytdColl": 243438,
-        "lastYearColl": 255640,
+        "lastYearColl": 272920,
         "performancePct": 5.4,
-        "yoyVariationPct": -4.8
+        "yoyVariationPct": -10.8
       },
       {
         "wardNo": 10,
         "wardName": "Revenue Ward No 10",
-        "todayColl": 1440,
-        "totalDemand": 9486960,
-        "cytdDemand": 7115220,
-        "cytdColl": 360770,
-        "lastYearColl": 431240,
+        "todayColl": 0,
+        "totalDemand": 9503520,
+        "cytdDemand": 7127640,
+        "cytdColl": 362210,
+        "lastYearColl": 444920,
         "performancePct": 5.1,
-        "yoyVariationPct": -16.3
+        "yoyVariationPct": -18.6
       },
       {
         "wardNo": 11,
@@ -476,21 +476,21 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 27995761,
         "cytdDemand": 20996820,
-        "cytdColl": 1355269,
-        "lastYearColl": 1452264,
+        "cytdColl": 1373989,
+        "lastYearColl": 1509484,
         "performancePct": 6.5,
-        "yoyVariationPct": -6.7
+        "yoyVariationPct": -9
       },
       {
         "wardNo": 12,
         "wardName": "Revenue Ward No 12",
-        "todayColl": 2880,
-        "totalDemand": 17703360,
-        "cytdDemand": 13277520,
-        "cytdColl": 874260,
-        "lastYearColl": 974838,
+        "todayColl": 0,
+        "totalDemand": 17737920,
+        "cytdDemand": 13303440,
+        "cytdColl": 880020,
+        "lastYearColl": 992118,
         "performancePct": 6.6,
-        "yoyVariationPct": -10.3
+        "yoyVariationPct": -11.3
       },
       {
         "wardNo": 13,
@@ -498,10 +498,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 8222940,
         "cytdDemand": 6167205,
-        "cytdColl": 352760,
-        "lastYearColl": 357762,
-        "performancePct": 5.7,
-        "yoyVariationPct": -1.4
+        "cytdColl": 365000,
+        "lastYearColl": 385787,
+        "performancePct": 5.9,
+        "yoyVariationPct": -5.4
       },
       {
         "wardNo": 14,
@@ -510,9 +510,9 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "totalDemand": 4831440,
         "cytdDemand": 3623580,
         "cytdColl": 236483,
-        "lastYearColl": 249051,
+        "lastYearColl": 258651,
         "performancePct": 6.5,
-        "yoyVariationPct": -5
+        "yoyVariationPct": -8.6
       },
       {
         "wardNo": 15,
@@ -520,10 +520,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 22821180,
         "cytdDemand": 17115885,
-        "cytdColl": 991684,
-        "lastYearColl": 1183828,
-        "performancePct": 5.8,
-        "yoyVariationPct": -16.2
+        "cytdColl": 1035604,
+        "lastYearColl": 1213828,
+        "performancePct": 6.1,
+        "yoyVariationPct": -14.7
       },
       {
         "wardNo": 16,
@@ -531,21 +531,21 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 17800680,
         "cytdDemand": 13350510,
-        "cytdColl": 888891,
-        "lastYearColl": 921362,
+        "cytdColl": 896091,
+        "lastYearColl": 938282,
         "performancePct": 6.7,
-        "yoyVariationPct": -3.5
+        "yoyVariationPct": -4.5
       },
       {
         "wardNo": 17,
         "wardName": "Revenue Ward No 17",
-        "todayColl": 4320,
-        "totalDemand": 24389280,
-        "cytdDemand": 18291960,
-        "cytdColl": 911783,
-        "lastYearColl": 933918,
-        "performancePct": 5,
-        "yoyVariationPct": -2.4
+        "todayColl": 0,
+        "totalDemand": 24408480,
+        "cytdDemand": 18306360,
+        "cytdColl": 931223,
+        "lastYearColl": 953518,
+        "performancePct": 5.1,
+        "yoyVariationPct": -2.3
       },
       {
         "wardNo": 18,
@@ -553,10 +553,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 22177260,
         "cytdDemand": 16632945,
-        "cytdColl": 1081610,
-        "lastYearColl": 1005203,
-        "performancePct": 6.5,
-        "yoyVariationPct": 7.6
+        "cytdColl": 1091690,
+        "lastYearColl": 1042643,
+        "performancePct": 6.6,
+        "yoyVariationPct": 4.7
       },
       {
         "wardNo": 19,
@@ -564,21 +564,21 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "todayColl": 0,
         "totalDemand": 18049209,
         "cytdDemand": 13536909,
-        "cytdColl": 887755,
-        "lastYearColl": 840971,
+        "cytdColl": 899995,
+        "lastYearColl": 872651,
         "performancePct": 6.6,
-        "yoyVariationPct": 5.6
+        "yoyVariationPct": 3.1
       },
       {
         "wardNo": 20,
         "wardName": "Revenue Ward No 20",
-        "todayColl": 1440,
-        "totalDemand": 20703420,
-        "cytdDemand": 15527565,
-        "cytdColl": 906145,
-        "lastYearColl": 862483,
-        "performancePct": 5.8,
-        "yoyVariationPct": 5.1
+        "todayColl": 0,
+        "totalDemand": 20720700,
+        "cytdDemand": 15540525,
+        "cytdColl": 923425,
+        "lastYearColl": 873203,
+        "performancePct": 5.9,
+        "yoyVariationPct": 5.8
       }
     ],
     "trends": [
@@ -632,7 +632,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
       },
       {
         "month": "December",
-        "cyColl": 457360,
+        "cyColl": 698950,
         "lyColl": 2033264,
         "pyColl": 1640756
       },
@@ -658,19 +658,19 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
   },
   "otherCharges": {
     "summary": {
-      "todayColl": 64112,
-      "cytdColl": 63632391,
-      "lytdColl": 60630170,
-      "yoyVariationPct": 4.95
+      "todayColl": 0,
+      "cytdColl": 66223677,
+      "lytdColl": 62720958,
+      "yoyVariationPct": 5.58
     },
     "services": [
       {
         "serviceName": "OTHERS",
-        "todayColl": 64112,
-        "lyTodayColl": 463864,
-        "cytdColl": 58350953,
-        "lytdColl": 51267392,
-        "yoyVariationPct": 13.8,
+        "todayColl": 0,
+        "lyTodayColl": 164738,
+        "cytdColl": 60905514,
+        "lytdColl": 52914066,
+        "yoyVariationPct": 15.1,
         "trends": [
           {
             "month": "April",
@@ -724,7 +724,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
             "month": "December",
             "pyColl": 5195159,
             "lyColl": 5845414,
-            "cyColl": 1784478
+            "cyColl": 4339039
           },
           {
             "month": "January",
@@ -749,10 +749,10 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
       {
         "serviceName": "Leases And Agreements",
         "todayColl": 0,
-        "lyTodayColl": 0,
-        "cytdColl": 4698412,
-        "lytdColl": 9028202,
-        "yoyVariationPct": -48,
+        "lyTodayColl": 43466,
+        "cytdColl": 4714012,
+        "lytdColl": 9457766,
+        "yoyVariationPct": -50.2,
         "trends": [
           {
             "month": "April",
@@ -806,7 +806,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
             "month": "December",
             "pyColl": 1538150,
             "lyColl": 2668987,
-            "cyColl": 32682
+            "cyColl": 48282
           },
           {
             "month": "January",
@@ -832,9 +832,9 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
         "serviceName": "Trade License",
         "todayColl": 0,
         "lyTodayColl": 0,
-        "cytdColl": 583026,
-        "lytdColl": 334576,
-        "yoyVariationPct": 74.3,
+        "cytdColl": 604151,
+        "lytdColl": 349126,
+        "yoyVariationPct": 73,
         "trends": [
           {
             "month": "April",
@@ -888,7 +888,7 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
             "month": "December",
             "pyColl": 31775,
             "lyColl": 29063,
-            "cyColl": 12750
+            "cyColl": 33875
           },
           {
             "month": "January",
@@ -1897,166 +1897,166 @@ window.BHIMAVARAM_REVENUE_SANITATION = {
     ]
   },
   "sanitation": {
-    "date": "2026-12-22",
-    "collectionDate": "22-12-2026",
+    "date": "2026-12-30",
+    "collectionDate": "30-12-2026",
     "ulbId": 88,
     "ulbName": "BHIMAVARAM",
     "district": "West Godavari",
     "totalHouseholds": 45667,
-    "householdsCovered": 38834,
-    "garbageCollectedCount": 38834,
-    "coverageCollectionPct": 85.04,
-    "d2dCoveragePct": 85.04,
+    "householdsCovered": 986,
+    "garbageCollectedCount": 986,
+    "coverageCollectionPct": 2.16,
+    "d2dCoveragePct": 0,
     "totalSachivalayams": 41,
-    "completedSachivalayams": 34,
-    "pendingSachivalayams": 7,
-    "d2dMarks": 9,
+    "completedSachivalayams": 1,
+    "pendingSachivalayams": 40,
+    "d2dMarks": 0,
     "d2dMaxMarks": 10,
-    "stateRank": 9,
+    "stateRank": 1,
     "totalStateUlbs": 123,
-    "wasteProcessingBracket": "Above 60%",
+    "wasteProcessingBracket": "0-30%",
     "todayUpdated": "YES",
     "attendance": {
       "totalEmployees": 392,
-      "presentEmployees": 18,
+      "presentEmployees": 17,
       "phTotal": 374,
-      "phPresent": 18,
+      "phPresent": 17,
       "driversTotal": 18,
       "driversPresent": 0,
-      "microPockets": 115,
-      "attendancePct": 4.81
+      "microPockets": 114,
+      "attendancePct": 4.55
     },
     "westGodavariUlbs": [
       {
         "ulbId": 122,
         "ulbName": "AKIVEEDU",
         "totalHouseholds": 10771,
-        "householdsCovered": 6484,
-        "coveragePct": 60.2,
+        "householdsCovered": 0,
+        "coveragePct": 0,
         "totalSvm": 5,
-        "completedSvm": 3,
-        "pendingSvm": 2,
-        "rank": 7
+        "completedSvm": 0,
+        "pendingSvm": 5,
+        "rank": 1
       },
       {
         "ulbId": 88,
         "ulbName": "BHIMAVARAM",
         "totalHouseholds": 45667,
-        "householdsCovered": 38834,
-        "coveragePct": 85.04,
+        "householdsCovered": 986,
+        "coveragePct": 2.16,
         "totalSvm": 41,
-        "completedSvm": 34,
-        "pendingSvm": 7,
-        "rank": 9
+        "completedSvm": 1,
+        "pendingSvm": 40,
+        "rank": 1
       },
       {
         "ulbId": 92,
         "ulbName": "NARASAPUR",
         "totalHouseholds": 19040,
-        "householdsCovered": 8212,
-        "coveragePct": 43.13,
+        "householdsCovered": 0,
+        "coveragePct": 0,
         "totalSvm": 15,
-        "completedSvm": 8,
-        "pendingSvm": 7,
-        "rank": 5
+        "completedSvm": 0,
+        "pendingSvm": 15,
+        "rank": 1
       },
       {
         "ulbId": 94,
         "ulbName": "PALAKOL",
         "totalHouseholds": 21374,
-        "householdsCovered": 21330,
-        "coveragePct": 99.79,
+        "householdsCovered": 0,
+        "coveragePct": 0,
         "totalSvm": 14,
-        "completedSvm": 14,
-        "pendingSvm": 0,
-        "rank": 10
+        "completedSvm": 0,
+        "pendingSvm": 14,
+        "rank": 1
       },
       {
         "ulbId": 95,
         "ulbName": "TADEPALLIGUDEM",
         "totalHouseholds": 34728,
-        "householdsCovered": 21909,
-        "coveragePct": 63.09,
+        "householdsCovered": 2073,
+        "coveragePct": 5.97,
         "totalSvm": 35,
-        "completedSvm": 21,
-        "pendingSvm": 14,
-        "rank": 7
+        "completedSvm": 2,
+        "pendingSvm": 33,
+        "rank": 1
       },
       {
         "ulbId": 96,
         "ulbName": "TANUKU",
         "totalHouseholds": 30428,
-        "householdsCovered": 24104,
-        "coveragePct": 79.22,
+        "householdsCovered": 4503,
+        "coveragePct": 14.8,
         "totalSvm": 27,
-        "completedSvm": 23,
-        "pendingSvm": 4,
-        "rank": 8
+        "completedSvm": 3,
+        "pendingSvm": 24,
+        "rank": 2
       }
     ],
     "weeklyStateAttendance": [
       {
-        "date": "16-12",
-        "dt_id": 5000349,
-        "pr_cnt": 5982,
-        "ph_pr_cnt": 5438,
-        "ld_pr_cnt": 311,
+        "date": "24-12",
+        "dt_id": 5000357,
+        "pr_cnt": 6075,
+        "ph_pr_cnt": 5539,
+        "ld_pr_cnt": 312,
         "dr_pr_cnt": 76,
-        "sp_pr_cnt": 154
+        "sp_pr_cnt": 147
       },
       {
-        "date": "17-12",
-        "dt_id": 5000350,
-        "pr_cnt": 6134,
-        "ph_pr_cnt": 5580,
-        "ld_pr_cnt": 319,
+        "date": "25-12",
+        "dt_id": 5000358,
+        "pr_cnt": 4956,
+        "ph_pr_cnt": 4557,
+        "ld_pr_cnt": 215,
+        "dr_pr_cnt": 69,
+        "sp_pr_cnt": 114
+      },
+      {
+        "date": "26-12",
+        "dt_id": 5000359,
+        "pr_cnt": 5685,
+        "ph_pr_cnt": 5198,
+        "ld_pr_cnt": 270,
+        "dr_pr_cnt": 69,
+        "sp_pr_cnt": 147
+      },
+      {
+        "date": "27-12",
+        "dt_id": 5000360,
+        "pr_cnt": 3524,
+        "ph_pr_cnt": 3248,
+        "ld_pr_cnt": 136,
+        "dr_pr_cnt": 42,
+        "sp_pr_cnt": 98
+      },
+      {
+        "date": "28-12",
+        "dt_id": 5000361,
+        "pr_cnt": 6048,
+        "ph_pr_cnt": 5515,
+        "ld_pr_cnt": 302,
         "dr_pr_cnt": 82,
-        "sp_pr_cnt": 152
+        "sp_pr_cnt": 148
       },
       {
-        "date": "18-12",
-        "dt_id": 5000351,
-        "pr_cnt": 6026,
-        "ph_pr_cnt": 5488,
-        "ld_pr_cnt": 303,
-        "dr_pr_cnt": 85,
-        "sp_pr_cnt": 149
+        "date": "29-12",
+        "dt_id": 5000362,
+        "pr_cnt": 6114,
+        "ph_pr_cnt": 5553,
+        "ld_pr_cnt": 305,
+        "dr_pr_cnt": 95,
+        "sp_pr_cnt": 159
       },
       {
-        "date": "19-12",
-        "dt_id": 5000352,
-        "pr_cnt": 6065,
-        "ph_pr_cnt": 5537,
-        "ld_pr_cnt": 290,
-        "dr_pr_cnt": 83,
-        "sp_pr_cnt": 154
-      },
-      {
-        "date": "20-12",
-        "dt_id": 5000353,
-        "pr_cnt": 3612,
-        "ph_pr_cnt": 3314,
-        "ld_pr_cnt": 152,
-        "dr_pr_cnt": 51,
-        "sp_pr_cnt": 95
-      },
-      {
-        "date": "21-12",
-        "dt_id": 5000354,
-        "pr_cnt": 6003,
-        "ph_pr_cnt": 5482,
-        "ld_pr_cnt": 296,
-        "dr_pr_cnt": 72,
-        "sp_pr_cnt": 151
-      },
-      {
-        "date": "22-12",
-        "dt_id": 5000355,
-        "pr_cnt": 5765,
-        "ph_pr_cnt": 5245,
-        "ld_pr_cnt": 292,
-        "dr_pr_cnt": 76,
-        "sp_pr_cnt": 151
+        "date": "30-12",
+        "dt_id": 5000363,
+        "pr_cnt": 2082,
+        "ph_pr_cnt": 1867,
+        "ld_pr_cnt": 118,
+        "dr_pr_cnt": 19,
+        "sp_pr_cnt": 78
       }
     ]
   }

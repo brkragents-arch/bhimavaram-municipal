@@ -85,6 +85,12 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button onclick="refreshCompleteSiteData()" id="siteRefreshBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black shadow-md transition" title="అన్ని పేజీలు & AI ఏజెంట్ల డేటాను అప్‌డేట్ చేయండి">
+          <span id="siteRefreshIcon" class="inline-block">🔄</span><span id="siteRefreshText">డేటా రిఫ్రెష్</span>
+        </button>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800/90 text-amber-300 border border-cyan-500/35 text-[11px] font-mono font-bold" title="చివరి డేటా అప్‌డేట్ తేదీ & సమయం">
+          <span>🕒</span><span data-global-sync-ts>--</span>
+        </span>
         <button onclick="CivicI18n.toggleLang()" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black shadow-md transition">
           <span>🌐</span><span data-i18n="langToggleBtn">Switch to English</span>
         </button>
@@ -651,7 +657,8 @@
     </div>
   </div>
 
-  <!-- Application Controller -->
-  <script src="assets/civic_governance_app.js?v=20261229"></script>
+  <!-- Application Controller & Global Sync Engine -->
+  <script src="assets/site_sync_engine.js?v=20261230"></script>
+  <script src="assets/civic_governance_app.js?v=20261230"></script>
 </body>
 </html>
